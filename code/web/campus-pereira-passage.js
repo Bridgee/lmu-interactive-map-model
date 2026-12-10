@@ -1,0 +1,193 @@
+import * as THREE from './vendor/three/three.module.min.js';
+import { mergeBuildingSolids } from './building-geometry.js';
+import { signLettering } from './campus-sign-lettering.js';
+import { drapedStrip } from './campus-terrain.js';
+
+const courtDoor = [-25.46,-3.042];
+const eastDoor = [3.10,62.28];
+const eastApproach = [[-10.184,46.155],[4.74,46.12],[5.37,48.17],[5.37,eastDoor[1]],[4.23,eastDoor[1]]];
+const courtApproach = [[-32.328,-1.364],[-28.3,-1.47],[courtDoor[0],-1.8]];
+
+export function addPereiraDoorApproaches(data) {
+  const endpoints = data.route_endpoints?.walk;
+  if (!endpoints || endpoints.some(({id})=>id==='pereira-court-doors')) return;
+  // The southern mapped segment crosses the enclosed wing. The confirmed
+  // open west breezeway is further north and has its own outdoor way.
+  const southWalk=data.highways.find(({id})=>id==='way/1077827125');
+  if (southWalk) southWalk.indoor_segments=[...(southWalk.indoor_segments ?? []),[9882139613,9882139614]];
+  const records = [
+    ['pereira-court-doors','Pereira Hall · north court doors',9882139608,
+      courtApproach.slice(1)],
+    ['pereira-east-doors','Pereira Hall · east double doors',9882139612,
+      eastApproach.slice(1)],
+  ];
+  for (const [id,label,anchor,points] of records) {
+    const way=data.highways.find(({osm_node_ids:nodes})=>nodes.includes(anchor));
+    if (!way) continue;
+    const node='lmu/'+id+'/threshold';
+    data.highways.push({
+      id:'lmu/'+id+'/approach', name:label, highway:'footway', pedestrian_candidate:true, surface:'concrete',
+      width:1.65, centerline_xz_m:[way.centerline_xz_m[way.osm_node_ids.indexOf(anchor)],...points],
+      osm_node_ids:[anchor,...points.slice(1).map((_,i)=>'lmu/'+id+'/'+i),node],
+      authored_pavement:true, reference_alignment:id==='pereira-east-doors'?['FL-E6']:['PE-QUAD-OFFICIAL'],
+    });
+    endpoints.push({id,label,node});
+  }
+}
+
+export function buildPereiraShell(layout, terrain, base, foundation, extrudeFootprint) {
+  const at = (absolute) => absolute - terrain.referenceElevation - base;
+  const underside = at(layout.underside_elevation_m);
+  const canopy = at(layout.canopy_top_elevation_m);
+  return mergeBuildingSolids([
+    ...layout.solid_parts.map(({ outer_xz_m: ring, holes_xz_m: holes, roof_elevation_m: y }) =>
+      extrudeFootprint(ring, holes, at(y) + foundation).translate(0, -foundation, 0)),
+    ...layout.canopy_parts.map(({ outer_xz_m: ring, holes_xz_m: holes }) =>
+      extrudeFootprint(ring, holes, canopy - underside).translate(0, underside, 0)),
+  ]);
+}
+
+export function buildPereiraPassage(layout, terrain) {
+  const group = new THREE.Group();
+  group.name = 'Pereira Hall · covered walkway, near-side steps and handrail';
+  const slab = new THREE.MeshStandardMaterial({ color: 0xc7bfad, roughness: 0.95 });
+  const post = new THREE.MeshStandardMaterial({ color: 0x626461, roughness: 0.72 });
+  const shade = new THREE.MeshStandardMaterial({ color: 0xa69a81, roughness: 0.95 });
+  const plaster = new THREE.MeshStandardMaterial({ color:0xded9c9,roughness:.89 });
+  const frame = new THREE.MeshStandardMaterial({ color:0x505552,roughness:.65,metalness:.13 });
+  const glass = new THREE.MeshStandardMaterial({ color:0x425c68,roughness:.43,metalness:.14 });
+  glass.userData.windowLight = true;
+  const geometry = new THREE.BoxGeometry(1, 1, 1);
+  const solid = (material, x, y, z, w, h, d) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    mesh.scale.set(w, h, d);
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+    return mesh;
+  };
+  const { from_x_m: start, to_x_m: end, edge_z_m: near, end_z_m: far, treads } = layout.stairs;
+  const center = (near + far) / 2;
+  const bottom = terrain.heightAt(start, center) + 0.17;
+  const top = Math.max(bottom + 0.26, terrain.heightAt(end, center) + 0.19);
+  for (let i = 0; i < treads; i++) {
+    const stepTop = THREE.MathUtils.lerp(bottom, top, (i + 1) / treads);
+    const y = (bottom + stepTop - 0.17) / 2;
+    const step = solid(slab, THREE.MathUtils.lerp(start, end, (i + 0.5) / treads), y, center,
+      (end - start) / treads + 0.01, stepTop - bottom + 0.17, far - near);
+    step.name='Pereira west passage · concrete tread';
+    step.userData.walkSurface = true;
+  }
+
+  const [[x, z], [last, farZ]] = layout.handrail;
+  const a = terrain.heightAt(x, z) + 1.03, b = terrain.heightAt(last, farZ) + 1.03;
+  const rail = solid(post, (x + last) / 2, (a + b) / 2, (z + farZ) / 2,
+    Math.hypot(last - x, b - a), 0.047, 0.047);
+  rail.rotation.z = Math.atan2(b - a, last - x);
+  for (const xx of [x, (x + last) / 2, last]) solid(post, xx, terrain.heightAt(xx, z) + 0.56, z, 0.052, 1.0, 0.052);
+  for (let i = 0; i < 7; i++) solid(shade, -44.0 + i * 0.31, terrain.heightAt(-43, 0.74) + 0.59, 0.93, 0.13, 1.22, 0.18);
+  for (let i = 0; i < 4; i++) solid(shade, -43.07, terrain.heightAt(-43, 0.74) + 0.15 + i * 0.34, 0.93, 1.99, 0.12, 0.20);
+
+  function opening(name,[x,z],yaw,width,height,sill,{door=false, floor, transom=false}={}) {
+    const bay=new THREE.Group();
+    bay.name=name;
+    bay.position.set(x,(floor ?? terrain.heightAt(x,z))+sill,z);
+    bay.rotation.y=yaw;
+    group.add(bay);
+    function detail(label,finish,x,y,z,w,h,d) {
+      const part=new THREE.Mesh(geometry,finish);
+      part.name=label;
+      part.position.set(x,y,z);
+      part.scale.set(w,h,d);
+      part.receiveShadow=true;
+      bay.add(part);
+      return part;
+    }
+    detail('Exterior plaster reveal',plaster,0,height/2,.043,width+.17,height+.13,.105);
+    detail(door?'Door leaves':'Shadow lining',frame,0,height/2,.10,width,height,.05);
+    if (!door || transom) {
+      const glazedHeight=door ? .67 : height-.11;
+      detail(door?'Door transom glass':'Recessed window glazing',glass,0,
+        door?height-.39:height/2,.132,width-.104,glazedHeight,.023);
+      const bars=door ? [height-.71] : [height*.34,height*.67];
+      for(const y of bars) detail('Horizontal steel framing',frame,0,y,.145,width,.038,.032);
+    }
+    for(const dx of [-width/2,0,width/2]) detail('Vertical steel framing',frame,dx,height/2,.153,.047,height,.046);
+    if (door) {
+      for(const dx of (width>1.45?[-.13,.13]:[width*.30])) {
+        detail('Door pull',post,dx,1.02,.195,.031,.235,.061);
+      }
+      if (width<1.45) detail('Door vision panel',glass,0,1.55,.138,width*.54,.38,.021);
+    } else {
+      detail('Projecting pale sill',plaster,0,-.055,.137,width+.19,.082,.235);
+    }
+  }
+
+  // May 2024 through SV-29. An open tunnel remains between the two wing faces.
+  for(const x of [-50.85,-45.73,-42.83]) {
+    opening('Pereira west passage · north wall window',[x,-5.35],0,1.16,1.37,1.02);
+  }
+  opening('Pereira west passage · north wall entrance',[-48.28,-5.35],0,1.42,2.31,.12,{door:true,transom:true});
+  opening('Pereira west passage · south wall return door',[-44.26,1.32],Math.PI,1.0,2.16,.11,{door:true});
+  for (const x of [-51.25,-47.7,-44.15,-41.55]) {
+    const y = layout.underside_elevation_m-terrain.referenceElevation-.10;
+    solid(plaster,x,y,-2.16,.94,.062,.18).name='Pereira passage · recessed linear soffit fitting';
+  }
+
+  // LMU's courtyard photograph shows the north row adjacent to the taller west wing.
+  for(const [x,z] of [[-37.02,-3.153],[-33.86,-3.128],[-30.56,-3.098],[-21.57,-3.029],[-17.98,-3.000],[-14.65,-2.97]]) {
+    opening('Pereira north wing · inner court window',[x,z],0,1.53,1.16,1.20);
+  }
+  const northGrade=terrain.heightAt(courtDoor[0],courtDoor[1]+.9);
+  opening('Pereira north wing · court double doors',courtDoor,0,1.79,2.37,0,{door:true,floor:northGrade+.262,transom:true});
+  for(let i=0;i<2;i++) {
+    const raise=.132*(i+1);
+    const step=solid(slab,courtDoor[0],northGrade+raise/2,courtDoor[1]+.72-i*.34,2.13,raise,.37);
+    step.name='Pereira north wing · two court entry treads';
+    step.userData.walkSurface=true;
+  }
+  for(const [name,points] of [['Pereira east doors · approach pavement',eastApproach],['Pereira court doors · approach pavement',courtApproach]]) {
+    const positions=[];
+    for(let i=1;i<points.length;i++) drapedStrip(positions,points[i-1],points[i],1.30,terrain,.118);
+    const pavement=new THREE.BufferGeometry();
+    pavement.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    pavement.computeVertexNormals();
+    const path=new THREE.Mesh(pavement,slab);
+    path.name=name;
+    path.receiveShadow=true;
+    path.userData.walkSurface=true;
+    group.add(path);
+  }
+  // RP-A4 looking northwest exposes the short north-wing return behind the Annex.
+  for(const [x,w] of [[-1.12,1.58],[1.72,1.49]]) {
+    opening('Pereira north wing · Annex-side return window',[x,-4.85],0,w,1.15,1.22);
+  }
+
+  // FL-E6 looking west: one glazed transom above double doors, two windows and a roof ladder.
+  const yaw=Math.PI/2;
+  const grade=terrain.heightAt(4.45,eastDoor[1]);
+  const eastFloor=grade+.24;
+  for(const z of [50.96,56.61]) {
+    opening('Pereira south wing · east end steel window',[3.19,z],yaw,2.55,1.52,0,{floor:eastFloor+2.25});
+  }
+  opening('Pereira south wing · east double doors and high transom',eastDoor,yaw,2.56,3.48,0,
+    {door:true,transom:true,floor:eastFloor});
+  const platform=solid(slab,3.96,eastFloor-.18,58.05,1.63,.36,15.88);
+  platform.name='Pereira south wing · raised east threshold walk';
+  platform.userData.walkSurface=true;
+  for(const z of [58.7,60.96,63.08,65.32]) {
+    solid(post,4.75,eastFloor+.45,z,.055,.90,.055).name='Pereira east landing · metal guard post';
+  }
+  for(const h of [.48,.94]) solid(post,4.75,eastFloor+h,62.00,.047,.048,6.7).name='Pereira east landing · guardrail';
+  const ladderY=52.05-terrain.referenceElevation;
+  for(const dz of [-.245,.245]) solid(frame,3.56,(ladderY+eastFloor+.48)/2,53.37+dz,.044,ladderY-eastFloor+.94,.044);
+  for(let y=eastFloor+.28;y<ladderY+.72;y+=.29) solid(frame,3.56,y,53.37,.041,.041,.49).name='Pereira east end · fixed ladder rung';
+  if(typeof document!=='undefined') {
+    const name=signLettering(['PEREIRA HALL','ENGINEERING'],3.52,.54,{color:'#343936',serif:true});
+    name.name='Pereira Hall · west entrance lettering';
+    name.position.set(-54.53,terrain.heightAt(-55.1,8.8)+3.66,8.8);
+    name.rotation.y=-Math.PI/2;
+    group.add(name);
+  }
+  return group;
+}

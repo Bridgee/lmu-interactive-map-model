@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "sources": {
+    "LMU-PARKING-2026": "https://community.lmu.edu/media/lmucommunity/compliancereports/2026/LMU%20Report%20Parking%20FTE%20Oct%202026.pdf",
+    "LMU-TRAFFIC-2025": "https://admin.lmu.edu/media/admin/parking/DPT%20Manual%20041025%20vDC.pdf#page=16",
+    "LMU-PARKING-LEVELS-2025": "https://admin.lmu.edu/media/admin/parking/DPT%20Manual%20041025%20vDC.pdf#page=23",
+    "LMU-PARKING-LIVE": "https://www.lmu.edu/coo/build-better/#parking",
+    "LADOT-SIGNAL-OPERATIONS": "https://cityclerk.lacity.org/onlinedocs/2023/23-1210_rpt_dot_9-17-26.pdf#page=3",
+    "DL-W9-2025-PORTAL": "https://www.google.com/maps/@?api=1&map_action=pano&pano=OofUCdJCOQ18OUpMIMPDvg&heading=156&pitch=0&fov=75",
+    "BGS-DROLLINGER-2024": "https://www.betagammasigma.org/mainsitedev/events/leadership-conference-series/november-2024/parking-info",
+    "LMU-LIBRARY-ACCESS": "https://library.lmu.edu/accessibility/",
+    "LMU-CBA-DIRECTIONS": "https://cba.lmu.edu/centers/ibes/about/campusdirections/",
+    "LMU-FACILITIES-2026": "https://newsroom.lmu.edu/campusnews/building-a-better-lmu-improvements-taking-shape-across-campus/",
+    "LMU-BUILDING-ACCESS": "https://safety.lmu.edu/stac/building-access/",
+    "LMU-HOUSING-DESMOND": "https://studentaffairs.lmu.edu/housing/studenthousing/aboutlmustudenthousing/livingoptions/residencehalls/desmond/",
+    "LMU-HOUSING-ROSECRANS": "https://studentaffairs.lmu.edu/housing/studenthousing/aboutlmustudenthousing/livingoptions/residencehalls/rosecrans/",
+    "LMU-HOUSING-TENDERICH": "https://studentaffairs.lmu.edu/housing/studenthousing/aboutlmustudenthousing/livingoptions/apartments/tenderich/",
+    "LMU-LEAVEY-CHAPEL": "https://mission.lmu.edu/chaplain/gracefulplaces/leaveychapel/",
+    "LMU-ATHLETICS-2020": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/lmulions.com/documents/2020/10/28/Visiting_Team_Guide.pdf#page=8",
+    "LMU-BROCCOLI": "https://cal.lmu.edu/broccoli_theater",
+    "LMU-OFFICIAL-MAP": "https://map.concept3d.com/?id=777"
+  },
+  "operating_rules": {
+    "source_id": "LMU-TRAFFIC-2025",
+    "document_date": "2025-04-10",
+    "campus_road_default_mph": 15,
+    "parking_lot_and_structure_max_mph": 5,
+    "pedestrian_priority_contexts": ["parking_lot", "access_road", "crosswalk", "intersection"],
+    "posted_limits_require_separate_evidence": true,
+    "visitor_gates": [
+      {"gate":"Lincoln Boulevard","registered_endpoint":"lincoln","enter":true,"exit":true,"sources":["LMU-PARKING-RULES","LMU-DIRECTIONS"]},
+      {"gate":"Loyola Boulevard","registered_endpoint":"loyola-exit","enter":false,"exit":true,"sources":["LMU-PARKING-RULES","LMU-DIRECTIONS"]}
+    ]
+  },
+  "parking_supply": {
+    "source_id": "LMU-PARKING-2026",
+    "document_date": "2026-10-26",
+    "reported_total_stalls": 4785,
+    "source_pages": [1, 2],
+    "scope": "Compliance report facility counts. Model geometry and restrictions are tracked independently.",
+    "facilities": [
+      {"id":"lot-a","reported_name":"Lot A - Hannon","stalls":871,"geometry_ids":["travel-area/way/299214310"]},
+      {"id":"burns-one-way","reported_name":"Burns One Way (Ignatian Circle West)","stalls":7},
+      {"id":"lot-b","reported_name":"Lot B - Gersten","stalls":38,"geometry_ids":["travel-area/way/299220258"]},
+      {"id":"lot-d","reported_name":"Lot D - Life Sciences","stalls":367,"geometry_ids":["parking-facility/lot-d"]},
+      {"id":"lot-d-20-minute","reported_name":"20 Min - Next to Lot D","stalls":5,"geometry_note":"Find the five signed timed bays beside Lot D, separately from the garage."},
+      {"id":"lot-e","reported_name":"Lot E","stalls":45,"location_source_ids":["LMU-STUDENT-MAP"],"geometry_note":"The student map labels staff parking in the E/F/P group. Separate the exact Lot E extent and access lane."},
+      {"id":"lot-f","reported_name":"Lot F","stalls":58,"geometry_ids":["travel-area/lot-f-parking"]},
+      {"id":"foley-annex-lot","reported_name":"Foley Annex","stalls":5},
+      {"id":"foley-annex-ignatian","reported_name":"Foley Annex (spaces on Ignatian Circle)","stalls":5},
+      {"id":"lot-g","reported_name":"Lot G","stalls":89,"geometry_ids":["travel-area/way/1377087181"]},
+      {"id":"lot-h-surface","reported_name":"Lot H - Del Rey","stalls":415,"geometry_ids":["travel-area/way/299220256"]},
+      {"id":"del-rey-underground","reported_name":"Del Rey Underground","stalls":170,"related_facility_id":"parking-facility/lot-h","related_level":"Underground"},
+      {"id":"health-center-ignatian","reported_name":"Health Center (Ignatian Circle south of Lot D)","stalls":3},
+      {"id":"whelan-lane","reported_name":"Whelan Lane","stalls":50,"candidate_geometry_ids":["parking-facility/lot-w-accessible-bays"],"geometry_note":"The GIS feature represents two verified accessible bays. Its extent covers only a portion of Whelan Lane."},
+      {"id":"rosecrans-lane","reported_name":"Rosecrans Lane","stalls":53,"geometry_ids":["travel-area/way/1377086661"]},
+      {"id":"lot-i","reported_name":"Lot I - Xavier","stalls":42,"geometry_ids":["travel-area/way/1377088458"]},
+      {"id":"lot-j","reported_name":"Lot J - Jesuits","stalls":33,"geometry_ids":["travel-area/way/1377088579"]},
+      {"id":"lot-k","reported_name":"Lot K - McKay","stalls":34,"geometry_ids":["travel-area/way/1377080998"]},
+      {"id":"lot-l","reported_name":"Lot L - Drollinger Parking Plaza","stalls":971,"geometry_ids":["parking-facility/lot-l"]},
+      {"id":"lot-m","reported_name":"Lot M - Film TV","stalls":12,"location_source_ids":["LMU-PARKING-LEVELS-2025"],"geometry_note":"The earlier manual places a Lot M pay station near Ignatian Circle at Von der Ahe. Reconcile with the 2026 Film TV designation and current signs."},
+      {"id":"lot-o","reported_name":"Lot O","stalls":10,"geometry_ids":["travel-area/way/1377107640"]},
+      {"id":"pereira-lane","reported_name":"Periera Lane","stalls":14},
+      {"id":"facilities-management","reported_name":"Facilities Management Lot","stalls":19},
+      {"id":"omalley-alley","reported_name":"O'Malley Alley","stalls":4},
+      {"id":"university-hall","reported_name":"University Hall","stalls":1455,"geometry_ids":["parking-facility/lot-u"]},
+      {"id":"lmu-drive","reported_name":"LMU Drive","stalls":10,"candidate_geometry_ids":["travel-area/way/816955065","travel-area/way/816955066"],"geometry_note":"The observed short-stay bays are candidate locations. The report does not state the extent of this row."}
+    ]
+  },
+  "building_evidence": [
+    {"feature_ids":["way/364867684"],"sources":["LMU-CBA-DIRECTIONS"],"scope":"exterior_door_and_level","detail":"The official directions identify the fourth-floor east exterior doors leading to the pedestrian bridge. Existing station WB-DOOR notes a subsequent door upgrade, so the GIS binds the approach and floor without assuming the door type."},
+    {"feature_ids":["way/420670217"],"sources":["LMU-LIBRARY-ACCESS"],"scope":"facility_and_accessible_parking","detail":"LMU places the nearest accessible visitor parking on Drollinger Level 1. The library source does not locate the individual parking stalls or prove an uninterrupted accessible outdoor route."},
+    {"feature_ids":["way/420831008","way/1077824463","way/1077824464"],"sources":["LMU-CBA-DIRECTIONS"],"scope":"building_complex_walking_arrival","detail":"The documented walking approach passes Hannon Library on the way to Hilton. At the adjacent Hilton footprints verify which exterior doors serve the complex, their levels and which lead outside."},
+    {"feature_ids":["way/420829694"],"sources":["LMU-HOUSING-DESMOND"],"scope":"facility_only","detail":"Housing locates Desmond beside Sunken Garden and lists no elevator. Identify the exterior main and grade-level doors and the approach around the garden."},
+    {"feature_ids":["way/420829716"],"sources":["LMU-HOUSING-ROSECRANS"],"scope":"facility_only","detail":"Housing locates Rosecrans near Del Rey South, Desmond and Malone. Compare the street and courtyard approaches against the exterior doors."},
+    {"feature_ids":["way/420829719"],"sources":["LMU-HOUSING-TENDERICH"],"scope":"facility_only","detail":"Housing locates Tenderich by the basketball court near Hannon Apartments and McKay and lists an elevator. Verify the exterior route to the actual entrance and elevator level."},
+    {"feature_ids":["way/420830433"],"sources":["LMU-LEAVEY-CHAPEL"],"scope":"facility_only","detail":"Campus Ministry confirms the chapel identity. Verify how the outdoor walks and the Leavey Center doors serve the chapel."},
+    {"feature_ids":["way/420830479","way/420830771"],"sources":["LMU-ATHLETICS-2020"],"scope":"historical_facility_directory","detail":"The athletics guide identifies the two athletics facilities. Record current exterior entrances and distinguish team access from spectator circulation."},
+    {"feature_ids":["lmu/broccoli-theater"],"sources":["LMU-BROCCOLI"],"scope":"facility_only","detail":"The event listing confirms Broccoli Theater. Verify whether attendees use a door directly into the footprint or arrive through the School of Film and Television complex."},
+    {"feature_ids":["way/420830503"],"sources":["LMU-FACILITIES-2026"],"scope":"accessible_entry_improvements","detail":"Campus updates document chapel access work. Record which doors, landings and approaches are served and measure the route before certifying accessibility."}
+  ],
+  "junction_evidence": [
+    {"node":7630064694,"sources":["LMU-PARKING-RULES","LMU-DIRECTIONS"],"scope":"gate_access_policy","detail":"Lincoln is the visitor entrance. Verify which way is metered by the mapped barrier and the service time and queue storage before replaying it."},
+    {"node":7629988670,"sources":["LMU-PARKING-RULES","LMU-DIRECTIONS"],"scope":"gate_access_policy","detail":"The Loyola approach is credentialed for entry. Visitors may exit. Verify outbound arm assignment and how the gate opens."},
+    {"node":9372740525,"sources":["LMU-PARKING-RULES","LMU-DIRECTIONS"],"scope":"corridor_gate_policy","detail":"The Loyola access rules identify the corridor. Match the mapped arm position and direction to the operating lanes."},
+    {"node":13414585575,"sources":["LADOT-SIGNAL-OPERATIONS"],"scope":"citywide_signal_data_owner","detail":"LADOT describes the timing plans held for individual signals. Obtain the applicable intersection timing, actuation, transition phases and owner confirmation."},
+    {"node":7644742724,"sources":["BGS-DROLLINGER-2024","DL-W9-2025-PORTAL"],"scope":"observed_portal_and_stop_approach_candidates","detail":"The 2024 visitor instructions describe a stop before turning into Drollinger from Leavey Road. The September 2025 panorama shows separate signed entry and exit sides of the portal and the back of an octagonal road sign. Three modeled markings are positioned by their respective incoming edges. Verify each current sign face and control before applying turn priority."}
+  ],
+  "stop_line_connections": [
+    {"stop_line_id":"markings/stop-bar/lot-l-junction-1","incoming_edge_id":"drive/way/13391902/7621560342>7644742724","source_id":"DL-W9-2025-PORTAL"},
+    {"stop_line_id":"markings/stop-bar/lot-l-junction-2","incoming_edge_id":"drive/way/13391902/1842889143>7644742724","source_id":"DL-W9-2025-PORTAL"},
+    {"stop_line_id":"markings/stop-bar/lot-l-junction-3","incoming_edge_id":"drive/way/818618324/12095658172>7644742724","source_id":"DL-W9-2025-PORTAL"}
+  ],
+  "parking_occupancy_source": {
+    "source_id": "LMU-PARKING-LIVE",
+    "provider": "JAPA",
+    "status": "campus_announced_for_january_2027",
+    "integration": "No documented project feed or campus API access. Obtain approved historical or time-of-day occupancy aggregates with facility anonymity and date, units and coverage."
+  },
+  "vertical_access_evidence": [
+    {"id":"life-sciences-main-elevators","facility_id":"lot-d","official_levels":["P1","P2"],"scope":"pay_stations_and_elevator_lobby","destination_feature_id":"way/703233794","source_id":"LMU-PARKING-LEVELS-2025","open_items":["Locate elevator lobbies and landing thresholds per level", "Map same-level parking and walking links"]},
+    {"id":"drollinger-east-central-elevators","facility_id":"lot-l","official_level":"Upper level","scope":"pay_station_by_east_central_elevators","destination_feature_id":"way/420670217","source_id":"LMU-PARKING-LEVELS-2025","open_items":["Identify Level 1 correspondence and connect accessible bays to both lobbies"]},
+    {"id":"university-hall-parking-zone-c-elevator","facility_id":"lot-u","official_levels":["P2","P3"],"scope":"pay_stations_by_central_zone_c_elevator","destination_feature_id":"way/364867684","source_id":"LMU-PARKING-LEVELS-2025","open_items":["Locate garage elevator banks and connect them to the Level 4 exit"]},
+    {"id":"drollinger-level-1-library","facility_id":"lot-l","official_level":"Level 1","scope":"accessible_visitor_parking_listed","destination_feature_id":"way/420670217","source_id":"LMU-LIBRARY-ACCESS","open_items":["Tie Level 1 to a model surface and surveyed height", "Locate designated stalls and the pedestrian connection"]},
+    {"id":"university-hall-bridge-level-4","facility_id":"lot-u","official_level":"Level 4","scope":"indoor_elevator_to_exterior_bridge_door_direction","outdoor_endpoint":"university-bridge","destination_feature_id":"way/364867684","source_id":"LMU-CBA-DIRECTIONS","open_items":["Map the garage-to-elevator connections by level", "Verify elevator operation and grade transitions"]}
+  ]
+}

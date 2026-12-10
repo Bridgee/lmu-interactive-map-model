@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "campus": "LMU Westchester",
+  "coordinates": {
+    "feature_crs": "EPSG:4326",
+    "feature_order": [
+      "longitude",
+      "latitude"
+    ],
+    "origin_wgs84": [
+      -118.41445,
+      33.96955
+    ],
+    "local_projection": "WGS84 ECEF to local horizontal tangent plane",
+    "local_axes": {
+      "x": "east",
+      "y": "up",
+      "z": "south"
+    },
+    "units": "metres",
+    "vertical_datum": "NAVD88",
+    "reference_elevation_m": 46.9
+  },
+  "groups": [
+    {
+      "id": "geospatial-base",
+      "title": "Geospatial base"
+    },
+    {
+      "id": "campus-layout",
+      "title": "Campus structures and access"
+    },
+    {
+      "id": "appearance",
+      "title": "Appearance and surroundings"
+    },
+    {
+      "id": "verification",
+      "title": "Location records and evidence"
+    }
+  ],
+  "layers": [
+    {
+      "id": "geography",
+      "title": "Campus boundary and footprints",
+      "coverage": "Mapped geometry with cross-checked local additions",
+      "description": "Stable feature IDs connect the campus boundary, buildings and geographic exports to place cards and model overrides.",
+      "sources": [
+        "osm",
+        "county2020",
+        "lmu_map"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_campus.geojson",
+        "data/processed/westchester_campus_scene.json"
+      ],
+      "code": [
+        "code/processing/build_pilot_data.py",
+        "code/processing/build_campus_infill.py",
+        "code/processing/sync_campus_geojson.py"
+      ],
+      "group": "geospatial-base",
+      "records": [
+        {
+          "label": "Campus outline",
+          "file": "data/processed/westchester_campus_scene.json",
+          "pointer": "/campus_boundary"
+        },
+        {
+          "label": "Buildings",
+          "file": "data/processed/westchester_campus_scene.json",
+          "pointer": "/buildings"
+        }
+      ]
+    },
+    {
+      "id": "terrain",
+      "title": "Bare-earth elevation",
+      "coverage": "Sampled 3DEP raster and finer site patches",
+      "description": "The elevation grid and local patches describe ground. The scene subtracts its vertical reference and applies documented grade treatments near built edges.",
+      "sources": [
+        "usgs_3dep"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_campus_terrain.json",
+        "data/processed/westchester_terrain_patches.json"
+      ],
+      "code": [
+        "code/processing/build_campus_terrain.py",
+        "code/processing/build_campus_terrain_patches.py",
+        "code/web/westchester-terrain.js"
+      ],
+      "group": "geospatial-base",
+      "records": [
+        {
+          "label": "Campus grid in decimetres",
+          "file": "data/processed/westchester_campus_terrain.json",
+          "pointer": "/height_decimetres"
+        },
+        {
+          "label": "Local grids in centimetres",
+          "file": "data/processed/westchester_terrain_patches.json",
+          "pointer": "/patches"
+        }
+      ]
+    },
+    {
+      "id": "building-elevation",
+      "title": "Building and bridge elevations",
+      "coverage": "Point-cloud candidates, County attributes and fitted roof shapes",
+      "description": "Roof and deck elevations use their own vertical reference records. Roof candidates can include equipment and vegetation.",
+      "sources": [
+        "usgs_3dep",
+        "county2020",
+        "osm"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_lidar_surfaces.json",
+        "data/processed/westchester_residence_roofs.json",
+        "data/processed/westchester_elevation_audit.json"
+      ],
+      "code": [
+        "code/processing/audit_campus_lidar.py",
+        "code/processing/build_residence_roofs.py",
+        "code/web/campus-bridge.js"
+      ],
+      "group": "geospatial-base",
+      "records": [
+        {
+          "label": "Roof candidates",
+          "file": "data/processed/westchester_lidar_surfaces.json",
+          "pointer": "/buildings"
+        },
+        {
+          "label": "Bridge returns",
+          "file": "data/processed/westchester_lidar_surfaces.json",
+          "pointer": "/levecke_bridge"
+        },
+        {
+          "label": "Residential roofs",
+          "file": "data/processed/westchester_residence_roofs.json",
+          "pointer": "/buildings"
+        }
+      ]
+    },
+    {
+      "id": "land-cover",
+      "title": "Lawns, water, courts and lots",
+      "coverage": "Mapped and interpreted area polygons",
+      "description": "Named areas have selectable outlines. Turf, water, courts and parking retain separate surface classes.",
+      "sources": [
+        "osm",
+        "lmu_map",
+        "google_earth"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_campus_scene.json",
+        "data/processed/westchester_landmark_sites.json"
+      ],
+      "code": [
+        "code/web/campus-place-surfaces.js",
+        "code/web/campus-fields.js",
+        "code/web/campus-mobility-areas.js"
+      ],
+      "group": "campus-layout",
+      "records": [
+        {
+          "label": "Land-use polygons",
+          "file": "data/processed/westchester_campus_scene.json",
+          "pointer": "/land_surfaces"
+        },
+        {
+          "label": "Areas by travel mode",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/mobility_areas"
+        }
+      ]
+    },
+    {
+      "id": "pavement",
+      "title": "Pavement, stairs and outdoor levels",
+      "coverage": "OSM surface tags, imagery-based details and model defaults",
+      "description": "Pavement strips, aprons, curbs, stairs and ramps are built separately from route lines. Registered geometry links source surface tags to the runtime finish and procedural texture. Authored geometry can have its own materials.",
+      "sources": [
+        "osm",
+        "usgs_3dep",
+        "google_maps",
+        "lmu_tour"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_landmark_sites.json",
+        "data/processed/westchester_campus_scene.json",
+        "data/processed/westchester_transport.geojson"
+      ],
+      "code": [
+        "code/web/campus-mobility.js",
+        "code/web/campus-streetscape.js",
+        "code/processing/audit_westchester_exterior.mjs"
+      ],
+      "group": "campus-layout",
+      "records": [
+        {
+          "label": "Fitted walkway details",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/walkways"
+        },
+        {
+          "label": "Observed paving details",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/streetscape/surveyed_pavement"
+        },
+        {
+          "label": "Pavement segment and material joins",
+          "file": "data/processed/westchester_transport.geojson",
+          "pointer": "/features"
+        }
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "Walking and driving networks",
+      "coverage": "Mapped lines with modeled connections and outdoor access limits",
+      "description": "Directed walking and visitor driving graphs use separately registered approaches and permissions. The GIS export joins OD roles, mapped controls, sign models, stop lines and crossing conflicts to directed edges and junction movements. Directed edges also retain sampled elevations and archived lane tags. Walking edges, outdoor endpoints and walking areas carry separate checks from the model’s movement and collision rules. Transport overlays are keyed to runtime GIS. The register separates exterior access roles, parking outlines, garage approaches and levels, candidate aisle links, crossing conflicts and control review points. A separate audit compares official parking supply with modeled geometry and documents which OD pairs have enough evidence for rule replay.",
+      "sources": [
+        "osm",
+        "lmu_map",
+        "google_maps",
+        "lmu_visitor_parking",
+        "lmu_student_parking",
+        "lmu_parking_faq",
+        "lmu_parking_inventory",
+        "lmu_campus_traffic_rules",
+        "lmu_library_access",
+        "lmu_cba_directions",
+        "lmu_parking_live",
+        "ladot_signal_operations",
+        "california_dmv",
+        "fhwa_roundabouts",
+        "sumo_network"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_campus_scene.json",
+        "data/processed/westchester_landmark_sites.json",
+        "data/processed/westchester_campus.geojson",
+        "data/processed/westchester_transport.json",
+        "data/processed/westchester_transport.geojson",
+        "data/processed/westchester_transport_evidence.json",
+        "data/processed/westchester_mobility_review.json",
+        "data/processed/westchester_mobility_review.geojson"
+      ],
+      "code": [
+        "code/web/campus-routing.js",
+        "code/web/campus-walk-limits.js",
+        "code/web/campus-free-walk.js",
+        "code/processing/sync_campus_geojson.py",
+        "code/web/campus-access.js",
+        "code/web/campus-access-scene.js",
+        "code/processing/export_campus_transport.mjs",
+        "code/processing/campus_walk_support.mjs",
+        "code/processing/audit_campus_mobility.mjs",
+        "code/processing/campus_simulation.mjs",
+        "code/processing/replay_campus_conflicts.mjs",
+        "code/processing/campus_od_replay.mjs",
+        "code/processing/export_campus_mobility_review.mjs",
+        "code/processing/audit_campus_simulation.mjs",
+        "code/web/campus-map-layers.js",
+        "code/web/campus-mobility-areas.js",
+        "code/processing/campus_headless_scene.mjs",
+        "code/processing/campus_access_inventory.mjs",
+        "code/processing/campus_mobility_topology.mjs",
+        "code/web/campus-parking-stalls.js",
+        "code/web/campus-transport.js",
+        "code/web/campus-mobility.js"
+      ],
+      "group": "campus-layout",
+      "records": [
+        {
+          "label": "Network ways",
+          "file": "data/processed/westchester_campus_scene.json",
+          "pointer": "/highways"
+        },
+        {
+          "label": "Walking destinations",
+          "file": "data/processed/westchester_campus_scene.json",
+          "pointer": "/route_endpoints/walk"
+        },
+        {
+          "label": "Driving destinations",
+          "file": "data/processed/westchester_campus_scene.json",
+          "pointer": "/route_endpoints/drive"
+        },
+        {
+          "label": "Mapped controls",
+          "file": "data/processed/westchester_campus_scene.json",
+          "pointer": "/traffic_controls"
+        },
+        {
+          "label": "Visitor vehicle approaches",
+          "file": "data/processed/westchester_transport.json",
+          "pointer": "/vehicle_endpoints"
+        },
+        {
+          "label": "External junctions",
+          "file": "data/processed/westchester_transport.json",
+          "pointer": "/external_junctions"
+        },
+        {
+          "label": "Roundabouts and field checks",
+          "file": "data/processed/westchester_transport.json",
+          "pointer": "/roundabouts"
+        },
+        {
+          "label": "Simulation rule sources",
+          "file": "data/processed/westchester_transport.json",
+          "pointer": "/simulation_rule_sources"
+        },
+        {
+          "label": "Parking levels and geometry coverage",
+          "file": "data/processed/westchester_transport.json",
+          "pointer": "/parking_level_inventory"
+        },
+        {
+          "label": "Parking garages, exterior approaches and surfaces",
+          "file": "data/processed/westchester_transport.json",
+          "pointer": "/parking_structures"
+        },
+        {
+          "label": "Parking areas and policy sources",
+          "file": "data/processed/westchester_transport.json",
+          "pointer": "/parking_facilities"
+        },
+        {
+          "label": "Observed conflicts without a shared node",
+          "file": "data/processed/westchester_transport.json",
+          "pointer": "/reviewed_crossing_conflicts"
+        },
+        {
+          "label": "Reviewed exterior building access points",
+          "file": "data/processed/westchester_transport.json",
+          "pointer": "/exterior_access_points"
+        },
+        {
+          "label": "Official campus operating rules",
+          "file": "data/processed/westchester_transport_evidence.json",
+          "pointer": "/operating_rules"
+        },
+        {
+          "label": "Parking supply and modeled coverage",
+          "file": "data/processed/westchester_mobility_review.json",
+          "pointer": "/parking_supply"
+        },
+        {
+          "label": "Documented parking levels and pedestrian transfers",
+          "file": "data/processed/westchester_mobility_review.json",
+          "pointer": "/vertical_access"
+        },
+        {
+          "label": "Directed OD and rule replay coverage",
+          "file": "data/processed/westchester_mobility_review.json",
+          "pointer": "/directed_od_pairs"
+        },
+        {
+          "label": "Walking OD without mapped steps",
+          "file": "data/processed/westchester_mobility_review.json",
+          "pointer": "/walk_od_pairs_without_mapped_steps"
+        },
+        {
+          "label": "Building access and junction review locations",
+          "file": "data/processed/westchester_mobility_review.geojson",
+          "pointer": "/features"
+        },
+        {
+          "label": "Display layer keys",
+          "file": "data/processed/westchester_transport.geojson",
+          "pointer": "/map_layers"
+        },
+        {
+          "label": "Modeled walk support and junction checks",
+          "file": "data/processed/westchester_transport.geojson",
+          "pointer": "/walk_support_audit"
+        },
+        {
+          "label": "Raised and steep walking edge checks",
+          "file": "data/processed/westchester_transport.geojson",
+          "pointer": "/walk_support_audit/raised_and_steep_edge_checks"
+        },
+        {
+          "label": "Off-center raised walking junction checks",
+          "file": "data/processed/westchester_transport.geojson",
+          "pointer": "/walk_support_audit/raised_junction_checks"
+        },
+        {
+          "label": "Burns Pool virtual deck entry",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/athletics/pool/deck_preview"
+        },
+        {
+          "label": "Runtime GIS export",
+          "file": "data/processed/westchester_transport.geojson",
+          "pointer": "/features"
+        }
+      ]
+    },
+    {
+      "id": "building-detail",
+      "title": "Facades, entries and exterior models",
+      "coverage": "Multi-angle visual comparisons with dimensions estimated where needed",
+      "description": "Architectural modules retain the footprint IDs that link entrances, models and comparison photos. Site data holds the fitted positions and source keys.",
+      "sources": [
+        "osm",
+        "usgs_3dep",
+        "lmu_tour",
+        "google_maps"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_landmark_sites.json",
+        "data/processed/westchester_capture_stations.json",
+        "data/processed/westchester_scene_bindings.json"
+      ],
+      "code": [
+        "code/web/model.js",
+        "code/web/building-geometry.js",
+        "code/web/campus-landmark-sites.js"
+      ],
+      "group": "campus-layout",
+      "records": [
+        {
+          "label": "Academic exteriors",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/academic_core/buildings"
+        },
+        {
+          "label": "Engineering exteriors",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/engineering_quad/exteriors"
+        },
+        {
+          "label": "Building entrance and survey coverage",
+          "file": "data/processed/westchester_scene_bindings.json",
+          "pointer": "/building_access"
+        },
+        {
+          "label": "Reference stations",
+          "file": "data/processed/westchester_capture_stations.json",
+          "pointer": "/stations"
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "Materials and textures",
+      "coverage": "Procedural material library and source-matched site colors",
+      "description": "Ground finishes use metre-based texture repeats. Building appearance is keyed by feature ID. Colors and bound map status are summarized from the runtime meshes.",
+      "sources": [
+        "osm",
+        "google_maps",
+        "lmu_tour"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_landmark_sites.json",
+        "data/processed/westchester_scene_bindings.json"
+      ],
+      "code": [
+        "code/web/campus-ground-material.js",
+        "code/web/building-geometry.js",
+        "code/web/campus-streetscape.js"
+      ],
+      "group": "appearance",
+      "records": [
+        {
+          "label": "Site-specific walkway finishes",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/walkways"
+        },
+        {
+          "label": "Runtime building materials by feature ID",
+          "file": "data/processed/westchester_scene_bindings.json",
+          "pointer": "/buildings"
+        },
+        {
+          "label": "Named exterior paving",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/streetscape/surveyed_pavement"
+        }
+      ]
+    },
+    {
+      "id": "chapel-exhibit",
+      "title": "Iggy exhibit at Sacred Heart Chapel",
+      "coverage": "Eight site-provided asset derivatives in a curated virtual display",
+      "description": "Model placements carry stable feature IDs, WGS84 coordinates, source commit and checksums. The original archive retains its five animation clips and reference gallery.",
+      "sources": [
+        "iggy_archive"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_landmark_sites.json",
+        "data/processed/westchester_scene_bindings.json"
+      ],
+      "code": [
+        "code/web/chapel-iggy-exhibit.js",
+        "code/web/walk-avatar.js",
+        "code/processing/export_campus_transport.mjs"
+      ],
+      "group": "appearance",
+      "records": [
+        {
+          "label": "Exhibit and asset manifest",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/chapel_iggy_exhibit"
+        },
+        {
+          "label": "Georeferenced figure placements",
+          "file": "data/processed/westchester_scene_bindings.json",
+          "pointer": "/chapel_exhibit/figures"
+        }
+      ]
+    },
+    {
+      "id": "landscape",
+      "title": "Planting, signs and public art",
+      "coverage": "Mapped points and imagery-based placements with approximate dimensions",
+      "description": "Planting zones and individual objects sit at registered positions. Selected lawns, planting beds, trees, signs, lights and works of art have individual treatments.",
+      "sources": [
+        "osm",
+        "google_maps",
+        "lmu_map",
+        "lmu_tour"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_planting.json",
+        "data/processed/westchester_landmark_sites.json"
+      ],
+      "code": [
+        "code/web/landscape.js",
+        "code/web/campus-public-art.js",
+        "code/web/campus-lighting.js"
+      ],
+      "group": "appearance",
+      "records": [
+        {
+          "label": "Planting zones",
+          "file": "data/processed/westchester_planting.json",
+          "pointer": "/zones"
+        },
+        {
+          "label": "Sculptures and memorials",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/public_art"
+        },
+        {
+          "label": "Outdoor lighting",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/campus_lighting/fixtures"
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "Names, photos and field checks",
+      "coverage": "Official names, public references and open field checkpoints",
+      "description": "Station IDs connect photos, positions, viewing angles and pending checks to places. A reference can document a face or date without covering every detail. The separate legacy checkpoint file drives the original Doolan–East walk.",
+      "sources": [
+        "lmu_map",
+        "lmu_tour",
+        "google_maps",
+        "google_earth",
+        "lmu_bluff_letters"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_official_map_inventory.csv",
+        "data/processed/westchester_capture_stations.json",
+        "data/processed/westchester_field_checkpoints.geojson"
+      ],
+      "code": [
+        "code/web/place-search.js",
+        "code/web/capture-map.js",
+        "code/processing/audit_capture_registry.py"
+      ],
+      "group": "verification",
+      "records": [
+        {
+          "label": "Photo and field station records",
+          "file": "data/processed/westchester_capture_stations.json",
+          "pointer": "/stations"
+        },
+        {
+          "label": "Street View runs",
+          "file": "data/processed/westchester_capture_stations.json",
+          "pointer": "/street_view_runs"
+        }
+      ]
+    },
+    {
+      "id": "scenery",
+      "title": "Regional scenery and weather",
+      "coverage": "Aerial imagery and terrain outside the interactive campus",
+      "description": "The adjacent city and horizon use separate regional image and elevation assets. City streetlights have nominal heights. The regional night image represents 2016 light levels. The optional weather display uses live or historical gridded estimates at the campus coordinate. Manual conditions drive the same procedural sky and precipitation.",
+      "sources": [
+        "naip",
+        "usgs_3dep",
+        "county2020",
+        "nasa_viirs",
+        "la_streetlights",
+        "open_meteo_forecast",
+        "open_meteo_archive"
+      ],
+      "archive": [],
+      "data": [
+        "data/processed/westchester_walk_scenery.json"
+      ],
+      "assets": [
+        "assets/web/scenery/near.webp",
+        "assets/web/scenery/region.webp",
+        "assets/web/scenery/night-lights.webp"
+      ],
+      "code": [
+        "code/processing/build_walk_scenery.py",
+        "code/web/campus-scenery.js",
+        "code/web/campus-weather.js",
+        "code/web/campus-sky.js",
+        "code/web/daylight.js"
+      ],
+      "group": "appearance",
+      "records": [
+        {
+          "label": "Near aerial texture and ground grid",
+          "file": "data/processed/westchester_walk_scenery.json",
+          "pointer": "/near"
+        },
+        {
+          "label": "Regional aerial texture and ground grid",
+          "file": "data/processed/westchester_walk_scenery.json",
+          "pointer": "/region"
+        },
+        {
+          "label": "Regional night-light texture",
+          "file": "data/processed/westchester_walk_scenery.json",
+          "pointer": "/night_lights"
+        }
+      ]
+    }
+  ],
+  "web_assets": {
+    "assets/web/scenery/near.webp": {
+      "source": "naip",
+      "archive": "data/raw/westchester_walk_scenery_2026-12-04/near.png",
+      "checksum_manifest": "data/raw/westchester_walk_scenery_2026-12-04/sha256.json",
+      "source_record": "data/raw/westchester_walk_scenery_2026-12-04/requests.json",
+      "dimensions_px": [
+        2048,
+        1900
+      ],
+      "sha256": "71566e7a2f5980e1a349a5ea1103bad21d4c147e6cb5882fa8bd2e92c9e71ea8"
+    },
+    "assets/web/scenery/region.webp": {
+      "source": "naip",
+      "archive": "data/raw/westchester_walk_scenery_2026-12-04/region.png",
+      "checksum_manifest": "data/raw/westchester_walk_scenery_2026-12-04/sha256.json",
+      "source_record": "data/raw/westchester_walk_scenery_2026-12-04/requests.json",
+      "dimensions_px": [
+        1400,
+        1500
+      ],
+      "sha256": "de1b4bad8308d06bd12f440bf33293f3de325084689d170e7b985efd8f72adf4"
+    },
+    "assets/web/scenery/night-lights.webp": {
+      "source": "nasa_viirs",
+      "archive": "data/raw/westchester_walk_scenery_2026-12-04/night-lights.png",
+      "checksum_manifest": "data/raw/westchester_walk_scenery_2026-12-04/sha256.json",
+      "source_record": "data/raw/westchester_walk_scenery_2026-12-04/night-lights.source.json",
+      "dimensions_px": [
+        360,
+        340
+      ],
+      "sha256": "afb0523108e12ce3e607146af59708757956bf07adeac6b7ac0da3e938eb3397"
+    }
+  }
+}

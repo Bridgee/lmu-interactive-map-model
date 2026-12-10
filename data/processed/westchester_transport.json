@@ -1,0 +1,176 @@
+{
+  "schema_version": 2,
+  "origin_wgs84": [-118.41445, 33.96955],
+  "reviewed_on": "2026-12-06",
+  "driving_profile": "visitor_campus_approach",
+  "sources": {
+    "LMU-VISITOR": "https://admin.lmu.edu/parking/affiliatevisitorparking/",
+    "LMU-DIRECTIONS": "https://www.lmu.edu/resources/campusmaps/westchestercampusdrivingdirections/",
+    "LMU-PARKING-RULES": "https://admin.lmu.edu/media/admin/parking/DPT%20Manual%20041025%20vDC.pdf#page=22",
+    "LMU-STUDENT-MAP": "https://admin.lmu.edu/media/admin/parking/2nd%20LMU%20Map.pdf#page=1",
+    "LMU-STUDENT-PARKING": "https://admin.lmu.edu/parking/facultystaffstudentparking/studentparking/",
+    "LMU-PARKING-MAPS": "https://admin.lmu.edu/parking/facultystaffstudentparking/campusparkingmaps/",
+    "LMU-PARKING-FAQ": "https://admin.lmu.edu/parking/aboutus/faqs/",
+    "LMU-CBA-DIRECTIONS": "https://cba.lmu.edu/centers/ibes/about/campusdirections/",
+    "LMU-EVENT-DROPOFF": "https://academics.lmu.edu/extension/lmuextensiongraduation/parking/"
+  },
+  "parking_facilities": {
+    "way/299214310": {"name": "Lot A · Hannon Parking Lot", "parking_policy": "visitor_pay_station_listed", "source_id": "LMU-VISITOR"},
+    "way/299220258": {"name": "Lot B · Gersten Lot", "parking_policy": "verify_current_access", "source_id": "LMU-STUDENT-MAP", "check_against": "LMU-STUDENT-PARKING"},
+    "lot-f-parking": {"name": "Lot F · Engineering parking", "parking_policy": "permit_and_signs_unverified", "source_id": "LMU-PARKING-MAPS"},
+    "way/299220256": {"name": "Lot H · Del Rey", "parking_policy": "visitor_pay_station_listed", "source_id": "LMU-VISITOR"},
+    "way/1377087181": {"name": "Lot G · Daum Hall", "parking_policy": "student_permit_listed", "source_id": "LMU-STUDENT-PARKING"},
+    "way/1377086661": {"name": "Lot R · Rosecrans Lane", "parking_policy": "student_permit_listed", "source_id": "LMU-STUDENT-PARKING"},
+    "way/1377088458": {"name": "Lot I · Xavier parking", "parking_policy": "visitor_pay_station_listed", "source_id": "LMU-VISITOR"},
+    "way/1377088579": {"name": "Lot J", "parking_policy": "permit_and_signs_unverified", "source_id": "LMU-PARKING-MAPS",
+      "access_review": "A connected road intersects the outline. Confirm the driveway opening and direction on site."},
+    "way/1377080998": {"name": "Lot K", "parking_policy": "permit_and_signs_unverified", "source_id": "LMU-PARKING-MAPS",
+      "access_review": "The outline has no connection to a mapped vehicle aisle. Confirm the driveway geometry."},
+    "way/1377107640": {"name": "Lot O · O’Malley", "parking_policy": "verify_current_access", "source_id": "LMU-PARKING-FAQ",
+      "access_review": "LMU lists Zipcar at Lot O. Confirm the driveway controls and posted stall eligibility."},
+    "way/1191924279": {"name": "Unidentified mapped parking area", "parking_policy": "verify_current_access", "source_id": "osm",
+      "access_review": "Confirm the facility name and the driveway connection on site."},
+    "lot-w-accessible-bays": {"name": "Lot W · accessible bays", "drive_endpoint": "lot-w-approach", "parking_policy": "signs_and_restrictions_unverified", "source_id": "LMU-PARKING-MAPS",
+      "vehicle_frontage": {"way_id": "way/13267622", "source_ids": ["RP-N4", "WW-ORTHO"]}},
+    "way/816955065": {"name": "LMU Drive · south short-stay bays", "parking_policy": "observed_markings_verify_current_signs", "source_id": "UH-D2",
+      "vehicle_frontage": {"way_id": "way/383826182", "source_ids": ["UH-D2", "UH-SHORT-STAY-AERIAL"]}},
+    "way/816955066": {"name": "LMU Drive · north short-stay bays", "parking_policy": "observed_markings_verify_current_signs", "source_id": "UH-D2",
+      "vehicle_frontage": {"way_id": "way/383826182", "source_ids": ["UH-D2", "UH-SHORT-STAY-AERIAL"]}}
+  },
+  "exterior_access_points": [
+    {"building_id": "way/420830503", "endpoint": "chapel-front-doors", "role": "exterior_door_approach", "osm_entrance_id": "node/9882139564", "source_ids": ["CH-SOUTH-LMU", "SV-09"]},
+    {"building_id": "way/420830503", "endpoint": "chapel-west-doors", "role": "door_landing", "osm_entrance_id": "node/12750774969", "source_ids": ["RP-N1"]},
+    {"building_id": "way/420830480", "endpoint": "pereira-court-doors", "role": "exterior_door_approach"},
+    {"building_id": "way/420830480", "endpoint": "pereira-east-doors", "role": "exterior_door_approach"},
+    {"building_id": "way/703233794", "endpoint": "lsb-north-doors", "role": "exterior_door_approach", "source_ids": ["LSB-CO-ACCESS"]},
+    {"building_id": "way/703233794", "endpoint": "lsb-garage-pedestrian", "role": "door_landing", "source_ids": ["LSB-CO-ACCESS"]},
+    {"building_id": "way/420829708", "endpoint": "east-hall-north-entrance", "role": "exterior_door_approach", "source_ids": ["RP-A2"]},
+    {"building_id": "way/420829717", "endpoint": "st-roberts-east-doors", "role": "exterior_door_approach"},
+    {"building_id": "way/420829717", "endpoint": "st-roberts-south-doors", "role": "exterior_door_approach"},
+    {"building_id": "way/420829721", "endpoint": "whelan-main-doors", "role": "exterior_door_approach"},
+    {"building_id": "way/420830462", "endpoint": "communication-arts-east-doors", "role": "exterior_door_approach"},
+    {"building_id": "way/1377085430", "endpoint": "gersten-north-doors", "role": "exterior_door_approach", "source_ids": ["GE-ABC-P"]},
+    {"building_id": "way/420831421", "endpoint": "xavier-arch-doors", "role": "exterior_door_approach"},
+    {"building_id": "way/420830500", "endpoint": "founders-west-doors", "role": "exterior_door_approach"},
+    {"building_id": "relation/6252341", "endpoint": "leavey-4-plaza-doors", "role": "exterior_door_approach"},
+    {"building_id": "way/364867684", "endpoint": "university-front", "role": "exterior_door_approach"},
+    {"building_id": "way/364867684", "endpoint": "university-bridge", "role": "exterior_door_approach", "level_label": "Level 4", "source_ids": ["LMU-CBA-DIRECTIONS", "LC-BRIDGE"]},
+    {"building_id": "way/420670286", "endpoint": "omalley-court", "role": "building_approach", "primary": true, "source_ids": ["LMU-OM"]},
+    {"building_id": "way/420829712", "endpoint": "foley-pond-walk", "role": "building_approach", "primary": true, "source_ids": ["AF-POND", "FOLEY-PLAZA-2024"]},
+    {"building_id": "way/420829713", "endpoint": "palm-ignatian-east", "role": "building_approach", "primary": true, "source_ids": ["PQ-LMU-AIR", "EQ2"]},
+    {"building_id": "way/1377073412", "endpoint": "palm-court", "role": "building_approach", "primary": true, "source_ids": ["PQ-LMU-AIR", "EQ2"]},
+    {"building_id": "way/420830506", "endpoint": "del-rey-landing", "role": "shared_outdoor_landing", "primary": true, "source_ids": ["LH-09", "LH-12"]},
+    {"building_id": "way/420830996", "endpoint": "del-rey-landing", "role": "shared_outdoor_landing", "primary": true, "source_ids": ["LH-09", "LH-12"]},
+    {"building_id": "way/420830613", "endpoint": "rax-meadow-walk", "role": "building_approach", "primary": true, "source_ids": ["RAX-LIVE", "RAX-ARTICLES"]},
+    {"building_id": "way/420830676", "endpoint": "daum-outdoor", "role": "building_approach", "primary": true, "source_ids": ["EA-C1", "EA-C2"]},
+    {"building_id": "way/420830972", "endpoint": "east-annex-aisle", "role": "building_approach", "primary": true, "source_ids": ["EA-C3", "EA-C4"]},
+    {"building_id": "lmu/fitzpatrick-pavilion", "endpoint": "sftv-covered-walk", "role": "covered_passage", "primary": true, "source_ids": ["FP-WEST", "FP-SOM"]},
+    {"building_id": "way/420829697", "endpoint": "doolan-north-stair-foot", "role": "exterior_stair_foot", "primary": true, "source_ids": ["DH-NORTH-THRESHOLD"]},
+    {"building_id": "way/420829697", "endpoint": "doolan-south-stair-foot", "role": "exterior_stair_foot", "source_ids": ["DH-SOUTH-PLATFORM"]},
+    {"building_id": "way/703233794", "endpoint": "lsb-garage-stair-top", "role": "exterior_stair_landing", "source_ids": ["LSB-CO-ACCESS"]},
+    {"building_id": "way/703233794", "endpoint": "lsb-roof-stair-foot", "role": "exterior_stair_foot", "source_ids": ["LSB-CO-ACCESS"]},
+    {"building_id": "relation/6252341", "endpoint": "leavey-4-east-stair-foot", "role": "exterior_stair_foot", "source_ids": ["LV-STAIR-EARTH"]},
+    {"building_id": "relation/6252341", "endpoint": "leavey-4-east-stair-landing", "role": "exterior_stair_landing", "source_ids": ["LV-STAIR-EARTH"]}
+  ],
+  "reviewed_crossing_conflicts": {
+    "campus/del-rey-lot-h-crossing": {"road_way_id": "way/816074667", "source_ids": ["LH-02", "LH-OVERHEAD"]},
+    "campus/mbongi-crosswalk": {"road_way_id": "way/816074667", "source_ids": ["BN-W1", "BN-ORTHO"]}
+  },
+  "parking_structures": {
+    "lot-d": {
+      "name": "Lot D · Life Sciences Parking Garage", "drive_endpoint": "lot-d-approach",
+      "surface_roles": {"lot-d-entry-ramp": "vehicle_entry_ramp", "lot-d-exit-ramp": "vehicle_exit_ramp",
+        "lot-d-pedestrian-upper-landing": "pedestrian_upper_landing", "lot-d-pedestrian-lower-landing": "pedestrian_lower_landing"},
+      "policy_summary": "LMU lists a visitor pay station at Lot D and P1/P2 for commuter parking. Follow the posted level and stall signs.",
+      "source_ids": ["LMU-VISITOR", "LMU-STUDENT-PARKING"]
+    },
+    "lot-h": {
+      "name": "Lot H · Del Rey Parking Area", "drive_endpoint": "lot-h-approach",
+      "surface_roles": {"way/299220256": "surface_parking_outline"},
+      "policy_summary": "LMU lists a visitor pay station at Lot H and student assignments in the underground garage. Follow the posted level and stall signs.",
+      "source_ids": ["LMU-VISITOR", "LMU-STUDENT-PARKING"]
+    },
+    "lot-l": {
+      "name": "Lot L · Drollinger Parking Plaza", "drive_endpoint": "drollinger-lot-l",
+      "surface_roles": {"lot-l-upper-parking-floor": "parking_floor", "lot-l-lower-parking-floor": "parking_floor",
+        "lot-l-west-pedestrian-landing": "pedestrian_lower_landing"},
+      "policy_summary": "LMU lists visitor parking in the non-reserved portion and excludes faculty/staff areas from student parking.",
+      "source_ids": ["LMU-VISITOR", "LMU-STUDENT-PARKING"]
+    },
+    "lot-u": {
+      "name": "Lot U · University Hall Parking Garage", "drive_endpoint": "university-hall",
+      "surface_roles": {"lot-u-north-ramp": "north_vehicle_ramp", "lot-u-south-ramp": "south_vehicle_ramp"},
+      "policy_summary": "LMU lists P2 and P3 for visitor and student parking. The preview reaches the north garage portal.",
+      "source_ids": ["LMU-VISITOR", "LMU-STUDENT-PARKING"]
+    }
+  },
+  "parking_level_inventory": [
+    {"facility_id": "lot-d", "structure": "Lot D", "level": "P1", "official_use": "student_parking_listed", "geometry_status": "interior_unmapped", "source_id": "LMU-STUDENT-PARKING"},
+    {"facility_id": "lot-d", "structure": "Lot D", "level": "P2", "official_use": "student_parking_listed", "geometry_status": "interior_unmapped", "source_id": "LMU-STUDENT-PARKING"},
+    {"facility_id": "lot-h", "structure": "Lot H", "level": "Underground", "official_use": "student_parking_listed", "geometry_status": "interior_unmapped", "source_id": "LMU-STUDENT-PARKING"},
+    {"facility_id": "lot-l", "structure": "Lot L", "level": "Upper parking floor", "geometry_status": "modeled_surface_interior_routing_unmapped", "area_id": "lot-l-upper-parking-floor", "source_id": "DL-F1"},
+    {"facility_id": "lot-l", "structure": "Lot L", "level": "Lower parking floor", "geometry_status": "modeled_surface_interior_routing_unmapped", "area_id": "lot-l-lower-parking-floor", "source_id": "DL-W6"},
+    {"facility_id": "lot-u", "structure": "Lot U", "level": "P2", "official_use": "visitor_pay_station", "geometry_status": "interior_unmapped", "source_id": "LMU-VISITOR"},
+    {"facility_id": "lot-u", "structure": "Lot U", "level": "P3", "official_use": "visitor_pay_station", "geometry_status": "interior_unmapped", "source_id": "LMU-VISITOR"}
+  ],
+  "roundabouts": [
+    {
+      "id": "lmu/traffic/loyola-circle",
+      "name": "Loyola Circle",
+      "ring_way_id": "way/566831164",
+      "model_site": "loyola_circle",
+      "source_ids": ["osm", "SV-20"],
+      "field_check_id": "C3",
+      "entry_signs_status": "field_check_required"
+    }
+  ],
+  "simulation_rule_sources": {
+    "california_dmv": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road/",
+    "fhwa_roundabouts": "https://highways.dot.gov/safety/proven-safety-countermeasures/roundabouts",
+    "sumo_network": "https://sumo.dlr.de/docs/Networks/SUMO_Road_Networks.html"
+  },
+  "visitor_excluded_segments": [
+    {"way": "way/566831169", "from": 7629988671, "to": 10115232126, "source_ids": ["LMU-VISITOR", "LMU-DIRECTIONS"], "basis": "Loyola Boulevard inbound campus leg requires LMU access."}
+  ],
+  "vehicle_endpoints": [
+    {"id": "loyola-exit", "label": "Loyola Boulevard · campus exit", "node": 7630772437, "way_id": "way/13385422", "origin_allowed": false, "kind": "gate", "basis": "Campus-side outbound node; trip ends before the public street.", "source_ids": ["LMU-PARKING-RULES", "EN-F2"]},
+    {"id": "lot-a-approach", "label": "Lot A · north parking approach", "node": 7089817401, "way_id": "way/759057798", "kind": "parking_approach", "basis": "Mapped parking aisle by the north edge of Lot A.", "source_ids": ["LMU-VISITOR", "LY-F1"]},
+    {"id": "lot-b-approach", "label": "Lot B · Gersten access aisle", "node": 5954017557, "way_id": "way/630555988", "kind": "parking_approach", "basis": "Mapped aisle within the Gersten Lot outline. Verify parking eligibility separately.", "source_ids": ["GE-W3", "GE-LOT-MAP"]},
+    {"id": "lot-r-approach", "label": "Lot R · Rosecrans Lane east aisle", "node": 1842897485, "way_id": "way/173488482", "kind": "parking_approach", "basis": "Connected aisle within the Lot R outline. Routing locates the approach; permits remain subject to posted rules.", "source_ids": ["LMU-STUDENT-PARKING", "DG-R02"]},
+    {"id": "lot-d-approach", "label": "Lot D · Ignatian Circle approach", "node": 7621560317, "way_id": "way/383830063", "kind": "garage_approach", "basis": "Roadside approach beside the two modeled ramps. Garage interior circulation has no verified route.", "source_ids": ["LMU-VISITOR", "LSB-F-LOT-D-E"]},
+    {"id": "lot-f-approach", "label": "Lot F · north driveway", "node": 1842897482, "way_id": "way/959042384", "kind": "parking_approach", "basis": "Mapped driveway junction; check current parking permits.", "source_ids": ["AF-F22", "AF-F23"]},
+    {"id": "lot-g-approach", "label": "Lot G · Rosecrans Lane approach", "node": 7544291314, "way_id": "way/737795500", "kind": "parking_approach", "basis": "Road-side junction on the mapped lane. Confirm current signs before turning into the lot.", "source_ids": ["DG-F2"]},
+    {"id": "lot-h-approach", "label": "Lot H · southeast driveway", "node": 7544291320, "way_id": "way/806758862", "kind": "parking_approach", "basis": "Mapped driveway junction; parking eligibility and in-lot circulation must be confirmed on site.", "source_ids": ["LMU-VISITOR", "LH-F1"]},
+    {"id": "lot-i-approach", "label": "Lot I · Xavier parking approach", "node": 6480515789, "way_id": "way/690693469", "kind": "parking_approach", "basis": "Mapped access lane north of Ignatian Circle.", "source_ids": ["LMU-VISITOR"]},
+    {"id": "lot-w-approach", "label": "Lot W · chapel-side access lane", "node": 7544291310, "way_id": "way/13267622", "kind": "parking_approach", "basis": "The mapped lane serves the marked bays beside Whelan Hall. Preview ends in the access lane. Read the posted stall restrictions.", "source_ids": ["RP-N4", "WW-ORTHO"]},
+    {"id": "university-short-stay", "label": "University Hall · short-stay curb approach", "node": 7621991525, "way_id": "way/383826182", "kind": "curbside_approach", "basis": "One-way approach alongside the modeled bays. Use current signs for stopping and loading.", "source_ids": ["UH-D2", "UH-SHORT-STAY-AERIAL"]}
+  ],
+  "endpoint_details": {
+    "lincoln": {"kind": "gate", "basis": "Vehicle entrance and exit at separate campus-side anchors on LMU Drive.", "source_ids": ["LMU-VISITOR", "LMU-DIRECTIONS"]},
+    "university-hall": {"kind": "garage_approach", "basis": "North Lot U portal. Preview ends at the garage opening.", "source_ids": ["LMU-VISITOR", "AF-UH-N"]},
+    "drollinger-lot-l": {"kind": "parking_approach", "basis": "Upper entry approach. LMU publishes a Drollinger drop-off instruction for its extension graduation.", "source_ids": ["LMU-VISITOR", "LMU-EVENT-DROPOFF", "DL-F1"]}
+  },
+  "external_junctions": [
+    {"id": "lincoln-lmu-drive-north", "label": "Lincoln Boulevard and LMU Drive · north carriageway", "osm_node": 13414585576, "related_endpoint": "lincoln", "source_ids": ["LMU-DIRECTIONS"]},
+    {"id": "lincoln-lmu-drive-south", "label": "Lincoln Boulevard and LMU Drive · south carriageway", "osm_node": 13414585577, "related_endpoint": "lincoln", "source_ids": ["LMU-DIRECTIONS"]},
+    {"id": "loyola-west-80th", "label": "Loyola Boulevard and West 80th Street", "osm_node": 122666485, "related_endpoint": "loyola-exit", "source_ids": ["LMU-VISITOR", "LMU-PARKING-RULES", "EN-F2"]}
+  ],
+  "area_endpoints": {
+    "way/299214310": "lot-a-approach",
+    "way/299220258": "lot-b-approach",
+    "way/1377086661": "lot-r-approach",
+    "way/299220256": "lot-h-approach",
+    "way/1377087181": "lot-g-approach",
+    "way/1377088458": "lot-i-approach",
+    "way/816955065": "university-short-stay",
+    "way/816955066": "university-short-stay",
+    "lot-f-parking": "lot-f-approach",
+    "flagpoles-front-court": "alumni-flags",
+    "founders-court-area": "founders-west-doors",
+    "palm-quad-main": "palm-court",
+    "tongva-memorial-court": "tongva-bluff",
+    "lot-f-shared-aisle": "lot-f",
+    "regents-upper-terrace": "regents-terrace",
+    "mckay-hughes-plaza": "mckay-hughes"
+  }
+}

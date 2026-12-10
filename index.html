@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <link rel="canonical" href="https://bridgee.github.io/lmu-interactive-map-model/">
+  <title>LMU Campus Digital Twin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./code/web/styles.css?v=campus-toolbar">
+  <script type="importmap">
+    {"imports":{"three":"./code/web/vendor/three/three.module.min.js"}}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title"><span class="wordmark">LMU</span> Campus Digital Twin</h1>
+    <p class="publish-credits">Research prototype
+      <a href="https://www.lmu.edu/resources/campusmaps/">Official LMU maps</a>
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+    </p>
+  </header>
+
+  <main>
+    <section class="map" id="map" aria-label="Interactive map of Westchester Campus">
+      <div id="viewport" class="viewport">
+        <img id="field-photo" class="field-photo" alt="Local field photo overlay" hidden>
+      </div>
+      <div id="map-labels" class="map-labels" aria-label="Highlighted buildings"></div>
+      <div class="capture-layer" id="capture-layer" role="group" aria-label="Photo locations and directions" hidden>
+        <canvas id="capture-arrows" aria-hidden="true"></canvas>
+      </div>
+      <details id="minimap-dock" class="minimap-dock" open hidden>
+        <summary><span>Minimap</span>
+          <span class="orientation" aria-hidden="true">
+            <span>N</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" id="north-arrow" focusable="false">
+              <path d="M12 2 19 21 12 17 5 21Z" fill="currentColor"/>
+            </svg>
+          </span>
+        </summary>
+        <button type="button" id="overview-map" class="overview-map" aria-label="Locate on 2D map" title="Locate on 2D map" disabled>
+          <canvas id="minimap" aria-hidden="true"></canvas>
+        </button>
+      </details>
+      <p id="status" class="status" role="status">Loading the campus model…</p>
+      <div class="map-tools" role="group" aria-label="Map controls">
+        <button type="button" id="map-search" aria-label="Find a campus place" title="Find a campus place" disabled>
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m15 15 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in" disabled>+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+        <button type="button" id="reset" aria-label="Reset view" title="Reset view" disabled>
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path d="M4 10a8 8 0 1 1 1.8 7.1M4 4v6h6" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    <div class="view-controls" role="group" aria-label="Map view">
+      <button type="button" id="perspective" aria-pressed="true" disabled>3D</button>
+      <button type="button" id="top" aria-pressed="false" disabled>2D</button>
+      <button type="button" id="walk" aria-pressed="false" disabled>Walk</button>
+    </div>
+      <div class="map-actions" role="group" aria-label="Map display">
+        <button type="button" id="show-navigation" aria-controls="campus-routes" aria-expanded="false" hidden aria-label="Navigation" title="Navigation">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 16-6-6 16-2.9-7.1L4 10Z"/></svg>
+          <span>Navigation</span>
+        </button>
+        <button type="button" id="show-map-layers" aria-controls="map-layers" aria-expanded="false" aria-label="Map layers" title="Map layers">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+          <span>Map layers</span>
+        </button>
+        <button type="button" id="show-environment" aria-controls="environment-controls" aria-expanded="false"
+            aria-label="Environment" title="Environment" disabled>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <span>Environment</span>
+        </button>
+        <button type="button" id="save-campus-view" aria-label="Snapshot" title="Snapshot" disabled>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M8 6l1.6-2h4.8L16 6h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
+            <circle cx="12" cy="12.5" r="3.3"/>
+          </svg><span>Snapshot</span>
+        </button>
+        <button type="button" id="fullscreen-campus" aria-pressed="false" hidden aria-label="Full screen" title="Full screen">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5" class="expand-icon"/><path d="M4 9h5V4m11 5h-5V4m0 16v-5h5M9 20v-5H4" class="reduce-icon"/></svg>
+          <span>Full screen</span>
+        </button>
+      </div>
+      <section id="environment-controls" class="environment-controls" aria-labelledby="show-environment" hidden>
+        <div class="environment-fields">
+          <label for="light-season">Season preset</label>
+          <select id="light-season">
+            <option value="winter">Winter · Dec 4</option>
+            <option value="spring">Spring · Mar 20</option>
+            <option value="summer">Summer · Jun 21</option>
+            <option value="autumn">Autumn · Sep 22</option>
+          </select>
+          <label for="light-date">Solar date</label>
+          <input type="date" id="light-date" min="2000-01-01" max="2099-12-31">
+          <label for="sky-weather">Weather</label>
+          <select id="sky-weather">
+            <option value="clear">Clear</option>
+            <option value="cloudy">Partly cloudy</option>
+            <option value="overcast">Overcast</option>
+            <option value="marine">Coastal fog</option>
+            <option value="rain">Rain</option>
+            <option value="storm">Thunderstorm</option>
+            <option value="live">Live campus weather</option>
+            <option value="date">Weather at selected time</option>
+          </select>
+          <div class="light-time-label">
+            <label for="light-hour">Local time</label>
+            <output id="light-time" for="light-hour" aria-live="off">1:00 PM PST</output>
+          </div>
+          <input type="range" id="light-hour" min="0" max="23.75" step="0.25" value="13">
+          <div id="weather-report" class="light-status" hidden><output id="weather-status" role="status"></output>
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+          </div>
+          <label id="scenery-control" class="plantings-control" hidden><input type="checkbox" id="scene-scenery" checked> Off-campus scenery</label>
+          <span id="scenery-status" class="light-status" role="status"></span>
+          <label id="plantings-control" class="plantings-control"><input type="checkbox" id="scene-planting" checked> Show trees and garden beds</label>
+        </div>
+      </section>
+      <section class="layers" id="map-layers" aria-labelledby="show-map-layers" hidden>
+        <div class="map-layer-fields">
+          <label><input type="checkbox" id="show-map-labels" checked disabled> Place labels</label>
+          <div id="corridor-controls">
+            <label><input type="checkbox" id="paths" disabled><span class="swatch path"></span><span id="path-label">Candidate paths</span></label>
+            <label><input type="checkbox" id="roads" disabled><span class="swatch road"></span><span id="road-label">Other mapped roads</span></label>
+          </div>
+          <div id="travel-areas" hidden>
+            <label><input type="checkbox" id="area-walk"><span class="swatch area-walk"></span> Paved pedestrian areas and garage access</label>
+            <label><input type="checkbox" id="area-drive"><span class="swatch area-drive"></span> Vehicle areas and parking</label>
+            <label id="parking-stall-layer" hidden><input type="checkbox" id="parking-stalls"><span class="swatch parking-stall" aria-hidden="true"></span> Modeled parking stalls</label>
+            <article class="building-detail" id="parking-stall-detail" hidden>
+              <h3 id="parking-stall-title"></h3>
+              <p class="field-note" id="parking-stall-info"></p>
+              <details class="place-technical"><summary>GIS record</summary><p class="field-note"><code id="parking-stall-gis"></code></p></details>
+            </article>
+            <div id="area-controls" hidden>
+              <label for="area-picker">Locate a highlighted area</label>
+              <select id="area-picker"></select>
+              <p class="field-note">Area overlays include modeled garage ramps and landings. Campus routes use the connected corridor network.</p>
+              <article class="building-detail" id="area-detail" hidden>
+                <h3 id="area-name"></h3>
+                <p class="field-note" id="area-info"></p>
+                <a id="area-route" hidden>Plan a route to this approach</a>
+                <p id="area-policy" class="field-note" hidden></p>
+                <a id="area-parking" href="https://admin.lmu.edu/parking/affiliatevisitorparking/" target="_blank" rel="noopener" hidden>LMU parking information</a>
+                <details id="area-technical" class="place-technical">
+                  <summary>GIS record and sources</summary>
+                  <p class="field-note" id="area-spec"></p>
+                  <p class="field-note"><code id="area-gis-id"></code></p>
+                  <a id="area-source" hidden></a>
+                </details>
+              </article>
+            </div>
+          </div>
+          <div id="traffic-layer-controls" hidden>
+            <label><input type="checkbox" id="traffic-directions"><span class="swatch one-way" aria-hidden="true">▸</span> One-way directions</label>
+            <label><input type="checkbox" id="traffic-signs" aria-describedby="traffic-sign-legend"> Traffic signs, stop lines and crossings</label>
+            <ul class="traffic-sign-legend" id="traffic-sign-legend" aria-label="Traffic sign legend"></ul>
+          </div>
+          <article class="building-detail" id="traffic-detail" hidden>
+            <h3 id="traffic-name"></h3>
+            <p class="field-note" id="traffic-info"></p>
+            <details class="place-technical">
+              <summary>GIS record and sources</summary>
+              <a id="traffic-related-marking" hidden>View associated stop line</a>
+              <a id="traffic-evidence" hidden>View observed sign reference</a>
+              <a id="traffic-source" target="_blank" rel="noopener">Open mapped traffic control ↗</a>
+            </details>
+          </article>
+          <div id="priority-review-tools" hidden>
+            <label><input type="checkbox" id="priority-review-toggle"> Traffic priorities to verify</label>
+            <p id="priority-review-status" class="field-note" role="status" hidden></p>
+            <label for="priority-review-picker" id="priority-review-label" hidden>Review location</label>
+            <select id="priority-review-picker" hidden></select>
+            <article id="priority-review-detail" class="building-detail" hidden>
+              <h3 id="priority-review-name"></h3>
+              <p id="priority-review-info" class="field-note"></p>
+              <details class="place-technical">
+                <summary>GIS record</summary>
+                <p class="field-note"><code id="priority-review-id"></code></p>
+                <ul id="priority-review-controls"></ul>
+              </details>
+            </article>
+          </div>
+          <a id="traffic-layer-gis" href="./data/processed/westchester_transport.geojson" download hidden>Download transport layer GIS</a>
+        </div>
+      </section>
+      <section class="campus-routes" id="campus-routes" aria-labelledby="campus-routes-heading" hidden>
+        <div class="navigation-heading">
+          <h2 id="campus-routes-heading">Navigation</h2>
+          <button type="button" id="close-navigation" aria-label="Close navigation">×</button>
+        </div>
+        <div class="navigation-fields">
+          <form id="campus-route-form">
+            <label for="campus-route-start">From</label><select id="campus-route-start"></select>
+            <label for="campus-route-end">To</label><select id="campus-route-end"></select>
+            <button id="reverse-route" type="button" aria-label="Swap origin and destination">⇅ Swap</button>
+            <label for="campus-route-mode">Travel mode</label>
+            <select id="campus-route-mode"><option value="walk">Walking</option><option value="drive">Driving</option></select>
+            <details id="campus-route-options">
+              <summary>Options</summary>
+              <label id="campus-route-step-option" class="route-steps">
+                <input id="campus-route-avoid-steps" type="checkbox" aria-describedby="campus-route-step-note"> Avoid steps
+              </label>
+              <p class="field-note" id="campus-route-step-note" hidden>Avoids recorded steps. Slopes, curb cuts and entrances may vary.</p>
+            </details>
+          </form>
+          <p id="campus-route-status" class="field-note" role="status" hidden></p>
+          <a id="campus-route-alternate" hidden>Route to the fourth-floor bridge doors</a>
+        </div>
+        <div class="navigation-actions">
+          <button id="show-campus-route" type="submit" form="campus-route-form">Show Route</button>
+          <button id="clear-campus-route" type="button" disabled>Clear Route</button>
+          <button id="campus-route-playback" type="submit" form="campus-route-form">Walk this Route</button>
+        </div>
+      </section>
+      <div id="scale" class="scale" aria-hidden="true" hidden><span id="scale-text"></span></div>
+      <div id="walk-mode-tools" class="walk-mode-tools" hidden>
+        <div class="walk-mode-switch" aria-label="Walking mode">
+          <button type="button" id="start-explore" aria-controls="explore-controls" aria-pressed="false" disabled>Free walk</button>
+          <button type="button" id="choose-guided-walk" aria-controls="guided-walk-menu" aria-expanded="false">Guided walks</button>
+        </div>
+        <details id="walk-camera-settings" class="walk-camera-settings">
+          <summary>View &amp; character</summary>
+          <div class="walk-camera-fields">
+            <label class="walk-camera-option"><span>View</span><select id="walk-camera-mode">
+              <option value="first">First person</option><option value="third">Third person</option>
+            </select></label>
+            <label id="walk-avatar-option" class="walk-camera-option" hidden><span>Mascot</span><select id="walk-avatar"></select></label>
+            <p id="walk-avatar-status" class="field-note" role="status" hidden></p>
+          </div>
+        </details>
+        <nav id="guided-walk-menu" class="guided-walk-menu" aria-label="Campus guided walks" hidden>
+          <a href="?area=campus&amp;view=walk&amp;walk=doolan-east">Doolan &amp; East Hall</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=bridge">LeVecke Bridge</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=bluff">Chapel &amp; Bluff</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=hannon">Hannon Library</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=mall">Alumni Mall</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=north">North Quad</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=east">East Quad</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=south">South residences</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=leavey">Leavey residences</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=athletics">Athletics</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=jesuit-commons">Jesuit Commons</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=spirit-mark">Lion’s Eye</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=peace-garden">Interfaith Garden</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=hughes-terrace">Hughes Terrace</a>
+          <a href="?area=campus&amp;view=walk&amp;walk=bluff&amp;shot=BL-LETTERS">LMU Bluff Letters viewpoint</a>
+          <a id="tongva-walk-link" href="?area=campus&amp;view=walk&amp;walk=tongva" hidden>Tongva Memorial walk</a>
+          <a id="lincoln-walk-link" href="?area=campus&amp;view=walk&amp;walk=lincoln" hidden>Lincoln entrance walk</a>
+          <a id="shea-walk-link" href="?area=campus&amp;view=walk&amp;walk=shea" hidden>Shea Terrace walk</a>
+          <a id="west-housing-walk-link" href="?area=campus&amp;view=walk&amp;walk=west-housing" hidden>Rains &amp; McCarthy walk</a>
+          <a id="academic-core-walk-link" href="?area=campus&amp;view=walk&amp;walk=academic-core" hidden>Academic core walk</a>
+          <a id="lawton-hilton-walk" href="?area=campus&amp;view=walk&amp;walk=hannon-hilton" hidden>Hannon to Hilton walk</a>
+          <a id="lawton-crossing-walk" href="?area=campus&amp;view=walk&amp;walk=lawton-crossing" hidden>Lawton crossing walk</a>
+          <a id="palm-crossroads-walk" href="?area=campus&amp;view=walk&amp;walk=palm-crossroads" hidden>Palm Walk to Alumni Mall</a>
+          <a id="palm-east-walk" href="?area=campus&amp;view=walk&amp;walk=palm-east" hidden>Alumni Mall to Palm Quad crossing</a>
+          <a id="palm-quad-walk" href="?area=campus&amp;view=walk&amp;walk=palm-quad" hidden>Palm Quad courtyard walk</a>
+          <a id="daum-lot-g-walk" href="?area=campus&amp;view=walk&amp;walk=daum-lot-g" hidden>Palm Quad to Daum Hall and Lot G</a>
+          <a id="east-annex-aisle-walk" href="?area=campus&amp;view=walk&amp;walk=east-annex-aisle" hidden>Daum Annex to Lot F</a>
+          <a id="twin-oaks-walk" href="?area=campus&amp;view=walk&amp;walk=twin-oaks" hidden>Palm Quad to Twin Oaks</a>
+          <a id="rax-meadow-walk" href="?area=campus&amp;view=walk&amp;walk=rax-meadow" hidden>Engineering Quad to RAX Meadow</a>
+          <a id="hannon-court-walk" href="?area=campus&amp;view=walk&amp;walk=hannon-court" hidden>Arc of Time to Hannon Courtyard</a>
+          <a id="arc-of-time-walk" href="?area=campus&amp;view=walk&amp;walk=arc-of-time" hidden>Arc of Time</a>
+          <a id="foley-frontage-walk" href="?area=campus&amp;view=walk&amp;walk=foley-frontage" hidden>Foley Annex street frontage</a>
+          <a id="lions-den-walk" href="?area=campus&amp;view=walk&amp;walk=lions-den" hidden>Regents Terrace to Lion’s Den</a>
+          <a id="del-rey-lot-h-walk" href="?area=campus&amp;view=walk&amp;walk=del-rey-lot-h" hidden>Lot H to the Del Rey courtyard stairs</a>
+          <a id="founders-court-walk" href="?area=campus&amp;view=walk&amp;walk=founders-court" hidden>Del Rey upper landing to Founders Pavilion</a>
+          <a id="mbongi-walk" href="?area=campus&amp;view=walk&amp;walk=mbongi" hidden>Founders Pavilion to Mbongi Spot</a>
+          <a id="drollinger-approach-walk" href="?area=campus&amp;view=walk&amp;walk=drollinger-approach" hidden>Drollinger parking and Leavey Road</a>
+          <a id="whelan-lot-walk" href="?area=campus&amp;view=walk&amp;walk=whelan-lot" hidden>Lot W sidewalks and south crossing</a>
+          <a id="arts-link-walk" href="?area=campus&amp;view=walk&amp;walk=arts-link" hidden>Communication Arts &amp; Foley walk</a>
+          <a id="loyola-gate-walk-link" href="?area=campus&amp;view=walk&amp;walk=loyola-gate" hidden>Loyola Boulevard entrance walk</a>
+        </nav>
+      </div>
+      <section id="walk-orbit-settings" class="selfie-dock" aria-label="Photo controls" hidden>
+        <div class="selfie-angles" role="group" aria-label="Camera angle">
+          <button type="button" data-orbit-angle="front" aria-pressed="false">Front</button>
+          <button type="button" data-orbit-angle="side" aria-pressed="false">Side</button>
+          <button type="button" data-orbit-angle="back" aria-pressed="false">Back</button>
+        </div>
+        <div class="selfie-zoom" role="group" aria-label="Camera zoom">
+          <button type="button" data-orbit-zoom="out" aria-label="Zoom out">−</button>
+          <button type="button" data-orbit-zoom="in" aria-label="Zoom in">+</button>
+        </div>
+        <label class="selfie-mascot">Mascot
+          <select id="selfie-mascot"></select>
+        </label>
+        <label class="selfie-pose">Pose
+          <select id="walk-orbit-pose">
+            <option value="Archive pose">Classic Pose</option>
+            <option value="Run">Run</option>
+            <option value="Walk">Walk</option>
+            <option value="Stand" selected>Stand</option>
+            <option value="Look around">Look Around</option>
+          </select>
+        </label>
+        <div class="selfie-actions">
+          <button type="button" id="take-selfie" disabled>Take photo</button>
+          <button type="button" id="done-selfie">Done</button>
+        </div>
+        <p id="walk-orbit-help" class="field-note">Drag or use the arrow keys to look around. Esc returns to walking.</p>
+        <p id="selfie-status" class="field-note" role="status" hidden></p>
+        <p id="selfie-photo-status" class="field-note" role="status" hidden></p>
+      </section>
+      <div id="walk-controls" class="walk-overlay" hidden>
+        <div class="walk-player" role="group" aria-label="Walk playback">
+          <strong id="walk-stage" class="walk-stage"></strong>
+          <select id="walk-shot" aria-label="Route and reference camera">
+            <option value="">Follow route</option>
+          </select>
+          <button type="button" id="clear-walk-route" hidden>Clear route</button>
+          <button id="walk-play" type="button">Play</button>
+          <button id="walk-restart" type="button" aria-label="Restart walk" title="Restart walk">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+              <path d="M4 10a8 8 0 1 1 1.8 7.1M4 4v6h6" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <input id="walk-progress" type="range" min="0" value="0" aria-label="Walk progress">
+          <span id="walk-distance" class="walk-distance"></span>
+          <div class="explore-pace guided-pace">
+            <label for="walk-pace">Speed</label>
+            <input id="walk-pace" type="range" min="1" max="20" step="0.5" value="1">
+            <output id="walk-pace-value" for="walk-pace" aria-hidden="true">1×</output>
+          </div>
+        </div>
+      </div>
+      <div class="walking-dock">
+        <div id="explore-controls" class="explore-controls" hidden>
+          <div class="explore-options">
+            <strong id="explore-path">Free exploration</strong>
+            <p id="explore-help">WASD or arrows · Drag to look · Shift doubles speed</p>
+            <div class="explore-destination">
+              <select id="explore-destination" aria-label="Walk to a destination"><option value="">Choose a destination</option></select>
+              <button id="explore-go" type="button" disabled>Walk there</button>
+            </div>
+            <div class="explore-pace">
+              <label for="explore-pace">Quick walk</label>
+              <input id="explore-pace" type="range" min="1" max="20" step="0.5" value="1"
+                aria-valuetext="1× walking speed">
+              <output id="explore-pace-value" for="explore-pace" aria-hidden="true">1×</output>
+            </div>
+            <button type="button" id="explore-return">Return to walk start</button>
+            <p id="explore-status" role="status"></p>
+          </div>
+        </div>
+        <div class="walk-quick-actions">
+          <div id="walk-movement-pad" class="explore-pad" role="group" aria-label="Explore movement">
+            <button type="button" data-explore-key="KeyW" aria-label="Walk forward">↑</button>
+            <button type="button" data-explore-key="ArrowLeft" aria-label="Turn left">←</button>
+            <button type="button" data-explore-key="KeyS" aria-label="Walk backward">↓</button>
+            <button type="button" data-explore-key="ArrowRight" aria-label="Turn right">→</button>
+          </div>
+          <button class="photo-mode-button" type="button" id="walk-orbit" aria-label="Photo mode"
+            title="Photo mode" aria-pressed="false" aria-controls="walk-orbit-settings" hidden disabled>
+            <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor"
+              stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="7" y="2.5" width="18" height="27" rx="3"/>
+              <path d="M13.5 5.8h5M13 26h6"/>
+              <circle cx="16" cy="13" r="3.25"/>
+              <path d="M10.8 21c.6-2.8 2.9-4.2 5.2-4.2s4.6 1.4 5.2 4.2M27 4.5v4M25 6.5h4"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="map-footer">
+        <span id="gesture-hint">Drag to rotate · Scroll or pinch to zoom</span>
+      </div>
+    </section>
+
+    <aside class="campus-sidebar" aria-label="Campus map sidebar">
+      <details id="campus-places" class="panel sidebar-section place-panel" open>
+        <summary>Campus places</summary>
+        <form id="place-search" class="place-search" role="search" aria-label="Campus places">
+          <label for="place-query" class="visually-hidden">Search campus places</label>
+          <div class="place-search-input">
+            <input id="place-query" type="search" placeholder="Search campus places" autocomplete="off" aria-controls="places" disabled>
+            <button id="place-clear" type="button" aria-label="Clear place search" hidden>×</button>
+            <button id="place-submit" type="submit" aria-label="Locate the first result" title="Locate the first result" disabled>↵</button>
+          </div>
+        </form>
+        <div id="place-directory">
+          <nav id="place-categories" class="place-categories" aria-label="Browse campus places" hidden></nav>
+          <section id="place-results" aria-labelledby="place-result-heading" hidden>
+            <div class="place-result-heading">
+              <button type="button" id="place-category-back">‹ Categories</button>
+              <h3 id="place-result-heading">Places</h3>
+              <span id="place-status" role="status"></span>
+            </div>
+            <div id="places" class="places" aria-label="Place results"></div>
+          </section>
+        </div>
+        <div id="building-detail" class="building-detail" hidden>
+          <div class="place-card-heading">
+            <h3 id="building-name" aria-live="polite"></h3>
+            <button type="button" id="dismiss-place" aria-label="Back to campus places">‹ Places</button>
+          </div>
+          <p id="building-summary" class="building-summary" hidden></p>
+          <p id="place-access-status" class="field-note" hidden></p>
+          <button type="button" id="show-place-on-map" class="place-locate">Show on map</button>
+          <div id="place-route-actions" class="place-route-actions" hidden>
+            <button type="button" id="route-from-place">Start here</button>
+            <button type="button" id="route-to-place">Plan walk here</button>
+          </div>
+          <button type="button" id="explore-place" hidden>Explore on foot from here</button>
+          <button type="button" id="explore-pool-deck" hidden>Explore pool deck</button>
+          <a id="place-drive-route" class="place-drive-route" hidden>Plan drive to the approach</a>
+          <details id="building-access" hidden>
+            <summary>Mapped outdoor entrances and approaches</summary>
+            <ul id="building-access-list"></ul>
+          </details>
+          <div class="place-sources">
+            <a id="building-official" target="_blank" rel="noopener" hidden>LMU building page ↗</a>
+            <a id="arrival-preview" hidden>Preview the entrance walk</a>
+            <a id="landmark-route" hidden></a>
+            <a id="roof-comparison" hidden>Compare the solar canopy in 3D</a>
+          </div>
+          <details id="place-model-details" class="place-technical" hidden>
+            <summary>Model data and sources</summary>
+            <dl id="building-measurements">
+              <dt>Model height</dt><dd id="building-height"></dd>
+              <dt id="building-elevation-label" hidden>Roof elevation</dt><dd id="building-elevation" hidden></dd>
+              <dt id="building-ground-label" hidden>Perimeter ground</dt><dd id="building-ground" hidden></dd>
+              <dt>Height source</dt><dd id="building-source"></dd>
+            </dl>
+            <div class="place-sources">
+              <a id="building-osm" target="_blank" rel="noopener">OSM record ↗</a>
+              <a id="height-evidence" target="_blank" rel="noopener" hidden>City height reference ↗</a>
+            </div>
+          </details>
+          <details id="place-evidence" hidden>
+            <summary>Photos &amp; field checks</summary>
+            <ul id="place-evidence-list"></ul>
+          </details>
+          <div id="building-walk" class="place-walk" hidden>
+            <button type="button" id="walk-entry" class="walk-entry" disabled></button>
+            <button type="button" id="walk-arrival" class="view-arrival" disabled hidden>View East Hall approach</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel sidebar-section area-menu">
+        <summary>Highlighted views</summary>
+        <nav class="area-links" aria-label="Highlighted views">
+          <a id="area-campus" href="?area=campus">Full campus</a>
+          <a id="landmark-bluff" hidden>Chapel &amp; Bluff</a>
+          <a id="bluff-letters-link" hidden>LMU Bluff Letters</a>
+          <a id="landmark-chapel-mascots" hidden>Iggy exhibit at the Chapel</a>
+          <a id="landmark-university" hidden>University Hall</a>
+          <a id="landmark-bridge" hidden>LeVecke Bridge</a>
+          <a id="landmark-leavey" hidden>Leavey residences</a>
+          <a id="landmark-hannon" hidden>Hannon Library</a>
+          <a id="landmark-central" hidden>Alumni Mall</a>
+          <a id="academic-core-link" hidden>Seaver &amp; Fine Arts</a>
+          <a id="drollinger-field-link" hidden>Drollinger Field</a>
+          <a id="burns-sand-link" hidden>Burns beach volleyball</a>
+          <a id="landmark-north" hidden>North Quad</a>
+          <a id="landmark-east" hidden>East Quad</a>
+          <a id="landmark-athletics" hidden>Athletics</a>
+          <a id="landmark-south" hidden>South residences</a>
+        </nav>
+      </details>
+
+      <section id="photo-review" class="panel photo-review" aria-labelledby="photo-heading" hidden>
+        <h3 id="photo-heading">Field photo comparison</h3>
+        <p id="photo-cue"></p>
+        <p id="walk-reference" hidden>
+          <a id="walk-reference-link" target="_blank" rel="noopener"></a>
+        </p>
+        <p><a id="capture-return" hidden>View this station on the capture map</a></p>
+        <p class="field-note">Use a landscape 4:3 photo. Photos stay in this tab.</p>
+        <label for="photo-picker">Choose a field photo</label>
+        <input type="file" id="photo-picker" accept="image/jpeg,image/png,image/webp">
+        <p id="photo-status" role="status"></p>
+        <div class="photo-actions">
+          <label for="photo-opacity">Opacity</label>
+          <input type="range" id="photo-opacity" min="0" max="100" value="50" disabled>
+          <button type="button" id="photo-remove" disabled>Remove</button>
+        </div>
+      </section>
+
+      <details id="capture-tools" class="panel sidebar-section field-tools" hidden>
+        <summary>Field tools</summary>
+        <button type="button" id="open-capture-map" aria-pressed="false" aria-controls="capture-panel capture-layer">Capture map</button>
+        <section id="capture-panel" class="capture-panel" aria-labelledby="capture-heading" hidden>
+          <h2 id="capture-heading">Capture map</h2>
+          <p id="capture-counts" class="description"></p>
+          <a id="capture-download" download="lmu-westchester-field-points.geojson" hidden>Download campus field points</a>
+          <ul class="capture-legend" aria-label="Photo location legend">
+            <li data-kind="reference">Online reference</li><li data-kind="field">Field point</li>
+          </ul>
+          <p class="capture-basis">Arrows show the direction to look. Headings are clockwise from north.</p>
+          <label for="capture-filter">Show on map</label>
+          <select id="capture-filter">
+            <option value="all">All locations</option>
+            <option value="reference">Online references</option>
+            <option value="field">All field points</option>
+            <option value="pending">Needs field capture</option>
+          </select>
+          <label for="capture-station">Photo location</label>
+          <div class="capture-picker">
+            <select id="capture-station"></select>
+            <button id="capture-locate" type="button">Locate</button>
+          </div>
+          <article class="capture-detail" aria-live="polite">
+            <p id="capture-status" class="capture-status"></p>
+            <h3 id="capture-name"></h3>
+            <p id="capture-basis" class="capture-basis"></p>
+            <p id="capture-notes"></p>
+            <div id="street-pass" class="street-pass" role="group" aria-label="Adjacent Street View stations" hidden>
+              <p id="street-pass-title"></p>
+              <button type="button" id="street-pass-prev">← Previous</button>
+              <button type="button" id="street-pass-next">Next →</button>
+            </div>
+            <ul id="capture-views"></ul>
+          </article>
+        </section>
+      </details>
+
+      <section class="panel" id="iggy-exhibit" aria-labelledby="iggy-exhibit-title" hidden>
+        <h3 id="iggy-exhibit-title">Iggy at the Chapel</h3>
+        <p class="field-note" id="iggy-exhibit-status" role="status" hidden></p>
+        <a id="iggy-archive-source" target="_blank" rel="noopener">Open the 3D archive ↗</a>
+      </section>
+      <details id="map-data" class="panel sidebar-section map-data" hidden>
+        <summary>Map data and accuracy</summary>
+        <p id="map-data-status" role="status" hidden></p>
+        <div id="map-data-content" class="map-data-content"></div>
+        <details class="map-credits">
+          <summary>Data sources and credits</summary>
+          <div class="map-credit-links">
+              <a id="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+              <a id="terrain-attribution" href="https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer" target="_blank" rel="noopener" hidden>USGS 3DEP terrain</a>
+            <a id="scenery-attribution" href="https://www.usgs.gov/programs/national-geospatial-program/national-map"
+              target="_blank" rel="noopener">USGS / NAIP scenery</a>
+            <a id="night-attribution" href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/"
+              target="_blank" rel="noopener">NASA VIIRS 2016 lights</a>
+            <a id="streetlight-attribution" href="https://data.lacity.org/d/twzm-wihy"
+              target="_blank" rel="noopener">LA streetlights</a>
+          </div>
+        </details>
+        <footer class="map-data-files">
+          <a id="layer-catalog-file" download>Download layer catalog</a>
+          <a id="layer-source-file" download>Download source list</a>
+        </footer>
+      </details>
+    </aside>
+  </main>
+
+  <noscript><p class="noscript">Enable JavaScript to use the 3D preview.</p></noscript>
+  <script type="module">
+    const status = document.querySelector('#status');
+    if (location.protocol === 'file:') {
+      status.textContent = 'Open the hosted map or use a local HTTP server.';
+    } else {
+      import('./code/web/viewer.js?v=mobility-evidence').catch((error) => {
+        console.error(error);
+        status.textContent = 'The 3D preview could not load. Check that WebGL 2 is available and the server was started from the project folder.';
+        status.setAttribute('role', 'alert');
+      });
+    }
+  </script>
+</body>
+</html>

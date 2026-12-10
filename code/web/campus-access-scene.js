@@ -1,0 +1,110 @@
+import { buildParkingStallLayer } from './campus-parking-stalls.js?v=stall-picking';
+import * as THREE from './vendor/three/three.module.min.js';
+import { physicalTrafficSigns } from './campus-transport.js?v=access-inventory';
+import { makeFreeWalk } from './campus-free-walk.js?v=walk-junctions';
+import { campusWalkLimits } from './campus-walk-limits.js?v=pool-deck';
+import { campusRoadScope } from './campus-road-scope.js';
+import { maskMaloneServiceGround } from './malone-service-frontage.js?v=chapel-service-planting';
+import { buildModel } from './model.js?v=grade-review';
+import { lifeSciencesRecess, lifeSciencesVehicleOnly, lifeSciencesWalkProfiles, maskLifeSciencesRecesses } from './life-sciences-access.js?v=walk-support';
+import { arcOfTimeStairs } from './campus-arc-of-time.js?v=arc-of-time';
+import { hannonCourtProfiles } from './life-sciences-court.js?v=lsb-court-evening';
+import { buildSiteDetails, doolanEastPlatformProfile } from './site-details.js?v=walk-support';
+import { EYE_HEIGHT } from './walk.js?v=campus-explorer';
+import { buildCampusTrees, buildLandscape } from './landscape.js?v=chapel-garden-seats';
+import { buildEngineeringDetails } from './engineering-details.js?v=whole-selection';
+import { buildWestchesterTerrain } from './westchester-terrain.js?v=walk-junctions';
+import { drollingerStairRecess, maskDrollingerStairGround } from './drollinger-parking.js?v=rains-crossing-surfaces';
+import { buildMobilityAreas } from './campus-mobility-areas.js?v=walking-finish';
+import { buildCampusMobility, makeControls } from './campus-mobility.js?v=walk-junctions';
+import { maskUniversityGarageOpenings } from './campus-university-hall.js?v=garage-portals';
+import { buildUniversityFlagpoleStairs, maskUniversityFlagpoleGround } from './campus-university-terrace.js?v=walk-junctions';
+import { maskSheaTerrace } from './campus-shea-terrace.js?v=shea-terrace-detail';
+import { buildLandmarkSites } from './campus-landmark-sites.js?v=walk-junctions';
+import { spiritMarkWalkProfile } from './campus-spirit-mark.js?v=1';
+import { leaveyEastStairProfiles } from './leavey-east-stairs.js';
+import { sunkenGardenTerrainCut } from './sunken-garden-steps.js?v=stair-margins';
+import { buildStreetFrontages } from './campus-streetscape.js?v=whole-selection';
+import { lawtonStairProfile } from './campus-lawton-approach.js';
+import { delReyWalkProfiles, maskDelReyStairGround } from './del-rey-approach.js?v=access-inventory';
+
+export function buildCampusAccessScene({ data, sites, plantings, terrainSource, terrainPatchSource, roofSource, access, transport }) {
+  const campus = Boolean(data.campus_boundary);
+  const { hannonCourt, arcOfTime, malone, lawton, delRey, drollingerStair, peaceGarden, spiritMark } = access;
+  const sheaBuilding = data.buildings.find(({ id }) => id === sites?.shea_terrace?.building_id);
+  const drollingerStairCut = drollingerStairRecess(drollingerStair);
+  const { terrain, leaveyApproach, pavementProfiles, flagpoleTerrace } = terrainSource
+    ? buildWestchesterTerrain(data, terrainSource, terrainPatchSource, sites, plantings)
+    : { terrain: null, leaveyApproach: null };
+  const sunkenGardenCut = terrain && sunkenGardenTerrainCut(sites?.north_quad?.sunken_stairways,
+    new Map(data.highways.map((way) => [way.id, way])), terrain.surface.material);
+  if (terrain) {
+    maskUniversityGarageOpenings(terrain.surface.material, sites?.university_arrival);
+    maskDelReyStairGround(terrain.surface.material, delRey?.stair);
+    maskDrollingerStairGround(terrain.surface.material, drollingerStair);
+    maskMaloneServiceGround(terrain.surface.material,malone?.service_well);
+    maskUniversityFlagpoleGround(terrain.surface.material, flagpoleTerrace);
+    maskSheaTerrace(terrain.surface.material, sheaBuilding?.footprint_xz_m, sites?.shea_terrace);
+    if (sites) maskLifeSciencesRecesses(terrain.surface.material);
+  }
+  const residenceRoofs = sites && roofSource?.schema_version === 1
+    && roofSource.origin_wgs84.join(',') === data.origin_wgs84.join(',') ? roofSource : null;
+  const infillBuildings = sites?.infill?.buildings;
+  for (const feature of data.buildings) {
+    feature.name ??= infillBuildings?.[feature.id]?.name ?? null;
+  }
+  const model = buildModel(data, terrain, sites, residenceRoofs);
+  const scene = new THREE.Scene();
+  scene.add(model.group);
+  if (flagpoleTerrace) scene.add(buildUniversityFlagpoleStairs(flagpoleTerrace,terrain));
+  const doolanAccess = sites?.engineering_quad?.doolan_access;
+  scene.add(buildSiteDetails(model.buildings, terrain, doolanAccess));
+  const doolanWalk = terrain && doolanAccess?.east_platform
+    ? ['way/1077827130', 'lmu/path/doolan-south-stair'].map((way_id) => ({
+      way_id, profile: doolanEastPlatformProfile(terrain, doolanAccess.east_platform),
+    })) : [];
+  const centralStairs = sites?.central?.stairways ?? [];
+  const lawtonStair = lawton && lawtonStairProfile(data.highways.find(({id}) => id === lawton.steps.way), terrain, lawton.steps);
+  const mobility = terrain ? buildCampusMobility(data, terrain, sites?.walkways, leaveyApproach,
+    [...(sites?.leavey?.landscape?.stairways ?? []), ...leaveyEastStairProfiles(sites?.leavey?.landscape?.east_stair_walk,terrain), ...centralStairs, ...doolanWalk, ...(sites?.academic_core?.stairs ?? []),
+      ...(peaceGarden?.approach_detail ? [] : peaceGarden?.stairs ?? []), ...delReyWalkProfiles(delRey, terrain), ...hannonCourtProfiles(data,terrain,hannonCourt),
+      ...arcOfTimeStairs(data,terrain,arcOfTime), ...spiritMarkWalkProfile(data,spiritMark,terrain),
+      ...(sites ? lifeSciencesWalkProfiles(terrain) : []),
+      ...(lawtonStair ? [{ way_id: lawton.steps.way, profile: lawtonStair }] : [])], sites?.central?.regents_fan, pavementProfiles, physicalTrafficSigns(sites)) : null;
+  if (mobility) scene.add(mobility.group);
+  const landmarkSites = sites ? buildLandmarkSites(data, sites, terrain) : null;
+  if (landmarkSites) scene.add(landmarkSites.group, landmarkSites.vegetation);
+  if (sites?.streetscape) scene.add(buildStreetFrontages(model.buildings, terrain, sites.streetscape));
+
+  const landscape = campus ? (terrain ? buildCampusTrees(data, plantings, terrain, model.buildings) : null)
+    : data.land_surfaces ? buildLandscape(data, plantings) : null;
+  if (landscape) scene.add(landscape.group);
+  if (data.land_surfaces) scene.add(buildEngineeringDetails(model.buildings, data.highways, terrain, sites?.engineering_quad, hannonCourt));
+  const stopLines = [];
+  if (mobility) {
+    scene.traverse(({ userData }) => {
+      if (userData.stopLine) stopLines.push(userData.stopLine);
+    });
+    const lineMarkers = makeControls(stopLines.map((record) => ({
+      ...record, control: 'stop_line', modelSigns: [],
+      xz_m: record.line[0].map((axis, i) => (axis + record.line[1][i]) / 2),
+    })), terrain);
+    for (const marker of [...lineMarkers.children]) mobility.traffic.add(marker);
+  }
+  const travelAreas = terrain && data.land_surfaces
+    ? buildMobilityAreas(terrain, data.land_surfaces, sites?.mobility_areas ?? [], scene, transport?.parking_facilities) : null;
+  if (travelAreas) scene.add(travelAreas.group);
+  const parkingStalls = travelAreas && buildParkingStallLayer(scene, terrain);
+  if (parkingStalls) scene.add(parkingStalls.layer);
+  const allowsFootTravel = terrain && campusWalkLimits(data,sites,terrain);
+  const poolApron = sites?.athletics?.pool?.apron_ring_xz_m;
+  const poolGround = poolApron && campusRoadScope({ footprint_xz_m: poolApron });
+  const freeWalk = terrain ? makeFreeWalk({
+      scene, buildings:model.meshes, bounds:data.view_bbox_xz_m, eyeHeight:EYE_HEIGHT,
+      groundHeight:(x,z)=>poolGround?.includes([x,z]) || sunkenGardenCut?.(x,z) || drollingerStairCut(x,z) || flagpoleTerrace?.recess(x,z) || (sites && lifeSciencesRecess(x,z))
+        ? null : terrain.heightAt(x,z),
+      allowed:(x,z,feet)=>allowsFootTravel(x,z,feet) && !(sites && lifeSciencesVehicleOnly(terrain,x,z,feet)),
+    }) : null;
+  if (freeWalk && mobility) mobility.alignCorridors(freeWalk.visualSupport);
+  return { residenceRoofs, infillBuildings, model, scene, centralStairs, mobility, travelAreas, parkingStalls, landmarkSites, landscape, freeWalk, terrain, stopLines };
+}

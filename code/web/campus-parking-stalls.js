@@ -1,0 +1,47 @@
+import * as THREE from './vendor/three/three.module.min.js';
+import { drapedStrip } from './campus-terrain.js';
+
+export const parkingStallLayerId = 'parking-stalls';
+
+export function stallBands(dividers, rowId, use = 'unspecified') {
+  return dividers.slice(1).flatMap((next, index) => {
+    const previous = dividers[index];
+    if (!previous || !next) return [];
+    return [{ key: `${rowId}/${index + 1}`, ring_xz_m: [previous[0], next[0], next[1], previous[1]], use }];
+  });
+}
+
+export function indexParkingPaint(mesh, areaId, sources, stalls, layoutId = areaId) {
+  if (!mesh) return;
+  mesh.userData.parkingStalls = stalls.map(({ key, ...stall }) => ({
+    ...stall, id: `parking-stall/${layoutId}/${key}`, area_id: areaId, source_refs: sources,
+    paint_mesh: mesh.name, basis: 'modeled_marking_layout',
+  }));
+}
+
+export function buildParkingStallLayer(scene, terrain) {
+  const points = [];
+  const pickPoints = [];
+  const records = [];
+  scene.traverse((mesh) => {
+    for (const stall of mesh.userData.parkingStalls ?? []) {
+      const { ring_xz_m: ring } = stall;
+      for (const [i, a] of ring.entries()) drapedStrip(points, a, ring[(i + 1) % ring.length], .14, terrain, .39);
+      const corners = ring.map(([x, z]) => [x, terrain.heightAt(x, z) + .39, z]);
+      pickPoints.push(...corners[0], ...corners[1], ...corners[2], ...corners[0], ...corners[2], ...corners[3]);
+      records.push({ ...stall, map_layer: parkingStallLayerId });
+    }
+  });
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  const material = new THREE.MeshBasicMaterial({ color: 0xf1b861, side: THREE.DoubleSide });
+  const layer = new THREE.Mesh(geometry, material);
+  layer.name = 'Indexed parking stall outlines';
+  layer.visible = false;
+  layer.userData.mapLayerId = parkingStallLayerId;
+  const pickGeometry = new THREE.BufferGeometry();
+  pickGeometry.setAttribute('position', new THREE.Float32BufferAttribute(pickPoints, 3));
+  // Keep the full stall interiors available to the raycaster without filling them on the map.
+  const picker = new THREE.Mesh(pickGeometry, material);
+  return { layer, picker, records, atFace: (index) => records[Math.floor(index / 2)] };
+}

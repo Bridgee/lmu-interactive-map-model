@@ -1,0 +1,3182 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "source_manifest": "../raw/westchester_elevation_audit_2026-12-04.source.json",
+  "elevation_datum": "NAVD88",
+  "ground_anchor_comparison": [
+    {
+      "id": "chapel",
+      "label": "Sacred Heart Chapel · front walk",
+      "xz_m": [
+        -201.493,
+        -275.521
+      ],
+      "previous_dem_m": 41.7,
+      "b23_1m_dem_m": 41.67,
+      "b23_minus_previous_m": -0.03
+    },
+    {
+      "id": "university-bridge",
+      "label": "University Hall · LeVecke Bridge entrance",
+      "xz_m": [
+        -686.908,
+        181.11
+      ],
+      "previous_dem_m": 36.01,
+      "b23_1m_dem_m": 36.04,
+      "b23_minus_previous_m": 0.02
+    },
+    {
+      "id": "university-hall",
+      "label": "University Hall · lower outdoor approach",
+      "xz_m": [
+        -750.994,
+        213.04
+      ],
+      "previous_dem_m": 23.39,
+      "b23_1m_dem_m": 23.39,
+      "b23_minus_previous_m": -0.0
+    },
+    {
+      "id": "hannon",
+      "label": "Hannon Library · entrance approach",
+      "xz_m": [
+        -423.952,
+        -110.92
+      ],
+      "previous_dem_m": 45.3,
+      "b23_1m_dem_m": 45.3,
+      "b23_minus_previous_m": 0.0
+    },
+    {
+      "id": "malone",
+      "label": "Malone Student Center · plaza",
+      "xz_m": [
+        -143.985,
+        -135.426
+      ],
+      "previous_dem_m": 44.51,
+      "b23_1m_dem_m": 44.5,
+      "b23_minus_previous_m": -0.01
+    },
+    {
+      "id": "regents-terrace",
+      "label": "Regents Terrace · upper garden walk",
+      "xz_m": [
+        -200.82,
+        -190.655
+      ],
+      "previous_dem_m": 41.62,
+      "b23_1m_dem_m": 41.74,
+      "b23_minus_previous_m": 0.11
+    },
+    {
+      "id": "alumni-flags",
+      "label": "Alumni Mall · flagpoles",
+      "xz_m": [
+        -207.461,
+        86.983
+      ],
+      "previous_dem_m": 44.41,
+      "b23_1m_dem_m": 44.41,
+      "b23_minus_previous_m": 0.0
+    },
+    {
+      "id": "founders-court",
+      "label": "Founders Pavilion · outdoor court approach",
+      "xz_m": [
+        -38.777,
+        -289.905
+      ],
+      "previous_dem_m": 41.37,
+      "b23_1m_dem_m": 41.35,
+      "b23_minus_previous_m": -0.01
+    },
+    {
+      "id": "north-quad-west",
+      "label": "North Quad · west junction",
+      "xz_m": [
+        -55.819,
+        -305.257
+      ],
+      "previous_dem_m": 41.26,
+      "b23_1m_dem_m": 41.27,
+      "b23_minus_previous_m": 0.01
+    },
+    {
+      "id": "east-aisle-north",
+      "label": "Doolan / East Hall · north aisle junction",
+      "xz_m": [
+        19.537,
+        -3.25
+      ],
+      "previous_dem_m": 46.45,
+      "b23_1m_dem_m": 46.45,
+      "b23_minus_previous_m": 0.0
+    },
+    {
+      "id": "palm-court",
+      "label": "Palm Quad · courtyard walk",
+      "xz_m": [
+        -26.625,
+        -113.273
+      ],
+      "previous_dem_m": 45.44,
+      "b23_1m_dem_m": 45.44,
+      "b23_minus_previous_m": 0.0
+    },
+    {
+      "id": "mckay-hughes",
+      "label": "McKay Hall · Hughes Terrace approach",
+      "xz_m": [
+        -298.264,
+        120.545
+      ],
+      "previous_dem_m": 46.07,
+      "b23_1m_dem_m": 45.87,
+      "b23_minus_previous_m": -0.2
+    },
+    {
+      "id": "hannon-apts",
+      "label": "Hannon Apartments · Lot A outdoor approach",
+      "xz_m": [
+        -283.785,
+        228.051
+      ],
+      "previous_dem_m": 46.79,
+      "b23_1m_dem_m": 46.73,
+      "b23_minus_previous_m": -0.06
+    },
+    {
+      "id": "life-sciences",
+      "label": "Life Sciences · courtyard path",
+      "xz_m": [
+        -137.416,
+        13.055
+      ],
+      "previous_dem_m": 45.7,
+      "b23_1m_dem_m": 45.45,
+      "b23_minus_previous_m": -0.25
+    },
+    {
+      "id": "pereira",
+      "label": "Pereira Hall · west sidewalk",
+      "xz_m": [
+        -72.234,
+        -1.098
+      ],
+      "previous_dem_m": 47.27,
+      "b23_1m_dem_m": 47.27,
+      "b23_minus_previous_m": -0.0
+    },
+    {
+      "id": "chapel-bluff",
+      "label": "Bluff · Sculpture Garden path",
+      "xz_m": [
+        -236.877,
+        -341.997
+      ],
+      "previous_dem_m": 42.95,
+      "b23_1m_dem_m": 42.96,
+      "b23_minus_previous_m": 0.01
+    },
+    {
+      "id": "tongva-bluff",
+      "label": "Tongva Memorial · bluff path approach",
+      "xz_m": [
+        -675.454,
+        0.885
+      ],
+      "previous_dem_m": 42.23,
+      "b23_1m_dem_m": 42.22,
+      "b23_minus_previous_m": -0.01
+    },
+    {
+      "id": "lincoln-fountain",
+      "label": "Lincoln Fountain · LMU Drive sidewalk",
+      "xz_m": [
+        -915.408,
+        397.81
+      ],
+      "previous_dem_m": 21.01,
+      "b23_1m_dem_m": 20.84,
+      "b23_minus_previous_m": -0.17
+    },
+    {
+      "id": "university-west",
+      "label": "University Hall · LMU Drive sidewalk",
+      "xz_m": [
+        -835.706,
+        320.96
+      ],
+      "previous_dem_m": 19.27,
+      "b23_1m_dem_m": 19.12,
+      "b23_minus_previous_m": -0.15
+    },
+    {
+      "id": "leavey-bridge",
+      "label": "Leavey residences · bridge approach",
+      "xz_m": [
+        -655.942,
+        104.333
+      ],
+      "previous_dem_m": 39.67,
+      "b23_1m_dem_m": 39.62,
+      "b23_minus_previous_m": -0.05
+    },
+    {
+      "id": "leavey-4-walk",
+      "label": "Leavey 4 · outdoor walk",
+      "xz_m": [
+        -628.239,
+        32.413
+      ],
+      "previous_dem_m": 41.63,
+      "b23_1m_dem_m": 41.63,
+      "b23_minus_previous_m": -0.01
+    },
+    {
+      "id": "leavey-5-plaza",
+      "label": "Leavey 5 · plaza junction",
+      "xz_m": [
+        -647.418,
+        64.313
+      ],
+      "previous_dem_m": 41.26,
+      "b23_1m_dem_m": 41.25,
+      "b23_minus_previous_m": -0.01
+    },
+    {
+      "id": "leavey-6-walk",
+      "label": "Leavey 6 · courtyard approach",
+      "xz_m": [
+        -624.233,
+        94.086
+      ],
+      "previous_dem_m": 41.01,
+      "b23_1m_dem_m": 40.96,
+      "b23_minus_previous_m": -0.05
+    },
+    {
+      "id": "omalley-court",
+      "label": "O’Malley · lower courtyard walk",
+      "xz_m": [
+        -622.904,
+        -13.997
+      ],
+      "previous_dem_m": 43.93,
+      "b23_1m_dem_m": 43.42,
+      "b23_minus_previous_m": -0.51
+    },
+    {
+      "id": "omalley-lawn",
+      "label": "O’Malley Lawn · east approach",
+      "xz_m": [
+        -608.644,
+        -17.567
+      ],
+      "previous_dem_m": 45.62,
+      "b23_1m_dem_m": 45.59,
+      "b23_minus_previous_m": -0.02
+    },
+    {
+      "id": "hannon-lawton",
+      "label": "Lawton Plaza · library approach",
+      "xz_m": [
+        -403.519,
+        -111.163
+      ],
+      "previous_dem_m": 44.35,
+      "b23_1m_dem_m": 44.36,
+      "b23_minus_previous_m": 0.0
+    },
+    {
+      "id": "burns-rec",
+      "label": "Burns Recreation · west approach",
+      "xz_m": [
+        -156.687,
+        112.584
+      ],
+      "previous_dem_m": 45.58,
+      "b23_1m_dem_m": 45.6,
+      "b23_minus_previous_m": 0.02
+    },
+    {
+      "id": "gersten",
+      "label": "Gersten Pavilion · southwest approach",
+      "xz_m": [
+        -146.957,
+        235.02
+      ],
+      "previous_dem_m": 45.21,
+      "b23_1m_dem_m": 45.2,
+      "b23_minus_previous_m": -0.01
+    },
+    {
+      "id": "sullivan-field",
+      "label": "Sullivan Field · north approach",
+      "xz_m": [
+        -144.924,
+        244.859
+      ],
+      "previous_dem_m": 45.21,
+      "b23_1m_dem_m": 45.21,
+      "b23_minus_previous_m": 0.0
+    },
+    {
+      "id": "page-stadium",
+      "label": "Page Stadium · northwest plaza",
+      "xz_m": [
+        -69.426,
+        254.266
+      ],
+      "previous_dem_m": 44.85,
+      "b23_1m_dem_m": 44.87,
+      "b23_minus_previous_m": 0.02
+    },
+    {
+      "id": "smith-field",
+      "label": "Smith Field · west approach",
+      "xz_m": [
+        -52.254,
+        199.482
+      ],
+      "previous_dem_m": 45.5,
+      "b23_1m_dem_m": 45.5,
+      "b23_minus_previous_m": 0.0
+    },
+    {
+      "id": "meissner-south",
+      "label": "Meissner Field · Leavey walk",
+      "xz_m": [
+        -570.866,
+        35.345
+      ],
+      "previous_dem_m": 44.0,
+      "b23_1m_dem_m": 44.01,
+      "b23_minus_previous_m": 0.01
+    },
+    {
+      "id": "meissner-north",
+      "label": "Rains and McCarthy · upper courtyard junction",
+      "xz_m": [
+        -474.709,
+        -77.768
+      ],
+      "previous_dem_m": 45.77,
+      "b23_1m_dem_m": 45.71,
+      "b23_minus_previous_m": -0.06
+    },
+    {
+      "id": "loyola-80th-west",
+      "label": "W 80th Street · west sidewalk",
+      "xz_m": [
+        -223.124,
+        397.286
+      ],
+      "previous_dem_m": 46.52,
+      "b23_1m_dem_m": 46.54,
+      "b23_minus_previous_m": 0.01
+    },
+    {
+      "id": "von-der-ahe-steps",
+      "label": "Von der Ahe · Alumni Mall approach",
+      "xz_m": [
+        -211.441,
+        -71.392
+      ],
+      "previous_dem_m": 43.45,
+      "b23_1m_dem_m": 43.41,
+      "b23_minus_previous_m": -0.04
+    },
+    {
+      "id": "seaver-mall",
+      "label": "Seaver Science Hall · Alumni Mall east walk",
+      "xz_m": [
+        -194.151,
+        -17.25
+      ],
+      "previous_dem_m": 43.66,
+      "b23_1m_dem_m": 43.67,
+      "b23_minus_previous_m": 0.01
+    },
+    {
+      "id": "fine-arts-east",
+      "label": "Burns Fine Arts · Murphy east approach",
+      "xz_m": [
+        -230.084,
+        52.064
+      ],
+      "previous_dem_m": 43.9,
+      "b23_1m_dem_m": 43.73,
+      "b23_minus_previous_m": -0.17
+    },
+    {
+      "id": "communication-arts-outdoor",
+      "label": "Communication Arts · north outdoor path",
+      "xz_m": [
+        -282.492,
+        -30.308
+      ],
+      "previous_dem_m": 44.88,
+      "b23_1m_dem_m": 44.88,
+      "b23_minus_previous_m": 0.01
+    },
+    {
+      "id": "foley-pond-walk",
+      "label": "Foley Pond · south edge",
+      "xz_m": [
+        -176.618,
+        -60.876
+      ],
+      "previous_dem_m": 43.49,
+      "b23_1m_dem_m": 43.5,
+      "b23_minus_previous_m": 0.01
+    },
+    {
+      "id": "foley-annex-outdoor",
+      "label": "Foley Annex · south outdoor approach",
+      "xz_m": [
+        -87.454,
+        -46.898
+      ],
+      "previous_dem_m": 46.02,
+      "b23_1m_dem_m": 46.0,
+      "b23_minus_previous_m": -0.02
+    },
+    {
+      "id": "lot-f",
+      "label": "Lot F · East Hall and Engineering parking aisle",
+      "xz_m": [
+        56.791,
+        19.81
+      ],
+      "previous_dem_m": 45.25,
+      "b23_1m_dem_m": 45.25,
+      "b23_minus_previous_m": -0.0
+    },
+    {
+      "id": "daum-outdoor",
+      "label": "Daum Hall · Lot G south approach",
+      "xz_m": [
+        56.3,
+        -133.983
+      ],
+      "previous_dem_m": 44.63,
+      "b23_1m_dem_m": 44.62,
+      "b23_minus_previous_m": -0.01
+    },
+    {
+      "id": "lot-g-north",
+      "label": "Lot G · north aisle by Daum Hall",
+      "xz_m": [
+        56.586,
+        -196.92
+      ],
+      "previous_dem_m": 41.89,
+      "b23_1m_dem_m": 41.85,
+      "b23_minus_previous_m": -0.04
+    },
+    {
+      "id": "F1",
+      "label": "F1",
+      "xz_m": [
+        9.547,
+        27.409
+      ],
+      "previous_dem_m": 46.77,
+      "b23_1m_dem_m": 46.92,
+      "b23_minus_previous_m": 0.16
+    },
+    {
+      "id": "F4",
+      "label": "F4",
+      "xz_m": [
+        25.877,
+        46.643
+      ],
+      "previous_dem_m": 45.43,
+      "b23_1m_dem_m": 45.39,
+      "b23_minus_previous_m": -0.04
+    },
+    {
+      "id": "north-bluff-toe",
+      "label": "Bluff Creek Drive · slope foot",
+      "xz_m": [
+        -206.081,
+        -485.84
+      ],
+      "previous_dem_m": 3.32,
+      "b23_1m_dem_m": 3.08,
+      "b23_minus_previous_m": -0.24
+    },
+    {
+      "id": "south-gersten-walk",
+      "label": "Gersten Pavilion · north-side ground",
+      "xz_m": [
+        -112,
+        176
+      ],
+      "previous_dem_m": 45.52,
+      "b23_1m_dem_m": 45.55,
+      "b23_minus_previous_m": 0.04
+    },
+    {
+      "id": "east-mcconnell",
+      "label": "McConnell Avenue · campus side near W 77th Street",
+      "xz_m": [
+        124.764,
+        3.327
+      ],
+      "previous_dem_m": 42.53,
+      "b23_1m_dem_m": 42.58,
+      "b23_minus_previous_m": 0.05
+    },
+    {
+      "id": "bridge-road",
+      "label": "Leavey Road · ground beneath LeVecke Bridge",
+      "xz_m": [
+        -675.102,
+        153.177
+      ],
+      "previous_dem_m": 30.45,
+      "b23_1m_dem_m": 30.46,
+      "b23_minus_previous_m": 0.01
+    }
+  ],
+  "ground_anchor_difference_rmse_m": 0.11,
+  "building_count": 88,
+  "building_comparison_counts": {
+    "height_available": 70,
+    "unmatched": 13,
+    "ambiguous_footprint": 5
+  },
+  "comparison_method": "Numerical overlap of footprints on 1 m scanlines. Strong candidate requires IoU >= 0.65 and lead >= 0.12. County heights refer to County outlines; floor and roof definitions may differ.",
+  "buildings": [
+    {
+      "id": "way/364867684",
+      "name": "University Hall",
+      "scene_height_m": 13.4,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 23.58,
+        "maximum": 36.04,
+        "median": 35.94,
+        "spread": 12.46
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "433548810531",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.985,
+        "next_best_iou": 0.0,
+        "height_ft": 43.97,
+        "height_m": 13.4,
+        "roof_elevation_ft_as_published": 142.71
+      },
+      "county_minus_scene_height_m": 0.0
+    },
+    {
+      "id": "way/420670216",
+      "name": "Rains Hall",
+      "scene_height_m": 17.9,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.99,
+        "maximum": 46.83,
+        "median": 46.74,
+        "spread": 0.83
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434384811614",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 58.63,
+        "height_m": 17.87,
+        "roof_elevation_ft_as_published": 209.81
+      },
+      "county_minus_scene_height_m": -0.03,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          55.5,
+          57.1,
+          58.7,
+          60.7
+        ],
+        "highest_elevation_m": 63.8,
+        "median_perimeter_ground_m": 46.72,
+        "highest_over_median_ground_m": 17.08,
+        "source_ids": [
+          "RM-USGS",
+          "RM-GMAP",
+          "RM-EARTH",
+          "LMU-RAINS",
+          "SV-33"
+        ]
+      }
+    },
+    {
+      "id": "way/420670217",
+      "name": "William H. Hannon Library",
+      "scene_height_m": 14.5,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.43,
+        "maximum": 45.38,
+        "median": 45.33,
+        "spread": 1.95
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "2014073323030000",
+        "source": "LARIAC4",
+        "approximate_footprint_iou": 0.996,
+        "next_best_iou": 0.0,
+        "height_ft": 47.49,
+        "height_m": 14.47,
+        "roof_elevation_ft_as_published": 195.83
+      },
+      "county_minus_scene_height_m": -0.03,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          59.32
+        ],
+        "highest_elevation_m": 60.02,
+        "median_perimeter_ground_m": 45.32,
+        "highest_over_median_ground_m": 14.7,
+        "source_ids": [
+          "H-G3",
+          "SV-16",
+          "SV-17",
+          "LMU-HANNON",
+          "H-ARCH",
+          "H-PLAN",
+          "H-LAWTON",
+          "AF-HANNON-SQ",
+          "AF-HANNON-LANE",
+          "AF-HANNON-EARTH",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420670244",
+      "name": "McCarthy Hall",
+      "scene_height_m": 16.8,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.64,
+        "maximum": 46.88,
+        "median": 46.73,
+        "spread": 0.24
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "201700066758",
+        "source": "LARIAC5",
+        "approximate_footprint_iou": 0.976,
+        "next_best_iou": 0.0,
+        "height_ft": 55.26,
+        "height_m": 16.84,
+        "roof_elevation_ft_as_published": 208.11
+      },
+      "county_minus_scene_height_m": 0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          53.15,
+          54.65,
+          58.8,
+          61.0
+        ],
+        "highest_elevation_m": 62.6,
+        "median_perimeter_ground_m": 46.71,
+        "highest_over_median_ground_m": 15.89,
+        "source_ids": [
+          "RM-USGS",
+          "RM-GMAP",
+          "RM-EARTH",
+          "LMU-MCC",
+          "MC-2026"
+        ]
+      }
+    },
+    {
+      "id": "way/420670286",
+      "name": "O'Malley Apartments",
+      "scene_height_m": 16.39,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.24,
+        "maximum": 46.59,
+        "median": 44.72,
+        "spread": 3.36
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "433880811711",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 52.91,
+        "height_m": 16.13,
+        "roof_elevation_ft_as_published": 198.59
+      },
+      "county_minus_scene_height_m": -0.26
+    },
+    {
+      "id": "way/420670615",
+      "name": null,
+      "scene_height_m": 3.4,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.67,
+        "maximum": 46.69,
+        "median": 46.68,
+        "spread": 0.02
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      },
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          49.77
+        ],
+        "highest_elevation_m": 49.77,
+        "median_perimeter_ground_m": 46.67,
+        "highest_over_median_ground_m": 3.1,
+        "source_ids": [
+          "WB-NAIP"
+        ]
+      }
+    },
+    {
+      "id": "way/420670638",
+      "name": null,
+      "scene_height_m": 3.1,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.7,
+        "maximum": 46.93,
+        "median": 46.77,
+        "spread": 0.24
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      }
+    },
+    {
+      "id": "way/420670671",
+      "name": null,
+      "scene_height_m": 3.5,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.62,
+        "maximum": 46.73,
+        "median": 46.67,
+        "spread": 0.1
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      }
+    },
+    {
+      "id": "way/420670736",
+      "name": null,
+      "scene_height_m": 8.7,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.05,
+        "maximum": 44.29,
+        "median": 44.22,
+        "spread": 0.24
+      },
+      "county_comparison": {
+        "status": "ambiguous_footprint",
+        "id": "434635812243",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.649,
+        "next_best_iou": 0.289,
+        "height_ft": 28.4,
+        "height_m": 8.66,
+        "roof_elevation_ft_as_published": 172.91
+      },
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.63
+        ],
+        "highest_elevation_m": 50.63,
+        "median_perimeter_ground_m": 44.21,
+        "highest_over_median_ground_m": 6.42,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-SV-NW"
+        ]
+      }
+    },
+    {
+      "id": "way/420829694",
+      "name": "Desmond Hall",
+      "scene_height_m": 13.03,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 41.31,
+        "maximum": 41.55,
+        "median": 41.45,
+        "spread": 0.24
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435733812443",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.758,
+        "next_best_iou": 0.0,
+        "height_ft": 39.84,
+        "height_m": 12.14,
+        "roof_elevation_ft_as_published": 175.65
+      },
+      "county_minus_scene_height_m": -0.89
+    },
+    {
+      "id": "way/420829695",
+      "name": "Doheny Hall",
+      "scene_height_m": 15.48,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.39,
+        "maximum": 45.69,
+        "median": 45.55,
+        "spread": 0.3
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436014811933",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.738,
+        "next_best_iou": 0.0,
+        "height_ft": 54.04,
+        "height_m": 16.47,
+        "roof_elevation_ft_as_published": 203.27
+      },
+      "county_minus_scene_height_m": 0.99
+    },
+    {
+      "id": "way/420829697",
+      "name": "Doolan Hall",
+      "scene_height_m": 10.66,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.78,
+        "maximum": 47.34,
+        "median": 46.93,
+        "spread": 0.56
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436026811489",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 38.11,
+        "height_m": 11.62,
+        "roof_elevation_ft_as_published": 190.79
+      },
+      "county_minus_scene_height_m": 0.96
+    },
+    {
+      "id": "way/420829708",
+      "name": "East Hall",
+      "scene_height_m": 5.84,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.26,
+        "maximum": 45.48,
+        "median": 45.38,
+        "spread": 0.22
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436126811422",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.997,
+        "next_best_iou": 0.0,
+        "height_ft": 19.12,
+        "height_m": 5.83,
+        "roof_elevation_ft_as_published": 167.92
+      },
+      "county_minus_scene_height_m": -0.01,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          49.83,
+          50.12,
+          51.18
+        ],
+        "highest_elevation_m": 51.18,
+        "median_perimeter_ground_m": 45.34,
+        "highest_over_median_ground_m": 5.84,
+        "source_ids": [
+          "AF-LOT-F-S",
+          "AF-LOT-F-EARTH",
+          "AF-B23",
+          "EH-W1"
+        ]
+      }
+    },
+    {
+      "id": "way/420829712",
+      "name": "Foley Building",
+      "scene_height_m": 10.59,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.05,
+        "maximum": 44.65,
+        "median": 44.22,
+        "spread": 0.6
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435520811816",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 36.02,
+        "height_m": 10.98,
+        "roof_elevation_ft_as_published": 181.19
+      },
+      "county_minus_scene_height_m": 0.39,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          53.38,
+          54.78
+        ],
+        "highest_elevation_m": 56.31,
+        "median_perimeter_ground_m": 44.37,
+        "highest_over_median_ground_m": 11.94,
+        "source_ids": [
+          "C-FOLEY",
+          "LC-MALL",
+          "C-G3",
+          "AF-EARTH",
+          "AF-B23",
+          "AF-POND"
+        ]
+      }
+    },
+    {
+      "id": "way/420829713",
+      "name": "Palm North Hall",
+      "scene_height_m": 15.79,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 41.83,
+        "maximum": 45.23,
+        "median": 44.65,
+        "spread": 3.41
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "202000130494",
+        "source": "LARIAC6",
+        "approximate_footprint_iou": 0.67,
+        "next_best_iou": 0.009,
+        "height_ft": 22.18,
+        "height_m": 6.76,
+        "roof_elevation_ft_as_published": 168.81
+      },
+      "county_minus_scene_height_m": -9.03
+    },
+    {
+      "id": "way/420829714",
+      "name": "Malone Student Center",
+      "scene_height_m": 16.81,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 40.55,
+        "maximum": 44.63,
+        "median": 44.46,
+        "spread": 4.09
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435508812097",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 62.36,
+        "height_m": 19.01,
+        "roof_elevation_ft_as_published": 199.99
+      },
+      "county_minus_scene_height_m": 2.2
+    },
+    {
+      "id": "way/420829716",
+      "name": "Rosecrans Hall",
+      "scene_height_m": 12.86,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 41.48,
+        "maximum": 41.71,
+        "median": 41.61,
+        "spread": 0.23
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435931812335",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.729,
+        "next_best_iou": 0.0,
+        "height_ft": 43.94,
+        "height_m": 13.39,
+        "roof_elevation_ft_as_published": 180.34
+      },
+      "county_minus_scene_height_m": 0.53
+    },
+    {
+      "id": "way/420829717",
+      "name": "Saint Roberts Hall",
+      "scene_height_m": 15.91,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 41.15,
+        "maximum": 43.8,
+        "median": 43.07,
+        "spread": 2.66
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435158812110",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 55.49,
+        "height_m": 16.91,
+        "roof_elevation_ft_as_published": 193.83
+      },
+      "county_minus_scene_height_m": 1.0,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.52,
+          55.8,
+          58.98
+        ],
+        "highest_elevation_m": 58.98,
+        "median_perimeter_ground_m": 42.84,
+        "highest_over_median_ground_m": 16.14,
+        "source_ids": [
+          "C-ST-ROBERT",
+          "C-G3",
+          "AF-STROBERT",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420829719",
+      "name": "Tenderich Hall",
+      "scene_height_m": 10.16,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 47.23,
+        "maximum": 48.46,
+        "median": 48.32,
+        "spread": 1.23
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434803810948",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 30.74,
+        "height_m": 9.37,
+        "roof_elevation_ft_as_published": 187.34
+      },
+      "county_minus_scene_height_m": -0.79
+    },
+    {
+      "id": "way/420829720",
+      "name": "Von Der Ahe Building",
+      "scene_height_m": 10.9,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.44,
+        "maximum": 44.91,
+        "median": 44.76,
+        "spread": 0.47
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "2014073365840000",
+        "source": "LARIAC4",
+        "approximate_footprint_iou": 0.871,
+        "next_best_iou": 0.0,
+        "height_ft": 35.64,
+        "height_m": 10.86,
+        "roof_elevation_ft_as_published": 181.67
+      },
+      "county_minus_scene_height_m": -0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          49.06,
+          49.1,
+          53.49
+        ],
+        "highest_elevation_m": 58.42,
+        "median_perimeter_ground_m": 44.79,
+        "highest_over_median_ground_m": 13.63,
+        "source_ids": [
+          "AC-SV-VON",
+          "AC-TOUR-VON",
+          "AC-G3",
+          "AC-EARTH",
+          "AC-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420829721",
+      "name": "Whelan Hall",
+      "scene_height_m": 12.69,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 41.62,
+        "maximum": 41.88,
+        "median": 41.77,
+        "spread": 0.26
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435690812642",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.729,
+        "next_best_iou": 0.0,
+        "height_ft": 43.62,
+        "height_m": 13.3,
+        "roof_elevation_ft_as_published": 180.93
+      },
+      "county_minus_scene_height_m": 0.61
+    },
+    {
+      "id": "way/420829774",
+      "name": null,
+      "scene_height_m": 1.6,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.25,
+        "maximum": 45.61,
+        "median": 44.9,
+        "spread": 1.37
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      }
+    },
+    {
+      "id": "way/420829797",
+      "name": null,
+      "scene_height_m": 4.3,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 47.3,
+        "maximum": 49.17,
+        "median": 48.4,
+        "spread": 1.87
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434767811197",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 14.23,
+        "height_m": 4.34,
+        "roof_elevation_ft_as_published": 172.39
+      },
+      "county_minus_scene_height_m": 0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.37
+        ],
+        "highest_elevation_m": 50.37,
+        "median_perimeter_ground_m": 48.4,
+        "highest_over_median_ground_m": 1.97,
+        "source_ids": [
+          "WB-NAIP"
+        ]
+      }
+    },
+    {
+      "id": "way/420830021",
+      "name": null,
+      "scene_height_m": 7.76,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.86,
+        "maximum": 47.75,
+        "median": 47.53,
+        "spread": 0.89
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434989810932",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.998,
+        "next_best_iou": 0.0,
+        "height_ft": 27.06,
+        "height_m": 8.25,
+        "roof_elevation_ft_as_published": 182.64
+      },
+      "county_minus_scene_height_m": 0.49
+    },
+    {
+      "id": "way/420830074",
+      "name": null,
+      "scene_height_m": 4.4,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.66,
+        "maximum": 43.73,
+        "median": 43.69,
+        "spread": 0.07
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434796812278",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.998,
+        "next_best_iou": 0.0,
+        "height_ft": 14.38,
+        "height_m": 4.38,
+        "roof_elevation_ft_as_published": 157.56
+      },
+      "county_minus_scene_height_m": -0.02,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          47.52
+        ],
+        "highest_elevation_m": 47.52,
+        "median_perimeter_ground_m": 43.69,
+        "highest_over_median_ground_m": 3.83,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-SV-NW"
+        ]
+      }
+    },
+    {
+      "id": "way/420830113",
+      "name": null,
+      "scene_height_m": 7.14,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.75,
+        "maximum": 47.21,
+        "median": 47.03,
+        "spread": 0.46
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434914811067",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 26.75,
+        "height_m": 8.15,
+        "roof_elevation_ft_as_published": 180.67
+      },
+      "county_minus_scene_height_m": 1.01
+    },
+    {
+      "id": "way/420830132",
+      "name": "Foley Annex",
+      "scene_height_m": 4.8,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.26,
+        "maximum": 46.04,
+        "median": 45.7,
+        "spread": 1.78
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435691811805",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 15.68,
+        "height_m": 4.78,
+        "roof_elevation_ft_as_published": 161.07
+      },
+      "county_minus_scene_height_m": -0.02,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          49.57
+        ],
+        "highest_elevation_m": 51.1,
+        "median_perimeter_ground_m": 45.51,
+        "highest_over_median_ground_m": 5.59,
+        "source_ids": [
+          "AF-IGN-E1",
+          "AF-IGN-E2",
+          "AF-EARTH",
+          "AF-B23",
+          "AF-WORK"
+        ]
+      }
+    },
+    {
+      "id": "way/420830318",
+      "name": null,
+      "scene_height_m": 7.7,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.42,
+        "maximum": 43.72,
+        "median": 43.65,
+        "spread": 0.29
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434864812298",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 25.11,
+        "height_m": 7.65,
+        "roof_elevation_ft_as_published": 168.88
+      },
+      "county_minus_scene_height_m": -0.05,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          47.91,
+          49.53
+        ],
+        "highest_elevation_m": 49.53,
+        "median_perimeter_ground_m": 43.65,
+        "highest_over_median_ground_m": 5.88,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-SV-NW"
+        ]
+      }
+    },
+    {
+      "id": "way/420830432",
+      "name": null,
+      "scene_height_m": 7.98,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.76,
+        "maximum": 47.9,
+        "median": 47.5,
+        "spread": 1.14
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434905810933",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 26.08,
+        "height_m": 7.95,
+        "roof_elevation_ft_as_published": 182.64
+      },
+      "county_minus_scene_height_m": -0.03
+    },
+    {
+      "id": "way/420830433",
+      "name": "Leavey Chapel",
+      "scene_height_m": 6.7,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 47.58,
+        "maximum": 47.98,
+        "median": 47.88,
+        "spread": 0.4
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434907811465",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 22,
+        "height_m": 6.71,
+        "roof_elevation_ft_as_published": 177.04
+      },
+      "county_minus_scene_height_m": 0.01,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          51.11,
+          53.45
+        ],
+        "highest_elevation_m": 53.45,
+        "median_perimeter_ground_m": 47.9,
+        "highest_over_median_ground_m": 5.55,
+        "source_ids": [
+          "AF-LEAVEY-EARTH",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420830462",
+      "name": "Communication Arts Building",
+      "scene_height_m": 13.7,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.69,
+        "maximum": 45.09,
+        "median": 45.0,
+        "spread": 0.4
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435112811556",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 44.81,
+        "height_m": 13.66,
+        "roof_elevation_ft_as_published": 192.6
+      },
+      "county_minus_scene_height_m": -0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.48,
+          56.36,
+          57.46
+        ],
+        "highest_elevation_m": 59.0,
+        "median_perimeter_ground_m": 44.95,
+        "highest_over_median_ground_m": 14.05,
+        "source_ids": [
+          "AF-IGN-W1",
+          "AF-IGN-W2",
+          "AF-EARTH",
+          "AF-MAPS",
+          "AF-COM-LMU",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420830479",
+      "name": "Lions Athletic Center",
+      "scene_height_m": 8.8,
+      "scene_height_source": "county_height_crosscheck_lidar",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.32,
+        "maximum": 45.56,
+        "median": 45.46,
+        "spread": 0.24
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "2014073323110000",
+        "source": "LARIAC4",
+        "approximate_footprint_iou": 0.925,
+        "next_best_iou": 0.0,
+        "height_ft": 28.86,
+        "height_m": 8.8,
+        "roof_elevation_ft_as_published": 177.82
+      },
+      "county_minus_scene_height_m": 0.0
+    },
+    {
+      "id": "way/420830480",
+      "name": "Pereira Hall of Engineering",
+      "scene_height_m": 8.43,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.76,
+        "maximum": 48.13,
+        "median": 47.6,
+        "spread": 2.36
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435852811461",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.976,
+        "next_best_iou": 0.0,
+        "height_ft": 26.92,
+        "height_m": 8.21,
+        "roof_elevation_ft_as_published": 182.46
+      },
+      "county_minus_scene_height_m": -0.22
+    },
+    {
+      "id": "way/420830481",
+      "name": "Seaver Science Hall",
+      "scene_height_m": 14.6,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.95,
+        "maximum": 45.06,
+        "median": 44.58,
+        "spread": 1.11
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435483811475",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.717,
+        "next_best_iou": 0.0,
+        "height_ft": 48.03,
+        "height_m": 14.64,
+        "roof_elevation_ft_as_published": 193.12
+      },
+      "county_minus_scene_height_m": 0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          48.05,
+          54.02,
+          55.76,
+          56.11
+        ],
+        "highest_elevation_m": 59.43,
+        "median_perimeter_ground_m": 44.7,
+        "highest_over_median_ground_m": 14.73,
+        "source_ids": [
+          "AC-SV-SEAVER",
+          "AC-SV-BRIDGE",
+          "AC-HIST",
+          "AC-G3",
+          "AC-EARTH",
+          "AC-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420830495",
+      "name": null,
+      "scene_height_m": 8.53,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.47,
+        "maximum": 46.71,
+        "median": 46.35,
+        "spread": 1.23
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435016811066",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.996,
+        "next_best_iou": 0.0,
+        "height_ft": 25.83,
+        "height_m": 7.87,
+        "roof_elevation_ft_as_published": 178.7
+      },
+      "county_minus_scene_height_m": -0.66
+    },
+    {
+      "id": "way/420830500",
+      "name": "Founders Pavillion",
+      "scene_height_m": 8.06,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 41.31,
+        "maximum": 41.42,
+        "median": 41.36,
+        "spread": 0.11
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435895812596",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.814,
+        "next_best_iou": 0.0,
+        "height_ft": 27.39,
+        "height_m": 8.35,
+        "roof_elevation_ft_as_published": 163.32
+      },
+      "county_minus_scene_height_m": 0.29
+    },
+    {
+      "id": "way/420830502",
+      "name": "McKay Hall",
+      "scene_height_m": 11.72,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.39,
+        "maximum": 49.11,
+        "median": 47.09,
+        "spread": 2.73
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434825811152",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.855,
+        "next_best_iou": 0.0,
+        "height_ft": 48.6,
+        "height_m": 14.81,
+        "roof_elevation_ft_as_published": 202.87
+      },
+      "county_minus_scene_height_m": 3.09
+    },
+    {
+      "id": "way/420830503",
+      "name": "Sacred Heart Chapel",
+      "scene_height_m": 37.8,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 41.24,
+        "maximum": 43.29,
+        "median": 42.85,
+        "spread": 2.05
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435421812648",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.741,
+        "next_best_iou": 0.0,
+        "height_ft": 124.01,
+        "height_m": 37.8,
+        "roof_elevation_ft_as_published": 261.19
+      },
+      "county_minus_scene_height_m": 0.0
+    },
+    {
+      "id": "way/420830506",
+      "name": "Del Rey North",
+      "scene_height_m": 14.68,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 40.01,
+        "maximum": 41.76,
+        "median": 41.41,
+        "spread": 1.76
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435816812672",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.671,
+        "next_best_iou": 0.0,
+        "height_ft": 49.19,
+        "height_m": 14.99,
+        "roof_elevation_ft_as_published": 185.92
+      },
+      "county_minus_scene_height_m": 0.31
+    },
+    {
+      "id": "way/420830528",
+      "name": null,
+      "scene_height_m": 3.7,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 50.32,
+        "maximum": 50.57,
+        "median": 50.35,
+        "spread": 0.25
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434767810672",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 12.25,
+        "height_m": 3.73,
+        "roof_elevation_ft_as_published": 177.82
+      },
+      "county_minus_scene_height_m": 0.03,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          53.97
+        ],
+        "highest_elevation_m": 53.97,
+        "median_perimeter_ground_m": 50.48,
+        "highest_over_median_ground_m": 3.49,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP",
+          "WB-SV-CHILD"
+        ]
+      }
+    },
+    {
+      "id": "way/420830574",
+      "name": null,
+      "scene_height_m": 5.3,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.59,
+        "maximum": 47.88,
+        "median": 44.53,
+        "spread": 4.3
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434672811394",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 17.36,
+        "height_m": 5.29,
+        "roof_elevation_ft_as_published": 172.97
+      },
+      "county_minus_scene_height_m": -0.01
+    },
+    {
+      "id": "way/420830613",
+      "name": "Research Annex",
+      "scene_height_m": 3.9,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.09,
+        "maximum": 46.3,
+        "median": 46.22,
+        "spread": 0.22
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436124811723",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 12.87,
+        "height_m": 3.92,
+        "roof_elevation_ft_as_published": 164.57
+      },
+      "county_minus_scene_height_m": 0.02,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.53
+        ],
+        "highest_elevation_m": 51.31,
+        "median_perimeter_ground_m": 46.27,
+        "highest_over_median_ground_m": 5.04,
+        "source_ids": [
+          "AF-EAST-ANNEX-AIR",
+          "AF-RESEARCH-SV",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420830640",
+      "name": null,
+      "scene_height_m": 3.3,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.13,
+        "maximum": 44.17,
+        "median": 44.15,
+        "spread": 0.05
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434738812212",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 10.68,
+        "height_m": 3.26,
+        "roof_elevation_ft_as_published": 156
+      },
+      "county_minus_scene_height_m": -0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          47.5
+        ],
+        "highest_elevation_m": 47.5,
+        "median_perimeter_ground_m": 44.17,
+        "highest_over_median_ground_m": 3.33,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-SV-NW"
+        ]
+      }
+    },
+    {
+      "id": "way/420830676",
+      "name": "Daum Hall Annex",
+      "scene_height_m": 4.1,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.74,
+        "maximum": 45.54,
+        "median": 45.14,
+        "spread": 0.8
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436155811961",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.738,
+        "next_best_iou": 0.0,
+        "height_ft": 13.38,
+        "height_m": 4.08,
+        "roof_elevation_ft_as_published": 161.39
+      },
+      "county_minus_scene_height_m": -0.02,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          49.1
+        ],
+        "highest_elevation_m": 49.1,
+        "median_perimeter_ground_m": 45.16,
+        "highest_over_median_ground_m": 3.94,
+        "source_ids": [
+          "AF-EAST-ANNEX-AIR",
+          "AF-NORTH-SV",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420830753",
+      "name": null,
+      "scene_height_m": 2.7,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.5,
+        "maximum": 43.54,
+        "median": 43.51,
+        "spread": 0.04
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "202000130267",
+        "source": "LARIAC6",
+        "approximate_footprint_iou": 0.709,
+        "next_best_iou": 0.0,
+        "height_ft": 9.69,
+        "height_m": 2.95,
+        "roof_elevation_ft_as_published": 151.73
+      },
+      "county_minus_scene_height_m": 0.25,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          45.63
+        ],
+        "highest_elevation_m": 45.63,
+        "median_perimeter_ground_m": 43.52,
+        "highest_over_median_ground_m": 2.11,
+        "source_ids": [
+          "WB-NAIP"
+        ]
+      }
+    },
+    {
+      "id": "way/420830758",
+      "name": null,
+      "scene_height_m": 3.4,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.14,
+        "maximum": 46.57,
+        "median": 46.33,
+        "spread": 0.43
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436135811676",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 11.17,
+        "height_m": 3.4,
+        "roof_elevation_ft_as_published": 163.79
+      },
+      "county_minus_scene_height_m": 0.0,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.31
+        ],
+        "highest_elevation_m": 50.31,
+        "median_perimeter_ground_m": 46.46,
+        "highest_over_median_ground_m": 3.85,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-SV-LOT-F-END"
+        ]
+      }
+    },
+    {
+      "id": "way/420830771",
+      "name": "Baseball Lion Cage",
+      "scene_height_m": 6.6,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.46,
+        "maximum": 44.67,
+        "median": 44.58,
+        "spread": 0.2
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435797810364",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 21.57,
+        "height_m": 6.57,
+        "roof_elevation_ft_as_published": 166.76
+      },
+      "county_minus_scene_height_m": -0.03,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          51.04,
+          51.43
+        ],
+        "highest_elevation_m": 51.43,
+        "median_perimeter_ground_m": 44.6,
+        "highest_over_median_ground_m": 6.83,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP",
+          "WB-SV-CAGE-W",
+          "WB-SV-CAGE-E"
+        ]
+      }
+    },
+    {
+      "id": "way/420830784",
+      "name": null,
+      "scene_height_m": 3.8,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 50.11,
+        "maximum": 50.35,
+        "median": 50.28,
+        "spread": 0.24
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434789810581",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 12.52,
+        "height_m": 3.82,
+        "roof_elevation_ft_as_published": 176.99
+      },
+      "county_minus_scene_height_m": 0.02,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          53.83
+        ],
+        "highest_elevation_m": 53.83,
+        "median_perimeter_ground_m": 50.31,
+        "highest_over_median_ground_m": 3.52,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP",
+          "WB-SV-CHILD"
+        ]
+      }
+    },
+    {
+      "id": "way/420830829",
+      "name": null,
+      "scene_height_m": 2.6,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.55,
+        "maximum": 44.7,
+        "median": 44.66,
+        "spread": 0.15
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436192811162",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 8.38,
+        "height_m": 2.55,
+        "roof_elevation_ft_as_published": 155.19
+      },
+      "county_minus_scene_height_m": -0.05,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          47.14
+        ],
+        "highest_elevation_m": 47.14,
+        "median_perimeter_ground_m": 44.66,
+        "highest_over_median_ground_m": 2.48,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP"
+        ]
+      }
+    },
+    {
+      "id": "way/420830846",
+      "name": null,
+      "scene_height_m": 3.5,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.69,
+        "maximum": 44.73,
+        "median": 44.71,
+        "spread": 0.04
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436195811234",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 11.5,
+        "height_m": 3.51,
+        "roof_elevation_ft_as_published": 157.83
+      },
+      "county_minus_scene_height_m": 0.01
+    },
+    {
+      "id": "way/420830856",
+      "name": null,
+      "scene_height_m": 2.1,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 50.58,
+        "maximum": 50.79,
+        "median": 50.67,
+        "spread": 0.21
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434743810703",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 6.73,
+        "height_m": 2.05,
+        "roof_elevation_ft_as_published": 172.58
+      },
+      "county_minus_scene_height_m": -0.05
+    },
+    {
+      "id": "way/420830861",
+      "name": null,
+      "scene_height_m": 3.3,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.97,
+        "maximum": 47.18,
+        "median": 46.18,
+        "spread": 1.2
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434913811596",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.998,
+        "next_best_iou": 0.0,
+        "height_ft": 10.67,
+        "height_m": 3.25,
+        "roof_elevation_ft_as_published": 162.83
+      },
+      "county_minus_scene_height_m": -0.05,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          49.71
+        ],
+        "highest_elevation_m": 49.71,
+        "median_perimeter_ground_m": 46.43,
+        "highest_over_median_ground_m": 3.28,
+        "source_ids": [
+          "WB-NAIP"
+        ]
+      }
+    },
+    {
+      "id": "way/420830906",
+      "name": null,
+      "scene_height_m": 4.5,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.81,
+        "maximum": 44.83,
+        "median": 44.83,
+        "spread": 0.03
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      }
+    },
+    {
+      "id": "way/420830914",
+      "name": null,
+      "scene_height_m": 3.1,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.86,
+        "maximum": 46.92,
+        "median": 46.91,
+        "spread": 0.06
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435961811669",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 10.02,
+        "height_m": 3.05,
+        "roof_elevation_ft_as_published": 164.37
+      },
+      "county_minus_scene_height_m": -0.05,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.05
+        ],
+        "highest_elevation_m": 50.05,
+        "median_perimeter_ground_m": 46.9,
+        "highest_over_median_ground_m": 3.15,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP"
+        ]
+      }
+    },
+    {
+      "id": "way/420830941",
+      "name": null,
+      "scene_height_m": 2.3,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.05,
+        "maximum": 45.83,
+        "median": 45.43,
+        "spread": 0.78
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "2014073323040000",
+        "source": "LARIAC4",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 7.47,
+        "height_m": 2.28,
+        "roof_elevation_ft_as_published": 155.78
+      },
+      "county_minus_scene_height_m": -0.02,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          48.2
+        ],
+        "highest_elevation_m": 48.2,
+        "median_perimeter_ground_m": 45.37,
+        "highest_over_median_ground_m": 2.83,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP"
+        ]
+      }
+    },
+    {
+      "id": "way/420830972",
+      "name": "North Hall",
+      "scene_height_m": 7.3,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.75,
+        "maximum": 46.09,
+        "median": 45.9,
+        "spread": 0.34
+      },
+      "county_comparison": {
+        "status": "ambiguous_footprint",
+        "id": "436149811844",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.647,
+        "next_best_iou": 0.0,
+        "height_ft": 23.88,
+        "height_m": 7.28,
+        "roof_elevation_ft_as_published": 174.15
+      },
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          53.16
+        ],
+        "highest_elevation_m": 54.11,
+        "median_perimeter_ground_m": 45.88,
+        "highest_over_median_ground_m": 8.23,
+        "source_ids": [
+          "AF-EAST-ANNEX-AIR",
+          "AF-NORTH-SV",
+          "AF-RESEARCH-SV",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420830995",
+      "name": "Hannon Apartments",
+      "scene_height_m": 9.27,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.84,
+        "maximum": 48.32,
+        "median": 47.25,
+        "spread": 2.48
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434955810852",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.998,
+        "next_best_iou": 0.0,
+        "height_ft": 27.59,
+        "height_m": 8.41,
+        "roof_elevation_ft_as_published": 184.84
+      },
+      "county_minus_scene_height_m": -0.86
+    },
+    {
+      "id": "way/420830996",
+      "name": "Del Rey South",
+      "scene_height_m": 14.87,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 40.41,
+        "maximum": 41.83,
+        "median": 41.34,
+        "spread": 1.42
+      },
+      "county_comparison": {
+        "status": "ambiguous_footprint",
+        "id": "435978812512",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.623,
+        "next_best_iou": 0.0,
+        "height_ft": 49.19,
+        "height_m": 14.99,
+        "roof_elevation_ft_as_published": 185.19
+      }
+    },
+    {
+      "id": "way/420831008",
+      "name": "Hilton Center for Business",
+      "scene_height_m": 15.8,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.48,
+        "maximum": 44.57,
+        "median": 44.04,
+        "spread": 1.1
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434806812081",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.687,
+        "next_best_iou": 0.0,
+        "height_ft": 51.69,
+        "height_m": 15.76,
+        "roof_elevation_ft_as_published": 196.11
+      },
+      "county_minus_scene_height_m": -0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          53.45,
+          57.58,
+          59.72
+        ],
+        "highest_elevation_m": 59.72,
+        "median_perimeter_ground_m": 43.98,
+        "highest_over_median_ground_m": 15.74,
+        "source_ids": [
+          "AF-HILTON",
+          "AF-HILTON-AERIAL",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420831011",
+      "name": null,
+      "scene_height_m": 10.6,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.87,
+        "maximum": 45.43,
+        "median": 45.26,
+        "spread": 0.56
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436069811283",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 34.91,
+        "height_m": 10.64,
+        "roof_elevation_ft_as_published": 182.14
+      },
+      "county_minus_scene_height_m": 0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          53.41,
+          55.1
+        ],
+        "highest_elevation_m": 55.1,
+        "median_perimeter_ground_m": 45.28,
+        "highest_over_median_ground_m": 9.82,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP",
+          "WB-EARTH",
+          "WB-MAPS-3D"
+        ]
+      }
+    },
+    {
+      "id": "way/420831027",
+      "name": null,
+      "scene_height_m": 5.6,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.75,
+        "maximum": 44.82,
+        "median": 44.8,
+        "spread": 0.07
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436076811207",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 18.27,
+        "height_m": 5.57,
+        "roof_elevation_ft_as_published": 164.68
+      },
+      "county_minus_scene_height_m": -0.03,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          47.15,
+          49.41
+        ],
+        "highest_elevation_m": 49.74,
+        "median_perimeter_ground_m": 44.78,
+        "highest_over_median_ground_m": 4.96,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP",
+          "WB-EARTH",
+          "WB-MAPS-3D"
+        ]
+      }
+    },
+    {
+      "id": "way/420831080",
+      "name": "Engineering Design Center",
+      "scene_height_m": 5.1,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.68,
+        "maximum": 46.12,
+        "median": 45.88,
+        "spread": 0.44
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436132811573",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.757,
+        "next_best_iou": 0.116,
+        "height_ft": 16.75,
+        "height_m": 5.11,
+        "roof_elevation_ft_as_published": 167.37
+      },
+      "county_minus_scene_height_m": 0.01,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          49.65,
+          50.02,
+          51.42
+        ],
+        "highest_elevation_m": 51.42,
+        "median_perimeter_ground_m": 45.96,
+        "highest_over_median_ground_m": 5.46,
+        "source_ids": [
+          "AF-LOT-F-N",
+          "AF-LOT-F-EARTH",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420831132",
+      "name": null,
+      "scene_height_m": 4.5,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.0,
+        "maximum": 46.19,
+        "median": 46.03,
+        "spread": 0.18
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "202000130079",
+        "source": "LARIAC6",
+        "approximate_footprint_iou": 0.851,
+        "next_best_iou": 0.0,
+        "height_ft": 12.31,
+        "height_m": 3.75,
+        "roof_elevation_ft_as_published": 164.5
+      },
+      "county_minus_scene_height_m": -0.75,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          49.94
+        ],
+        "highest_elevation_m": 49.94,
+        "median_perimeter_ground_m": 46.05,
+        "highest_over_median_ground_m": 3.89,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP"
+        ]
+      }
+    },
+    {
+      "id": "way/420831135",
+      "name": null,
+      "scene_height_m": 4.5,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.41,
+        "maximum": 43.53,
+        "median": 43.45,
+        "spread": 0.12
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434845812350",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.995,
+        "next_best_iou": 0.0,
+        "height_ft": 14.82,
+        "height_m": 4.52,
+        "roof_elevation_ft_as_published": 157.03
+      },
+      "county_minus_scene_height_m": 0.02
+    },
+    {
+      "id": "way/420831148",
+      "name": null,
+      "scene_height_m": 3.5,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.67,
+        "maximum": 47.07,
+        "median": 46.73,
+        "spread": 0.4
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436035811593",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 11.62,
+        "height_m": 3.54,
+        "roof_elevation_ft_as_published": 165.24
+      },
+      "county_minus_scene_height_m": 0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.94
+        ],
+        "highest_elevation_m": 50.94,
+        "median_perimeter_ground_m": 46.94,
+        "highest_over_median_ground_m": 4.0,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP"
+        ]
+      }
+    },
+    {
+      "id": "way/420831170",
+      "name": "Leavey Hall",
+      "scene_height_m": 6.2,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 47.66,
+        "maximum": 48.13,
+        "median": 47.92,
+        "spread": 0.46
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434806811454",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 20.28,
+        "height_m": 6.18,
+        "roof_elevation_ft_as_published": 177.71
+      },
+      "county_minus_scene_height_m": -0.02,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          51.04,
+          51.16,
+          54.03
+        ],
+        "highest_elevation_m": 54.03,
+        "median_perimeter_ground_m": 47.92,
+        "highest_over_median_ground_m": 6.11,
+        "source_ids": [
+          "AF-LEAVEY-SV",
+          "AF-LEAVEY-EARTH",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420831181",
+      "name": null,
+      "scene_height_m": 7.9,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 42.13,
+        "maximum": 45.15,
+        "median": 43.7,
+        "spread": 3.02
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436137812107",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.878,
+        "next_best_iou": 0.0,
+        "height_ft": 25.8,
+        "height_m": 7.86,
+        "roof_elevation_ft_as_published": 168.89
+      },
+      "county_minus_scene_height_m": -0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.48
+        ],
+        "highest_elevation_m": 50.8,
+        "median_perimeter_ground_m": 43.69,
+        "highest_over_median_ground_m": 7.11,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP",
+          "WB-SV-DAUM1",
+          "WB-SV-DAUM2",
+          "WB-SV-DAUM3",
+          "WB-EARTH",
+          "WB-MAPS-3D"
+        ]
+      }
+    },
+    {
+      "id": "way/420831199",
+      "name": null,
+      "scene_height_m": 3.3,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 50.32,
+        "maximum": 50.66,
+        "median": 50.5,
+        "spread": 0.34
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "434767810486",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 1.0,
+        "next_best_iou": 0.0,
+        "height_ft": 10.81,
+        "height_m": 3.29,
+        "roof_elevation_ft_as_published": 176.34
+      },
+      "county_minus_scene_height_m": -0.01,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          54.04
+        ],
+        "highest_elevation_m": 54.04,
+        "median_perimeter_ground_m": 50.46,
+        "highest_over_median_ground_m": 3.58,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP",
+          "WB-SV-CHILD"
+        ]
+      }
+    },
+    {
+      "id": "way/420831222",
+      "name": null,
+      "scene_height_m": 2.3,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.99,
+        "maximum": 44.47,
+        "median": 44.04,
+        "spread": 0.48
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      },
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          45.86
+        ],
+        "highest_elevation_m": 45.86,
+        "median_perimeter_ground_m": 44.21,
+        "highest_over_median_ground_m": 1.65,
+        "source_ids": [
+          "WB-NAIP"
+        ]
+      }
+    },
+    {
+      "id": "way/420831263",
+      "name": null,
+      "scene_height_m": 3.9,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.89,
+        "maximum": 45.54,
+        "median": 45.1,
+        "spread": 0.65
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435037811519",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.997,
+        "next_best_iou": 0.0,
+        "height_ft": 12.84,
+        "height_m": 3.91,
+        "roof_elevation_ft_as_published": 161.36
+      },
+      "county_minus_scene_height_m": 0.01,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          49.16
+        ],
+        "highest_elevation_m": 49.16,
+        "median_perimeter_ground_m": 45.28,
+        "highest_over_median_ground_m": 3.88,
+        "source_ids": [
+          "WB-NAIP"
+        ]
+      }
+    },
+    {
+      "id": "way/420831293",
+      "name": null,
+      "scene_height_m": 4.4,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 44.63,
+        "maximum": 44.92,
+        "median": 44.8,
+        "spread": 0.29
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436107811127",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.896,
+        "next_best_iou": 0.0,
+        "height_ft": 14.38,
+        "height_m": 4.38,
+        "roof_elevation_ft_as_published": 161.33
+      },
+      "county_minus_scene_height_m": -0.02,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          48.64
+        ],
+        "highest_elevation_m": 48.64,
+        "median_perimeter_ground_m": 44.79,
+        "highest_over_median_ground_m": 3.85,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP"
+        ]
+      }
+    },
+    {
+      "id": "way/420831404",
+      "name": "The Bird Nest",
+      "scene_height_m": 8.6,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 41.75,
+        "maximum": 41.81,
+        "median": 41.78,
+        "spread": 0.06
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "435757812860",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.787,
+        "next_best_iou": 0.0,
+        "height_ft": 28.09,
+        "height_m": 8.56,
+        "roof_elevation_ft_as_published": 165.1
+      },
+      "county_minus_scene_height_m": -0.04,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          45.19,
+          51.58
+        ],
+        "highest_elevation_m": 52.63,
+        "median_perimeter_ground_m": 41.79,
+        "highest_over_median_ground_m": 10.84,
+        "source_ids": [
+          "AF-BIRD",
+          "AF-BIRD-EARTH",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/420831421",
+      "name": "Xavier Hall",
+      "scene_height_m": 12.8,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.01,
+        "maximum": 43.58,
+        "median": 43.43,
+        "spread": 0.57
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "202000130682",
+        "source": "LARIAC6",
+        "approximate_footprint_iou": 0.832,
+        "next_best_iou": 0.0,
+        "height_ft": 23.97,
+        "height_m": 7.31,
+        "roof_elevation_ft_as_published": 161.16
+      },
+      "county_minus_scene_height_m": -5.49,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          47.9,
+          50.4,
+          54.12,
+          55.43,
+          57.56
+        ],
+        "highest_elevation_m": 57.56,
+        "median_perimeter_ground_m": 43.43,
+        "highest_over_median_ground_m": 14.13,
+        "source_ids": [
+          "BL-LETTERS-PHOTO",
+          "BL-LETTERS-EARTH"
+        ]
+      }
+    },
+    {
+      "id": "way/703233794",
+      "name": "Bruce Featherston Life Sciences Building",
+      "scene_height_m": 14.75,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.72,
+        "maximum": 46.83,
+        "median": 46.02,
+        "spread": 1.1
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "202000130227",
+        "source": "LARIAC6",
+        "approximate_footprint_iou": 0.727,
+        "next_best_iou": 0.0,
+        "height_ft": 43.86,
+        "height_m": 13.37,
+        "roof_elevation_ft_as_published": 199.15
+      },
+      "county_minus_scene_height_m": -1.38
+    },
+    {
+      "id": "way/1077824463",
+      "name": "Hilton Center for Business",
+      "scene_height_m": 15.8,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.04,
+        "maximum": 43.91,
+        "median": 43.5,
+        "spread": 0.87
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      },
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          54.63,
+          57.5
+        ],
+        "highest_elevation_m": 57.5,
+        "median_perimeter_ground_m": 43.46,
+        "highest_over_median_ground_m": 14.04,
+        "source_ids": [
+          "AF-HILTON-AERIAL",
+          "AF-B23"
+        ]
+      }
+    },
+    {
+      "id": "way/1077824464",
+      "name": null,
+      "scene_height_m": 6.0,
+      "scene_height_source": "estimated_context_default",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.67,
+        "maximum": 43.98,
+        "median": 43.9,
+        "spread": 0.32
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      },
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          57.45,
+          61.38
+        ],
+        "highest_elevation_m": 61.38,
+        "median_perimeter_ground_m": 43.94,
+        "highest_over_median_ground_m": 17.44,
+        "source_ids": [
+          "WB-NAIP",
+          "WB-LMU-MAP",
+          "WB-SV-PLANT",
+          "AF-HILTON"
+        ]
+      }
+    },
+    {
+      "id": "way/1078085704",
+      "name": null,
+      "scene_height_m": 6.0,
+      "scene_height_source": "estimated_context_default",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.13,
+        "maximum": 46.18,
+        "median": 46.15,
+        "spread": 0.05
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      }
+    },
+    {
+      "id": "way/1372589054",
+      "name": null,
+      "scene_height_m": 6.0,
+      "scene_height_source": "estimated_context_default",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.74,
+        "maximum": 44.13,
+        "median": 44.0,
+        "spread": 0.39
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      }
+    },
+    {
+      "id": "way/1377073412",
+      "name": "Palm South Appartments",
+      "scene_height_m": 14.64,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.51,
+        "maximum": 46.93,
+        "median": 46.7,
+        "spread": 1.42
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "202000130351",
+        "source": "LARIAC6",
+        "approximate_footprint_iou": 0.694,
+        "next_best_iou": 0.0,
+        "height_ft": 39.78,
+        "height_m": 12.12,
+        "roof_elevation_ft_as_published": 196.86
+      },
+      "county_minus_scene_height_m": -2.52
+    },
+    {
+      "id": "way/1377085429",
+      "name": "Burns Recreation Center",
+      "scene_height_m": 16.7,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.33,
+        "maximum": 46.3,
+        "median": 45.73,
+        "spread": 0.97
+      },
+      "county_comparison": {
+        "status": "ambiguous_footprint",
+        "id": "2014073369960000",
+        "source": "LARIAC4",
+        "approximate_footprint_iou": 0.394,
+        "next_best_iou": 0.0,
+        "height_ft": 56.43,
+        "height_m": 17.2,
+        "roof_elevation_ft_as_published": 203.13
+      }
+    },
+    {
+      "id": "way/1377085430",
+      "name": "Gersten Pavilion",
+      "scene_height_m": 15.7,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.09,
+        "maximum": 45.9,
+        "median": 45.41,
+        "spread": 0.81
+      },
+      "county_comparison": {
+        "status": "ambiguous_footprint",
+        "id": "2014073369960000",
+        "source": "LARIAC4",
+        "approximate_footprint_iou": 0.402,
+        "next_best_iou": 0.0,
+        "height_ft": 56.43,
+        "height_m": 17.2,
+        "roof_elevation_ft_as_published": 203.13
+      }
+    },
+    {
+      "id": "way/1412278456",
+      "name": "Leavey Gate",
+      "scene_height_m": 6.0,
+      "scene_height_source": "estimated_context_default",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 19.18,
+        "maximum": 19.29,
+        "median": 19.24,
+        "spread": 0.11
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      },
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          22.08
+        ],
+        "highest_elevation_m": 22.08,
+        "median_perimeter_ground_m": 19.26,
+        "highest_over_median_ground_m": 2.82,
+        "source_ids": [
+          "WB-NAIP"
+        ]
+      }
+    },
+    {
+      "id": "relation/6252341",
+      "name": "Leavey 4 Apartments",
+      "scene_height_m": 12.33,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 41.44,
+        "maximum": 44.72,
+        "median": 41.68,
+        "spread": 3.29
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "202000130181",
+        "source": "LARIAC6",
+        "approximate_footprint_iou": 0.985,
+        "next_best_iou": 0.0,
+        "height_ft": 29.07,
+        "height_m": 8.86,
+        "roof_elevation_ft_as_published": 175.19
+      },
+      "county_minus_scene_height_m": -3.47
+    },
+    {
+      "id": "relation/6252342",
+      "name": "Leavey 5 Apartments",
+      "scene_height_m": 12.43,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 34.16,
+        "maximum": 40.63,
+        "median": 37.36,
+        "spread": 6.46
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "433794811227",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 54.47,
+        "height_m": 16.6,
+        "roof_elevation_ft_as_published": 176
+      },
+      "county_minus_scene_height_m": 4.17
+    },
+    {
+      "id": "relation/6252343",
+      "name": "Leavey 6 Apartments",
+      "scene_height_m": 12.21,
+      "scene_height_source": "lidar_roof_zones_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 37.52,
+        "maximum": 44.11,
+        "median": 41.13,
+        "spread": 6.59
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "433975811244",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.999,
+        "next_best_iou": 0.0,
+        "height_ft": 52.41,
+        "height_m": 15.97,
+        "roof_elevation_ft_as_published": 186.83
+      },
+      "county_minus_scene_height_m": 3.76
+    },
+    {
+      "id": "relation/6255315",
+      "name": "Burns Fine Arts Center",
+      "scene_height_m": 12.9,
+      "scene_height_source": "osm_height_tag",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 45.06,
+        "maximum": 45.63,
+        "median": 45.46,
+        "spread": 0.56
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "2014073369790000",
+        "source": "LARIAC4",
+        "approximate_footprint_iou": 0.995,
+        "next_best_iou": 0.0,
+        "height_ft": 42.28,
+        "height_m": 12.89,
+        "roof_elevation_ft_as_published": 190.4
+      },
+      "county_minus_scene_height_m": -0.01,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.38,
+          51.12,
+          53.93,
+          55.47,
+          55.52,
+          56.85
+        ],
+        "highest_elevation_m": 58.12,
+        "median_perimeter_ground_m": 45.5,
+        "highest_over_median_ground_m": 12.62,
+        "source_ids": [
+          "AC-TOUR-ARTS",
+          "AC-LMU-ARTS",
+          "AC-SV-ARTS",
+          "AC-G3",
+          "AC-EARTH",
+          "AC-B23"
+        ]
+      }
+    },
+    {
+      "id": "lmu/fitzpatrick-pavilion",
+      "name": "Howard B. Fitzpatrick Pavilion",
+      "scene_height_m": 16.86,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.95,
+        "maximum": 44.52,
+        "median": 44.29,
+        "spread": 0.57
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      }
+    },
+    {
+      "id": "lmu/broccoli-theater",
+      "name": "Broccoli Theater",
+      "scene_height_m": 5.27,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 43.76,
+        "maximum": 44.31,
+        "median": 43.94,
+        "spread": 0.54
+      },
+      "county_comparison": {
+        "status": "unmatched"
+      }
+    }
+  ]
+}

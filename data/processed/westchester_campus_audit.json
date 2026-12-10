@@ -1,0 +1,144 @@
+{
+  "osm_base": null,
+  "query_bbox_wgs84": [
+    -118.4303,
+    33.9636,
+    -118.4108,
+    33.9757
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "attribution_url": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL-1.0",
+  "accessed_on": "2026-12-04",
+  "provider_url": "https://api.openstreetmap.org/api/0.6/map?bbox=-118.4303,33.9636,-118.4108,33.9757",
+  "features": {
+    "traffic_control": 98,
+    "entrance_candidate": 9,
+    "tree": 33,
+    "highway": 435,
+    "land_surface": 31,
+    "building": 89,
+    "campus_boundary": 1
+  },
+  "building_height_sources": {
+    "osm_height_tag": 52,
+    "lidar_roof_zones_and_dem": 17,
+    "lidar_roof_and_dem": 15,
+    "county_height_crosscheck_lidar": 1,
+    "estimated_context_default": 4
+  },
+  "highway_types": {
+    "service": 57,
+    "residential": 17,
+    "primary": 9,
+    "tertiary": 26,
+    "footway": 242,
+    "cycleway": 34,
+    "steps": 25,
+    "path": 25
+  },
+  "pedestrian_topology": {
+    "candidate_ways": 330,
+    "distinct_nodes": 1042,
+    "edges": 1129,
+    "shared_way_nodes": 345,
+    "component_node_counts": [
+      963,
+      40,
+      19,
+      7,
+      7,
+      3,
+      3
+    ]
+  },
+  "target_buildings": [
+    {
+      "id": "way/364867684",
+      "name": "University Hall",
+      "height_m": 13.4,
+      "height_source": "osm_height_tag"
+    },
+    {
+      "id": "way/420670217",
+      "name": "William H. Hannon Library",
+      "height_m": 14.5,
+      "height_source": "osm_height_tag"
+    },
+    {
+      "id": "way/420829697",
+      "name": "Doolan Hall",
+      "height_m": 10.66,
+      "height_source": "lidar_roof_zones_and_dem"
+    },
+    {
+      "id": "way/420829708",
+      "name": "East Hall",
+      "height_m": 5.84,
+      "height_source": "lidar_roof_zones_and_dem"
+    },
+    {
+      "id": "way/420830503",
+      "name": "Sacred Heart Chapel",
+      "height_m": 37.8,
+      "height_source": "osm_height_tag"
+    },
+    {
+      "id": "way/703233794",
+      "name": "Bruce Featherston Life Sciences Building",
+      "height_m": 14.75,
+      "height_source": "lidar_roof_and_dem"
+    },
+    {
+      "id": "way/1377085430",
+      "name": "Gersten Pavilion",
+      "height_m": 15.7,
+      "height_source": "lidar_roof_and_dem"
+    },
+    {
+      "id": "relation/6252341",
+      "name": "Leavey 4 Apartments",
+      "height_m": 12.33,
+      "height_source": "lidar_roof_zones_and_dem"
+    },
+    {
+      "id": "relation/6252342",
+      "name": "Leavey 5 Apartments",
+      "height_m": 12.43,
+      "height_source": "lidar_roof_zones_and_dem"
+    },
+    {
+      "id": "relation/6252343",
+      "name": "Leavey 6 Apartments",
+      "height_m": 12.21,
+      "height_source": "lidar_roof_zones_and_dem"
+    }
+  ],
+  "omitted_building_relations": [],
+  "courtyard_rings": 7,
+  "land_cover_types": {
+    "sport": 12,
+    "parking": 12,
+    "water": 3,
+    "grass": 4
+  },
+  "campus_boundary": "way/22965722",
+  "view_bbox_wgs84": [
+    -118.4261,
+    33.96365,
+    -118.413,
+    33.97475
+  ],
+  "vehicle_candidate_ways": 109,
+  "directed_vehicle_ways": 52,
+  "traffic_control_types": {
+    "stop": 32,
+    "crossing": 51,
+    "gate": 8,
+    "lift_gate": 2,
+    "bollard": 4,
+    "traffic_signals": 1
+  },
+  "mapped_turn_restrictions": 5,
+  "route_endpoints_total": 47
+}

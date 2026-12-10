@@ -1,0 +1,199 @@
+{
+  "type": "FeatureCollection",
+  "name": "Westchester Doolan Hall–East Hall field-check targets",
+  "source_snapshot": "2026-12-04T22:25:36Z",
+  "local_origin_wgs84": [
+    -118.41445,
+    33.96955
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "F0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4145602,
+          33.9691339
+        ]
+      },
+      "properties": {
+        "marker": "F0",
+        "label": "Doolan 校园侧南端",
+        "priority": "P0",
+        "status": "field_check_pending",
+        "position_basis": "archived_osm_node",
+        "osm_node": 9882139612,
+        "osm_ways": [
+          1077827128
+        ],
+        "xz_m": [
+          -10.184,
+          46.155
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4143467,
+          33.9693029
+        ]
+      },
+      "properties": {
+        "marker": "F1",
+        "label": "Doolan 东侧平台与步道",
+        "priority": "P0",
+        "status": "field_check_pending",
+        "position_basis": "archived_osm_node",
+        "osm_node": 9882139623,
+        "osm_ways": [
+          1077827130
+        ],
+        "xz_m": [
+          9.547,
+          27.409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4143489,
+          33.969131
+        ]
+      },
+      "properties": {
+        "marker": "F2",
+        "label": "Doolan 东南角转折",
+        "priority": "P0",
+        "status": "field_check_pending",
+        "position_basis": "archived_osm_node",
+        "osm_node": 9882139624,
+        "osm_ways": [
+          1077827128,
+          1077827130
+        ],
+        "xz_m": [
+          9.343,
+          46.476
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4142409,
+          33.9691295
+        ]
+      },
+      "properties": {
+        "marker": "F3",
+        "label": "两楼之间停车车道",
+        "priority": "P0",
+        "status": "field_check_pending",
+        "position_basis": "archived_osm_node",
+        "osm_node": 7621560313,
+        "osm_ways": [
+          1077827128,
+          173488484
+        ],
+        "xz_m": [
+          19.325,
+          46.643
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.41417,
+          33.9691295
+        ]
+      },
+      "properties": {
+        "marker": "F4",
+        "label": "East Hall 西侧门区",
+        "priority": "P0",
+        "status": "field_check_pending",
+        "position_basis": "approximate_offset_from_osm_footprint",
+        "osm_node": null,
+        "osm_ways": [
+          420829708
+        ],
+        "xz_m": [
+          25.877,
+          46.643
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.41424,
+          33.9693158
+        ]
+      },
+      "properties": {
+        "marker": "F5",
+        "label": "北侧备查分岔",
+        "priority": "P1",
+        "status": "field_check_pending",
+        "position_basis": "archived_osm_node",
+        "osm_node": 9882139619,
+        "osm_ways": [
+          1077827129,
+          173488484
+        ],
+        "xz_m": [
+          19.408,
+          25.978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4142558,
+          33.9689319
+        ]
+      },
+      "properties": {
+        "marker": "F6",
+        "label": "南侧备查分岔",
+        "priority": "P1",
+        "status": "field_check_pending",
+        "position_basis": "archived_osm_node",
+        "osm_node": 1842897467,
+        "osm_ways": [
+          173488483,
+          173488484
+        ],
+        "xz_m": [
+          17.948,
+          68.561
+        ]
+      }
+    }
+  ]
+}

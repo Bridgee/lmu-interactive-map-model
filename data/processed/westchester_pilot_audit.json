@@ -1,0 +1,58 @@
+{
+  "osm_base": "2026-12-04T22:25:36Z",
+  "query_bbox_wgs84": [
+    -118.4158,
+    33.9687,
+    -118.4131,
+    33.9704
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "attribution_url": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL-1.0",
+  "features": {
+    "highway": 42,
+    "building": 41,
+    "entrance_candidate": 0
+  },
+  "building_height_sources": {
+    "osm_height_tag": 39,
+    "estimated_from_building_levels": 2
+  },
+  "highway_types": {
+    "residential": 3,
+    "tertiary": 1,
+    "service": 6,
+    "cycleway": 6,
+    "footway": 24,
+    "path": 2
+  },
+  "pedestrian_topology": {
+    "candidate_ways": 26,
+    "distinct_nodes": 196,
+    "edges": 191,
+    "shared_way_nodes": 18,
+    "component_node_counts": [
+      58,
+      45,
+      44,
+      38,
+      4,
+      4,
+      3
+    ]
+  },
+  "target_buildings": [
+    {
+      "id": "way/420829697",
+      "name": "Doolan Hall",
+      "height_m": 11.6,
+      "height_source": "osm_height_tag"
+    },
+    {
+      "id": "way/420829708",
+      "name": "East Hall",
+      "height_m": 5.8,
+      "height_source": "osm_height_tag"
+    }
+  ]
+}

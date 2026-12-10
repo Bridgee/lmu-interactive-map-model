@@ -1,0 +1,30 @@
+source_id,title,url,role,status
+osm,OpenStreetMap,https://www.openstreetmap.org/,Building footprints and paths,Campus and pilot snapshots archived
+county2020,LA County Countywide Building Outlines,https://www.arcgis.com/home/item.html?id=e6a1e375e12a4fe6849d896a26ec028a,Footprints and height crosswalk,Campus footprint cross-check archived
+lmu_map,LMU Interactive Westchester Campus Map,https://www.lmu.edu/resources/campusmaps/interactivewestchestercampusmap/,Official place names and route baseline,Interactive sample verified
+lmu_tour,LMU Campus Tour,https://tour.concept3d.com/share/WtHkaCkjP/stop/1,360 degree reference,Fourteen stops observed
+lmu_maps,LMU Campus Maps,https://www.lmu.edu/resources/campusmaps/,General and parking map directory,Official links identified
+usgs_3dep,USGS 3DEP,https://www.usgs.gov/the-national-map-data-delivery/gis-data-download,Elevation and point cloud,Campus 3DEP DEM and B23 sample archived
+noaa_lariac,NOAA LARIAC DEM,https://www.fisheries.noaa.gov/inport/item/55257,Bare earth terrain,Candidate campus tiles pending
+naip,NAIP imagery via USGS,https://www.usgs.gov/faqs/how-do-i-download-orthoimagery-products-and-what-are-available-formats,Orthophoto for regional scenery,USGS near and region exports archived 2026-12-04
+google_maps,Google Maps,https://www.google.com/maps/search/?api=1&query=Loyola+Marymount+University+Westchester,Visual reference and external navigation link,Reference only for this project
+google_earth,Google Earth,https://earth.google.com/web/,Visual context and historical imagery,Reference only for this project
+victoryxr_lmu,VictoryXR LMU campus model tour,https://www.youtube.com/watch?v=VFcPdofot-s,Third-party modeled views for visual comparison,External video reviewed 2026-12-06
+nasa_viirs,NASA GIBS Black Marble VIIRS,https://www.earthdata.nasa.gov/data/tools/gibs,Regional nighttime light footprint,2016 layer archived 2026-12-04
+la_streetlights,Los Angeles Bureau of Street Lighting,https://data.lacity.org/d/twzm-wihy,Mapped regional fixtures,STLIGHT extract archived 2026-12-04
+lmu_visitor_parking,LMU Affiliate and Visitor Parking,https://admin.lmu.edu/parking/affiliatevisitorparking/,Visitor gate policy and parking locations,Reviewed 2026-12-06
+lmu_student_parking,LMU Student Parking,https://admin.lmu.edu/parking/facultystaffstudentparking/studentparking/,Student parking sectors and garage levels,Reviewed 2026-12-06
+lmu_parking_faq,LMU Parking FAQ,https://admin.lmu.edu/parking/aboutus/faqs/,Zipcar locations at O’Malley and Rosecrans,Reviewed 2026-12-06
+lmu_parking_inventory,LMU 2026 Parking Facility Inventory,https://community.lmu.edu/media/lmucommunity/compliancereports/2026/LMU%20Report%20Parking%20FTE%20Oct%202026.pdf,Reported parking supply by facility,Transcribed and summed from pages 1 and 2
+lmu_campus_traffic_rules,LMU Parking Rules and Regulations,https://admin.lmu.edu/media/admin/parking/DPT%20Manual%20041025%20vDC.pdf,Campus speed limits and visitor access,2025-04-10 edition
+lmu_library_access,LMU Library Accessibility,https://library.lmu.edu/accessibility/,Drollinger visitor accessible parking and library access,Reviewed 2026-12-07
+lmu_cba_directions,LMU College of Business Campus Directions,https://cba.lmu.edu/centers/ibes/about/campusdirections/,University Hall bridge door and Hilton walking arrival,Reviewed 2026-12-07
+lmu_parking_live,LMU Building a Better LMU,https://www.lmu.edu/coo/build-better/#parking,JAPA project and rollout status,Reviewed 2026-12-07
+ladot_signal_operations,LADOT Signal Timing and Operation,https://cityclerk.lacity.org/onlinedocs/2023/23-1210_rpt_dot_9-17-26.pdf,Signal timing data availability and provenance,Citywide source only
+california_dmv,California DMV Right-of-Way Rules,https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road/,Generic STOP and crosswalk precedence,Reviewed 2026-12-06
+fhwa_roundabouts,FHWA Roundabouts,https://highways.dot.gov/safety/proven-safety-countermeasures/roundabouts,Generic roundabout circulation and entry yield,Reviewed 2026-12-06
+sumo_network,Eclipse SUMO Road Networks,https://sumo.dlr.de/docs/Networks/SUMO_Road_Networks.html,Lane and junction readiness reference,Reviewed 2026-12-06
+iggy_archive,Iggy the Lion 3D Archive,https://iggy-the-lion-3d-archive.bridgeeeee.chatgpt.site,Owner-provided GLB source for the Chapel exhibit,Version 15 · Source commit a0840d0f73a46dd38bf20fafdc60b759da7ae0af
+open_meteo_forecast,Open-Meteo Forecast API,https://open-meteo.com/en/docs,Campus fixed-coordinate current and forecast weather,Optional live gridded estimates
+open_meteo_archive,Open-Meteo Historical Weather API,https://open-meteo.com/en/docs/historical-weather-api,Historical hourly conditions,Optional archived gridded estimates
+lmu_bluff_letters,LMU Bluff Letters,https://www.lmu.edu/coo/build-better/,Official wording for bluff landmark,Used in map and capture reference labels

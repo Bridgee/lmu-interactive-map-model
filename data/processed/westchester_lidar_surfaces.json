@@ -1,0 +1,1644 @@
+{
+  "schema_version": 1,
+  "source_manifest": "../raw/westchester_3dep_lidar_2026-12-04/selection.json",
+  "vertical_datum": "NAVD88 (GEOID18)",
+  "method": "Class 1 returns at least 2 m above the B23 bare-earth DEM and inside an inset of each OSM footprint are candidate roof returns. Roof equipment and overhanging vegetation can be included. Class 17 bridge returns sampled within 1 m of each OSM centerline.",
+  "unclassified_points_in_scene": 1227771,
+  "bridge_points_in_scene": 78,
+  "buildings": [
+    {
+      "id": "way/364867684",
+      "name": "University Hall",
+      "elevation": {
+        "point_count": 13528,
+        "p10_m": 39.187,
+        "p50_m": 41.09,
+        "p90_m": 42.7,
+        "p98_m": 42.81
+      },
+      "height_above_point_ground": {
+        "point_count": 13528,
+        "p10_m": 5.009,
+        "p50_m": 11.727,
+        "p90_m": 16.395,
+        "p98_m": 17.852
+      }
+    },
+    {
+      "id": "way/420670216",
+      "name": "Rains Hall",
+      "elevation": {
+        "point_count": 2255,
+        "p10_m": 52.5,
+        "p50_m": 56.37,
+        "p90_m": 59.6,
+        "p98_m": 60.449
+      },
+      "height_above_point_ground": {
+        "point_count": 2255,
+        "p10_m": 5.67,
+        "p50_m": 9.626,
+        "p90_m": 12.889,
+        "p98_m": 13.755
+      }
+    },
+    {
+      "id": "way/420670217",
+      "name": "William H. Hannon Library",
+      "elevation": {
+        "point_count": 1654,
+        "p10_m": 59.19,
+        "p50_m": 59.28,
+        "p90_m": 59.36,
+        "p98_m": 59.899
+      },
+      "height_above_point_ground": {
+        "point_count": 1654,
+        "p10_m": 13.758,
+        "p50_m": 13.913,
+        "p90_m": 14.461,
+        "p98_m": 14.985
+      }
+    },
+    {
+      "id": "way/420670244",
+      "name": "McCarthy Hall",
+      "elevation": {
+        "point_count": 1837,
+        "p10_m": 51.182,
+        "p50_m": 53.99,
+        "p90_m": 60.17,
+        "p98_m": 60.59
+      },
+      "height_above_point_ground": {
+        "point_count": 1837,
+        "p10_m": 4.407,
+        "p50_m": 7.232,
+        "p90_m": 13.434,
+        "p98_m": 13.915
+      }
+    },
+    {
+      "id": "way/420670286",
+      "name": "O'Malley Apartments",
+      "elevation": {
+        "point_count": 1471,
+        "p10_m": 49.6,
+        "p50_m": 55.82,
+        "p90_m": 57.19,
+        "p98_m": 57.58
+      },
+      "height_above_point_ground": {
+        "point_count": 1471,
+        "p10_m": 4.648,
+        "p50_m": 10.08,
+        "p90_m": 13.579,
+        "p98_m": 14.134
+      }
+    },
+    {
+      "id": "way/420670615",
+      "name": null,
+      "elevation": {
+        "point_count": 20,
+        "p10_m": 49.665,
+        "p50_m": 49.77,
+        "p90_m": 51.369,
+        "p98_m": 52.107
+      },
+      "height_above_point_ground": {
+        "point_count": 20,
+        "p10_m": 2.984,
+        "p50_m": 3.098,
+        "p90_m": 4.695,
+        "p98_m": 5.436
+      }
+    },
+    {
+      "id": "way/420670638",
+      "name": null,
+      "elevation": {
+        "point_count": 2
+      },
+      "height_above_point_ground": {
+        "point_count": 2
+      }
+    },
+    {
+      "id": "way/420670671",
+      "name": null,
+      "elevation": {
+        "point_count": 1
+      },
+      "height_above_point_ground": {
+        "point_count": 1
+      }
+    },
+    {
+      "id": "way/420670736",
+      "name": null,
+      "elevation": {
+        "point_count": 543,
+        "p10_m": 47.68,
+        "p50_m": 50.63,
+        "p90_m": 51.48,
+        "p98_m": 52.502
+      },
+      "height_above_point_ground": {
+        "point_count": 543,
+        "p10_m": 3.455,
+        "p50_m": 6.409,
+        "p90_m": 7.255,
+        "p98_m": 8.311
+      }
+    },
+    {
+      "id": "way/420829694",
+      "name": "Desmond Hall",
+      "elevation": {
+        "point_count": 960,
+        "p10_m": 44.57,
+        "p50_m": 50.26,
+        "p90_m": 53.07,
+        "p98_m": 54.616
+      },
+      "height_above_point_ground": {
+        "point_count": 960,
+        "p10_m": 3.062,
+        "p50_m": 8.74,
+        "p90_m": 11.627,
+        "p98_m": 13.128
+      }
+    },
+    {
+      "id": "way/420829695",
+      "name": "Doheny Hall",
+      "elevation": {
+        "point_count": 648,
+        "p10_m": 49.65,
+        "p50_m": 55.985,
+        "p90_m": 57.863,
+        "p98_m": 61.214
+      },
+      "height_above_point_ground": {
+        "point_count": 648,
+        "p10_m": 4.136,
+        "p50_m": 10.418,
+        "p90_m": 12.246,
+        "p98_m": 15.596
+      }
+    },
+    {
+      "id": "way/420829697",
+      "name": "Doolan Hall",
+      "elevation": {
+        "point_count": 404,
+        "p10_m": 51.396,
+        "p50_m": 54.57,
+        "p90_m": 56.297,
+        "p98_m": 57.989
+      },
+      "height_above_point_ground": {
+        "point_count": 404,
+        "p10_m": 4.513,
+        "p50_m": 7.623,
+        "p90_m": 9.286,
+        "p98_m": 11.009
+      }
+    },
+    {
+      "id": "way/420829708",
+      "name": "East Hall",
+      "elevation": {
+        "point_count": 303,
+        "p10_m": 49.488,
+        "p50_m": 50.79,
+        "p90_m": 51.42,
+        "p98_m": 52.002
+      },
+      "height_above_point_ground": {
+        "point_count": 303,
+        "p10_m": 4.123,
+        "p50_m": 5.419,
+        "p90_m": 6.04,
+        "p98_m": 6.538
+      }
+    },
+    {
+      "id": "way/420829712",
+      "name": "Foley Building",
+      "elevation": {
+        "point_count": 1264,
+        "p10_m": 51.46,
+        "p50_m": 54.715,
+        "p90_m": 55.26,
+        "p98_m": 56.357
+      },
+      "height_above_point_ground": {
+        "point_count": 1264,
+        "p10_m": 6.872,
+        "p50_m": 10.554,
+        "p90_m": 10.992,
+        "p98_m": 11.862
+      }
+    },
+    {
+      "id": "way/420829713",
+      "name": "Palm North Hall",
+      "elevation": {
+        "point_count": 1957,
+        "p10_m": 47.75,
+        "p50_m": 56.34,
+        "p90_m": 59.274,
+        "p98_m": 60.429
+      },
+      "height_above_point_ground": {
+        "point_count": 1957,
+        "p10_m": 3.985,
+        "p50_m": 12.577,
+        "p90_m": 15.934,
+        "p98_m": 17.031
+      }
+    },
+    {
+      "id": "way/420829714",
+      "name": "Malone Student Center",
+      "elevation": {
+        "point_count": 3121,
+        "p10_m": 47.7,
+        "p50_m": 49.55,
+        "p90_m": 57.6,
+        "p98_m": 60.876
+      },
+      "height_above_point_ground": {
+        "point_count": 3121,
+        "p10_m": 3.552,
+        "p50_m": 7.576,
+        "p90_m": 15.787,
+        "p98_m": 18.217
+      }
+    },
+    {
+      "id": "way/420829716",
+      "name": "Rosecrans Hall",
+      "elevation": {
+        "point_count": 1196,
+        "p10_m": 44.85,
+        "p50_m": 50.44,
+        "p90_m": 53.32,
+        "p98_m": 54.47
+      },
+      "height_above_point_ground": {
+        "point_count": 1196,
+        "p10_m": 3.171,
+        "p50_m": 8.767,
+        "p90_m": 11.696,
+        "p98_m": 12.84
+      }
+    },
+    {
+      "id": "way/420829717",
+      "name": "Saint Roberts Hall",
+      "elevation": {
+        "point_count": 1445,
+        "p10_m": 47.9,
+        "p50_m": 52.46,
+        "p90_m": 58.42,
+        "p98_m": 59.04
+      },
+      "height_above_point_ground": {
+        "point_count": 1445,
+        "p10_m": 5.705,
+        "p50_m": 9.978,
+        "p90_m": 16.602,
+        "p98_m": 17.648
+      }
+    },
+    {
+      "id": "way/420829719",
+      "name": "Tenderich Hall",
+      "elevation": {
+        "point_count": 921,
+        "p10_m": 53.1,
+        "p50_m": 56.78,
+        "p90_m": 58.38,
+        "p98_m": 58.57
+      },
+      "height_above_point_ground": {
+        "point_count": 921,
+        "p10_m": 4.792,
+        "p50_m": 8.581,
+        "p90_m": 10.193,
+        "p98_m": 10.953
+      }
+    },
+    {
+      "id": "way/420829720",
+      "name": "Von Der Ahe Building",
+      "elevation": {
+        "point_count": 2203,
+        "p10_m": 49.22,
+        "p50_m": 53.52,
+        "p90_m": 55.04,
+        "p98_m": 58.456
+      },
+      "height_above_point_ground": {
+        "point_count": 2203,
+        "p10_m": 4.299,
+        "p50_m": 8.737,
+        "p90_m": 10.239,
+        "p98_m": 13.718
+      }
+    },
+    {
+      "id": "way/420829721",
+      "name": "Whelan Hall",
+      "elevation": {
+        "point_count": 960,
+        "p10_m": 46.046,
+        "p50_m": 50.605,
+        "p90_m": 53.5,
+        "p98_m": 54.57
+      },
+      "height_above_point_ground": {
+        "point_count": 960,
+        "p10_m": 4.274,
+        "p50_m": 8.788,
+        "p90_m": 11.722,
+        "p98_m": 12.828
+      }
+    },
+    {
+      "id": "way/420829774",
+      "name": null,
+      "elevation": {
+        "point_count": 0
+      },
+      "height_above_point_ground": {
+        "point_count": 0
+      }
+    },
+    {
+      "id": "way/420829797",
+      "name": null,
+      "elevation": {
+        "point_count": 109,
+        "p10_m": 50.376,
+        "p50_m": 58.96,
+        "p90_m": 65.376,
+        "p98_m": 66.694
+      },
+      "height_above_point_ground": {
+        "point_count": 109,
+        "p10_m": 2.659,
+        "p50_m": 11.01,
+        "p90_m": 17.15,
+        "p98_m": 19.05
+      }
+    },
+    {
+      "id": "way/420830021",
+      "name": null,
+      "elevation": {
+        "point_count": 85,
+        "p10_m": 50.906,
+        "p50_m": 54.89,
+        "p90_m": 55.688,
+        "p98_m": 55.986
+      },
+      "height_above_point_ground": {
+        "point_count": 85,
+        "p10_m": 3.27,
+        "p50_m": 7.542,
+        "p90_m": 8.515,
+        "p98_m": 8.852
+      }
+    },
+    {
+      "id": "way/420830074",
+      "name": null,
+      "elevation": {
+        "point_count": 12,
+        "p10_m": 46.928,
+        "p50_m": 47.54,
+        "p90_m": 49.729,
+        "p98_m": 50.328
+      },
+      "height_above_point_ground": {
+        "point_count": 12,
+        "p10_m": 3.256,
+        "p50_m": 3.846,
+        "p90_m": 6.034,
+        "p98_m": 6.636
+      }
+    },
+    {
+      "id": "way/420830113",
+      "name": null,
+      "elevation": {
+        "point_count": 155,
+        "p10_m": 50.168,
+        "p50_m": 52.58,
+        "p90_m": 53.966,
+        "p98_m": 54.199
+      },
+      "height_above_point_ground": {
+        "point_count": 155,
+        "p10_m": 3.111,
+        "p50_m": 5.528,
+        "p90_m": 6.917,
+        "p98_m": 7.129
+      }
+    },
+    {
+      "id": "way/420830132",
+      "name": "Foley Annex",
+      "elevation": {
+        "point_count": 482,
+        "p10_m": 49.51,
+        "p50_m": 49.58,
+        "p90_m": 50.788,
+        "p98_m": 51.1
+      },
+      "height_above_point_ground": {
+        "point_count": 482,
+        "p10_m": 3.461,
+        "p50_m": 4.344,
+        "p90_m": 5.065,
+        "p98_m": 6.043
+      }
+    },
+    {
+      "id": "way/420830318",
+      "name": null,
+      "elevation": {
+        "point_count": 270,
+        "p10_m": 47.269,
+        "p50_m": 48.53,
+        "p90_m": 51.376,
+        "p98_m": 54.088
+      },
+      "height_above_point_ground": {
+        "point_count": 270,
+        "p10_m": 3.656,
+        "p50_m": 4.891,
+        "p90_m": 7.633,
+        "p98_m": 10.406
+      }
+    },
+    {
+      "id": "way/420830432",
+      "name": null,
+      "elevation": {
+        "point_count": 217,
+        "p10_m": 51.624,
+        "p50_m": 54.91,
+        "p90_m": 55.66,
+        "p98_m": 55.955
+      },
+      "height_above_point_ground": {
+        "point_count": 217,
+        "p10_m": 3.947,
+        "p50_m": 7.699,
+        "p90_m": 8.416,
+        "p98_m": 8.928
+      }
+    },
+    {
+      "id": "way/420830433",
+      "name": "Leavey Chapel",
+      "elevation": {
+        "point_count": 77,
+        "p10_m": 53.176,
+        "p50_m": 54.01,
+        "p90_m": 58.102,
+        "p98_m": 59.066
+      },
+      "height_above_point_ground": {
+        "point_count": 77,
+        "p10_m": 5.227,
+        "p50_m": 6.111,
+        "p90_m": 10.362,
+        "p98_m": 11.204
+      }
+    },
+    {
+      "id": "way/420830462",
+      "name": "Communication Arts Building",
+      "elevation": {
+        "point_count": 1425,
+        "p10_m": 50.25,
+        "p50_m": 56.32,
+        "p90_m": 57.44,
+        "p98_m": 58.701
+      },
+      "height_above_point_ground": {
+        "point_count": 1425,
+        "p10_m": 5.222,
+        "p50_m": 11.309,
+        "p90_m": 12.415,
+        "p98_m": 13.663
+      }
+    },
+    {
+      "id": "way/420830479",
+      "name": "Lions Athletic Center",
+      "elevation": {
+        "point_count": 585,
+        "p10_m": 49.674,
+        "p50_m": 52.73,
+        "p90_m": 54.57,
+        "p98_m": 54.83
+      },
+      "height_above_point_ground": {
+        "point_count": 585,
+        "p10_m": 4.205,
+        "p50_m": 7.165,
+        "p90_m": 9.085,
+        "p98_m": 9.36
+      }
+    },
+    {
+      "id": "way/420830480",
+      "name": "Pereira Hall of Engineering",
+      "elevation": {
+        "point_count": 1831,
+        "p10_m": 51.54,
+        "p50_m": 52.41,
+        "p90_m": 55.99,
+        "p98_m": 56.756
+      },
+      "height_above_point_ground": {
+        "point_count": 1831,
+        "p10_m": 4.049,
+        "p50_m": 5.207,
+        "p90_m": 8.426,
+        "p98_m": 9.118
+      }
+    },
+    {
+      "id": "way/420830481",
+      "name": "Seaver Science Hall",
+      "elevation": {
+        "point_count": 1893,
+        "p10_m": 49.712,
+        "p50_m": 56.09,
+        "p90_m": 57.7,
+        "p98_m": 59.412
+      },
+      "height_above_point_ground": {
+        "point_count": 1893,
+        "p10_m": 5.057,
+        "p50_m": 11.263,
+        "p90_m": 13.014,
+        "p98_m": 14.702
+      }
+    },
+    {
+      "id": "way/420830495",
+      "name": null,
+      "elevation": {
+        "point_count": 539,
+        "p10_m": 51.456,
+        "p50_m": 53.78,
+        "p90_m": 54.882,
+        "p98_m": 58.75
+      },
+      "height_above_point_ground": {
+        "point_count": 539,
+        "p10_m": 5.149,
+        "p50_m": 7.776,
+        "p90_m": 9.095,
+        "p98_m": 12.375
+      }
+    },
+    {
+      "id": "way/420830500",
+      "name": "Founders Pavillion",
+      "elevation": {
+        "point_count": 404,
+        "p10_m": 44.803,
+        "p50_m": 46.57,
+        "p90_m": 49.376,
+        "p98_m": 51.208
+      },
+      "height_above_point_ground": {
+        "point_count": 404,
+        "p10_m": 3.403,
+        "p50_m": 5.171,
+        "p90_m": 7.96,
+        "p98_m": 9.8
+      }
+    },
+    {
+      "id": "way/420830502",
+      "name": "McKay Hall",
+      "elevation": {
+        "point_count": 1386,
+        "p10_m": 53.155,
+        "p50_m": 58.34,
+        "p90_m": 63.32,
+        "p98_m": 66.633
+      },
+      "height_above_point_ground": {
+        "point_count": 1386,
+        "p10_m": 5.681,
+        "p50_m": 10.908,
+        "p90_m": 15.882,
+        "p98_m": 19.16
+      }
+    },
+    {
+      "id": "way/420830503",
+      "name": "Sacred Heart Chapel",
+      "elevation": {
+        "point_count": 1171,
+        "p10_m": 47.81,
+        "p50_m": 51.74,
+        "p90_m": 56.29,
+        "p98_m": 56.54
+      },
+      "height_above_point_ground": {
+        "point_count": 1171,
+        "p10_m": 5.109,
+        "p50_m": 9.755,
+        "p90_m": 14.542,
+        "p98_m": 15.085
+      }
+    },
+    {
+      "id": "way/420830506",
+      "name": "Del Rey North",
+      "elevation": {
+        "point_count": 987,
+        "p10_m": 46.686,
+        "p50_m": 53.63,
+        "p90_m": 54.44,
+        "p98_m": 56.176
+      },
+      "height_above_point_ground": {
+        "point_count": 987,
+        "p10_m": 5.083,
+        "p50_m": 11.948,
+        "p90_m": 12.914,
+        "p98_m": 14.595
+      }
+    },
+    {
+      "id": "way/420830528",
+      "name": null,
+      "elevation": {
+        "point_count": 118,
+        "p10_m": 53.92,
+        "p50_m": 53.98,
+        "p90_m": 54.323,
+        "p98_m": 55.619
+      },
+      "height_above_point_ground": {
+        "point_count": 118,
+        "p10_m": 3.365,
+        "p50_m": 3.476,
+        "p90_m": 3.799,
+        "p98_m": 5.108
+      }
+    },
+    {
+      "id": "way/420830574",
+      "name": null,
+      "elevation": {
+        "point_count": 3
+      },
+      "height_above_point_ground": {
+        "point_count": 3
+      }
+    },
+    {
+      "id": "way/420830613",
+      "name": "Research Annex",
+      "elevation": {
+        "point_count": 274,
+        "p10_m": 50.273,
+        "p50_m": 50.485,
+        "p90_m": 55.176,
+        "p98_m": 58.406
+      },
+      "height_above_point_ground": {
+        "point_count": 274,
+        "p10_m": 3.999,
+        "p50_m": 4.239,
+        "p90_m": 8.876,
+        "p98_m": 12.143
+      }
+    },
+    {
+      "id": "way/420830640",
+      "name": null,
+      "elevation": {
+        "point_count": 68,
+        "p10_m": 47.45,
+        "p50_m": 47.5,
+        "p90_m": 47.692,
+        "p98_m": 50.243
+      },
+      "height_above_point_ground": {
+        "point_count": 68,
+        "p10_m": 3.249,
+        "p50_m": 3.295,
+        "p90_m": 3.497,
+        "p98_m": 6.038
+      }
+    },
+    {
+      "id": "way/420830676",
+      "name": "Daum Hall Annex",
+      "elevation": {
+        "point_count": 114,
+        "p10_m": 47.852,
+        "p50_m": 49.05,
+        "p90_m": 50.819,
+        "p98_m": 59.213
+      },
+      "height_above_point_ground": {
+        "point_count": 114,
+        "p10_m": 2.736,
+        "p50_m": 3.948,
+        "p90_m": 5.577,
+        "p98_m": 13.758
+      }
+    },
+    {
+      "id": "way/420830753",
+      "name": null,
+      "elevation": {
+        "point_count": 8,
+        "p10_m": 45.63,
+        "p50_m": 45.855,
+        "p90_m": 46.564,
+        "p98_m": 46.665
+      },
+      "height_above_point_ground": {
+        "point_count": 8,
+        "p10_m": 2.106,
+        "p50_m": 2.309,
+        "p90_m": 3.006,
+        "p98_m": 3.108
+      }
+    },
+    {
+      "id": "way/420830758",
+      "name": null,
+      "elevation": {
+        "point_count": 74,
+        "p10_m": 50.263,
+        "p50_m": 50.32,
+        "p90_m": 50.367,
+        "p98_m": 50.736
+      },
+      "height_above_point_ground": {
+        "point_count": 74,
+        "p10_m": 3.683,
+        "p50_m": 3.801,
+        "p90_m": 3.951,
+        "p98_m": 4.21
+      }
+    },
+    {
+      "id": "way/420830771",
+      "name": "Baseball Lion Cage",
+      "elevation": {
+        "point_count": 361,
+        "p10_m": 49.07,
+        "p50_m": 51.13,
+        "p90_m": 51.59,
+        "p98_m": 51.66
+      },
+      "height_above_point_ground": {
+        "point_count": 361,
+        "p10_m": 4.354,
+        "p50_m": 6.463,
+        "p90_m": 6.934,
+        "p98_m": 7.039
+      }
+    },
+    {
+      "id": "way/420830784",
+      "name": null,
+      "elevation": {
+        "point_count": 65,
+        "p10_m": 53.77,
+        "p50_m": 53.84,
+        "p90_m": 53.93,
+        "p98_m": 54.679
+      },
+      "height_above_point_ground": {
+        "point_count": 65,
+        "p10_m": 3.435,
+        "p50_m": 3.516,
+        "p90_m": 3.573,
+        "p98_m": 4.337
+      }
+    },
+    {
+      "id": "way/420830829",
+      "name": null,
+      "elevation": {
+        "point_count": 7
+      },
+      "height_above_point_ground": {
+        "point_count": 7
+      }
+    },
+    {
+      "id": "way/420830846",
+      "name": null,
+      "elevation": {
+        "point_count": 3
+      },
+      "height_above_point_ground": {
+        "point_count": 3
+      }
+    },
+    {
+      "id": "way/420830856",
+      "name": null,
+      "elevation": {
+        "point_count": 3
+      },
+      "height_above_point_ground": {
+        "point_count": 3
+      }
+    },
+    {
+      "id": "way/420830861",
+      "name": null,
+      "elevation": {
+        "point_count": 25,
+        "p10_m": 49.684,
+        "p50_m": 49.71,
+        "p90_m": 49.756,
+        "p98_m": 49.78
+      },
+      "height_above_point_ground": {
+        "point_count": 25,
+        "p10_m": 2.745,
+        "p50_m": 3.102,
+        "p90_m": 3.404,
+        "p98_m": 3.486
+      }
+    },
+    {
+      "id": "way/420830906",
+      "name": null,
+      "elevation": {
+        "point_count": 0
+      },
+      "height_above_point_ground": {
+        "point_count": 0
+      }
+    },
+    {
+      "id": "way/420830914",
+      "name": null,
+      "elevation": {
+        "point_count": 12,
+        "p10_m": 49.129,
+        "p50_m": 49.86,
+        "p90_m": 50.133,
+        "p98_m": 50.257
+      },
+      "height_above_point_ground": {
+        "point_count": 12,
+        "p10_m": 2.238,
+        "p50_m": 2.963,
+        "p90_m": 3.264,
+        "p98_m": 3.376
+      }
+    },
+    {
+      "id": "way/420830941",
+      "name": null,
+      "elevation": {
+        "point_count": 18,
+        "p10_m": 48.127,
+        "p50_m": 48.205,
+        "p90_m": 48.312,
+        "p98_m": 49.693
+      },
+      "height_above_point_ground": {
+        "point_count": 18,
+        "p10_m": 2.716,
+        "p50_m": 2.919,
+        "p90_m": 3.062,
+        "p98_m": 4.473
+      }
+    },
+    {
+      "id": "way/420830972",
+      "name": "North Hall",
+      "elevation": {
+        "point_count": 249,
+        "p10_m": 49.726,
+        "p50_m": 53.2,
+        "p90_m": 55.868,
+        "p98_m": 59.575
+      },
+      "height_above_point_ground": {
+        "point_count": 249,
+        "p10_m": 3.847,
+        "p50_m": 7.286,
+        "p90_m": 9.888,
+        "p98_m": 13.698
+      }
+    },
+    {
+      "id": "way/420830995",
+      "name": "Hannon Apartments",
+      "elevation": {
+        "point_count": 704,
+        "p10_m": 53.613,
+        "p50_m": 55.18,
+        "p90_m": 56.504,
+        "p98_m": 56.719
+      },
+      "height_above_point_ground": {
+        "point_count": 704,
+        "p10_m": 7.186,
+        "p50_m": 7.944,
+        "p90_m": 8.964,
+        "p98_m": 9.315
+      }
+    },
+    {
+      "id": "way/420830996",
+      "name": "Del Rey South",
+      "elevation": {
+        "point_count": 1016,
+        "p10_m": 45.725,
+        "p50_m": 53.58,
+        "p90_m": 54.635,
+        "p98_m": 56.317
+      },
+      "height_above_point_ground": {
+        "point_count": 1016,
+        "p10_m": 4.233,
+        "p50_m": 11.929,
+        "p90_m": 13.167,
+        "p98_m": 14.826
+      }
+    },
+    {
+      "id": "way/420831008",
+      "name": "Hilton Center for Business",
+      "elevation": {
+        "point_count": 1508,
+        "p10_m": 51.107,
+        "p50_m": 57.31,
+        "p90_m": 59.72,
+        "p98_m": 60.069
+      },
+      "height_above_point_ground": {
+        "point_count": 1508,
+        "p10_m": 6.996,
+        "p50_m": 13.566,
+        "p90_m": 15.917,
+        "p98_m": 16.326
+      }
+    },
+    {
+      "id": "way/420831011",
+      "name": null,
+      "elevation": {
+        "point_count": 277,
+        "p10_m": 51.526,
+        "p50_m": 53.45,
+        "p90_m": 55.11,
+        "p98_m": 55.304
+      },
+      "height_above_point_ground": {
+        "point_count": 277,
+        "p10_m": 6.237,
+        "p50_m": 8.317,
+        "p90_m": 9.94,
+        "p98_m": 10.181
+      }
+    },
+    {
+      "id": "way/420831027",
+      "name": null,
+      "elevation": {
+        "point_count": 391,
+        "p10_m": 47.15,
+        "p50_m": 49.04,
+        "p90_m": 49.93,
+        "p98_m": 50.542
+      },
+      "height_above_point_ground": {
+        "point_count": 391,
+        "p10_m": 2.358,
+        "p50_m": 4.244,
+        "p90_m": 5.125,
+        "p98_m": 5.747
+      }
+    },
+    {
+      "id": "way/420831080",
+      "name": "Engineering Design Center",
+      "elevation": {
+        "point_count": 286,
+        "p10_m": 49.61,
+        "p50_m": 50.51,
+        "p90_m": 51.42,
+        "p98_m": 51.573
+      },
+      "height_above_point_ground": {
+        "point_count": 286,
+        "p10_m": 3.708,
+        "p50_m": 4.595,
+        "p90_m": 5.477,
+        "p98_m": 5.632
+      }
+    },
+    {
+      "id": "way/420831132",
+      "name": null,
+      "elevation": {
+        "point_count": 81,
+        "p10_m": 49.88,
+        "p50_m": 49.96,
+        "p90_m": 50.61,
+        "p98_m": 50.898
+      },
+      "height_above_point_ground": {
+        "point_count": 81,
+        "p10_m": 3.77,
+        "p50_m": 3.887,
+        "p90_m": 4.493,
+        "p98_m": 4.842
+      }
+    },
+    {
+      "id": "way/420831135",
+      "name": null,
+      "elevation": {
+        "point_count": 6
+      },
+      "height_above_point_ground": {
+        "point_count": 6
+      }
+    },
+    {
+      "id": "way/420831148",
+      "name": null,
+      "elevation": {
+        "point_count": 49,
+        "p10_m": 50.042,
+        "p50_m": 50.91,
+        "p90_m": 51.0,
+        "p98_m": 51.02
+      },
+      "height_above_point_ground": {
+        "point_count": 49,
+        "p10_m": 3.077,
+        "p50_m": 3.739,
+        "p90_m": 4.003,
+        "p98_m": 4.112
+      }
+    },
+    {
+      "id": "way/420831170",
+      "name": "Leavey Hall",
+      "elevation": {
+        "point_count": 1013,
+        "p10_m": 51.0,
+        "p50_m": 54.11,
+        "p90_m": 62.494,
+        "p98_m": 66.447
+      },
+      "height_above_point_ground": {
+        "point_count": 1013,
+        "p10_m": 3.088,
+        "p50_m": 6.196,
+        "p90_m": 14.583,
+        "p98_m": 18.458
+      }
+    },
+    {
+      "id": "way/420831181",
+      "name": null,
+      "elevation": {
+        "point_count": 760,
+        "p10_m": 46.072,
+        "p50_m": 49.79,
+        "p90_m": 51.471,
+        "p98_m": 54.563
+      },
+      "height_above_point_ground": {
+        "point_count": 760,
+        "p10_m": 3.274,
+        "p50_m": 6.049,
+        "p90_m": 7.851,
+        "p98_m": 10.047
+      }
+    },
+    {
+      "id": "way/420831199",
+      "name": null,
+      "elevation": {
+        "point_count": 242,
+        "p10_m": 53.93,
+        "p50_m": 54.235,
+        "p90_m": 64.495,
+        "p98_m": 65.568
+      },
+      "height_above_point_ground": {
+        "point_count": 242,
+        "p10_m": 3.454,
+        "p50_m": 3.593,
+        "p90_m": 13.972,
+        "p98_m": 15.11
+      }
+    },
+    {
+      "id": "way/420831222",
+      "name": null,
+      "elevation": {
+        "point_count": 0
+      },
+      "height_above_point_ground": {
+        "point_count": 0
+      }
+    },
+    {
+      "id": "way/420831263",
+      "name": null,
+      "elevation": {
+        "point_count": 16,
+        "p10_m": 49.085,
+        "p50_m": 49.18,
+        "p90_m": 49.265,
+        "p98_m": 49.305
+      },
+      "height_above_point_ground": {
+        "point_count": 16,
+        "p10_m": 3.527,
+        "p50_m": 3.716,
+        "p90_m": 3.827,
+        "p98_m": 3.87
+      }
+    },
+    {
+      "id": "way/420831293",
+      "name": null,
+      "elevation": {
+        "point_count": 179,
+        "p10_m": 48.51,
+        "p50_m": 48.63,
+        "p90_m": 48.73,
+        "p98_m": 48.879
+      },
+      "height_above_point_ground": {
+        "point_count": 179,
+        "p10_m": 3.63,
+        "p50_m": 3.771,
+        "p90_m": 3.913,
+        "p98_m": 4.005
+      }
+    },
+    {
+      "id": "way/420831404",
+      "name": "The Bird Nest",
+      "elevation": {
+        "point_count": 136,
+        "p10_m": 45.03,
+        "p50_m": 48.435,
+        "p90_m": 51.36,
+        "p98_m": 52.626
+      },
+      "height_above_point_ground": {
+        "point_count": 136,
+        "p10_m": 3.227,
+        "p50_m": 6.612,
+        "p90_m": 9.533,
+        "p98_m": 10.811
+      }
+    },
+    {
+      "id": "way/420831421",
+      "name": "Xavier Hall",
+      "elevation": {
+        "point_count": 2040,
+        "p10_m": 47.299,
+        "p50_m": 50.455,
+        "p90_m": 55.33,
+        "p98_m": 57.602
+      },
+      "height_above_point_ground": {
+        "point_count": 2040,
+        "p10_m": 3.883,
+        "p50_m": 7.061,
+        "p90_m": 12.068,
+        "p98_m": 14.401
+      }
+    },
+    {
+      "id": "way/703233794",
+      "name": "Bruce Featherston Life Sciences Building",
+      "elevation": {
+        "point_count": 2842,
+        "p10_m": 51.47,
+        "p50_m": 60.775,
+        "p90_m": 64.179,
+        "p98_m": 65.25
+      },
+      "height_above_point_ground": {
+        "point_count": 2842,
+        "p10_m": 5.03,
+        "p50_m": 14.084,
+        "p90_m": 17.419,
+        "p98_m": 18.693
+      }
+    },
+    {
+      "id": "way/1077824463",
+      "name": "Hilton Center for Business",
+      "elevation": {
+        "point_count": 509,
+        "p10_m": 51.564,
+        "p50_m": 54.93,
+        "p90_m": 58.222,
+        "p98_m": 59.398
+      },
+      "height_above_point_ground": {
+        "point_count": 509,
+        "p10_m": 8.173,
+        "p50_m": 11.297,
+        "p90_m": 14.577,
+        "p98_m": 15.684
+      }
+    },
+    {
+      "id": "way/1077824464",
+      "name": null,
+      "elevation": {
+        "point_count": 239,
+        "p10_m": 54.99,
+        "p50_m": 60.22,
+        "p90_m": 61.5,
+        "p98_m": 61.53
+      },
+      "height_above_point_ground": {
+        "point_count": 239,
+        "p10_m": 10.92,
+        "p50_m": 16.158,
+        "p90_m": 17.421,
+        "p98_m": 17.477
+      }
+    },
+    {
+      "id": "way/1078085704",
+      "name": null,
+      "elevation": {
+        "point_count": 1
+      },
+      "height_above_point_ground": {
+        "point_count": 1
+      }
+    },
+    {
+      "id": "way/1372589054",
+      "name": null,
+      "elevation": {
+        "point_count": 137,
+        "p10_m": 49.728,
+        "p50_m": 50.55,
+        "p90_m": 51.198,
+        "p98_m": 51.36
+      },
+      "height_above_point_ground": {
+        "point_count": 137,
+        "p10_m": 5.792,
+        "p50_m": 6.505,
+        "p90_m": 7.044,
+        "p98_m": 7.145
+      }
+    },
+    {
+      "id": "way/1377073412",
+      "name": "Palm South Appartments",
+      "elevation": {
+        "point_count": 2491,
+        "p10_m": 50.79,
+        "p50_m": 59.95,
+        "p90_m": 61.29,
+        "p98_m": 62.04
+      },
+      "height_above_point_ground": {
+        "point_count": 2491,
+        "p10_m": 4.23,
+        "p50_m": 13.122,
+        "p90_m": 14.513,
+        "p98_m": 15.638
+      }
+    },
+    {
+      "id": "way/1377085429",
+      "name": "Burns Recreation Center",
+      "elevation": {
+        "point_count": 3611,
+        "p10_m": 53.05,
+        "p50_m": 57.83,
+        "p90_m": 62.12,
+        "p98_m": 62.54
+      },
+      "height_above_point_ground": {
+        "point_count": 3611,
+        "p10_m": 7.239,
+        "p50_m": 12.019,
+        "p90_m": 16.315,
+        "p98_m": 16.68
+      }
+    },
+    {
+      "id": "way/1377085430",
+      "name": "Gersten Pavilion",
+      "elevation": {
+        "point_count": 3298,
+        "p10_m": 50.54,
+        "p50_m": 60.56,
+        "p90_m": 61.27,
+        "p98_m": 61.42
+      },
+      "height_above_point_ground": {
+        "point_count": 3298,
+        "p10_m": 5.108,
+        "p50_m": 14.988,
+        "p90_m": 15.672,
+        "p98_m": 15.831
+      }
+    },
+    {
+      "id": "way/1412278456",
+      "name": "Leavey Gate",
+      "elevation": {
+        "point_count": 2
+      },
+      "height_above_point_ground": {
+        "point_count": 2
+      }
+    },
+    {
+      "id": "relation/6252341",
+      "name": "Leavey 4 Apartments",
+      "elevation": {
+        "point_count": 1642,
+        "p10_m": 47.612,
+        "p50_m": 51.49,
+        "p90_m": 54.74,
+        "p98_m": 56.723
+      },
+      "height_above_point_ground": {
+        "point_count": 1642,
+        "p10_m": 5.248,
+        "p50_m": 9.414,
+        "p90_m": 11.952,
+        "p98_m": 14.884
+      }
+    },
+    {
+      "id": "relation/6252342",
+      "name": "Leavey 5 Apartments",
+      "elevation": {
+        "point_count": 2067,
+        "p10_m": 41.496,
+        "p50_m": 47.17,
+        "p90_m": 50.57,
+        "p98_m": 51.82
+      },
+      "height_above_point_ground": {
+        "point_count": 2067,
+        "p10_m": 3.604,
+        "p50_m": 9.485,
+        "p90_m": 13.067,
+        "p98_m": 15.105
+      }
+    },
+    {
+      "id": "relation/6252343",
+      "name": "Leavey 6 Apartments",
+      "elevation": {
+        "point_count": 1716,
+        "p10_m": 45.74,
+        "p50_m": 50.6,
+        "p90_m": 54.04,
+        "p98_m": 56.068
+      },
+      "height_above_point_ground": {
+        "point_count": 1716,
+        "p10_m": 4.879,
+        "p50_m": 9.684,
+        "p90_m": 12.985,
+        "p98_m": 14.883
+      }
+    },
+    {
+      "id": "relation/6255315",
+      "name": "Burns Fine Arts Center",
+      "elevation": {
+        "point_count": 3211,
+        "p10_m": 50.27,
+        "p50_m": 54.69,
+        "p90_m": 56.65,
+        "p98_m": 58.308
+      },
+      "height_above_point_ground": {
+        "point_count": 3211,
+        "p10_m": 4.774,
+        "p50_m": 9.212,
+        "p90_m": 11.058,
+        "p98_m": 12.777
+      }
+    },
+    {
+      "id": "lmu/fitzpatrick-pavilion",
+      "name": "Howard B. Fitzpatrick Pavilion",
+      "elevation": {
+        "point_count": 906,
+        "p10_m": 49.25,
+        "p50_m": 57.365,
+        "p90_m": 62.47,
+        "p98_m": 62.973
+      },
+      "height_above_point_ground": {
+        "point_count": 906,
+        "p10_m": 4.881,
+        "p50_m": 12.955,
+        "p90_m": 17.952,
+        "p98_m": 18.265
+      }
+    },
+    {
+      "id": "lmu/broccoli-theater",
+      "name": "Broccoli Theater",
+      "elevation": {
+        "point_count": 90,
+        "p10_m": 47.646,
+        "p50_m": 49.25,
+        "p90_m": 51.373,
+        "p98_m": 52.411
+      },
+      "height_above_point_ground": {
+        "point_count": 90,
+        "p10_m": 3.53,
+        "p50_m": 5.66,
+        "p90_m": 7.884,
+        "p98_m": 8.692
+      }
+    },
+    {
+      "id": "lmu/pereira-annex",
+      "name": "Pereira Annex",
+      "elevation": {
+        "point_count": 55,
+        "p10_m": 50.864,
+        "p50_m": 50.93,
+        "p90_m": 51.006,
+        "p98_m": 51.02
+      },
+      "height_above_point_ground": {
+        "point_count": 55,
+        "p10_m": 3.732,
+        "p50_m": 3.877,
+        "p90_m": 4.017,
+        "p98_m": 4.033
+      },
+      "status": "Manually traced supplemental footprint. B23 class 1 roof cluster 50.78 to 51.06 m NAVD88 within a 0.35 m inset. 55 cluster returns from 101 candidates. 3DEP median at 50 positions around the exterior buffer is 46.951 m NAVD88."
+    }
+  ],
+  "levecke_bridge": {
+    "way/354907429": {
+      "start_xz_m": [
+        -686.908,
+        181.11
+      ],
+      "end_xz_m": [
+        -682.785,
+        172.082
+      ],
+      "median_across_all_samples": {
+        "point_count": 0
+      },
+      "bands": [
+        {
+          "from_start_m": 0.0,
+          "to_start_m": 5.0,
+          "point_count": 0
+        },
+        {
+          "from_start_m": 5.0,
+          "to_start_m": 9.92,
+          "point_count": 0
+        }
+      ]
+    },
+    "way/354907430": {
+      "start_xz_m": [
+        -682.785,
+        172.082
+      ],
+      "end_xz_m": [
+        -666.85,
+        132.872
+      ],
+      "centerline_fit": {
+        "point_count": 25,
+        "start_m": 35.916,
+        "end_m": 38.116,
+        "grade_percent": 5.198,
+        "residual_rmse_m": 0.022,
+        "offset_limit_m": 0.65
+      },
+      "median_across_all_samples": {
+        "point_count": 34,
+        "p10_m": 36.204,
+        "p50_m": 36.855,
+        "p90_m": 37.864,
+        "p98_m": 38.08
+      },
+      "bands": [
+        {
+          "from_start_m": 0.0,
+          "to_start_m": 5.0,
+          "point_count": 4,
+          "p10_m": 36.06,
+          "p50_m": 36.085,
+          "p90_m": 36.159,
+          "p98_m": 36.176
+        },
+        {
+          "from_start_m": 5.0,
+          "to_start_m": 10.0,
+          "point_count": 5,
+          "p10_m": 36.284,
+          "p50_m": 36.32,
+          "p90_m": 36.428,
+          "p98_m": 36.454
+        },
+        {
+          "from_start_m": 10.0,
+          "to_start_m": 15.0,
+          "point_count": 5,
+          "p10_m": 36.482,
+          "p50_m": 36.59,
+          "p90_m": 36.656,
+          "p98_m": 36.675
+        },
+        {
+          "from_start_m": 15.0,
+          "to_start_m": 20.0,
+          "point_count": 5,
+          "p10_m": 36.762,
+          "p50_m": 36.85,
+          "p90_m": 36.896,
+          "p98_m": 36.915
+        },
+        {
+          "from_start_m": 20.0,
+          "to_start_m": 25.0,
+          "point_count": 3,
+          "p10_m": 37.052,
+          "p50_m": 37.1,
+          "p90_m": 37.164,
+          "p98_m": 37.177
+        },
+        {
+          "from_start_m": 25.0,
+          "to_start_m": 30.0,
+          "point_count": 2
+        },
+        {
+          "from_start_m": 30.0,
+          "to_start_m": 35.0,
+          "point_count": 4,
+          "p10_m": 37.548,
+          "p50_m": 37.655,
+          "p90_m": 37.734,
+          "p98_m": 37.739
+        },
+        {
+          "from_start_m": 35.0,
+          "to_start_m": 40.0,
+          "point_count": 4,
+          "p10_m": 37.808,
+          "p50_m": 37.86,
+          "p90_m": 37.961,
+          "p98_m": 37.992
+        },
+        {
+          "from_start_m": 40.0,
+          "to_start_m": 42.32,
+          "point_count": 2
+        }
+      ]
+    }
+  }
+}

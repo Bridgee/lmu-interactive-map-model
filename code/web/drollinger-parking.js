@@ -1,0 +1,460 @@
+import { registerStopLine } from './campus-transport.js';
+import { campusRoadScope } from './campus-road-scope.js';
+import { bindGarageSurface } from './campus-mobility-areas.js';
+import * as THREE from './vendor/three/three.module.min.js';
+import { drapedStrip } from './campus-terrain.js';
+import { groundMaterial } from './campus-ground-material.js?v=gis-exhibit';
+import { signLettering } from './campus-sign-lettering.js';
+import { buildMappedStairs } from './campus-stairs.js';
+
+const material = (color) => new THREE.MeshStandardMaterial({ color, roughness: .92, side: THREE.DoubleSide });
+const concrete = material(0xbab5a8);
+const panelJoint = material(0x989388);
+const deckConcrete = material(0xa6a195);
+deckConcrete.userData.gisFinish = { id: 'ground/concrete/lot-l-deck', kind: 'concrete',
+  color_srgb: '#a6a195', textures: {}, uv_basis: null };
+const trim = material(0x5b5d55);
+const dark = material(0x4a4840);
+const garageShade = material(0x333833);
+const tubeCover = material(0xb7b7a7);
+const paving = material(0x8e8b80);
+const hedge = material(0x526746);
+const plants = material(0x76894f);
+const paint = material(0xe6e3d5);
+const yellow = material(0xc5a24e);
+const cube = new THREE.BoxGeometry();
+
+function nearestProfile(points, x, z) {
+  let nearest = { distance: Infinity };
+  for (let i = 1; i < points.length; i++) {
+    const [a,b] = [points[i-1],points[i]];
+    const dx = b[0]-a[0], dz = b[1]-a[1];
+    const t = THREE.MathUtils.clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1);
+    const distance = Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t);
+    if (distance < nearest.distance) nearest = { distance, elevation: THREE.MathUtils.lerp(a[2],b[2],t) };
+  }
+  return nearest;
+}
+
+function edgeDistance(ring,x,z) {
+  let inside = false;
+  let distance = Infinity;
+  for (let i = 1; i < ring.length; i++) {
+    const [a,b]=[ring[i-1],ring[i]];
+    if ((a[1]>z)!==(b[1]>z) && x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]) inside=!inside;
+    const dx=b[0]-a[0], dz=b[1]-a[1];
+    const t=THREE.MathUtils.clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1);
+    distance=Math.min(distance,Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t));
+  }
+  return inside ? distance : -distance;
+}
+
+export function drollingerGarageGrade(field, garage, reference) {
+  if (!field || !garage) return (_x,_z,y)=>y;
+  const ring=field.footprint_xz_m;
+  const xs=ring.map(([x])=>x), zs=ring.map(([,z])=>z);
+  const bounds=[Math.min(...xs)-32,Math.min(...zs)-24,Math.max(...xs)+8,Math.max(...zs)+21];
+  const [first,last] = garage.street_wall_xz_m;
+  const dx=last[0]-first[0], dz=last[1]-first[1], length=Math.hypot(dx,dz);
+  const exposure=garage.street_exposure;
+  return (x,z,ground)=>{
+    if (x<bounds[0]||z<bounds[1]||x>bounds[2]||z>bounds[3]) return ground;
+    const inside=edgeDistance(ring,x,z);
+    const floor=garage.lower_floor_elevation_m-reference-.38;
+    let height=THREE.MathUtils.lerp(ground,Math.min(ground,floor),THREE.MathUtils.smoothstep(inside,-.17,2.2));
+    if (exposure) {
+      const along=((x-first[0])*dx+(z-first[1])*dz)/length;
+      const outward=((x-first[0])*dz-(z-first[1])*dx)/length;
+      const blend=(1-THREE.MathUtils.smoothstep(outward,exposure.full_width_m,exposure.blend_width_m))*
+        THREE.MathUtils.smoothstep(along,0,4)*(1-THREE.MathUtils.smoothstep(along,length-5,length));
+      if (outward > -.72 && blend>0) {
+        const {elevation}=nearestProfile(exposure.knots_xzy_m,x,z);
+        const limit=elevation-reference+.185*Math.max(0,outward);
+        height=THREE.MathUtils.lerp(height,Math.min(height,limit),blend);
+      }
+    }
+    for (const approach of [garage.main,garage.service]) {
+      const { distance,elevation }=nearestProfile(approach.profile,x,z);
+      const blend=1-THREE.MathUtils.smoothstep(distance,approach.grade_half_width_m,approach.grade_half_width_m+1.65);
+      if (blend>0 && inside<2.1) {
+        const y=elevation-reference;
+        height=THREE.MathUtils.lerp(height,Math.min(height,y),blend*(1-THREE.MathUtils.smoothstep(inside,.2,2.1)));
+      }
+    }
+    return height;
+  };
+}
+
+export function drollingerPortalPavement(spec, terrain) {
+  const approach = spec?.garage?.main;
+  if (!approach?.way_id) return null;
+  return {
+    way:approach.way_id,
+    width:approach.grade_half_width_m*2,
+    heightAt:(x,z)=>nearestProfile(approach.profile,x,z).elevation-terrain.referenceElevation+.025,
+  };
+}
+
+export function drollingerFieldAccess(spec, terrain) {
+  const access = spec?.garage?.field_access;
+  if (!access) return null;
+  const [a,b] = access.centerline_xz_m;
+  const dx = b[0]-a[0], dz = b[1]-a[1];
+  const length = Math.hypot(dx,dz);
+  const low = terrain.heightAt(...a) + .18;
+  const high = spec.deck_elevation_m - terrain.referenceElevation + .164;
+  return {
+    way: access.way_id,
+    elevatedWalk: true,
+    width: access.width_m,
+    heightAt(x,z) {
+      const progress = THREE.MathUtils.clamp(((x-a[0])*dx + (z-a[1])*dz)/(length*length),0,1);
+      return THREE.MathUtils.lerp(low,high,progress);
+    },
+  };
+}
+
+function stairFrame(spec) {
+  const [head, toe] = spec.centerline_xz_m;
+  const length = Math.hypot(toe[0]-head[0],toe[1]-head[1]);
+  const forward = toe.map((value,axis) => (value-head[axis])/length);
+  const left = [forward[1],-forward[0]];
+  const point = (along, across) => head.map((value,axis) => value+along*forward[axis]+across*left[axis]);
+  return { head, toe, length, forward, left, point, end:length+spec.landing_length_m };
+}
+
+export function drollingerStairRecess(spec) {
+  if (!spec) return () => false;
+  const { head, end, forward, left } = stairFrame(spec);
+  return (x,z) => {
+    const dx=x-head[0], dz=z-head[1];
+    const along=dx*forward[0]+dz*forward[1];
+    const across=dx*left[0]+dz*left[1];
+    return along > .018 && along < end && Math.abs(across) < spec.width_m/2;
+  };
+}
+
+export function maskDrollingerStairGround(material, spec) {
+  if (!spec) return;
+  const { head, end, forward, left } = stairFrame(spec);
+  const vec = ([x,z]) => `vec2(${x.toFixed(5)},${z.toFixed(5)})`;
+  const cut = `vec2 lotLDelta = lotLGround - ${vec(head)};
+    float lotLAlong = dot(lotLDelta, ${vec(forward)});
+    float lotLAcross = dot(lotLDelta, ${vec(left)});
+    if (lotLAlong > 0.018 && lotLAlong < ${end.toFixed(5)} &&
+        abs(lotLAcross) < ${(spec.width_m/2).toFixed(5)}) discard;`;
+  const prepare = material.onBeforeCompile.bind(material);
+  const key = material.customProgramCacheKey.bind(material);
+  material.onBeforeCompile = (shader, renderer) => {
+    prepare(shader,renderer);
+    shader.vertexShader = 'varying vec2 lotLGround;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\nlotLGround = position.xz;');
+    shader.fragmentShader = 'varying vec2 lotLGround;\n' + shader.fragmentShader.replace(
+      '#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + cut);
+  };
+  material.customProgramCacheKey = () => key()+cut;
+}
+
+export function classifyDrollingerStair(data, spec) {
+  const way = spec && data.highways.find(({ id }) => id === spec.way_id);
+  if (!way) return;
+  way.highway = 'steps';
+  way.surface = 'concrete';
+  way.authored_pavement = true;
+  way.excluded_from_walk_routing = true;
+}
+
+export function addDrollingerEndpoints(data, garage) {
+  if (!garage || data.route_endpoints.drive.some(({ id })=>id===garage.drive_endpoint.id)) return;
+  const nodesFor = predicate => new Set(data.highways.filter(predicate).flatMap(({ osm_node_ids })=>osm_node_ids));
+  const drive = nodesFor(({ vehicle_candidate })=>vehicle_candidate);
+  const walk = nodesFor(({ pedestrian_candidate })=>pedestrian_candidate);
+  if (!drive.has(garage.drive_endpoint.node) || garage.walk_endpoints.some(({ node })=>!walk.has(node))) return;
+  data.route_endpoints.drive.push(garage.drive_endpoint);
+  data.route_endpoints.walk.push(...garage.walk_endpoints);
+  const field = garage.field_access?.field_endpoint;
+  if (field && walk.has(field.node)) data.route_endpoints.walk.push(field);
+}
+
+function beam(group,name,finish,a,b,bottom,top,depth=.33) {
+  const dx=b[0]-a[0], dz=b[1]-a[1], width=Math.hypot(dx,dz);
+  if (width<.025 || top-bottom<.025) return;
+  const mesh=new THREE.Mesh(cube,finish);
+  mesh.name=name;
+  mesh.position.set((a[0]+b[0])*.5,(bottom+top)*.5,(a[1]+b[1])*.5);
+  mesh.scale.set(width,top-bottom,depth);
+  mesh.rotation.y=-Math.atan2(dz,dx);
+  mesh.castShadow=mesh.receiveShadow=true;
+  group.add(mesh);
+  return mesh;
+}
+
+function lineBetween(a,b,t) {
+  return a.map((value,i)=>THREE.MathUtils.lerp(value,b[i],t));
+}
+
+function bays(group, ends, intervals, lower, upper, roof) {
+  const [a,b]=ends;
+  const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  const inside=[(a[1]-b[1])/length,(b[0]-a[0])/length];
+  const line=t=>lineBetween(a,b,t);
+  const recess=(t,depth)=>line(t).map((value,index)=>value+inside[index]*depth);
+  const segment=(name,finish,from,to,floor,top,depth)=>beam(group,name,finish,line(from),line(to),floor,top,depth);
+  const header=roof-.89, upperSill=upper+.92, lowerHead=upper-.50;
+  segment('Lot L · continuous concrete roof fascia',concrete,0,1,header,roof+.18,.54);
+  segment('Lot L · upper deck concrete spandrel',concrete,0,1,lowerHead,upperSill,.44);
+  segment('Lot L · lower deck sill',deckConcrete,0,1,lower-.72,lower+.58,.38);
+  let previous=0;
+  for (const [from,to] of [...intervals,[1,1]]) {
+    segment('Lot L · solid concrete wall panel',concrete,previous,from,lower-.75,header,.37);
+    if (to>from) {
+      const span=Math.ceil((to-from)*length/6.5);
+      beam(group,'Lot L · recessed parking bay interior',garageShade,recess(from,4.8),recess(to,4.8),
+        lower+.018,header+.12,.095);
+      for (let i=1;i<span;i++) {
+        const t=THREE.MathUtils.lerp(from,to,i/span);
+        segment('Lot L · recessed concrete column',concrete,t-.27/length,t+.27/length,lower-.12,header,.44);
+      }
+      for (let i=0;i<span;i++) {
+        const t = THREE.MathUtils.lerp(from,to,(i+.5)/span);
+        beam(group,'Lot L · linear light below roof',tubeCover,recess(t-1.12/length,1.57),recess(t+1.12/length,1.57),
+          header-.045,header+.015,.078);
+      }
+      segment('Lot L · upper opening metal rail',trim,from,to,upperSill+.05,upperSill+.102,.046);
+      for (const y of [lower+.76,lower+.96]) segment('Lot L · lower ventilation guard',trim,from,to,y,y+.032,.035);
+    }
+    previous=to;
+  }
+  for (let metre=2.7;metre<length-.4;metre+=2.7) {
+    const t=metre/length;
+    segment('Lot L · board-form fascia joint',panelJoint,t,t+.017/length,header,roof+.165,.546);
+    segment('Lot L · board-form deck joint',panelJoint,t,t+.017/length,lowerHead,upperSill,.448);
+  }
+  segment('Lot L · roof perimeter guardrail',trim,0,1,roof+.92,roof+.965,.053);
+  for (let metre=.7;metre<length;metre+=2.75) {
+    const t=metre/length;
+    segment('Lot L · guardrail post',trim,t,t+.051/length,roof+.14,roof+.96,.056);
+  }
+}
+
+function endWall(group, wall, opening, soffit, top, base) {
+  const [a,b]=wall, [l,r]=opening;
+  beam(group,'Lot L · portal side wall',concrete,a,l,base,top,.51);
+  beam(group,'Lot L · portal side wall',concrete,r,b,base,top,.51);
+  beam(group,'Lot L · portal overhead beam',concrete,l,r,soffit,top,.65);
+}
+
+function namePanel(group,label,x,z,y,angle,width,height,finish=dark) {
+  const panel=new THREE.Group();
+  panel.name=Array.isArray(label)?label.join(' '):label;
+  panel.position.set(x,y,z);
+  panel.rotation.y=angle;
+  beam(panel,'Parking sign back',finish,[-width/2,0],[width/2,0],-height/2,height/2,.062);
+  if (typeof document!=='undefined') {
+    const lettering=signLettering(label,width*.94,height*.76,{ color:'#f4efdf' });
+    lettering.position.z=.038;
+    panel.add(lettering);
+  }
+  group.add(panel);
+}
+
+function roadPaint(group,terrain,a,b,width,label) {
+  const positions=[];
+  drapedStrip(positions,a,b,width,terrain,.282);
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geometry.computeVertexNormals();
+  const mesh=new THREE.Mesh(geometry,paint);
+  mesh.name=label;
+  mesh.receiveShadow=true;
+  group.add(mesh);
+  return mesh;
+}
+
+function addFieldAccess(group, field, spec, terrain, tintRing) {
+  const profile = drollingerFieldAccess(spec,terrain);
+  if (!profile) return;
+  const [a,b] = spec.garage.field_access.centerline_xz_m;
+  const dx = b[0]-a[0], dz = b[1]-a[1];
+  const length = Math.hypot(dx,dz);
+  const half = profile.width / 2;
+  const edge = ([x,z], offset) => [x+dz/length*offset,z-dx/length*offset];
+  // The mapped endpoint stops short of the modeled turf perimeter. Fill the
+  // short gap at deck height, leaving the mapped approach endpoint in place.
+  const probe = [b[0] + dx / length * 4, b[1] + dz / length * 4];
+  const outline = campusRoadScope(field);
+  const extensions = [-half, half].map((side) => {
+    const end = edge(b, side);
+    const [entry] = outline.segments(end, edge(probe, side))[0] ?? [];
+    return entry ? Math.hypot(end[0] - entry[0], end[1] - entry[1]) + .20 : .20;
+  });
+  const run = Math.max(...extensions);
+  const landing = [b[0] + dx / length * run, b[1] + dz / length * run];
+  const material = groundMaterial('concrete', 0xc5bca8);
+  for (const [start, end, name] of [
+    [a, b, 'Drollinger Field · upper east ramp'],
+    [b, landing, 'Drollinger Field · level approach to turf'],
+  ]) {
+    const ring = [edge(start,-half),edge(start,half),edge(end,half),edge(end,-half)];
+    const concreteWalk = tintRing(ring, [], profile, 0, material, name);
+    concreteWalk.userData.walkSurface = true;
+    group.add(concreteWalk);
+  }
+
+  const rail = new THREE.CylinderGeometry(.025,.025,1,8);
+  const up = new THREE.Vector3(0,1,0);
+  for (const side of [-1,1]) {
+    const start = edge(lineBetween(a,b,.12),side*half);
+    const end = edge(b,side*half);
+    for (const height of [.55, .97]) {
+      const from = new THREE.Vector3(start[0],profile.heightAt(...start)+height,start[1]);
+      const to = new THREE.Vector3(end[0],profile.heightAt(...end)+height,end[1]);
+      const delta = to.clone().sub(from);
+      const beam = new THREE.Mesh(rail,trim);
+      beam.name = 'Drollinger Field · sloped approach handrail';
+      beam.scale.y = delta.length();
+      beam.position.copy(from.lerp(to,.5));
+      beam.quaternion.setFromUnitVectors(up,delta.normalize());
+      beam.userData.walkBlocker = true;
+      group.add(beam);
+    }
+    const guardEnd = edge(landing, side * half);
+    for (const height of [.55, .97]) {
+      beam(group, 'Drollinger Field · landing guardrail', trim,
+        end, guardEnd, profile.heightAt(...end) + height - .023, profile.heightAt(...end) + height + .023, .046)
+        .userData.walkBlocker = true;
+    }
+    const stand = new THREE.Mesh(cube, trim);
+    stand.name = 'Drollinger Field · landing rail post';
+    stand.position.set(guardEnd[0], profile.heightAt(...guardEnd) + .47, guardEnd[1]);
+    stand.scale.set(.066, .96, .066);
+    stand.castShadow = true;
+    group.add(stand);
+    for (let i=0;i<=3;i++) {
+      const [x,z] = lineBetween(start,end,i/3);
+      const post = new THREE.Mesh(cube,trim);
+      post.name = 'Drollinger Field · approach rail post';
+      post.position.set(x,profile.heightAt(x,z)+.47,z);
+      post.scale.set(.066,.96,.066);
+      post.castShadow = true;
+      group.add(post);
+    }
+  }
+}
+
+function addWestStair(group, spec, terrain, tintRing) {
+  if (!spec) return;
+  const { head, length, point, end } = stairFrame(spec);
+  const top = terrain.heightAt(...head)+.165;
+  const bottom = spec.elevation_m-terrain.referenceElevation;
+  const stairs = buildMappedStairs({ centerline_xz_m:spec.centerline_xz_m }, {
+    heightAt:(x,z) => (Math.hypot(x-head[0],z-head[1]) < 1e-4 ? top : bottom)-.25,
+  }, { label:'Lot L · west exterior parking stair', width_m:spec.width_m, model_treads:spec.treads, handrails:true });
+  group.add(stairs);
+  for (const side of [-1,1]) {
+    const offset = side*(spec.width_m/2+.115);
+    const wall = beam(group,'Lot L · exterior stair cheek',concrete,point(.03,offset),point(end,offset),bottom-.24,top+.24,.28);
+    wall.userData.walkBlocker = true;
+  }
+  const half = spec.width_m/2;
+  const ring = [point(length-.04,-half),point(length-.04,half),point(end,half),point(end,-half)];
+  const landing = tintRing(ring, [], { heightAt: () => bottom }, 0, deckConcrete, 'Lot L · lower exterior stair landing');
+  landing.userData.walkSurface = true;
+  bindGarageSurface(landing, { id: 'lot-l-west-pedestrian-landing', mode: 'walk', structure: 'Lot L',
+    level: 'Lower outdoor landing', source_ids: spec.source_ids }, ring);
+  group.add(landing);
+  const back = beam(group,'Lot L · shadow at lower stair threshold',dark,point(end,-half),point(end,half),bottom-.1,top+.15,.12);
+  back.userData.walkBlocker = true;
+}
+
+export function buildDrollingerGarage(field, spec, terrain, tintRing) {
+  function pavement(surface, ring, finish, label, lift = .25) {
+    const mesh = tintRing(ring, [], surface, lift, finish, label);
+    group.add(mesh);
+    return mesh;
+  }
+  const garage=spec.garage;
+  const group=new THREE.Group();
+  group.name='Drollinger Parking Plaza · Lot L and Recycling Center';
+  const local=y=>y-terrain.referenceElevation;
+  const roof=local(spec.deck_elevation_m), upper=local(garage.upper_floor_elevation_m);
+  const lower=local(garage.lower_floor_elevation_m), base=lower-.72;
+  const outline=field.footprint_xz_m;
+  const main=garage.main, service=garage.service;
+  const portal=drollingerPortalPavement(spec,terrain);
+  let upperOutline=outline;
+  if (main.interior_rise) {
+    const [ax,az]=main.profile.at(-2);
+    const [outerWest,outerEast]=main.opening_xz_m;
+    const [innerWest,innerEast]=main.interior_rise.inner_xz_m;
+    const mouth=outline.findIndex(([x,z])=>Math.hypot(x-ax,z-az)<.025);
+    if (mouth>=0) {
+      upperOutline=outline.toSpliced(mouth,1,outerEast,innerEast,innerWest,outerWest);
+      const rampFloor={heightAt:(x,z)=>THREE.MathUtils.lerp(portal.heightAt(x,z),upper,
+        THREE.MathUtils.clamp((z-az)/(innerWest[1]-az),0,1))};
+      pavement(rampFloor,[outerWest,outerEast,innerEast,innerWest],deckConcrete,'Lot L · lower vehicle threshold and interior transition',0);
+    }
+  }
+  addFieldAccess(group,field,spec,terrain,tintRing);
+  addWestStair(group, garage.west_stair, terrain, tintRing);
+  for (const [key, label, y, ring] of [
+    ['lower', 'Lower parking floor', lower, outline], ['upper', 'Upper parking floor', upper, upperOutline],
+  ]) {
+    const deck = pavement({ heightAt: () => y }, ring, deckConcrete, 'Lot L · ' + label, 0);
+    bindGarageSurface(deck, { id: `lot-l-${key}-parking-floor`, mode: 'drive', structure: 'Lot L', level: label,
+      source_ids: garage.source_ids, endpoint: key === 'upper' ? garage.drive_endpoint.id : null }, ring);
+  }
+  pavement({ heightAt: () => roof - .47 }, outline, deckConcrete, 'Lot L · Field roof underside', 0);
+  for (const [a,b] of garage.retained_walls_xz_m) beam(group,'Lot L · retained concrete wall',concrete,a,b,base,roof+.12,.39);
+  bays(group,garage.street_wall_xz_m,garage.open_bays,lower,upper,roof);
+  endWall(group,main.wall_xz_m,main.opening_xz_m,upper+2.52,roof+.28,base);
+  const [sl,sr]=service.opening_xz_m;
+  endWall(group,service.wall_xz_m,service.opening_xz_m,lower+2.66,upper-.23,base);
+  beam(group,'Recycling Center · upper concrete guard',concrete,sl,sr,upper-.24,upper+.90,.54);
+  beam(group,'Recycling Center · projecting concrete roof beam',concrete,sl,sr,roof-1.08,roof+.14,.55);
+  for (const p of garage.interior_columns_xz_m) {
+    beam(group,'Lot L · concrete parking column',concrete,[p[0]-.24,p[1]],[p[0]+.24,p[1]],lower-.1,roof-.43,.48);
+  }
+  beam(group,'Lot L · shaded interior wall return',dark,[-427.0,2.9],[-408.55,2.9],upper-.12,roof-.43,.20);
+  beam(group,'Recycling Center · recessed loading wall',dark,[-542.9,107.6],[-542.9,126.8],lower-.1,upper-.31,.18);
+  const [tx,tz]=main.tower_xz_m;
+  beam(group,'Lot L · stair tower',concrete,[tx-1.14,tz],[tx+1.14,tz],lower-.40,roof+2.2,2.62);
+  beam(group,'Lot L · stair tower opening',dark,[tx-.40,tz-1.32],[tx+.40,tz-1.32],roof-.11,roof+1.10,.053);
+  for (const approach of [main,service]) {
+    const surface={heightAt:(x,z)=>{
+      const {distance,elevation}=nearestProfile(approach.profile,x,z);
+      const blend=1-THREE.MathUtils.smoothstep(distance,approach.grade_half_width_m-.4,approach.grade_half_width_m+2);
+      const [endX,endZ]=approach.profile.at(-2);
+      const finishLift = approach===main && portal ? .085 : .227;
+      const surfacing=THREE.MathUtils.lerp(.025,finishLift,THREE.MathUtils.smoothstep(Math.hypot(x-endX,z-endZ),.25,5));
+      return THREE.MathUtils.lerp(terrain.heightAt(x,z),local(elevation),blend)+surfacing;
+    }};
+    pavement(surface,approach.apron_xz_m,approach===main && portal ? groundMaterial('asphalt',0x96918a) : paving,approach.label,0);
+  }
+  for (const ring of main.island_rings_xz_m) {
+    pavement(terrain,ring,plants,'Lot L · entrance planting island',.34);
+    for (const [i,a] of ring.entries()) {
+      const b=ring[(i+1)%ring.length], y=terrain.heightAt(...lineBetween(a,b,.5));
+      beam(group,'Lot L · raised island curb',concrete,a,b,y+.15,y+.36,.16);
+    }
+  }
+  const [gateA,gateB]=service.gate_xz_m;
+  for (const p of [gateA,gateB]) {
+    const y=terrain.heightAt(...p);
+    beam(group,'Recycling Center · metal gate post',trim,[p[0]-.075,p[1]],[p[0]+.075,p[1]],y,y+2.04,.15);
+    const offset=[p[0]+.44,p[1]-.41], yy=terrain.heightAt(...offset);
+    beam(group,'Recycling Center · yellow protection bollard',yellow,[offset[0]-.057,offset[1]],[offset[0]+.057,offset[1]],yy,yy+.92,.12);
+  }
+  roadPaint(group,terrain,gateA,gateB,.053,'Recycling Center · sliding gate track');
+  for (const [a,b] of service.hedges_xz_m) {
+    const y=terrain.heightAt(...lineBetween(a,b,.5));
+    beam(group,'Recycling Center · hedge flanking driveway',hedge,a,b,y,y+1.89,1.12);
+  }
+  for (const [i, line] of main.stop_bars_xz_m.entries()) {
+    const bar = roadPaint(group, terrain, ...line, .30, 'Lot L · junction stop line');
+    registerStopLine(bar, { id: `lot-l-junction-${i + 1}`, line, width_m: .30, source_ids: main.source_ids });
+  }
+  namePanel(group,['DROLLINGER','PARKING PLAZA'],-417.48,-11.77,upper+2.82,Math.PI,5.8,.63);
+  namePanel(group,['LMU','Recycling Center'],-554.61,124.69,roof-1.24,-Math.PI/2,3.45,1.38,material(0x30618a));
+  return group;
+}

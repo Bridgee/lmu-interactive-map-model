@@ -1,0 +1,254 @@
+import * as THREE from './vendor/three/three.module.min.js';
+import { drapedStrip } from './campus-terrain.js';
+import { tintRing } from './campus-fields.js';
+import { groundMaterial, setGroundUV } from './campus-ground-material.js';
+import { mergeBuildingSolids } from './building-geometry.js';
+import { signLettering } from './campus-sign-lettering.js';
+
+const material = (color) => new THREE.MeshStandardMaterial({ color, roughness: .88, side: THREE.DoubleSide });
+const blue = groundMaterial('concrete', 0x5c7990);
+const green = groundMaterial('concrete', 0x849064);
+const white = material(0xf1efe8);
+const steel = material(0x333936);
+const red = material(0xa8363b);
+const navy = material(0x272c3a);
+const bannerBlue = material(0x39628f);
+const screen = material(0x384a41);
+const lamp = material(0xe2d8ac);
+lamp.emissive.setHex(0xffdfa1);
+lamp.emissiveIntensity = 0;
+lamp.userData.nightGlow = 'evening';
+
+export function addTennisWalk(data, layout) {
+  const link = layout?.forecourt_link;
+  if (!link || data.highways.some(({id}) => id === link.id)) return;
+  const locate = (node) => {
+    const way = data.highways.find(({osm_node_ids}) => osm_node_ids.includes(node));
+    return way?.centerline_xz_m[way.osm_node_ids.indexOf(node)];
+  };
+  const start = locate(link.anchor_node), end = locate(link.end_node);
+  if (!start || !end) return;
+  data.highways.push({
+    id: link.id, name: 'Gersten forecourt to Tennis Center exterior path',
+    highway:'footway', pedestrian_candidate:true, vehicle_candidate:false, surface:'concrete',
+    width:link.width_m, authored_pavement:true, reference_alignment:layout.source_ids,
+    centerline_xz_m:[start,...link.intermediate_xz_m,end],
+    osm_node_ids:[link.anchor_node,...link.intermediate_xz_m.map((_,i)=>link.id+'/'+i),link.end_node],
+  });
+  data.route_endpoints.walk.push(layout.walk_endpoint);
+}
+
+function wireMaterial(diagonal) {
+  const size = 32;
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const a = diagonal ? (x + y) % size : x;
+      const b = diagonal ? (x - y + size) % size : y;
+      const index = 4 * (y * size + x);
+      data.set([255, 255, 255, a < 3 || b < 3 ? 255 : 0], index);
+    }
+  }
+  const texture = new THREE.DataTexture(data, size, size);
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.generateMipmaps = true;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  return new THREE.MeshStandardMaterial({ color: 0x252c2c, map: texture,
+    alphaTest: .22, side: THREE.DoubleSide, roughness: .93 });
+}
+const net = wireMaterial(false);
+const chainLink = wireMaterial(true);
+
+function rails(group) {
+  const bars = new Map();
+  const add = (finish, a, b, width, depth = width) => {
+    const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
+    const axis = end.clone().sub(start);
+    const geometry = new THREE.BoxGeometry(axis.length(), width, depth)
+      .applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1,0,0), axis.normalize()))
+      .translate(...start.lerp(end, .5));
+    if (!bars.has(finish)) bars.set(finish, []);
+    bars.get(finish).push(geometry);
+  };
+  const finish = () => {
+    for (const [finish, parts] of bars) {
+      const mesh = new THREE.Mesh(mergeBuildingSolids(parts), finish);
+      mesh.name = 'Tennis Center · rails, furniture and fixtures';
+      mesh.receiveShadow = mesh.castShadow = true;
+      group.add(mesh);
+    }
+  };
+  return { add, finish };
+}
+
+function meshPanel(group, name, finish, corners, repetitions, blocker = false) {
+  const [a,b,c,d] = corners;
+  const [steps, rows] = repetitions;
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute([...a,...b,...c,...c,...b,...d], 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute([0,0,steps,0,0,rows,0,rows,steps,0,steps,rows], 2));
+  geometry.computeVertexNormals();
+  const mesh = new THREE.Mesh(geometry, finish);
+  mesh.name = name;
+  mesh.receiveShadow = true;
+  mesh.userData.walkBlocker = blocker;
+  group.add(mesh);
+  return mesh;
+}
+
+function netAt(group, add, groundHeight, x0, x1, z) {
+  const center = (x0+x1)/2;
+  const sections = 12;
+  const point = (part, top) => {
+    const t = part / sections, x = THREE.MathUtils.lerp(x0,x1,t);
+    const height = .914 + .156 * (2*t - 1) ** 2;
+    return [x,groundHeight(x,z)+(top ? height : .036),z];
+  };
+  for (let i = 0; i < sections; i++) {
+    const a = point(i,false), b = point(i+1,false);
+    const c = point(i,true), d = point(i+1,true);
+    meshPanel(group,'Tennis Center · open-weave court net',net,[a,b,c,d],[24,23],true);
+    add(white,c,d,.047,.022);
+  }
+  for (const x of [x0,x1]) {
+    const y = groundHeight(x,z);
+    add(steel,[x,y,z],[x,y+1.09,z],.08,.08);
+  }
+  const y = groundHeight(center,z);
+  add(white,[center,y+.025,z],[center,y+.914,z],.044,.019);
+}
+
+function perimeter(group, add, groundHeight, layout) {
+  const [west,north,east,south] = layout.bounds_xz_m;
+  const [gateNorth,gateSouth] = layout.east_gate_z_m;
+  const edge = [
+    [[west,north],[east,north]], [[east,north],[east,gateNorth]],
+    [[east,gateNorth],[east,gateSouth]], [[east,gateSouth],[east,south]],
+    [[east,south],[west,south]], [[west,south],[west,north]],
+  ];
+  for (const [i,[[x0,z0],[x1,z1]]] of edge.entries()) {
+    const gate = i === 2, count = Math.ceil(Math.hypot(x1-x0,z1-z0)/(gate ? 1.8 : 3.75));
+    const point = (t, offset) => {
+      const x=THREE.MathUtils.lerp(x0,x1,t), z=THREE.MathUtils.lerp(z0,z1,t);
+      return [x,groundHeight(x,z)+offset,z];
+    };
+    const height = gate ? 2.22 : layout.fence_height_m;
+    for (let j=0; j<count; j++) {
+      const start=j/count, end=(j+1)/count;
+      const a=point(start,.035), b=point(end,.035), c=point(start,height), d=point(end,height);
+      meshPanel(group, gate ? 'Tennis Center · east mesh gate leaves' : 'Tennis Center · chain-link enclosure',
+        chainLink,[a,b,c,d],[Math.round(Math.hypot(b[0]-a[0],b[2]-a[2])*10),Math.ceil(height*10)],true);
+      add(steel,c,d,.047);
+      add(steel,a,c,.067);
+      if (gate) add(steel,a,b,.049);
+    }
+    add(steel,point(1,.03),point(1,height),.067);
+  }
+  const y = groundHeight(east,layout.scoreboard_z_m);
+  const at = (z,dy) => [east-.14,y+dy,z];
+  for (const [z0,z1,finish] of layout.east_panels_z_m.map(([a,b,tone]) => [a,b,tone==='red' ? red : bannerBlue])) {
+    const y0 = Math.min(groundHeight(east,z0),groundHeight(east,z1))+.20;
+    const footer = (z,dy) => [east-.055,y0+dy,z];
+    meshPanel(group,'Tennis Center · colored windscreen',finish,
+      [footer(z0,0),footer(z1,0),footer(z0,2.43),footer(z1,2.43)],[1,1]);
+  }
+  const [z0,z1]=layout.scoreboard_digits_z_m;
+  add(navy,at(z0,4.32),at(z1,4.32),2.62,.14);
+  add(red,at(z0+.04,4.28),at(z1-.04,4.28),1.84,.17);
+  for (const z of [z0+.42,z1-.42]) add(steel,at(z,.00),at(z,5.55),.14);
+  const span = (z1-z0)/6;
+  for (let column=0; column<6; column++) {
+    const start=z0+span*column+.11;
+    for (const dy of [3.64,4.04,4.46,4.85]) add(navy,at(start,dy),at(start+span-.20,dy),.24,.20);
+  }
+  if (typeof document !== 'undefined') {
+    const sign = (text,z,offset,width,height,serif=false) => {
+      const label = signLettering(text,width,height,{ color:'#f7f3e8',serif });
+      label.name = 'Tennis Center · '+(Array.isArray(text) ? text.join(' · ') : text);
+      label.rotation.y = -Math.PI/2;
+      label.position.set(east-.26,y+offset,z);
+      group.add(label);
+    };
+    sign('LMU',layout.scoreboard_z_m,5.91,1.8,.63,true);
+    sign('TENNIS',layout.scoreboard_z_m,5.40,2.1,.36);
+    sign('LOYOLA MARYMOUNT UNIVERSITY',layout.scoreboard_z_m,3.11,z1-z0-.12,.27,true);
+    sign(['TENNIS CENTER','HOME OF LIONS'],layout.banner_text_z_m,1.42,9.0,1.28);
+  }
+  for (const z of layout.east_bench_z_m) {
+    const x=east-1.17, base=groundHeight(x,z);
+    add(red,[x,base+.43,z-.77],[x,base+.43,z+.77],.081,.41);
+    add(red,[x+.22,base+.73,z-.77],[x+.22,base+.73,z+.77],.22,.065);
+    for (const end of [z-.60,z+.60]) add(steel,[x,base+.015,end],[x,base+.53,end],.045,.065);
+  }
+  for (const [x,z,direction] of layout.light_mast_xz_m) {
+    const base=groundHeight(x,z);
+    const tip=[x,base+6.3,z+direction*.66];
+    add(steel,[x,base+.02,z],[x,base+6.0,z],.095);
+    add(steel,[x,base+6.0,z],tip,.061);
+    add(steel,tip,[x,tip[1],tip[2]+direction*.39],.25,.31);
+    add(lamp,[x,tip[1]-.131,tip[2]],[x,tip[1]-.131,tip[2]+direction*.36],.014,.24);
+  }
+}
+
+export function buildTennisCenter(terrain, courts, layout, approach) {
+  const group = new THREE.Group();
+  group.name = 'LMU Tennis Center';
+  const { add, finish } = rails(group);
+  const markings = [];
+  const groundHeight=(x,z)=>terrain.heightAt(x,z)+.19;
+  if (layout) {
+    const [x0,z0,x1,z1]=layout.bounds_xz_m;
+    const apron = tintRing([[x0,z0],[x1,z0],[x1,z1],[x0,z1]],courts.map(({footprint_xz_m})=>footprint_xz_m),terrain,.172,green,
+      'Tennis Center · green acrylic runoffs');
+    setGroundUV(apron.geometry);
+    apron.userData.walkSurface=true;
+    apron.userData.placeId=layout.id;
+    group.add(apron);
+  }
+  if (approach) {
+    const path = [];
+    for (let i=1; i<approach.centerline_xz_m.length; i++) {
+      drapedStrip(path,approach.centerline_xz_m[i-1],approach.centerline_xz_m[i],approach.width,terrain,.186);
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(path,3));
+    geometry.computeVertexNormals();
+    setGroundUV(geometry);
+    const link = new THREE.Mesh(geometry,groundMaterial('concrete',0xbfb6a5));
+    link.name = 'Gersten forecourt · concrete approach to Tennis Center';
+    link.userData.walkSurface = true;
+    link.receiveShadow = true;
+    group.add(link);
+  }
+  for (const { id, footprint_xz_m: ring } of courts) {
+    const [x0,z0]=ring[0], [x1,z1]=ring[2];
+    const center = (x0+x1)/2, z = (z0+z1)/2;
+    const playing = tintRing(ring,[],terrain,.19,blue,'Tennis Center · blue acrylic playing surface');
+    setGroundUV(playing.geometry);
+    playing.userData.walkSurface=true;
+    playing.userData.placeId=id;
+    group.add(playing);
+    const line = (a,b) => drapedStrip(markings,a,b,.052,terrain,.205);
+    for (const x of [x0+.04,x0+1.372,x1-1.372,x1-.04]) line([x,z0+.04],[x,z1-.04]);
+    for (const end of [z0+.04,z1-.04]) {
+      line([x0+.04,end],[x1-.04,end]);
+      line([center,end],[center,end+Math.sign(z-end)*.11]);
+    }
+    for (const end of [z-6.4,z+6.4]) line([x0+1.372,end],[x1-1.372,end]);
+    line([center,z-6.4],[center,z+6.4]);
+    netAt(group,add,groundHeight,x0-.914,x1+.914,z);
+  }
+  const marks = new THREE.BufferGeometry();
+  marks.setAttribute('position',new THREE.Float32BufferAttribute(markings,3));
+  marks.computeVertexNormals();
+  const stripes = new THREE.Mesh(marks,white);
+  stripes.name = 'Tennis Center · baselines, service lines and singles alleys';
+  stripes.receiveShadow = true;
+  group.add(stripes);
+  if (layout) perimeter(group,add,groundHeight,layout);
+  finish();
+  return group;
+}
