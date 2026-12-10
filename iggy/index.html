@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f6f0">
+  <meta name="description" content="Explore eight moments in the history of Loyola Marymount University’s lion mascot through interactive 3D reconstructions.">
+  <link rel="canonical" href="https://bridgee.github.io/lmu-interactive-map-model/iggy/">
+  <title>Iggy the Lion | 3D Archive</title>
+  <link rel="stylesheet" href="./fonts/fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="./" class="wordmark"><span class="monogram" aria-hidden="true">LMU</span><span>Loyola Marymount University<span class="submark">Mascot archive</span></span></a>
+      <a class="history-link" href="https://www.lmu.edu/about/iggy/history/" target="_blank" rel="noopener">LMU’s Iggy history</a>
+    </div>
+  </header>
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Iggy the Lion</h1>
+        <p>Eight chapters of LMU history, reconstructed in 3D.</p>
+      </div>
+      <span class="archive-dates">1923 <i></i> 2025</span>
+    </section>
+    <section class="exhibit" id="era-panel" role="tabpanel" aria-labelledby="tab-2025-iggy-today">
+      <div class="viewer" id="viewer" aria-label="Three-dimensional model viewer">
+        <div class="model-view" id="model-view" tabindex="0" aria-label="3D model. Drag or use arrow keys to rotate. Press plus or minus to zoom."></div>
+        <div class="viewer-top">
+          <span class="viewer-label"><i></i> 3D model</span>
+          <div class="motion-controls" role="group" aria-label="Model animation">
+            <label for="motion" class="motion-label">Motion</label>
+            <select id="motion" aria-label="Model animation" disabled>
+              <option value="Archive pose">Archive pose</option>
+              <option value="Stand">Stand</option>
+              <option value="Walk">Walk</option>
+              <option value="Run">Run</option>
+              <option value="Look around">Look around</option>
+            </select>
+            <button id="motion-toggle" class="tool motion-toggle" type="button" aria-label="Pause animation" title="Pause animation" disabled><span aria-hidden="true"></span></button>
+          </div>
+          <button id="fullscreen"  type="button" class="tool" aria-label="Enter full screen" title="Full screen"><span class="corner-icon" aria-hidden="true"></span></button>
+        </div>
+        <p class="viewer-status" id="viewer-status" role="status">Loading the 3D model…</p>
+        <div class="metric-ruler" id="metric-ruler" hidden title="Length at the orbit centre"><span id="ruler-label"></span><i></i></div>
+        <div class="viewer-bottom">
+          <div class="presets" role="group" aria-label="Camera view">
+            <button type="button" data-angle="front" aria-pressed="false">Front</button>
+            <button type="button" data-angle="side" aria-pressed="false">Side</button>
+            <button type="button" data-angle="back" aria-pressed="false">Back</button>
+          </div>
+          <div class="zoom-group" role="group" aria-label="Zoom and reset">
+            <button id="zoom-out" class="tool" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+            <button id="zoom-in" class="tool" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+            <button id="reset" class="tool reset" type="button" title="Reset camera" aria-label="Reset camera">↺</button>
+          </div>
+          <span class="viewer-hint">Drag to rotate · Scroll or pinch to zoom</span>
+        </div>
+      </div>
+      <aside class="record" aria-label="Archive entry">
+        <div class="record-content" aria-live="polite">
+          <p class="record-date" id="era-year">2025</p>
+          <h2 id="era-title">Iggy today</h2>
+          <p class="record-description" id="era-description">The look unveiled in January 2025 brings back golden fur and a dark brown mane. This pose follows the campus portrait at Sacred Heart Chapel.</p>
+        </div>
+        <figure class="reference">
+          <button type="button" class="picture-button" id="open-reference" aria-label="Enlarge reference image">
+            <img id="era-photo" src="./references/7.jpg" alt="Campus photograph for Iggy today" width="720" height="480">
+            <span class="picture-expand" aria-hidden="true"><span class="corner-icon"></span></span>
+          </button>
+          <figcaption><span id="photo-type">Campus photograph</span><span>LMU archive</span></figcaption>
+        </figure>
+        <details class="notes scale-notes" id="scale-notes" hidden>
+          <summary>Model scale <span id="scale-summary"></span></summary>
+          <dl class="dimensions" id="dimensions"></dl>
+          <p id="scale-basis"></p>
+          <p>Neutral standing pose. Width and depth include the tail. The ball and pennant are excluded from body dimensions.</p>
+          <a id="scale-source" target="_blank" rel="noopener">Scale reference</a>
+        </details>
+        <details class="notes" id="notes">
+          <summary>Reconstruction notes</summary>
+          <p id="era-notes"></p>
+          <a id="era-source" href="https://www.lmu.edu/about/iggy/history/" target="_blank" rel="noopener">Historical source</a>
+          <a id="extra-source" target="_blank" rel="noopener" hidden>Additional photo references</a>
+        </details>
+        <a id="download" class="download" href="./models/2025-iggy-today.glb" download="2025-iggy-today.glb">Download model <span>GLB</span></a>
+      </aside>
+    </section>
+    <section class="timeline" aria-labelledby="eras-title">
+      <div class="timeline-header"><h2 id="eras-title">Explore by era</h2><p>Choose a chapter to view its model.</p></div>
+      <div class="era-tabs" id="era-tabs" role="tablist" aria-label="Iggy through the years"></div>
+    </section>
+    <footer class="page-footer">
+      <a href="../?landmark=chapel-mascots">Chapel exhibit on the campus map</a>
+      <a href="./portrait-comparison.jpg" target="_blank" rel="noopener">Compare the eight portraits</a>
+      <a href="https://www.lmu.edu/about/iggy/history/" target="_blank" rel="noopener">Photographs and illustration courtesy of LMU</a>
+    </footer>
+  </main>
+  <dialog id="photo-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar"><strong id="dialog-title">Historical reference</strong><form method="dialog"><button type="submit" class="tool" aria-label="Close photograph">×</button></form></div>
+    <img id="dialog-photo" alt="">
+  </dialog>
+  <noscript><p class="no-script">Enable JavaScript to view and rotate the 3D models.</p></noscript>
+  <script type="module" src="./viewer.mjs?v=15"></script>
+</body>
+</html>

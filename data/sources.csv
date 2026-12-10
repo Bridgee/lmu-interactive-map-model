@@ -24,7 +24,7 @@ ladot_signal_operations,LADOT Signal Timing and Operation,https://cityclerk.laci
 california_dmv,California DMV Right-of-Way Rules,https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road/,Generic STOP and crosswalk precedence,Reviewed 2026-12-06
 fhwa_roundabouts,FHWA Roundabouts,https://highways.dot.gov/safety/proven-safety-countermeasures/roundabouts,Generic roundabout circulation and entry yield,Reviewed 2026-12-06
 sumo_network,Eclipse SUMO Road Networks,https://sumo.dlr.de/docs/Networks/SUMO_Road_Networks.html,Lane and junction readiness reference,Reviewed 2026-12-06
-iggy_archive,Iggy the Lion 3D Archive,https://iggy-the-lion-3d-archive.bridgeeeee.chatgpt.site,Owner-provided GLB source for the Chapel exhibit,Version 15 · Source commit a0840d0f73a46dd38bf20fafdc60b759da7ae0af
+iggy_archive,Iggy the Lion 3D Archive,https://bridgee.github.io/lmu-interactive-map-model/iggy/,Owner-provided GLB source for the Chapel exhibit,Version 15 · Source commit a0840d0f73a46dd38bf20fafdc60b759da7ae0af
 open_meteo_forecast,Open-Meteo Forecast API,https://open-meteo.com/en/docs,Campus fixed-coordinate current and forecast weather,Optional live gridded estimates
 open_meteo_archive,Open-Meteo Historical Weather API,https://open-meteo.com/en/docs/historical-weather-api,Historical hourly conditions,Optional archived gridded estimates
 lmu_bluff_letters,LMU Bluff Letters,https://www.lmu.edu/coo/build-better/,Official wording for bluff landmark,Used in map and capture reference labels
