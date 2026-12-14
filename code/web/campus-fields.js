@@ -170,6 +170,19 @@ export function addOutdoorBleachers(group, terrain, stand) {
   const normal = [(v - z) / length * stand.side, (x - u) / length * stand.side];
   const start = terrain.heightAt(x, z) + 0.21;
   const end = terrain.heightAt(u, v) + 0.21;
+  // Block the seating footprint, including the open space between aluminum rows.
+  // Keep the volume out of the fixture batch so it retains its world transform.
+  const depth = stand.rows * stand.row_depth_m;
+  const volume = new THREE.Mesh(new THREE.BoxGeometry(length,
+    Math.abs(end-start)+stand.rows*stand.row_rise_m+1.25,depth), dark);
+  volume.position.set((x+u)/2 + normal[0]*depth/2,
+    (start+end+stand.rows*stand.row_rise_m)/2, (z+v)/2 + normal[1]*depth/2);
+  volume.rotation.y = -Math.atan2(v-z,u-x);
+  volume.visible = false;
+  volume.name = stand.label + ' · seating footprint';
+  volume.userData.walkSolid = volume.userData.walkBlocker = true;
+  volume.userData.seatingFootprint = true;
+  group.add(volume);
   const material = stand.finish === 'concrete' ? concrete : aluminum;
   for (let row = 0; row < stand.rows; row++) {
     const step = (row + 0.5) * stand.row_depth_m;
@@ -255,7 +268,9 @@ function stadiumFence(group, terrain, record, base = 0) {
       if (i === line.length - 1 && j === count - 1) rail(group,'Stadium fence post',dark,q,v,.067,.067);
     }
   }
-  group.add(curve(panels,canopyMesh,name));
+  const screen = curve(panels,canopyMesh,name);
+  screen.userData.walkBlocker = true;
+  group.add(screen);
 }
 
 function drawManualScoreboard(group, wall, terrain) {
@@ -269,7 +284,7 @@ function drawManualScoreboard(group, wall, terrain) {
   const boardY = datum + .48 + boardHeight / 2;
   const point = (along,height,offset=0) => [center[0] + x * along - z * offset, height, center[1] + z * along + x * offset];
   rail(group, wall.name, surface(0x286b94), point(-length/2,datum+wall.height_m/2),point(length/2,datum+wall.height_m/2),
-    wall.height_m,.35);
+    wall.height_m,.35).userData.walkBlocker = true;
   rail(group, 'Page Stadium · manual scoreboard', surface(0xc6d4c8), point(-width/2,boardY,.292),
     point(width/2,boardY,.292), boardHeight, .36);
 
@@ -325,6 +340,7 @@ function fieldWall(group, terrain, wall) {
     positions.push(x, a, z, u, b, v, x, a + height, z, x, a + height, z, u, b, v, u, b + height, v);
   }
   const mesh = curve(positions, material, name);
+  mesh.userData.walkBlocker = true;
   mesh.castShadow = true;
   group.add(mesh);
   if (wall.upper_mesh_m) stadiumFence(group, terrain, {
@@ -337,6 +353,7 @@ function floodlights(group, terrain, poles) {
     const ground = terrain.heightAt(x, z);
     const upright = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.28, height, 9), aluminum);
     upright.name = 'Athletics floodlight mast';
+    upright.userData.walkBlocker = true;
     upright.position.set(x, ground + height / 2, z);
     upright.castShadow = true;
     group.add(upright);
@@ -353,7 +370,7 @@ function batchFieldFixtures(group) {
   for (const material of materials) {
     for (const castShadow of [false, true]) {
       const fixtures = group.children.filter((mesh) => mesh.geometry === box
-        && mesh.material === material && mesh.castShadow === castShadow);
+        && !mesh.userData.walkBlocker && mesh.material === material && mesh.castShadow === castShadow);
       if (fixtures.length < 3) continue;
       const mesh = new THREE.InstancedMesh(box, material, fixtures.length);
       mesh.name = 'Batched field seating and fixtures';
@@ -460,6 +477,7 @@ function addVolleyballEnclosure(group, terrain, spec) {
         transparent: true, depthWrite: false, roughness: .9 }),
     );
     backing.name = 'Burns · thin black perimeter mesh';
+    backing.userData.walkBlocker = true;
     backing.position.set(...point(.5, (spec.height_m + .24) / 2));
     backing.rotation.y = -Math.atan2(bz - az, bx - ax);
     perimeter.add(backing);

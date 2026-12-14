@@ -18,7 +18,7 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
     light: new THREE.MeshStandardMaterial({ color: 0xe2e3df, roughness: 0.89 }),
     screen: new THREE.MeshStandardMaterial({ color: 0xbfc6c7, roughness: 0.78 }),
     sash: new THREE.MeshStandardMaterial({ color: 0x819598, roughness: 0.90 }),
-    asphalt: groundMaterial('asphalt', 0x777572),
+    asphalt: groundMaterial('asphalt'),
     sidewalk: groundMaterial('concrete', 0xc3bfb1),
     curb: new THREE.MeshStandardMaterial({ color: 0xad6759, roughness: 0.97 }),
     roadPaint: new THREE.MeshStandardMaterial({ color: 0xe5e1d5, roughness: 0.92 }),
@@ -120,28 +120,50 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
     // SV-02/05–08: roadway and sidewalks follow the OSM centerline. Widths and marks are visual estimates.
     const way = ignatian.centerline_xz_m;
     for (let i = 1; i < way.length; i++) {
-      const segment = clipSegment(way[i - 1], way[i], [-93, -53, -61, 77]);
+      const segment = clipSegment(way[i - 1], way[i], [-93, -50.448, -61, 71.322]);
       if (!segment) continue;
       const [x1, z1, x2, z2] = segment;
       const length = Math.hypot(x2 - x1, z2 - z1);
       const angle = Math.atan2(x2 - x1, z2 - z1);
-      const addStrip = (label, material, width, xOffset, top) => {
+      const addStrip = (label, material, width, xOffset, top, endWidth = width, endOffset = xOffset) => {
+        if (terrain) {
+          const positions = [];
+          const edge = (x,z,offset,w) => [[x+offset-w/2,.17+top,z],[x+offset+w/2,.17+top,z]];
+          const [a,b]=edge(x1,z1,xOffset,width), [c,d]=edge(x2,z2,endOffset,endWidth);
+          for (const face of [[a,b,c],[b,d,c]]) {
+            if (!terrain.drapeTriangle?.(positions,...face)) {
+              for (const [x,lift,z] of face) positions.push(x,terrain.heightAt(x,z)+lift,z);
+            }
+          }
+          const geometry = new THREE.BufferGeometry();
+          geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+          geometry.computeVertexNormals();
+          if (material === 'asphalt' || material === 'sidewalk') setGroundUV(geometry);
+          const strip = add(label,material,[1,1,1],[0,0,0]);
+          strip.geometry = geometry;
+          strip.userData.walkFinish = true;
+          strip.castShadow = false;
+          return;
+        }
         const center = [(x1 + x2) / 2 + xOffset, top - 0.012, (z1 + z2) / 2];
         const strip = add(label, material, [width, 0.024, length + 0.02], center);
         strip.rotation.y = angle;
-        if (terrain) {
-          drapeDetail(strip, terrain);
-          if (strip.material.map) setGroundUV(strip.geometry);
-        }
       };
-      addStrip('Ignatian asphalt surface', 'asphalt', 16, 0, 0.023);
-      addStrip('Life Sciences sidewalk', 'sidewalk', 2.25, -9.17, 0.039);
-      addStrip('Pereira sidewalk', 'sidewalk', 2.40, 9.18, 0.039);
-      addStrip('Ignatian painted curb', 'curb', 0.14, 8.06, 0.045);
+      // Ease the broad engineering frontage into the narrower surveyed
+      // Burns section. Keep the adjoining sidewalk and curb on this edge.
+      const half = z => THREE.MathUtils.lerp(3.15,6.65,THREE.MathUtils.smoothstep(z,-50.448,-46.832)) +
+        1.35*THREE.MathUtils.smoothstep(z,-46.832,-27) -
+        3.625*THREE.MathUtils.smoothstep(z,43,71.32);
+      const a=half(z1), b=half(z2);
+      addStrip('Ignatian asphalt surface', 'asphalt', 2*a, 0, 0.034, 2*b);
+      addStrip('Life Sciences sidewalk', 'sidewalk', 2.25, -a-1.10, 0.039, 2.25, -b-1.10);
+      addStrip('Pereira sidewalk', 'sidewalk', 2.40, a+1.18, 0.039, 2.40, b+1.18);
+      // Leave the Facilities drive mouth open on the east side.
+      if (Math.max(z1,z2) < 71) addStrip('Ignatian painted curb', 'curb', 0.14, a+.06, 0.045, .14, b+.06);
     }
-    for (let x = -85.3; x <= -72.2; x += 1.23) {
+    for (let x = -84.6; x <= -72.8; x += 1.14) {
       const stripe = add('Ignatian crosswalk stripe · approximate', 'roadPaint', [0.58, 0.009, 2.3], [x, 0.037, -43.1]);
-      if (terrain) drapeDetail(stripe, terrain);
+      if (terrain) drapeDetail(stripe, terrain,.184);
     }
   }
   if (terrain && quad) {

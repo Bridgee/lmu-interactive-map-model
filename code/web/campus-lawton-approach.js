@@ -140,11 +140,13 @@ function stairs(group,terrain,way,layout,width) {
         asPosition(atDistance(m,side*(width/2-.007)),elevation(Math.floor(m/run))+.62),yaw);
     }
   }
-  rail(group,'Hannon · center rail',asPosition(atDistance(.19,0),elevation(0)+.82),
-    asPosition(atDistance(length-.16,0),elevation(count-1)+.82));
+  // Preserve a clear line of travel alongside the middle rail.
+  const divide = .48;
+  rail(group,'Hannon · center rail',asPosition(atDistance(.19,divide),elevation(0)+.82),
+    asPosition(atDistance(length-.16,divide),elevation(count-1)+.82));
   for (const m of [.20,length*.53,length-.17]) {
-    rail(group,'Hannon · center rail post',asPosition(atDistance(m,0),elevation(Math.floor(m/run))),
-      asPosition(atDistance(m,0),THREE.MathUtils.lerp(elevation(0),elevation(count-1),m/length)+.82),.023);
+    rail(group,'Hannon · center rail post',asPosition(atDistance(m,divide),elevation(Math.floor(m/run))),
+      asPosition(atDistance(m,divide),THREE.MathUtils.lerp(elevation(0),elevation(count-1),m/length)+.82),.023);
   }
 }
 

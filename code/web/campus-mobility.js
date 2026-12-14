@@ -3,6 +3,7 @@ import { regentsFanProfile } from './campus-central.js?v=regents-fan';
 import { mappedStairProfile } from './campus-stairs.js?v=garden-steps';
 import { drapedStrip } from './campus-terrain.js?v=walking-finish';
 import { campusNetwork, directedEdgeId, direction, hasModeledStairs, isOutdoorSegment } from './campus-routing.js?v=westchester-access';
+import { tintRing } from './campus-fields.js?v=lot-g-surface';
 import { campusRoadScope } from './campus-road-scope.js';
 import { clipSegment } from './model.js?v=westchester-access';
 import { groundKind, groundMaterial, mappedGroundKind, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
@@ -101,7 +102,7 @@ function trafficSymbol(type) {
 }
 
 export function renderTrafficLegend(list) {
-  for (const kind of ['stop', 'give_way', 'stop_line', 'crossing']) {
+  for (const kind of ['stop', 'give_way', 'stop_line', 'crossing', 'traffic_signals']) {
     const type = signTypes[kind];
     const item = document.createElement('li');
     const canvas = trafficSymbol(type);
@@ -132,6 +133,20 @@ export function makeControls(records, terrain, layerId = trafficLayerId) {
     const [x, z] = item.xz_m;
     pin.position.set(x, terrain.heightAt(x, z) + 0.63, z);
     if (item.control === 'stop_line') pin.scale.setScalar(.6);
+    const yaw = item.modelSigns?.[0]?.heading_degrees ?? item.signal_approach?.yaw_deg;
+    if (Number.isFinite(yaw)) {
+      // Point the tab toward approaching traffic. Keep lettering north-up.
+      const shape = new THREE.BufferGeometry();
+      shape.setAttribute('position', new THREE.Float32BufferAttribute(
+        [-1.26,0,3.4, 1.26,0,3.4, 0,0,5.72], 3));
+      const tab = new THREE.Mesh(shape,new THREE.MeshBasicMaterial({
+        color:type.color, side:THREE.DoubleSide, toneMapped:false, depthWrite:false, transparent:true,
+      }));
+      tab.rotation.y = THREE.MathUtils.degToRad(yaw);
+      tab.renderOrder = 4;
+      pin.add(tab);
+      pin.scale.setScalar(.65);
+    }
     pin.renderOrder = 5;
     group.add(pin);
   }
@@ -247,9 +262,10 @@ function drawCorridors(network, mode, ways, surfaceFor, terrain) {
   return { layer, arrows, arrowBacks, arrowRanges };
 }
 
-export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach, mappedStairs = [], regentsFan, pavementProfiles = new Map(), observedSigns = []) {
+export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach, mappedStairs = [], regentsFan, pavementProfiles = new Map(), observedSigns = [], junctions) {
   const surfaces = new Map();
   const sidewalkEdges = [];
+  const crossingReturns = [];
   const pavementSegments = new Map();
   const crossingEnds=new Set(data.highways.filter(way=>way.footway==='crossing').flatMap(way=>[way.osm_node_ids[0],way.osm_node_ids.at(-1)]));
   const scope = data.view_bbox_xz_m;
@@ -280,7 +296,18 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
     const line = way.centerline_xz_m;
     const detail = walking ? walkways[way.id] : null;
     const landing = leaveyApproach?.wayId === way.id
-      ? { heightAt: (x, z) => leaveyApproach.pavementAt(x, z, terrain.heightAt(x, z)) } : null;
+      ? {
+        heightAt: (x, z) => leaveyApproach.pavementAt(x, z, terrain.heightAt(x, z)),
+        // Split at exactly the same terrain faces as the underlying DEM.
+        // Sample the transition on the cut vertices, including inside a wide strip.
+        drapeTriangle(out, ...face) {
+          const start = out.length;
+          if (!terrain.drapeTriangle?.(out, ...face)) return false;
+          for (let i=start;i<out.length;i+=3)
+            out[i+1]=leaveyApproach.pavementAt(out[i],out[i+2],out[i+1]);
+          return true;
+        },
+      } : null;
     if (landing) landings.set(way.id, landing);
     const detailStart = detail?.first_node ? way.osm_node_ids.indexOf(detail.first_node) + 1 : 1;
     const detailEnd = detail?.last_node ? way.osm_node_ids.indexOf(detail.last_node) : line.length - 1;
@@ -325,7 +352,10 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
               pavementBend(positions, null, way.centerline_xz_m[i - 2], a, line[1], detail.width_m, landing, 0);
             }
           } else {
-            drapedStrip(positions, a, b, detail.width_m, terrain, detail.paving_lift_m ?? .19);
+            const rise = detail.paving_lift_m ?? .19;
+            drapedStrip(positions, a, b, detail.width_m, terrain, rise);
+            if (i > detailStart && a[0] === line[i-1][0] && a[1] === line[i-1][1])
+              pavementBend(positions,null,line[i-2],a,b,detail.width_m,terrain,rise);
           }
           const id = `pavement/${way.id}/${left}>${right}/${piece}`;
           const count = positions.length / 3 - start;
@@ -344,25 +374,36 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
             }
           }
         } else {
-          const width = wayWidth(way, walking);
-          const lift = walking && way.footway !== 'crossing' ? .162 : .115;
+          const nominal = wayWidth(way, walking);
+          const sections = !walking && junctions?.widths_m?.[way.id];
+          const widthAt = p => sections ? THREE.MathUtils.lerp(sections[left] ?? nominal, sections[right] ?? nominal,
+            Math.min(1, Math.hypot(p[0]-line[i-1][0], p[1]-line[i-1][1]) / Math.max(.001,distance-offset))) : nominal;
+          const width = widthAt(a), endWidth = widthAt(b);
+          // A crossing is a walking alignment, not a second road extending to
+          // both sidewalk centres. Only its approaches beyond the roadway show.
+          const crossing = walking && way.footway === 'crossing';
+          // Different road finishes can intersect at equal grade (e.g. concrete
+          // service mouths on asphalt). Give the main wearing course priority.
+          const kind = groundKind(way,walking);
+          const lift = crossing ? .098 : walking ? .162 : kind === 'asphalt' ? .115 : .111;
           const sidewalk = walking && way.footway==='sidewalk';
           const length = Math.hypot(b[0]-a[0],b[1]-a[1]);
           const at = t=>.119+.049*Math.min(
             crossingEnds.has(left)?THREE.MathUtils.smoothstep(t*length,0,1.3):1,
             crossingEnds.has(right)?THREE.MathUtils.smoothstep((1-t)*length,0,1.3):1);
-          const kind = groundKind(way,walking);
           const surface = positionsFor(surfaces, kind);
           const start = surface.length / 3;
           if (sidewalk) {
             drapedStrip(surface,a,b,width,terrain,at);
             pavementEdge(sidewalkEdges,a,b,width,terrain,at);
           } else {
-            drapedStrip(surface,a,b,width,terrain,lift);
+            drapedStrip(surface,a,b,width,terrain,lift,.01,true,endWidth);
+            if (crossing) drapedStrip(crossingReturns,a,b,width,terrain,.106);
           }
           if (previous?.index === i - 1 && previous.end[0] === a[0] && previous.end[1] === a[1]) {
             pavementBend(surface, sidewalk ? sidewalkEdges : null, previous.start, a, b, width, terrain,
               sidewalk ? at(0) : lift);
+            if (crossing) pavementBend(crossingReturns,null,previous.start,a,b,width,terrain,.106);
           }
           if (!pavementSegments.has(kind)) pavementSegments.set(kind, []);
           pavementSegments.get(kind).push({
@@ -384,6 +425,17 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
     mesh.userData.pavementSegments = pavementSegments.get(kind);
     mesh.userData.walkFinish = true;
     finishSurfaces.add(mesh);
+  }
+  if (crossingReturns.length) {
+    const returns = stripMesh(crossingReturns,null,'Curb returns at mapped crossings',groundMaterial('concrete'));
+    returns.userData.walkFinish = true;
+    finishSurfaces.add(returns);
+  }
+  for (const join of junctions?.aprons ?? []) {
+    const apron = tintRing(join.ring_xz_m, [], terrain, .118, groundMaterial('asphalt'), 'Junction · contiguous asphalt apron');
+    apron.userData.wayIds = join.ways;
+    apron.userData.gradeSupport = apron.userData.walkFinish = true;
+    finishSurfaces.add(apron);
   }
   if (sidewalkEdges.length) finishSurfaces.add(stripMesh(sidewalkEdges,null,'Raised sidewalk edges',groundMaterial('concrete',0xb2aa9b)));
   const detailedPaths = new THREE.Group();
@@ -413,20 +465,23 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
   const arrowFaces = stripMesh(flow, null, 'One-way marker fill', arrowInk);
   arrowFaces.userData.featureRanges = arrowRanges.map(({ way, id, a, b, start, count }) => ({ way, id, a, b, start, count }));
   arrows.add(arrowOutline, arrowFaces);
-  const controls = data.traffic_controls.map((control) => ({
-    ...control, modelSigns: observedSigns.filter(({ osm_control_id }) => osm_control_id === control.id),
-  }));
+  const controls = data.traffic_controls.flatMap(control => {
+    const signs = observedSigns.filter(r => r.osm_control_id === control.id);
+    if (!signs.length) return [{...control,modelSigns:[]}];
+    // Keep the graph control at its node. Locate each visible board at its
+    // own post, even when several approaches share an all-way stop.
+    return signs.map(record => ({ ...control, id:record.id, name:record.label, control_id:control.id,
+      xz_m:record.xz_m, modelSigns:[record] }));
+  });
   for (const record of observedSigns.filter(({ osm_control_id }) => !osm_control_id)) {
-    controls.push({ ...record, name: record.label, control: record.text === 'DO NOT ENTER' ? 'do_not_enter' : 'traffic_sign', sign: record.text, modelSigns: [record] });
+    controls.push({ ...record, name: record.label, control: record.text === 'DO NOT ENTER' ? 'do_not_enter' : record.text === 'STOP' ? 'stop' : 'traffic_sign', sign: record.text, modelSigns: [record] });
   }
   for (const record of data.roundabouts ?? []) {
     if (record.xz_m) controls.push({ ...record, control: 'roundabout', modelSigns: [] });
   }
   const traffic = makeControls(controls.filter(({ xz_m }) => campus.includes(xz_m)), terrain);
-  const border = [];
-  const points = data.campus_boundary.footprint_xz_m;
-  for (let i = 1; i < points.length; i++) drapedStrip(border, points[i - 1], points[i], 1.7, terrain, 0.24);
-  group.add(finishSurfaces,detailedPaths,elevated, roads, paths, arrows, traffic, stripMesh(border, 0xb5a07f, 'OSM campus boundary'));
+  // The campus outline is an administrative limit, shown dashed on the minimap.
+  group.add(finishSurfaces,detailedPaths,elevated, roads, paths, arrows, traffic);
   const highlight = new THREE.Group();
   group.add(highlight);
 

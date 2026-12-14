@@ -98,13 +98,15 @@ export function buildMappedStairs(way, terrain, { label, width_m: width, model_t
   if (handrails || way.handrail === 'yes') {
     const post = new THREE.CylinderGeometry(0.032, 0.032, 0.94, 7);
     const up = new THREE.Vector3(0, 1, 0);
-    const subdivisions = Math.ceil(length / 1.6);
+    // Leave space at each landing to turn across the end of the flight.
+    const setback = Math.min(.58, length * .22);
+    const subdivisions = Math.ceil((length - 2*setback) / 1.6);
     for (const side of [-1, 1]) {
       let previous;
       for (let i = 0; i <= subdivisions; i++) {
-        const t = i / subdivisions;
+        const t = (setback + (length - 2*setback)*i/subdivisions)/length;
         const { x, z, dx, dz } = pointAt(t * length);
-        const edge = side * (width / 2 - 0.10);
+        const edge = side * (width / 2 - 0.045);
         const top = new THREE.Vector3(x + dz * edge, elevation(t * (count - 1)) + 0.94, z - dx * edge);
         const support = new THREE.Mesh(post, metal);
         support.position.copy(top).y -= 0.47;
@@ -117,6 +119,14 @@ export function buildMappedStairs(way, terrain, { label, width_m: width, model_t
           handrail.position.copy(previous).lerp(top, 0.5);
           handrail.castShadow = true;
           stairs.add(handrail);
+          const span = new THREE.Mesh(new THREE.BoxGeometry(1,1,1),metal);
+          span.name = label + ' · stair side guard';
+          span.scale.set(previous.distanceTo(top),.94,.06);
+          span.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),axis);
+          span.position.copy(handrail.position).y -= .43;
+          span.visible = false;
+          span.userData.walkBlocker = true;
+          stairs.add(span);
         }
         previous = top;
       }

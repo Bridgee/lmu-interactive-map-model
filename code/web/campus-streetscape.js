@@ -1,3 +1,4 @@
+import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 import { trafficLayerId } from './campus-map-layers.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { tintRing } from './campus-fields.js?v=lot-g-surface';
@@ -143,7 +144,10 @@ function pavement(group, record, line, terrain, materials, crossings) {
   const { width_m: width, label } = record;
   const half = width / 2;
   const padAt = record.bump_xz_m ? line.project(record.bump_xz_m) : -4;
-  const deck = 0.205;
+  // The weathered entrance aprons overlap through roads at Rains and Whelan.
+  // Keep their finish 6 mm below the through surface and below its striping.
+  const deck = record.finish === 'weathered_asphalt' ? .199 : .205;
+  const hilton = record.id === 'hilton-north' || record.id === 'hannon-hilton-turn';
   const parking = record.parking_rows ?? (record.parking_ticks ? [record.parking_ticks] : []);
   const shift = record.lateral_shift_m ?? 0;
   const bump = (m, offset) => Math.abs(offset) < half - .24 ? .085 * Math.max(0, 1 - Math.abs(m - padAt) / 1.48) : 0;
@@ -157,7 +161,17 @@ function pavement(group, record, line, terrain, materials, crossings) {
   const ribbon = drapedRibbon.bind(null, terrain);
   const surface = [];
   ribbon(surface, point, 0, length, -half, half, deck);
-  areaMesh(group, `${label} · ${record.finish} roadway`, surface, materials[record.finish]).userData.walkFinish = true;
+  // Match generic asphalt on the unsurveyed continuation. A circular fillet
+  // closes the outside of the bend between two separately surveyed ways.
+  const roadFinish = hilton || record.id === 'burns-lsb' ? groundMaterial('asphalt') : materials[record.finish];
+  if (record.id === 'hilton-north') {
+    const { x, z } = frame(0);
+    const rim = Array.from({length:24}, (_,i) => [x + 3.06*Math.cos(i*Math.PI/12),z + 3.06*Math.sin(i*Math.PI/12)]);
+    group.add(tintRing(rim, [], terrain, deck, roadFinish, 'Hilton · outside bend'));
+  }
+  const wearing = areaMesh(group, `${label} · ${record.finish} roadway`, surface, roadFinish);
+  if (record.id === 'burns-lsb') setGroundUV(wearing.geometry);
+  wearing.userData.walkFinish = true;
 
   const centerGaps = (record.junctions ?? []).map((j) => {
     const mark = line.project(j);
@@ -176,7 +190,12 @@ function pavement(group, record, line, terrain, materials, crossings) {
   if (record.edge_line_inset_m) {
     for (const side of [-1, 1]) {
       const c = side * (half - record.edge_line_inset_m);
-      ribbon(edgePaint, point, 0, length, c - .053, c + .053, deck + .014);
+      const cuts = (record.curb_breaks ?? []).filter(cut => cut.side === side).map(cut => {
+        const mark = line.project(cut.xz_m);
+        return [mark - cut.length_m/2,mark + cut.length_m/2];
+      });
+      for (const [a,b] of intervals(length,cuts))
+        ribbon(edgePaint, point, a, b, c - .053, c + .053, deck + .014);
     }
   }
   areaMesh(group, `${label} · white edge paint`, edgePaint, white);
@@ -356,7 +375,10 @@ export function stopMark(signs, record, groundHeight) {
     const plate = new THREE.Mesh(shape, finish(0x9d3438));
     const border = new THREE.Mesh(new THREE.CircleGeometry(.365, 8, Math.PI / 8), signWhite);
     plate.position.z = .008;
-    board.add(border, plate);
+    const back = new THREE.Mesh(border.geometry, steel);
+    back.position.z = -.009;
+    back.rotation.y = Math.PI;
+    board.add(back, border, plate);
   } else if (record.text === 'YIELD') {
     const back = new THREE.Mesh(new THREE.CircleGeometry(.40, 3, -Math.PI / 2), finish(0xb13738));
     const face = new THREE.Mesh(new THREE.CircleGeometry(.29, 3, -Math.PI / 2), signWhite);

@@ -161,7 +161,7 @@ function parking(group,terrain,layout,sourceIds) {
   const paint = surface(group,'Lot H · oblique parking bays',marks,stroke);
   indexParkingPaint(paint, 'way/299220256', sourceIds, stalls, 'lot-h');
   surface(group,'Lot H · painted no-parking noses',hatch,stroke);
-  surface(group,'Lot H · fire lane marking',red,fireRed);
+  if(red.length) surface(group,'Lot H · fire lane marking',red,fireRed);
   for(const [x,z,h] of layout.light_posts_xz_m){
     const y=terrain.heightAt(x,z);
     box(group,'Lot H · pole base',paving,[x,y+.27,z],[.49,.50,.49]);
@@ -243,7 +243,7 @@ function stair(group,terrain,layout) {
   const [from,to]=spec.xz_m;
   const point=(t,h)=>{
     const [x,z]=pointAt(from,to,t);
-    return [x,profile.elevation(t*(profile.count-1))+h,z];
+    return [x+.58*nx,profile.elevation(t*(profile.count-1))+h,z+.58*nz];
   };
   const cheeks=[];
   const [nx,nz]=[to[1]-from[1],from[0]-to[0]].map(d=>d/profile.length);

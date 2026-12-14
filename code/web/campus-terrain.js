@@ -134,7 +134,7 @@ export function campusTerrain(record, bounds, land, gradeTerrain, patches = []) 
   return { group, surface, heightAt, drapeTriangle, minY: base, maxY: maximum, referenceElevation: record.reference_elevation_m };
 }
 
-export function drapedStrip(positions, from, to, width, terrain, lift, minimumLength = .01, followTerrainFaces = width >= .9) {
+export function drapedStrip(positions, from, to, width, terrain, lift, minimumLength = .01, followTerrainFaces = width >= .9, endWidth = width) {
   const [x, z] = from;
   const dx = to[0] - x;
   const dz = to[1] - z;
@@ -150,10 +150,11 @@ export function drapedStrip(positions, from, to, width, terrain, lift, minimumLe
   const normalX = dz * width / (2 * length);
   const normalZ = -dx * width / (2 * length);
   const sides = (t) => {
-    const a = x + dx * t + normalX;
-    const b = z + dz * t + normalZ;
-    const c = x + dx * t - normalX;
-    const d = z + dz * t - normalZ;
+    const scale = endWidth === width ? 1 : THREE.MathUtils.lerp(1, endWidth / width, t);
+    const a = x + dx * t + normalX * scale;
+    const b = z + dz * t + normalZ * scale;
+    const c = x + dx * t - normalX * scale;
+    const d = z + dz * t - normalZ * scale;
     return [[a, heightAt(t), b], [c, heightAt(t), d]];
   };
   let previous = sides(0);
@@ -169,12 +170,21 @@ export function drapedStrip(positions, from, to, width, terrain, lift, minimumLe
 export function drapeDetail(mesh, terrain, offset = 0.17) {
   const { x: width, y: thickness, z: depth } = mesh.scale;
   const elevation = mesh.position.y + thickness / 2 + offset;
-  const geometry = new THREE.PlaneGeometry(width, depth, Math.ceil(width / 1.5), Math.ceil(depth / 1.5))
-    .rotateX(-Math.PI / 2).rotateY(mesh.rotation.y).translate(mesh.position.x, 0, mesh.position.z);
-  const vertices = geometry.attributes.position;
-  for (let i = 0; i < vertices.count; i++) {
-    vertices.setY(i, terrain.heightAt(vertices.getX(i), vertices.getZ(i)) + elevation);
+  // Cutting the actual terrain faces avoids mixing a second, unrelated
+  // diagonal grid with the sidewalk and road meshes at grade changes.
+  const x = mesh.position.x, z = mesh.position.z;
+  const dx = Math.sin(mesh.rotation.y) * depth / 2, dz = Math.cos(mesh.rotation.y) * depth / 2;
+  const positions = [];
+  drapedStrip(positions, [x-dx,z-dz], [x+dx,z+dz], width, terrain, elevation, .001, true);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  const uv = [];
+  const sin = Math.sin(mesh.rotation.y), cos = Math.cos(mesh.rotation.y);
+  for (let i=0; i<positions.length; i+=3) {
+    const u = positions[i]-x, v = positions[i+2]-z;
+    uv.push(.5+(u*cos-v*sin)/width, .5-(u*sin+v*cos)/depth);
   }
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geometry.computeVertexNormals();
   mesh.geometry = geometry;
   mesh.scale.set(1, 1, 1);

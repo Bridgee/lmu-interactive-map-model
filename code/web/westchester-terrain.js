@@ -13,6 +13,7 @@ import { whelanEntryPavement } from './whelan-frontage.js';
 import { robertsNorthPavement, robertsNorthTerrainControls } from './st-roberts-north-link.js?v=walk-junctions';
 import { sunkenGardenTerrainControls, sunkenGardenWalkProfiles } from './sunken-garden-steps.js?v=sunken-garden-paving';
 import { gradeBoveTerrace } from './bove-terrace.js';
+import { gradeWestReturns } from './campus-perimeter.js';
 import { gradeSheaTerrace } from './campus-shea-terrace.js?v=shea-terrace-detail';
 import { gradeEastAnnexAisle } from './campus-eastern-aisle.js?v=east-annex-aisle';
 import { gradeHannonCourt } from './life-sciences-court.js?v=hannon-court';
@@ -87,6 +88,7 @@ export function buildWestchesterTerrain(data, terrainSource, terrainPatchSource,
   const gradeGarage = drollingerGarageGrade(drollingerField,drollinger?.garage,terrainSource?.reference_elevation_m);
   const flagpoleTerrace = universityFlagpoleTerrace(sites?.university_arrival?.flagpole_stairs,terrainSource.reference_elevation_m);
   const sheaBuilding = data.buildings.find(({ id }) => id === sites?.shea_terrace?.building_id);
+  const westReturns = gradeWestReturns(sheaBuilding,sites?.west_perimeter?.upper_edge,terrainSource?.reference_elevation_m);
   const sheaGrade = gradeSheaTerrace(sheaBuilding?.footprint_xz_m, sites?.shea_terrace, terrainSource?.reference_elevation_m);
   const boveGrade = gradeBoveTerrace(sites?.public_art?.nine_muses?.terrace, terrainSource.reference_elevation_m);
   const eastAisleGrade = gradeEastAnnexAisle(sites?.east_annex_aisle, terrainSource?.reference_elevation_m);
@@ -102,7 +104,7 @@ export function buildWestchesterTerrain(data, terrainSource, terrainPatchSource,
     const graded = gradeGarage(x,z,gradeDeck(x,z,universityGrade(x,z,westEntry)));
     if (eastAisleGrade && x > 51.8 && z > -139 && z < -17.7) return eastAisleGrade(x,z,graded);
     const arrivalGrade = flagpoleTerrace?.grade(x,z,graded) ?? graded;
-    const terraceGrade = sheaGrade?.(x,z,arrivalGrade) ?? arrivalGrade;
+    const terraceGrade = westReturns(x,z,sheaGrade?.(x,z,arrivalGrade) ?? arrivalGrade);
     const gardenGrade = boveGrade?.(x,z,terraceGrade) ?? terraceGrade;
     const courtGrade = hannonCourtGrade?.(x,z,gardenGrade) ?? gardenGrade;
     return arcStairGrade?.(x,z,courtGrade) ?? courtGrade;

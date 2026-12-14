@@ -421,9 +421,9 @@ export function buildEastQuadGround(terrain, layout, signs, roadMarkings) {
   planting.name = 'Palm Quad · border planting';
   planting.castShadow = planting.receiveShadow = true;
   group.add(planting);
-  const curbLengths = [layout.red_curb, layout.red_curb_south].flatMap((line) =>
+  const curbLengths = [layout.red_curb, layout.red_curb_south].filter(Boolean).flatMap((line) =>
     line.slice(1).map((point, i) => ({ from_xz_m: line[i], to_xz_m: point, width_m: 0.23 })));
-  surface('Ignatian Circle red curb edge', curbLengths, red, 0.186, roadMarkings);
+  if (curbLengths.length) surface('Ignatian Circle red curb edge', curbLengths, red, 0.186, roadMarkings);
   for (const point of layout.bollards_xz_m) {
     const [x, z] = point;
     addBox(group, metal, x, at(point) + 0.57, z, 0.085, 0.87, 0.085);

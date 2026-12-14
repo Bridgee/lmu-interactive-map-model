@@ -2527,7 +2527,8 @@
     "CH-SOUTH-LMU": "westchester_capture_stations.json#CH-SOUTH-LMU",
     "CH-SOUTH-LABAND": "westchester_capture_stations.json#CH-SOUTH-LABAND",
     "FOLEY-CFA": "westchester_capture_stations.json#FOLEY-CFA",
-    "FOLEY-PLAZA-2024": "westchester_capture_stations.json#FOLEY-PLAZA-2024"
+    "FOLEY-PLAZA-2024": "westchester_capture_stations.json#FOLEY-PLAZA-2024",
+    "LH-ORTHO-20261213": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-118.41494%2C33.97125%2C-118.41356%2C33.97326&bboxSR=4326&imageSR=4326&size=636%2C1116&format=png32&adjustAspectRatio=false&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&f=image"
   },
   "hannon": {
     "feature_id": "way/420670217",
@@ -5255,32 +5256,6 @@
             "island_rings_xz_m": [
               [
                 [
-                  -432.35,
-                  -33.1
-                ],
-                [
-                  -431.12,
-                  -33.8
-                ],
-                [
-                  -427.32,
-                  -30.9
-                ],
-                [
-                  -427.2,
-                  -29.9
-                ],
-                [
-                  -428.26,
-                  -29.8
-                ],
-                [
-                  -431.48,
-                  -31.7
-                ]
-              ],
-              [
-                [
                   -427.41,
                   -29.01
                 ],
@@ -5834,6 +5809,136 @@
               "DL-W6"
             ],
             "status": "Corrected DEM interpolation behind the frontage where bare-earth samples show a cut. The change exposes the photographed upper concrete openings and holds the terrain away from the lower opening sill where the ground actually drops."
+          },
+          "east_reveal": {
+            "mid_entry": {
+              "id": "drollinger-field-middle",
+              "axis_xz_m": [
+                [
+                  -397.3,
+                  56
+                ],
+                [
+                  -409.5,
+                  56
+                ]
+              ],
+              "width_m": 3.36,
+              "posts_xz_m": [
+                [
+                  -400.6,
+                  56
+                ]
+              ],
+              "vehicle_access": "no",
+              "access": "unverified",
+              "basis": "Hughes Terrace street reference, Oct 2011. Model position south of way/420830574 near way/1105365845. No surveyed width, grade or permission."
+            },
+            "south_entry": {
+              "id": "drollinger-field-south",
+              "axis_xz_m": [
+                [
+                  -397.6,
+                  118
+                ],
+                [
+                  -409.5,
+                  118
+                ]
+              ],
+              "width_m": 6.8,
+              "posts_xz_m": [
+                [
+                  -406.7,
+                  115.45
+                ],
+                [
+                  -406.7,
+                  117.15
+                ],
+                [
+                  -406.7,
+                  118.85
+                ],
+                [
+                  -406.7,
+                  120.55
+                ]
+              ],
+              "vehicle_access": "no",
+              "access": "unverified",
+              "basis": "Hughes Terrace street reference, four posts before turf. Local tie to the south end of the light well and the service bend. Estimated dimensions."
+            },
+            "source_ids": [
+              "DL-HUGHES-RAMP",
+              "DL-LMU-FIELD",
+              "DL-ORTHO"
+            ],
+            "reviewed_on": "2026-12-13",
+            "basis": "Model reconstruction from the Hughes Terrace reference and user feedback. Straight retaining face, open light well and horizontal guardrails. Dimensions and planting approximate. The upper east landing stays open. No public descent into the garage assumed.",
+            "bounds_xz_m": [
+              -408.5,
+              2.1,
+              -403.55,
+              111.3
+            ],
+            "grade_m": 48.55,
+            "lower_m": 44.32,
+            "guard_m": 1.08,
+            "post_pitch_m": 2.12,
+            "trees_xzh_m": [
+              [
+                -400.36,
+                12,
+                7.2
+              ],
+              [
+                -400.36,
+                21,
+                8.6
+              ],
+              [
+                -400.36,
+                32,
+                8
+              ],
+              [
+                -400.36,
+                43,
+                9.2
+              ],
+              [
+                -400.36,
+                52,
+                7.8
+              ],
+              [
+                -400.36,
+                67,
+                8.4
+              ],
+              [
+                -400.36,
+                76,
+                8.7
+              ],
+              [
+                -400.36,
+                88,
+                7.9
+              ],
+              [
+                -400.36,
+                98,
+                8.7
+              ],
+              [
+                -400.36,
+                106,
+                7.5
+              ]
+            ],
+            "turf_m": 48.48
           }
         }
       },
@@ -5937,8 +6042,8 @@
               104.05
             ],
             [
-              -185.01,
-              110.35
+              -184.3,
+              111.12
             ],
             [
               -193.12,
@@ -6007,7 +6112,16 @@
             "BV-W2",
             "BV-W3",
             "BV-W4"
-          ]
+          ],
+          "fence_fit": {
+            "date": "2026-12-13",
+            "vertex_index": 1,
+            "original_xz_m": [
+              -185.01,
+              110.35
+            ],
+            "basis": "Model clearance from the sidewalk on way/816965807. Not a surveyed fence point."
+          }
         }
       },
       "stadium_fences": [
@@ -6119,39 +6233,35 @@
       [
         [
           -208.97,
-          121.87
+          124.38
         ],
         [
-          -208.12,
-          121.12
+          -208.36,
+          123.71
         ],
         [
-          -207.38,
-          121.55
+          -207.72,
+          124.02
         ],
         [
-          -206.03,
-          124.7
+          -207.29,
+          126.4
         ],
         [
-          -205.5,
-          163.65
+          -207.28,
+          163.5
         ],
         [
-          -205.94,
+          -207.66,
           164.64
         ],
         [
-          -206.78,
-          165.05
-        ],
-        [
-          -208.25,
-          164.6
+          -208.23,
+          164.85
         ],
         [
           -208.9,
-          163.25
+          164.22
         ],
         [
           -209.08,
@@ -6159,7 +6269,7 @@
         ],
         [
           -208.97,
-          121.87
+          124.38
         ]
       ],
       [
@@ -8914,14 +9024,24 @@
           "osm_control_id": "node/9884183954",
           "text": "STOP",
           "xz_m": [
-            -182.5,
-            94.3
+            -184.43,
+            94.63
           ],
-          "heading_degrees": 94,
+          "heading_degrees": 116.5,
           "match_basis": "same_approach",
           "source_ids": [
             "SV-20"
-          ]
+          ],
+          "model_fit": {
+            "date": "2026-12-13",
+            "original_xz_m": [
+              -182.5,
+              94.3
+            ],
+            "original_heading_degrees": 94,
+            "basis": "modeled_incoming_tangent",
+            "entry": "drive/way/566831168/5457938502>9884183954"
+          }
         },
         {
           "id": "lmu/traffic/loyola-circle-west-stop",
@@ -8929,41 +9049,28 @@
           "osm_control_id": "node/7629988679",
           "text": "STOP",
           "xz_m": [
-            -228.5,
-            111.4
+            -230.1,
+            113.1
           ],
-          "heading_degrees": -76,
+          "heading_degrees": -111.4,
           "match_basis": "same_approach",
           "source_ids": [
             "osm"
           ],
-          "reference_status": "osm_control_estimated_board"
+          "reference_status": "osm_control_estimated_board",
+          "model_fit": {
+            "date": "2026-12-13",
+            "original_xz_m": [
+              -228.5,
+              111.4
+            ],
+            "original_heading_degrees": -76,
+            "basis": "modeled_incoming_tangent",
+            "entry": "drive/way/13318904/5954017560>7629988679"
+          }
         }
       ],
-      "median_strips": [
-        {
-          "from_xz_m": [
-            -180.6,
-            98.65
-          ],
-          "to_xz_m": [
-            -174.3,
-            95.3
-          ],
-          "width_m": 1.47
-        },
-        {
-          "from_xz_m": [
-            -225.9,
-            105.3
-          ],
-          "to_xz_m": [
-            -233.6,
-            103.9
-          ],
-          "width_m": 1.45
-        }
-      ]
+      "median_strips": []
     },
     "buildings": {
       "way/420829717": {
@@ -11782,7 +11889,7 @@
           ],
           [
             [
-              -213.2,
+              -210.45,
               -107.21
             ],
             [
@@ -12517,57 +12624,57 @@
           [
             [
               -79.35,
-              -107.03
+              -106.47
             ],
             [
               -80.64,
-              -104.91
+              -104.35
             ],
             [
               -78.16,
-              -104.91
+              -104.35
             ]
           ],
           [
             [
               -74.94,
-              -107.03
+              -106.47
             ],
             [
               -76.18,
-              -104.91
+              -104.35
             ],
             [
               -73.72,
-              -104.91
+              -104.35
             ]
           ],
           [
             [
               -79.07,
-              -120.11
+              -120.67
             ],
             [
               -80.35,
-              -122.22
+              -122.78
             ],
             [
               -77.84,
-              -122.22
+              -122.78
             ]
           ],
           [
             [
               -75.04,
-              -120.11
+              -120.67
             ],
             [
               -76.26,
-              -122.22
+              -122.78
             ],
             [
               -73.76,
-              -122.22
+              -122.78
             ]
           ]
         ],
@@ -12580,7 +12687,69 @@
             -72.91,
             -106.52
           ]
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_chevrons": [
+            [
+              [
+                -79.35,
+                -107.03
+              ],
+              [
+                -80.64,
+                -104.91
+              ],
+              [
+                -78.16,
+                -104.91
+              ]
+            ],
+            [
+              [
+                -74.94,
+                -107.03
+              ],
+              [
+                -76.18,
+                -104.91
+              ],
+              [
+                -73.72,
+                -104.91
+              ]
+            ],
+            [
+              [
+                -79.07,
+                -120.11
+              ],
+              [
+                -80.35,
+                -122.22
+              ],
+              [
+                -77.84,
+                -122.22
+              ]
+            ],
+            [
+              [
+                -75.04,
+                -120.11
+              ],
+              [
+                -76.26,
+                -122.22
+              ],
+              [
+                -73.76,
+                -122.22
+              ]
+            ]
+          ],
+          "basis": "Separate painted V tips from the brick edge, retain both indicated approaches. No change in traffic control."
+        }
       },
       "endpoint": {
         "id": "palm-ignatian-east",
@@ -13701,30 +13870,6 @@
         "facing_degrees": 204
       }
     ],
-    "curbs": [
-      {
-        "from_xz_m": [
-          -56.4,
-          -207.4
-        ],
-        "to_xz_m": [
-          -41.4,
-          -204.5
-        ],
-        "width_m": 0.16
-      },
-      {
-        "from_xz_m": [
-          27.7,
-          -279.7
-        ],
-        "to_xz_m": [
-          34.2,
-          -259.1
-        ],
-        "width_m": 0.16
-      }
-    ],
     "turnouts_status": "Lot signage and striping use available Street View and the campus map; verify the current sign heads and curb limits.",
     "del_rey_approach": {
       "source_ids": [
@@ -13738,7 +13883,8 @@
         "LH-OVERHEAD",
         "LH-ESRI",
         "LH-LMU-PARK",
-        "LH-LMU-HOUSING"
+        "LH-LMU-HOUSING",
+        "LH-ORTHO-20261213"
       ],
       "status": "Street-level pavement and exterior stair to the upper outdoor landing. The local route does not establish through-access from Lot G or inside the residence. Heights follow USGS at the curb and a fit to the upper terrace; dimensions are estimates.",
       "crossing": {
@@ -14283,15 +14429,15 @@
           ],
           [
             43.84,
-            -306.15
+            -305.48
           ],
           [
-            45.54,
-            -306.83
+            44.56,
+            -305.85
           ],
           [
-            46.11,
-            -304.92
+            45.55,
+            -304.68
           ],
           [
             45.15,
@@ -14493,22 +14639,22 @@
           {
             "front_xz_m": [
               [
-                45.4,
+                40.55,
                 -216.02
               ],
               [
-                44.91,
-                -281.06
+                40.28,
+                -280.4
               ]
             ],
             "back_xz_m": [
               [
-                41.3,
+                35.6,
                 -216.09
               ],
               [
-                40.65,
-                -281.8
+                35.42,
+                -280.72
               ]
             ],
             "spacing_m": 2.77
@@ -14516,25 +14662,25 @@
           {
             "front_xz_m": [
               [
-                31.93,
+                30.4,
                 -216.52
               ],
               [
-                34.48,
-                -278.23
+                30.37,
+                -275.0
               ]
             ],
             "back_xz_m": [
               [
-                36.76,
+                35.39,
                 -216.47
               ],
               [
-                38.98,
-                -280.03
+                35.21,
+                -275.17
               ]
             ],
-            "spacing_m": 2.78
+            "spacing_m": 2.68
           },
           {
             "front_xz_m": [
@@ -14631,8 +14777,8 @@
           {
             "front_xz_m": [
               [
-                -11.2,
-                -393.72
+                -4.15,
+                -387.35
               ],
               [
                 51.9,
@@ -14641,15 +14787,15 @@
             ],
             "back_xz_m": [
               [
-                -7.21,
-                -396.78
+                -0.36,
+                -391.11
               ],
               [
                 55.9,
                 -334.55
               ]
             ],
-            "spacing_m": 3.1
+            "spacing_m": 2.76
           }
         ],
         "island_hatching": [
@@ -14706,28 +14852,6 @@
             "width_m": 1.86
           }
         ],
-        "fire_line_xz_m": [
-          [
-            [
-              43.76,
-              -298.84
-            ],
-            [
-              55.46,
-              -306.7
-            ]
-          ],
-          [
-            [
-              55.46,
-              -306.7
-            ],
-            [
-              54.9,
-              -330.8
-            ]
-          ]
-        ],
         "light_posts_xz_m": [
           [
             52.22,
@@ -14754,7 +14878,8 @@
             -304.34,
             5.51
           ]
-        ]
+        ],
+        "fire_line_xz_m": []
       }
     },
     "founders_approach": {
@@ -16402,7 +16527,8 @@
           "label": "Sunken Garden · west stairs lower landing"
         }
       }
-    ]
+    ],
+    "curbs": []
   },
   "east_quad": {
     "source_ids": [
@@ -17038,46 +17164,6 @@
         "PALM SOUTH"
       ]
     },
-    "red_curb": [
-      [
-        -73.0,
-        -158.0
-      ],
-      [
-        -72.65,
-        -143.48
-      ],
-      [
-        -72.2,
-        -122.2
-      ],
-      [
-        -71.95,
-        -119.2
-      ],
-      [
-        -71.62,
-        -118.96
-      ]
-    ],
-    "red_curb_south": [
-      [
-        -71.98,
-        -108.9
-      ],
-      [
-        -72.4,
-        -106.06
-      ],
-      [
-        -73.46,
-        -80.17
-      ],
-      [
-        -73.73,
-        -56.0
-      ]
-    ],
     "stops": [
       {
         "xz_m": [
@@ -17571,11 +17657,11 @@
         [
           [
             -18.7,
-            -106.34
+            -107.53
           ],
           [
             -10.1,
-            -106.34
+            -107.53
           ]
         ]
       ],
@@ -18573,6 +18659,763 @@
       "detail": "A shared route in the existing campus parking aisles between Daum Annex and Lot F, with physical connections to adjacent building aprons."
     }
   ],
+  "campus_edges": {
+    "reviewed_on": "2026-12-13",
+    "basis": "User perimeter sketch, OSM way/22965722 and the existing Lot F wall and Loyola entry. Street View and Google Maps oblique views sampled along the perimeter. Approximate materials, setbacks, heights and transitions. Gate shown closed as photographed, no new permissions.",
+    "anchors": [
+      "way/816978431",
+      "way/22965722",
+      "node/7629988670",
+      "node/7629988671",
+      "WB-SV-LOT-F-END",
+      "loyola-80th-entry"
+    ],
+    "segments": [
+      {
+        "id": "lmu/edge/east-parking",
+        "finish": "screen",
+        "height_m": 1.87,
+        "line_xz_m": [
+          [
+            59.579,
+            -393.196
+          ],
+          [
+            62.9,
+            -391.5
+          ],
+          [
+            67.3,
+            -342
+          ],
+          [
+            67.75,
+            -201
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/east-annex",
+        "finish": "timber",
+        "height_m": 1.83,
+        "line_xz_m": [
+          [
+            67.75,
+            -201
+          ],
+          [
+            67.95,
+            -132
+          ],
+          [
+            68.3,
+            -62
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/east-service",
+        "finish": "lattice",
+        "height_m": 1.78,
+        "line_xz_m": [
+          [
+            68.3,
+            -62
+          ],
+          [
+            68.48,
+            -22
+          ],
+          [
+            67.7,
+            -18.1
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/east-lot-f",
+        "finish": "existing",
+        "height_m": 1.69,
+        "line_xz_m": [
+          [
+            67.7,
+            -18.1
+          ],
+          [
+            67.7,
+            60.09
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/east-courts",
+        "finish": "mesh",
+        "height_m": 2.42,
+        "line_xz_m": [
+          [
+            67.7,
+            60.09
+          ],
+          [
+            69.25,
+            64
+          ],
+          [
+            70,
+            169
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/east-stadium",
+        "finish": "mesh",
+        "height_m": 2.35,
+        "line_xz_m": [
+          [
+            70,
+            169
+          ],
+          [
+            70.55,
+            275
+          ],
+          [
+            70.96,
+            366
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/southeast",
+        "finish": "hedge",
+        "height_m": 1.85,
+        "line_xz_m": [
+          [
+            70.96,
+            366
+          ],
+          [
+            71,
+            391
+          ],
+          [
+            68,
+            394
+          ],
+          [
+            12,
+            394.23
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/south-stadium",
+        "finish": "hedge",
+        "height_m": 1.87,
+        "line_xz_m": [
+          [
+            12,
+            394.23
+          ],
+          [
+            -83,
+            394.98
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/south-fields",
+        "finish": "hedge",
+        "height_m": 1.83,
+        "line_xz_m": [
+          [
+            -83,
+            394.98
+          ],
+          [
+            -114.5,
+            395.17
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/south-field-gate",
+        "finish": "closed-gate",
+        "height_m": 1.87,
+        "line_xz_m": [
+          [
+            -114.5,
+            395.17
+          ],
+          [
+            -119.7,
+            395.2
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/south-field-west",
+        "finish": "hedge",
+        "height_m": 1.83,
+        "line_xz_m": [
+          [
+            -119.7,
+            395.2
+          ],
+          [
+            -161,
+            395.45
+          ],
+          [
+            -170,
+            394.2
+          ],
+          [
+            -176.5,
+            390.05
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/south-lot-a",
+        "finish": "hedge",
+        "height_m": 1.86,
+        "line_xz_m": [
+          [
+            -231,
+            387.1
+          ],
+          [
+            -236,
+            391.5
+          ],
+          [
+            -242,
+            395.6
+          ],
+          [
+            -382,
+            395.1
+          ],
+          [
+            -390,
+            392.8
+          ],
+          [
+            -392.1,
+            389
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/fordham-annex",
+        "finish": "hedge",
+        "height_m": 1.9,
+        "line_xz_m": [
+          [
+            -392.1,
+            389
+          ],
+          [
+            -392.35,
+            313
+          ],
+          [
+            -392.48,
+            244
+          ]
+        ]
+      },
+      {
+        "id": "lmu/edge/fordham-tenderich",
+        "finish": "hedge",
+        "height_m": 1.84,
+        "line_xz_m": [
+          [
+            -392.48,
+            244
+          ],
+          [
+            -392.58,
+            156
+          ],
+          [
+            -393.85,
+            142.53
+          ]
+        ]
+      }
+    ]
+  },
+  "west_perimeter": {
+    "reviewed_on": "2026-12-13",
+    "osm_source": "westchester_campus_2026-12-04.osm",
+    "basis": "OpenStreetMap snapshot, local tangent plane metres. Visual checks against user-provided Hughes Terrace, University Hall, Altavan and Campion views. Estimated cross sections and planting. Context only outside campus. No additional public route.",
+    "gate": {
+      "id": "way/1456071281",
+      "kind": "gate",
+      "line_xz_m": [
+        [
+          -397.882,
+          133.63
+        ],
+        [
+          -400.72,
+          131.822
+        ],
+        [
+          -403.853,
+          129.814
+        ]
+      ],
+      "node": "node/6908243343",
+      "access": "no",
+      "service": "way/1191924278"
+    },
+    "fences": [
+      {
+        "id": "way/1456071282",
+        "kind": "fence",
+        "line_xz_m": [
+          [
+            -403.853,
+            129.814
+          ],
+          [
+            -407.374,
+            128.938
+          ],
+          [
+            -415.959,
+            128.416
+          ],
+          [
+            -437.114,
+            129.092
+          ],
+          [
+            -455.82,
+            131.276
+          ],
+          [
+            -476.115,
+            136.011
+          ],
+          [
+            -492.391,
+            141.535
+          ],
+          [
+            -508.851,
+            148.311
+          ],
+          [
+            -517.862,
+            152.792
+          ],
+          [
+            -529.83,
+            149.297
+          ]
+        ]
+      },
+      {
+        "id": "way/1456071283",
+        "kind": "fence",
+        "line_xz_m": [
+          [
+            -529.83,
+            149.297
+          ],
+          [
+            -541.096,
+            157.782
+          ],
+          [
+            -549.812,
+            169.872
+          ],
+          [
+            -570.247,
+            181.229
+          ],
+          [
+            -589.923,
+            188.593
+          ],
+          [
+            -609.979,
+            192.751
+          ],
+          [
+            -631.346,
+            194.059
+          ],
+          [
+            -642.011,
+            194.457
+          ]
+        ]
+      },
+      {
+        "id": "way/817063227",
+        "kind": "fence",
+        "line_xz_m": [
+          [
+            -631.346,
+            194.059
+          ],
+          [
+            -639.758,
+            221.279
+          ],
+          [
+            -653.79,
+            254.942
+          ],
+          [
+            -666.407,
+            279.721
+          ],
+          [
+            -675.179,
+            303.281
+          ],
+          [
+            -679.561,
+            319.331
+          ],
+          [
+            -683.593,
+            344.454
+          ],
+          [
+            -694.463,
+            366.604
+          ],
+          [
+            -700.425,
+            378.473
+          ],
+          [
+            -702.699,
+            390.507
+          ],
+          [
+            -706.12,
+            401.333
+          ],
+          [
+            -710.769,
+            411.271
+          ],
+          [
+            -715.04,
+            417.549
+          ],
+          [
+            -720.031,
+            422.529
+          ],
+          [
+            -725.336,
+            425.734
+          ],
+          [
+            -750.355,
+            431.024
+          ],
+          [
+            -754.191,
+            432.598
+          ],
+          [
+            -757.999,
+            436.447
+          ],
+          [
+            -759.848,
+            440.518
+          ],
+          [
+            -760.514,
+            445.387
+          ],
+          [
+            -759.155,
+            450.645
+          ],
+          [
+            -756.254,
+            454.938
+          ],
+          [
+            -751.956,
+            459.031
+          ],
+          [
+            -750.108,
+            461.372
+          ],
+          [
+            -748.704,
+            465.099
+          ],
+          [
+            -746.2,
+            476.79
+          ],
+          [
+            -737.644,
+            503.445
+          ],
+          [
+            -727.239,
+            529.169
+          ],
+          [
+            -719.449,
+            545.386
+          ]
+        ]
+      },
+      {
+        "id": "lmu/fence/fordham-return",
+        "kind": "fence",
+        "basis": "East return visible in the supplied street view. Estimated end near planting, not an OSM trace.",
+        "line_xz_m": [
+          [
+            -397.882,
+            133.63
+          ],
+          [
+            -395.8,
+            135.52
+          ],
+          [
+            -394.43,
+            138.65
+          ],
+          [
+            -393.85,
+            142.53
+          ]
+        ]
+      }
+    ],
+    "roads": [
+      {
+        "id": "way/1401224465",
+        "kind": "context",
+        "line_xz_m": [
+          [
+            -746.789,
+            443.691
+          ],
+          [
+            -739.451,
+            457.135
+          ],
+          [
+            -726.7,
+            496.713
+          ],
+          [
+            -718.717,
+            517.6
+          ],
+          [
+            -706.777,
+            543.402
+          ],
+          [
+            -701.843,
+            552.387
+          ]
+        ],
+        "label": "Campion Drive",
+        "width_m": 8.2
+      },
+      {
+        "id": "way/13466289",
+        "kind": "context",
+        "line_xz_m": [
+          [
+            -618.057,
+            209.289
+          ],
+          [
+            -623.732,
+            217.575
+          ],
+          [
+            -652.509,
+            312.522
+          ],
+          [
+            -658.187,
+            356.979
+          ],
+          [
+            -657.811,
+            393.905
+          ],
+          [
+            -652.896,
+            431.585
+          ],
+          [
+            -643.056,
+            469.255
+          ],
+          [
+            -631.745,
+            493.06
+          ],
+          [
+            -627.291,
+            501.889
+          ]
+        ],
+        "label": "Altavan Avenue",
+        "width_m": 8.4
+      },
+      {
+        "id": "way/13311173",
+        "label": "West 78th Street",
+        "kind": "context",
+        "line_xz_m": [
+          [
+            -405.969,
+            140.618
+          ],
+          [
+            -409.786,
+            138.399
+          ],
+          [
+            -415.073,
+            137.345
+          ],
+          [
+            -431.449,
+            137.955
+          ],
+          [
+            -440.331,
+            138.598
+          ],
+          [
+            -452.087,
+            140.006
+          ],
+          [
+            -462.927,
+            142.113
+          ]
+        ],
+        "width_m": 8.2
+      },
+      {
+        "id": "way/13413814",
+        "label": "Fordham Road",
+        "kind": "context",
+        "line_xz_m": [
+          [
+            -405.969,
+            140.618
+          ],
+          [
+            -403.825,
+            143.668
+          ],
+          [
+            -402.67,
+            147.107
+          ],
+          [
+            -401.971,
+            226.139
+          ]
+        ],
+        "width_m": 8.2
+      }
+    ],
+    "turnaround": {
+      "id": "node/122751396",
+      "radius_m": 9.6
+    },
+    "upper_edge": {
+      "basis": "Approximate landscaping in University Hall Shea frame. Do not use as a public footway or surveyed boundary.",
+      "posts_xz_m": [
+        [
+          -659.3,
+          320.6
+        ],
+        [
+          -678.5,
+          319.4
+        ]
+      ],
+      "post_count": 13,
+      "wall_returns_uv_m": [
+        [
+          [
+            59,
+            -1
+          ],
+          [
+            59,
+            39
+          ],
+          [
+            49,
+            39
+          ]
+        ],
+        [
+          [
+            68,
+            -2
+          ],
+          [
+            68,
+            46
+          ],
+          [
+            55,
+            46
+          ]
+        ],
+        [
+          [
+            77,
+            -260
+          ],
+          [
+            77,
+            53
+          ],
+          [
+            60,
+            53
+          ]
+        ]
+      ],
+      "hedge_along_m": [
+        -227,
+        -162,
+        -94,
+        -31
+      ],
+      "terrace_levels_m": [
+        27.95,
+        32.56,
+        36.08,
+        40.94
+      ]
+    }
+  },
   "shea_terrace": {
     "building_id": "way/364867684",
     "source_ids": [
@@ -22158,28 +23001,6 @@
         ]
       ],
       "status": "Registered NAIP wraps the main apron. The public connector follows the sidewalk seen from the 2025 road and terminates outside the building. Widths, planting shape and shade positions are estimated from visible evidence.",
-      "curb_xz_m": [
-        [
-          -322.48,
-          87.04
-        ],
-        [
-          -320.27,
-          93.33
-        ],
-        [
-          -314.25,
-          100.02
-        ],
-        [
-          -307.22,
-          103.45
-        ],
-        [
-          -299.09,
-          104.25
-        ]
-      ],
       "curb_status": "Red curb is visible in the September 2025 court view. Curve follows the offset of the mapped road. Exact ends and paint breaks need field review.",
       "storefront_status": "LMU housing photograph and September 2025 court view show bronze-dark ground glazing, pale framing and multiple door groups. Door bay centers are estimated against the photo perspective. Access on the exterior patio only."
     },
@@ -38453,15 +39274,19 @@
         "observed_levels": []
       },
       "way/1412278456": {
-        "kind": "flat",
+        "kind": "leavey-gate",
         "colors": {
-          "roof": "#a6a599",
-          "wall": "#c8c4b1"
+          "roof": "#b7b9bb",
+          "wall": "#aaa698"
         },
         "source_ids": [
-          "WB-NAIP"
+          "WB-NAIP",
+          "LG-FRONT",
+          "LG-IN",
+          "LG-OUT",
+          "LG-REAR"
         ],
-        "status": "Roof returns are low and coherent. Check the booth exterior, gate orientation and sign in the field.",
+        "status": "Leavey Gate street elevations reviewed 2026-12-13. B23 main roof retained. Sills, overhang, rear pier, glazing, finishes and equipment are visual estimates. No new access.",
         "median_perimeter_ground_m": 19.26,
         "observed_levels": [
           {
@@ -38469,7 +39294,13 @@
             "return_count": 8
           }
         ],
-        "roof_elevation_m": 22.08
+        "roof_elevation_m": 22.08,
+        "booth": {
+          "stone": "#aaa396",
+          "fascia_m": 0.33,
+          "front_setback_m": 0.71,
+          "pier_rise_m": 0.42
+        }
       },
       "way/1078085704": {
         "kind": "gatehouse",
@@ -38728,6 +39559,26 @@
             [
               -69.53,
               -197.62
+            ],
+            [
+              -72.5,
+              -197.58
+            ],
+            [
+              -74.48,
+              -196.42
+            ],
+            [
+              -75.65,
+              -202.35
+            ],
+            [
+              -76.65,
+              -206.69
+            ],
+            [
+              -73.32,
+              -205.23
             ]
           ]
         ],
@@ -38772,22 +39623,22 @@
         "red_curb_xz_m": [
           [
             [
-              -69.21,
-              -197.76
+              -69.33,
+              -197.71
             ],
             [
-              -48.92,
-              -197.77
+              -48.45,
+              -197.55
             ]
           ],
           [
             [
-              -70.04,
-              -204.57
+              -69.31,
+              -204.98
             ],
             [
-              -48.8,
-              -205.38
+              -51.54,
+              -205.66
             ]
           ],
           [
@@ -38916,16 +39767,16 @@
           {
             "xz_m": [
               [
-                -73.23,
-                -195.7
+                -72.9,
+                -196.49
               ],
               [
                 -68.02,
-                -196.1
+                -196.59
               ],
               [
                 -48.81,
-                -196.35
+                -196.45
               ],
               [
                 -44.46,
@@ -38939,15 +39790,15 @@
             "xz_m": [
               [
                 -73.4,
-                -206.32
+                -206.25
               ],
               [
                 -63.12,
-                -207.32
+                -206.4
               ],
               [
-                -48.14,
-                -209.45
+                -51.81,
+                -206.85
               ],
               [
                 -43.9,
@@ -39266,7 +40117,17 @@
             54.25,
             -207.61
           ],
-          "heading_degrees": 180
+          "heading_degrees": -29.2,
+          "model_fit": {
+            "date": "2026-12-13",
+            "original_xz_m": [
+              54.25,
+              -207.61
+            ],
+            "original_heading_degrees": 180,
+            "basis": "prohibited_reverse_tangent",
+            "entry": null
+          }
         }
       }
     }
@@ -39416,10 +40277,10 @@
           {
             "side": -1,
             "xz_m": [
-              -150.572,
-              -270.307
+              -152.86,
+              -270.31
             ],
-            "length_m": 11.3
+            "length_m": 10.7
           }
         ],
         "source_ids": [
@@ -39503,6 +40364,24 @@
               ]
             ]
           }
+        ],
+        "curb_breaks": [
+          {
+            "side": -1,
+            "xz_m": [
+              -150.572,
+              -270.307
+            ],
+            "length_m": 11.4
+          },
+          {
+            "side": 1,
+            "xz_m": [
+              -150.572,
+              -270.307
+            ],
+            "length_m": 11.4
+          }
         ]
       },
       {
@@ -39530,6 +40409,14 @@
               -181.632
             ],
             "length_m": 5.0
+          },
+          {
+            "side": -1,
+            "xz_m": [
+              -401.076,
+              -181.632
+            ],
+            "length_m": 5.1
           }
         ],
         "source_ids": [
@@ -39564,6 +40451,30 @@
               -181.632
             ],
             "length_m": 5.1
+          },
+          {
+            "side": 1,
+            "xz_m": [
+              -401.076,
+              -181.632
+            ],
+            "length_m": 5.1
+          },
+          {
+            "side": -1,
+            "xz_m": [
+              -315.813,
+              -182.261
+            ],
+            "length_m": 7.6
+          },
+          {
+            "side": 1,
+            "xz_m": [
+              -315.813,
+              -182.261
+            ],
+            "length_m": 7.6
           }
         ],
         "source_ids": [
@@ -39792,6 +40703,22 @@
               60.936
             ],
             "length_m": 3.6
+          },
+          {
+            "side": -1,
+            "xz_m": [
+              -529.52,
+              65.296
+            ],
+            "length_m": 10.2
+          },
+          {
+            "side": 1,
+            "xz_m": [
+              -529.52,
+              65.296
+            ],
+            "length_m": 10.2
           }
         ],
         "source_ids": [
@@ -40267,29 +41194,50 @@
         "id": "lmu/traffic/lot-w-plate",
         "match_basis": "unmatched",
         "xz_m": [
-          -144.65,
-          -276.25
+          -147.16,
+          -277.31
         ],
-        "heading_degrees": 167,
+        "heading_degrees": -5.4,
         "text": "W",
         "source_ids": [
           "RP-N2",
           "RP-N3"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -144.65,
+            -276.25
+          ],
+          "original_heading_degrees": 167,
+          "basis": "estimated_approach_only",
+          "entry": null
+        }
       },
       {
         "label": "Ignatian Circle · paved bend STOP",
         "id": "lmu/traffic/ignatian-paved-bend-stop",
         "match_basis": "unmatched",
         "xz_m": [
-          -89.88,
-          91.8
+          -76.41,
+          77.55
         ],
-        "heading_degrees": 253,
+        "heading_degrees": -13.8,
         "text": "STOP",
         "source_ids": [
           "RP-E6"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -89.88,
+            91.8
+          ],
+          "original_heading_degrees": 253,
+          "basis": "estimated_approach_only",
+          "entry": null,
+          "placement": "Burns-side return before Facilities Lane, facing upstream along 1842889130 to 1842897463. User correction 2026-12-13. Estimated post, actual stop bar and association unverified."
+        }
       },
       {
         "label": "Whelan Lane · STOP at the chapel lot",
@@ -40297,14 +41245,24 @@
         "match_basis": "same_approach",
         "osm_control_id": "node/122474470",
         "xz_m": [
-          -141.35,
-          -357.25
+          -141.43,
+          -359.08
         ],
-        "heading_degrees": 143,
+        "heading_degrees": 142.8,
         "text": "STOP",
         "source_ids": [
           "BN-W5"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -141.35,
+            -357.25
+          ],
+          "original_heading_degrees": 143,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/816074667/9884188746>122474470"
+        }
       },
       {
         "label": "Lot W · exit STOP at Ignatian Circle",
@@ -40312,15 +41270,25 @@
         "match_basis": "same_approach",
         "osm_control_id": "node/7544291310",
         "xz_m": [
-          -156.65,
-          -278.38
+          -157.07,
+          -279.62
         ],
-        "heading_degrees": 172,
+        "heading_degrees": 172.4,
         "text": "STOP",
         "source_ids": [
           "RP-N4",
           "WW-EARTH"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -156.65,
+            -278.38
+          ],
+          "original_heading_degrees": 172,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/13267622/1842889179>7544291310"
+        }
       },
       {
         "label": "Drollinger junction · uphill STOP",
@@ -40328,14 +41296,24 @@
         "match_basis": "same_approach",
         "osm_control_id": "node/7621560341",
         "xz_m": [
-          -438.35,
-          -24.03
+          -434.46,
+          -21.35
         ],
-        "heading_degrees": -44,
+        "heading_degrees": -44.6,
         "text": "STOP",
         "source_ids": [
           "DL-W8"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -438.35,
+            -24.03
+          ],
+          "original_heading_degrees": -44,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/13391902/7630064696>7621560341"
+        }
       },
       {
         "label": "Drollinger junction · downhill STOP",
@@ -40343,14 +41321,24 @@
         "match_basis": "same_approach",
         "osm_control_id": "node/11065690767",
         "xz_m": [
-          -420.08,
-          -49.31
+          -420.85,
+          -51.22
         ],
-        "heading_degrees": 111,
+        "heading_degrees": 111.3,
         "text": "STOP",
         "source_ids": [
           "DL-W9"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -420.08,
+            -49.31
+          ],
+          "original_heading_degrees": 111,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/13391902/1842889152>11065690767"
+        }
       },
       {
         "label": "Lot L · driveway STOP",
@@ -40358,14 +41346,24 @@
         "match_basis": "same_approach",
         "osm_control_id": "node/12095658172",
         "xz_m": [
-          -423.18,
-          -32.36
+          -418.82,
+          -33.49
         ],
-        "heading_degrees": 44,
+        "heading_degrees": 43.8,
         "text": "STOP",
         "source_ids": [
           "DL-W9"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -423.18,
+            -32.36
+          ],
+          "original_heading_degrees": 44,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/818618324/7644742725>12095658172"
+        }
       },
       {
         "label": "Facilities Lane · eastbound STOP",
@@ -40376,12 +41374,22 @@
           -5.45,
           75.29
         ],
-        "heading_degrees": 270,
+        "heading_degrees": -90.7,
         "text": "STOP",
         "source_ids": [
           "FL-E2",
           "FL-E6"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -5.45,
+            75.29
+          ],
+          "original_heading_degrees": 270,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/173488483/7621560310>7621560311"
+        }
       },
       {
         "label": "Doolan aisle · southbound STOP",
@@ -40389,15 +41397,25 @@
         "match_basis": "same_approach",
         "osm_control_id": "node/7621560312",
         "xz_m": [
-          20.66,
-          62.76
+          15.39,
+          62.12
         ],
-        "heading_degrees": 180,
+        "heading_degrees": 175.5,
         "text": "STOP",
         "source_ids": [
           "FL-E2",
           "FL-E6"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            20.66,
+            62.76
+          ],
+          "original_heading_degrees": 180,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/173488484/7621560313>7621560312"
+        }
       },
       {
         "label": "Rains crossing · southwest stop sign",
@@ -40406,14 +41424,24 @@
         "osm_control_id": "node/1842889132",
         "text": "STOP",
         "xz_m": [
-          -530.22,
-          71.74
+          -528.59,
+          72.94
         ],
         "heading_degrees": -44,
         "source_ids": [
           "DL-W4",
           "RR-JUNCTION-SV"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -530.22,
+            71.74
+          ],
+          "original_heading_degrees": -44,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/703233798/7630064697>1842889132"
+        }
       },
       {
         "label": "Rains crossing · northeast stop sign",
@@ -40422,14 +41450,24 @@
         "osm_control_id": "node/1842889132",
         "text": "STOP",
         "xz_m": [
-          -526.45,
-          55.93
+          -529.06,
+          54.76
         ],
-        "heading_degrees": 136,
+        "heading_degrees": 135.6,
         "source_ids": [
           "DL-W5",
           "RR-JUNCTION-SV"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -526.45,
+            55.93
+          ],
+          "original_heading_degrees": 136,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/13391902/7630955380>1842889132"
+        }
       },
       {
         "label": "Rains Court driveway · stop sign",
@@ -40438,14 +41476,24 @@
         "osm_control_id": "node/1842889132",
         "text": "STOP",
         "xz_m": [
-          -536.55,
-          63.02
+          -539.05,
+          63.18
         ],
-        "heading_degrees": -131,
+        "heading_degrees": -131.4,
         "source_ids": [
           "SV-33",
           "RR-JUNCTION-SV"
-        ]
+        ],
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -536.55,
+            63.02
+          ],
+          "original_heading_degrees": -131,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/389918052/7630064715>1842889132"
+        }
       }
     ],
     "engineering_aisle": {
@@ -41693,6 +42741,257 @@
         "RR-GRADE-B23"
       ],
       "status": "2025 road markings and two zebra crossings. B23 ground samples grade the crossing planes; paint outlines, sloped apron widths and sign mounts are visual estimates."
+    },
+    "junction_fit": {
+      "reviewed_on": "2026-12-13",
+      "basis": "Model-only surface transitions, full width in metres keyed to OSM nodes. Interpolate between adjacent sections. No change to travel direction, lane count, legal access or surveyed alignments.",
+      "widths_m": {
+        "way/13391902": {
+          "122460317": 8.1,
+          "7621560339": 8.1,
+          "7621560340": 8.4,
+          "1842889153": 8.65
+        },
+        "way/383830063": {
+          "5457938500": 8.75,
+          "7629999385": 8.75,
+          "9884183956": 8.75,
+          "5457938494": 8.75,
+          "1842897463": 8.75,
+          "122812556": 7.2,
+          "7630230521": 7.8,
+          "1842889158": 8,
+          "7630230519": 8,
+          "1842889160": 7.85,
+          "1842889161": 7.4,
+          "1842889168": 8.5,
+          "5272719844": 8.5,
+          "6480515788": 7.35,
+          "1842889159": 7.35,
+          "122812561": 7.35,
+          "7630233497": 7.35,
+          "7621991491": 7.35,
+          "7621560333": 7.35,
+          "3605555792": 7.35,
+          "7621560334": 7.35,
+          "7621560338": 7.35,
+          "7621560337": 7.6,
+          "122460317": 8.1,
+          "7621560307": 8.75,
+          "122812548": 8.75,
+          "5474810727": 8.75,
+          "122812550": 8.75,
+          "5474810728": 8.75,
+          "1842889128": 8.75,
+          "5474810729": 8.75,
+          "1842889130": 8.75,
+          "7621560316": 15.9,
+          "7621560317": 15.9,
+          "7621560318": 13.3,
+          "7621560319": 6.3,
+          "7621560320": 6.12,
+          "7621560321": 9,
+          "122812554": 9,
+          "7621560322": 9,
+          "7621560325": 9,
+          "7621560323": 8.75,
+          "7621560324": 8.75
+        },
+        "way/13265875": {
+          "122460317": 8.1,
+          "7621560343": 8.3,
+          "7629999387": 8.3
+        },
+        "way/13318904": {
+          "7629999387": 8.3,
+          "7629999388": 6.55,
+          "7621560335": 6.55,
+          "7629999386": 6.55,
+          "247399272": 6.55,
+          "1842889129": 6.55,
+          "247399273": 6.55,
+          "1842889124": 6.55,
+          "1842889122": 6.55,
+          "247399274": 6.55,
+          "1842889121": 6.55,
+          "5954017561": 6.55,
+          "5954017560": 6.7,
+          "7629988679": 7.7,
+          "7630962341": 8.1,
+          "5457938467": 8.1
+        },
+        "way/737813773": {
+          "7629999387": 6.3,
+          "1842889141": 6,
+          "7621560344": 5.6
+        },
+        "way/1050202077": {
+          "7629999387": 5.6,
+          "7630214245": 5.4,
+          "7630214248": 5
+        },
+        "way/566831168": {
+          "5457938500": 8.75
+        },
+        "way/569220106": {
+          "5457938500": 8.75
+        }
+      },
+      "aprons": [
+        {
+          "ways": [
+            "way/13391902",
+            "way/13265875",
+            "way/737813773",
+            "way/1050202077"
+          ],
+          "ring_xz_m": [
+            [
+              -329.6,
+              -45
+            ],
+            [
+              -318,
+              -49
+            ],
+            [
+              -314.4,
+              -46
+            ],
+            [
+              -315,
+              -40.2
+            ],
+            [
+              -310.9,
+              -37.3
+            ],
+            [
+              -311.1,
+              -32.3
+            ],
+            [
+              -317.3,
+              -29.4
+            ],
+            [
+              -326.8,
+              -27.8
+            ],
+            [
+              -329.6,
+              -38.9
+            ]
+          ]
+        }
+      ],
+      "corrections": [
+        "DL-W9 and DL-ORTHO frontage envelope excludes the former outlying Lot L nose.",
+        "Loyola longitudinal brick estimates and duplicate diagonal Rosecrans curb conflict with road geometry. Retain for field review in the paving report.",
+        "RP-E1–6 to AME-07–10. Fit Ignatian wearing course to existing modeled engineering sidewalks and both ends of the paver crossing. Road edges remain estimates."
+      ],
+      "retired_paint": {
+        "lot_h_curb": [
+          {
+            "from_xz_m": [
+              27.7,
+              -279.7
+            ],
+            "to_xz_m": [
+              34.2,
+              -259.1
+            ],
+            "width_m": 0.16
+          }
+        ],
+        "lot_h_fire": [
+          [
+            [
+              43.76,
+              -298.84
+            ],
+            [
+              55.46,
+              -306.7
+            ]
+          ],
+          [
+            [
+              55.46,
+              -306.7
+            ],
+            [
+              54.9,
+              -330.8
+            ]
+          ]
+        ],
+        "mckay": [
+          [
+            -322.48,
+            87.04
+          ],
+          [
+            -320.27,
+            93.33
+          ],
+          [
+            -314.25,
+            100.02
+          ],
+          [
+            -307.22,
+            103.45
+          ],
+          [
+            -299.09,
+            104.25
+          ]
+        ],
+        "palm": {
+          "red_curb": [
+            [
+              -73.0,
+              -158.0
+            ],
+            [
+              -72.65,
+              -143.48
+            ],
+            [
+              -72.2,
+              -122.2
+            ],
+            [
+              -71.95,
+              -119.2
+            ],
+            [
+              -71.62,
+              -118.96
+            ]
+          ],
+          "red_curb_south": [
+            [
+              -71.98,
+              -108.9
+            ],
+            [
+              -72.4,
+              -106.06
+            ],
+            [
+              -73.46,
+              -80.17
+            ],
+            [
+              -73.73,
+              -56.0
+            ]
+          ]
+        },
+        "basis": "2026-12-13 overlay review. Unverified paint cuts through Lot H stalls, detached from modeled kerbs or duplicated. Retain sketches for comparison only. No rule inferred."
+      }
     }
   },
   "jesuit_community": {
@@ -47091,8 +48390,8 @@
             -241.7
           ],
           "count": 37,
-          "offset_m": 2.12,
-          "depth_m": 4.31
+          "offset_m": 1.39,
+          "depth_m": 4.8
         },
         {
           "z_m": 260.35,
@@ -47101,8 +48400,8 @@
             -241.7
           ],
           "count": 37,
-          "offset_m": -2.12,
-          "depth_m": 4.31
+          "offset_m": -1.27,
+          "depth_m": 4.8
         },
         {
           "z_m": 275.69,
@@ -47111,8 +48410,8 @@
             -241.7
           ],
           "count": 37,
-          "offset_m": 2.12,
-          "depth_m": 4.31
+          "offset_m": 1.0,
+          "depth_m": 4.8
         },
         {
           "z_m": 291.1,
@@ -47121,8 +48420,8 @@
             -241.7
           ],
           "count": 37,
-          "offset_m": -2.12,
-          "depth_m": 4.31
+          "offset_m": -1.24,
+          "depth_m": 4.8
         },
         {
           "z_m": 306.34,
@@ -47131,8 +48430,8 @@
             -241.7
           ],
           "count": 37,
-          "offset_m": 2.12,
-          "depth_m": 4.31
+          "offset_m": 1.09,
+          "depth_m": 4.8
         },
         {
           "z_m": 321.62,
@@ -47141,8 +48440,8 @@
             -241.7
           ],
           "count": 37,
-          "offset_m": -2.12,
-          "depth_m": 4.31
+          "offset_m": -1.16,
+          "depth_m": 4.8
         },
         {
           "z_m": 337.1,
@@ -47151,8 +48450,8 @@
             -241.7
           ],
           "count": 37,
-          "offset_m": 2.12,
-          "depth_m": 4.31
+          "offset_m": 1.08,
+          "depth_m": 4.8
         },
         {
           "z_m": 352.4,
@@ -47161,8 +48460,8 @@
             -241.7
           ],
           "count": 37,
-          "offset_m": -2.12,
-          "depth_m": 4.31
+          "offset_m": -1.12,
+          "depth_m": 4.8
         },
         {
           "z_m": 367.69,
@@ -47171,8 +48470,8 @@
             -241.7
           ],
           "count": 37,
-          "offset_m": 2.12,
-          "depth_m": 4.31
+          "offset_m": 0.5,
+          "depth_m": 4.8
         }
       ],
       "walk_endpoint": {
@@ -47285,11 +48584,21 @@
           "LY-F1"
         ],
         "xz_m": [
-          -219.73,
-          229.73
+          -219.32,
+          226.48
         ],
-        "heading_degrees": 180,
-        "text": "STOP"
+        "heading_degrees": 179,
+        "text": "STOP",
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -219.73,
+            229.73
+          ],
+          "original_heading_degrees": 180,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/13385422/5954017559>7621560304"
+        }
       },
       {
         "label": "Lot A north driveway · STOP",
@@ -47302,11 +48611,21 @@
           "LY-F1"
         ],
         "xz_m": [
-          -222.4,
-          239.58
+          -222.48,
+          241.41
         ],
-        "heading_degrees": 270,
-        "text": "STOP"
+        "heading_degrees": -89.1,
+        "text": "STOP",
+        "model_fit": {
+          "date": "2026-12-13",
+          "original_xz_m": [
+            -222.4,
+            239.58
+          ],
+          "original_heading_degrees": 270,
+          "basis": "modeled_incoming_tangent",
+          "entry": "drive/way/759057795/7089817399>7621560305"
+        }
       }
     ],
     "status": "September 2025 paired viewpoints, 2026 official reports and registered NAIP / Earth. Paint counts and dimensions are visual fits; situational screens and carts are omitted."

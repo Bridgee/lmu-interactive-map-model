@@ -1789,6 +1789,9 @@ function showTrafficControl(item) {
     if (item.entry_signs_status === 'field_check_required') qualifiers.push('Entry sign faces pending field check');
   }
   const sourceId = item.control_id ?? item.ring_way_id ?? item.related_way_id ?? (item.id.startsWith('node/') ? item.id : null);
+  const yaw = item.modelSigns[0]?.heading_degrees ?? item.signal_approach?.yaw_deg;
+  if (Number.isFinite(yaw)) qualifiers.push(`Tab faces approaching traffic · ${Math.round(180-yaw+360)%360}° from north`);
+  if (item.signal_approach) qualifiers.push('Mapped approach only · signal head location and timing unverified');
   if (item.related_way_direction === 'backward') qualifiers.push('Matches the mapped one-way direction');
   if (item.vehicle_access) qualifiers.push(`Vehicle access tag ${item.vehicle_access}`);
   for (const record of item.modelSigns) {
@@ -2812,7 +2815,7 @@ if (terrain && landmarkPoint && viewMode !== 'walk' && !preview.has('route') && 
   focusOn(new THREE.Vector3(x, base + (landmark.focusHeight ?? 7), z), landmark.zoom);
 }
 const selectedTraffic = preview.has('traffic') && mobility?.traffic.children
-  .find(({ userData }) => userData.id === preview.get('traffic'));
+  .find(({ userData }) => userData.id === preview.get('traffic') || (userData.modelSigns?.length && userData.control_id === preview.get('traffic')));
 if (selectedTraffic && !captureMap?.active && viewMode !== 'walk' && !preview.has('route')) {
   setView(['top', '2d'].includes(preview.get('view')) ? 'top' : 'perspective');
   el('traffic-signs').checked = true;

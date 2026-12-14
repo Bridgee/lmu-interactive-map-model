@@ -44,6 +44,12 @@ import { addFoundersRoutes } from './founders-quad.js?v=west-doors';
 // Apply the same campus access amendments for the viewer, GIS export and audits.
 export function prepareCampusAccess(data, sites, transport) {
   useCampusGateEndpoints(data);
+  if(sites?.campus_edges) {
+    data.perimeterBarriers=[
+      ...sites.campus_edges.segments,...sites.entry_signs.loyola_80th.walls,
+      ...sites.west_perimeter.fences,sites.west_perimeter.gate
+    ].map(item=>item.line_xz_m);
+  }
   applyLeVeckeProfiles(data, sites?.levecke);
   scopeUniversityGarageRoads(data, sites?.university_arrival);
   addUniversityForecourtWalk(data, sites?.university_arrival);

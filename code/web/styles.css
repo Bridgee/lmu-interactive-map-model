@@ -509,7 +509,7 @@ main:has(.map[data-capture="true"]) aside > .panel:first-child { border-top: 1px
 .environment-controls {
   z-index: 6;
   --menu-width: 232px;
-  --menu-height: 335px;
+  --menu-height: 380px;
   overflow: auto;
   scrollbar-gutter: stable;
   background: var(--paper);
@@ -730,7 +730,12 @@ main { max-width: 1920px; }
   border-radius: 10px; box-shadow: 0 8px 28px #25201924; font-size: 12px;
 }
 .navigation-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.navigation-heading h2 { font-size: 1.0625rem; }
+.navigation-heading h2 { margin: 0; font-size: 1.0625rem; line-height: 1.2; }
+:is(.environment-controls, #map-layers) > .navigation-heading {
+  position: sticky; top: 0; z-index: 2; background: var(--paper);
+  padding: 10px 10px 4px 12px;
+}
+.navigation-heading button:hover { background: #f3e8ec; color: var(--accent); }
 .navigation-fields { overflow: auto; overscroll-behavior: contain; padding: 2px 4px 5px; }
 .navigation-heading button { width: 33px; font-size: 19px; line-height: 1; }
 .campus-routes select { min-height: 34px; padding-inline: 6px; background: #fff; }

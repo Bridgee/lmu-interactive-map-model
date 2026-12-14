@@ -46,6 +46,7 @@ function surface(group,name,vertices,finish) {
   mesh.name=name;
   mesh.receiveShadow=true;
   group.add(mesh);
+  return mesh;
 }
 
 function promenade(group,terrain,way,spec) {
@@ -92,7 +93,7 @@ function northEntrance(group,terrain,spec) {
   const eave=49.06-terrain.referenceElevation;
   const fascia=Math.min(eave-1.72,landing+2.78);
   const doorWidth=2.65;
-  box(group,'Von Der Ahe · north entry landing',rim,[(west+east)/2,landing-.22,(z+front)/2],[east-west,.44,z-front+.09]);
+  box(group,'Von Der Ahe · north entry landing',rim,[(west+east)/2,landing-.22,(z+front)/2],[east-west,.44,z-front+.27]).userData.walkSurface=true;
   box(group,'Von Der Ahe · projecting north canopy',wall,[(west+east)/2,fascia,(z+front)/2],[east-west,.33,z-front+.18]);
   for (let j=0;j<5;j++){
     const xx=THREE.MathUtils.lerp(west+.44,east-.45,j/4);
@@ -126,8 +127,8 @@ function northEntrance(group,terrain,spec) {
   const [a,b,c]=spec.ramp_x_m;
   const laneZ=-107.92, span=1.38;
   const sloping=bar(group,'Von Der Ahe · concrete side ramp',rim,[a,landing-.105,laneZ],[b,low+.005,laneZ],.21,span);
-  sloping.receiveShadow=true;
-  bar(group,'Von Der Ahe · lower ramp connection',slab,[b,low-.075,laneZ],[c,terrain.heightAt(c,laneZ)+.08,laneZ],.18,span);
+  sloping.userData.walkSurface=true;
+  bar(group,'Von Der Ahe · lower ramp connection',slab,[b,low-.075,laneZ],[c,terrain.heightAt(c,laneZ)+.08,laneZ],.18,span).userData.walkSurface=true;
   const northFace=laneZ-span/2-.038;
   bar(group,'Von Der Ahe · side ramp rail',metal,[a,landing+.82,northFace],[b,low+.81,northFace],.038,.043);
   bar(group,'Von Der Ahe · north terrace glass guard',railingGlass,[west+.34,landing+.51,front-.05],[x-width/2-.09,landing+.51,front-.05],.84,.026);
@@ -141,8 +142,11 @@ function northEntrance(group,terrain,spec) {
     group.add(name);
   }
   const vertices=[];
-  drapedStrip(vertices,...spec.entry_walk_xz_m,width,terrain,.239);
-  surface(group,'Von Der Ahe · outdoor entry apron',vertices,slab);
+  // Match the bottom of the flight and feather the apron into the walk.
+  const [outer,toe]=spec.entry_walk_xz_m;
+  const lift=t=>.04+.16*t;
+  drapedStrip(vertices,outer,toe,width,terrain,lift,.012,true);
+  surface(group,'Von Der Ahe · outdoor entry apron',vertices,slab).userData.walkSurface=true;
 }
 
 export function buildAlumniWest(terrain,ways,layout) {
@@ -228,7 +232,12 @@ function brickCrossing(group, terrain, layout) {
   brick.geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   group.add(brick);
   const curb = [];
-  drapedStrip(curb, ...layout.east_curb_xz_m, .117, terrain, .247);
+  const [a,b] = layout.east_curb_xz_m;
+  // Keep the accessible landing free of longitudinal curb paint.
+  for (const [p,q] of [[a,b],[b,a]]) {
+    const end=p.map((value,i)=>THREE.MathUtils.lerp(value,q[i],.19));
+    drapedStrip(curb,p,end,.117,terrain,.247,.01,true);
+  }
   surface(group, 'Ignatian Circle east · red east curb', curb, curbRed);
 
   for (const ring of layout.landing_rings_xz_m) {
@@ -250,8 +259,8 @@ function brickCrossing(group, terrain, layout) {
   }
   const markings = [];
   for (const [tip,left,right] of layout.chevrons_xz_m) {
-    drapedStrip(markings,left,tip,.16,terrain,.222);
-    drapedStrip(markings,tip,right,.16,terrain,.222);
+    drapedStrip(markings,left,tip,.16,terrain,.222,.01,true);
+    drapedStrip(markings,tip,right,.16,terrain,.222,.01,true);
   }
   surface(group,'Ignatian Circle east · approach chevrons',markings,roadPaint);
 }

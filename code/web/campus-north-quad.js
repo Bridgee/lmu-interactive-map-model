@@ -263,7 +263,7 @@ export function buildNorthQuadGround(terrain, layout, signs, roadMarkings) {
 
   const curb = [];
   for (const { from_xz_m: a, to_xz_m: b, width_m: width } of layout.curbs) drapedStrip(curb, a, b, width, terrain, 0.24);
-  strip(curb, curbPaint, roadMarkings);
+  if (curb.length) strip(curb, curbPaint, roadMarkings);
   const plate = new THREE.PlaneGeometry(0.49, 0.65);
   for (const { label: letter, xz_m: [x, z], facing_degrees: bearing } of layout.lot_signs) {
     const y = terrain.heightAt(x, z);

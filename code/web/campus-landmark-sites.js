@@ -52,6 +52,8 @@ import { buildChildrensCenterGround } from './childrens-center.js';
 import { buildCampusLighting } from './campus-lighting.js?v=westchester-access';
 import { buildChapelFrontEntry, buildChapelWestRamp, chapelFrontApronProfile } from './campus-chapel.js?v=chapel-portico';
 
+import { addWestPerimeter } from './campus-perimeter.js';
+
 export function buildLandmarkSites(data, sites, terrain) {
   const group = new THREE.Group();
   const signs = new THREE.Group();
@@ -205,6 +207,7 @@ export function buildLandmarkSites(data, sites, terrain) {
     signs.add(panel);
   }
   const sheaBuilding = data.buildings.find(({ id }) => id === sites.shea_terrace?.building_id);
+  addWestPerimeter(group,terrain,sites.west_perimeter,sheaBuilding,tintRing,sites.campus_edges);
   const shea = sheaBuilding && sites.shea_terrace.surface_zones ? buildSheaTerrace(terrain, sheaBuilding, sites.shea_terrace) : null;
   if (shea) group.add(shea.group);
   if (sites.university_arrival) group.add(buildUniversityArrival(sites.university_arrival, terrain));
@@ -243,7 +246,13 @@ export function buildLandmarkSites(data, sites, terrain) {
     group.add(buildLotGDetails(terrain, sites.infill.lot_g, lotG?.footprint_xz_m));
   }
   if (sites.infill?.south_cage_verge) group.add(buildCageVerge(terrain, sites.infill.south_cage_verge));
-  if (sites.athletics?.fields) group.add(buildSportsFields(terrain, sites.athletics.fields, data.land_surfaces ?? []));
+  if (sites.athletics?.fields) {
+    const {fields,pool} = sites.athletics;
+    // The detailed deck replaces the earlier single bank of pool seats.
+    const stands = pool?.deck_2026?.bleachers?.length
+      ? fields.stands.filter(s=>s.label!=='Burns poolside bleachers') : fields.stands;
+    group.add(buildSportsFields(terrain, {...fields,stands}, data.land_surfaces ?? []));
+  }
   if (sites.leavey) {
     group.add(buildLeaveyEastStairGround(sites.leavey.landscape?.east_stair_walk,terrain),
       buildLeaveyCourtyard(terrain, sites.leavey),

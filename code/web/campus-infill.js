@@ -221,6 +221,103 @@ function workshopRoof(group, profile, roof, elevation) {
   return top;
 }
 
+// Leavey Gate. Local +Z faces down the hill, +X faces the inbound lanes.
+// The two long elevations have different sills and different glass lines.
+function finishLeaveyGate(group, ring, top, roof, detail) {
+  const [a,b,c] = ring;
+  const half = Math.hypot(b[0]-a[0],b[1]-a[1])/2;
+  const end = Math.hypot(c[0]-b[0],c[1]-b[1])/2;
+  const frame = new THREE.Group();
+  frame.name = 'Leavey Gate · Public Safety';
+  frame.position.set((a[0]+c[0])/2,0,(a[1]+c[1])/2);
+  frame.rotation.y = -Math.atan2(b[1]-a[1],b[0]-a[0]);
+  group.add(frame);
+  const stone=paint(detail.stone), trim=paint(0xb9bdb9), gasket=paint(0x303e40);
+  // Small high-frequency aggregate, mipmapped so the stone reads as grey
+  // when looking downhill from University Hall.
+  const grain=new Uint8Array(192*192*4);
+  for(let i=0;i<grain.length;i+=4){
+    const value=128+Math.floor(127*((Math.imul(i+17,1103515245) ^ Math.imul(i*i,12345))>>>0)/4294967296);
+    grain[i]=grain[i+1]=grain[i+2]=value;
+    grain[i+3]=255;
+  }
+  stone.map=new THREE.DataTexture(grain,192,192);
+  stone.map.generateMipmaps=true;
+  stone.map.minFilter=THREE.LinearMipmapLinearFilter;
+  stone.map.needsUpdate=true;
+  const pane=new THREE.MeshStandardMaterial({color:0x4f7377,roughness:.21,metalness:.14,
+    transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false});
+  const head=top-detail.fascia_m, front=end-detail.front_setback_m;
+  const back=-end+.37, left=.79, right=1.27;
+  // Describe each rectangular part by its extents in the booth frame.
+  function part(label,mat,x1,x2,z1,z2,lo,hi) {
+    return box(frame,'Leavey Gate · '+label,mat,(x1+x2)/2,(hi+lo)/2,(z1+z2)/2,x2-x1,hi-lo,z2-z1);
+  }
+  function label(text,w,h,x,y,z,angle,style){
+    const face=signLettering(text,w,h,style);
+    face.position.set(x,y,z);
+    face.rotation.y=angle;
+    face.renderOrder=3;
+    frame.add(face);
+  }
+  part('front plinth',stone,-half,half,front,end,.06,left);
+  part('reveal',sash,-.76,.76,end,end+.014,.27,.61);
+  part('inset tablet',plaster,-.74,.74,end+.014,end+.027,.28,.59);
+  label('LEAVEY GATE',1.32,.17,0,.44,end+.034,0,{serif:true});
+  part('outbound sill',stone,-half,-half+.19,back,front,.06,left);
+  part('rear sill',stone,-half,-.04,-end,back,.06,left);
+  part('inbound counter',stone,half-.26,half,back,.31,.06,right);
+  part('rear pier',stone,-.04,half,-end,back,.06,top+detail.pier_rise_m);
+  part('service hatch',rollup,.29,1.04,-end-.09,-end,.32,1.23);
+  part('condenser',trim,-.96,-.14,-end-.25,-end,.09,.65);
+  const fan=new THREE.Mesh(new THREE.CylinderGeometry(.226,.226,.028,24),gasket);
+  fan.rotation.x=Math.PI/2;
+  fan.position.set(-.55,.37,-end-.26);
+  frame.add(fan);
+  for(let j=-3;j<=3;j++){
+    const r=Math.sqrt(.214**2-(j*.055)**2);
+    part('louvre',rollup,-.55-r,-.55+r,-end-.28,-end-.275,.365+j*.055,.375+j*.055);
+  }
+  // The window returns around the downhill corner to a recessed glazed door.
+  const x=half-.058, jamb=.35;
+  function windowBand(x1,z1,x2,z2,sill,posts) {
+    const long=x1===x2;
+    function run(name,mat,width,lo,hi) {
+      const t=long?width/2:0, s=long?0:width/2;
+      return part(name,mat,x1-t,x2+t,z1-s,z2+s,lo,hi);
+    }
+    run('glazing',pane,.022,sill,head).castShadow=false;
+    run('sill rail',trim,.095,sill,sill+.055);
+    run('head rail',gasket,.08,head-.05,head);
+    for(const t of posts){
+      const u=x1+(x2-x1)*t,v=z1+(z2-z1)*t;
+      part('mullion',trim,u-.032,u+.032,v-.032,v+.032,sill,head);
+    }
+  }
+  windowBand(-x,-end+.07,-x,front,left,[0,.51,1]);
+  windowBand(-x,front,jamb,front,left,[1]);
+  windowBand(-x,-end+.07,-.04,-end+.07,left,[1]);
+  windowBand(x,back,x,.30,right,[0,1]);
+  windowBand(jamb,.30,jamb,front,.08,[0]);
+  windowBand(jamb,.30,x,.30,.08,[1]);
+  part('door jamb',trim,x-.046,x+.046,.29,.36,.08,head);
+  part('handle',trim,x-.13,x-.098,.42,.458,.98,1.32);
+  for(const y of [.98,1.30])part('handle return',trim,x-.13,x-.098,.30,.458,y,y+.022);
+  part('worktop',concrete,-.92,.13,-1.75,1.17,.85,.925);
+  part('cabinet',sash,-.83,.04,-1.58,-.45,.08,.85);
+  part('desk',rollup,.12,x,back,-.36,.91,1.01);
+  part('soffit',trim,-half-.12,half+.22,back-.16,end+.06,head-.023,head);
+  part('flat canopy',roof,-half-.15,half+.25,back-.18,end+.12,head,top);
+  for(const side of [-1,1]){
+    const u=side<0?-half-.15:half+.25;
+    for(const v of [-.59,.84])part('fascia joint',rollup,u-.006,u+.006,v,v+.013,head,top);
+  }
+  const lettering={color:'#f8f7ed',luminous:true};
+  label('Public Safety',.81,.14,x+.018,1.85,-.79,Math.PI/2,lettering);
+  label(['Loyola Marymount','University','Public Safety'],.81,.245,-.44,1.87,front+.019,0,{...lettering,crest:true});
+  return top+detail.pier_rise_m;
+}
+
 function finishGatehouse(group, ring, top, roof) {
   const [a,b,c,d] = ring;
   const span = (p,q) => Math.hypot(q[0]-p[0], q[1]-p[1]);
@@ -258,7 +355,19 @@ export function buildCampusInfill(feature, review, terrain, base, foundation, ex
   let top = Math.max(1.15, median);
   let wallHeight = top - 0.10;
   let walls;
-  if (review.kind === 'gatehouse') {
+  if (review.kind === 'leavey-gate') {
+    wallHeight = .08;
+    walls = extrude(ring,holes,wallHeight+foundation+.06).translate(0,-foundation-.06,0);
+    // Retain the closed footprint for collisions. Windows and recessed
+    // threshold alone do not define a navigable building interior.
+    const solid = new THREE.Mesh(extrude(ring,holes,top+foundation+.2),concrete);
+    solid.name = 'Leavey Gate · exterior envelope';
+    solid.position.y = -foundation-.2;
+    solid.userData.walkSolid = solid.userData.walkBlocker = true;
+    solid.visible = false;
+    group.add(solid);
+    top = finishLeaveyGate(group,ring,top,roof,review.booth);
+  } else if (review.kind === 'gatehouse') {
     wallHeight = top-.28;
     walls = extrude(ring, holes, wallHeight + foundation).translate(0, -foundation, 0);
     finishGatehouse(group,ring,top,roof);

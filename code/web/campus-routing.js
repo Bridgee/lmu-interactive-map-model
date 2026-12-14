@@ -16,6 +16,28 @@ export function hasModeledStairs(way, left, right) {
   return hasSegment(way.modeled_stair_segments, left, right);
 }
 
+// The OSM land-use polygon can extend behind a residential fence. Test
+// actual barriers after clipping, leaving the gaps at the two campus entries.
+function barrierCrossing(lines) {
+  const walls=[];
+  for(const line of lines??[]) for(let i=1;i<line.length;i++){
+    const [x,z]=line[i-1], [u,v]=line[i];
+    walls.push({x,z,dx:u-x,dz:v-z,lo:Math.min(x,u),hi:Math.max(x,u),top:Math.min(z,v),bottom:Math.max(z,v)});
+  }
+  return ([x,z],[u,v])=>{
+    const lo=Math.min(x,u),hi=Math.max(x,u),top=Math.min(z,v),bottom=Math.max(z,v);
+    for(const b of walls) {
+      if(hi<b.lo||lo>b.hi||top>b.bottom||bottom<b.top) continue;
+      const dx=u-x,dz=v-z,det=dx*b.dz-dz*b.dx;
+      if(Math.abs(det)<1e-9) continue;
+      const t=((b.x-x)*b.dz-(b.z-z)*b.dx)/det;
+      const s=((b.x-x)*dz-(b.z-z)*dx)/det;
+      if(t>=0 && t<=1 && s>=0 && s<=1) return true;
+    }
+    return false;
+  };
+}
+
 export function campusNetwork(data, mode, { avoidSteps = false } = {}) {
   const driving = mode === 'drive';
   const points = new Map();
@@ -26,6 +48,7 @@ export function campusNetwork(data, mode, { avoidSteps = false } = {}) {
     .map(({ way, from, to }) => `${way}:${from}:${to}`) : []);
   const arc = (way, from, to) => `${way}:${from}:${to}`;
   const scope = campusRoadScope(data.campus_boundary);
+  const crossesBarrier = barrierCrossing(data.perimeterBarriers);
   const [west, north, east, south] = data.view_bbox_xz_m;
   const within = ([x, z]) => x >= west && x <= east && z >= north && z <= south;
   for (const way of data.highways) {
@@ -45,7 +68,7 @@ export function campusNetwork(data, mode, { avoidSteps = false } = {}) {
       if (!driving && avoidSteps && steps) continue;
       for (const [index, [from, to]] of scope.segments(a, b).entries()) {
         const metres = Math.hypot(to[0] - from[0], to[1] - from[1]);
-        if (metres < 0.001 || !within(from) || !within(to)) continue;
+        if (metres < 0.001 || !within(from) || !within(to) || crossesBarrier(from,to)) continue;
         const cut = `campus-edge/${way.id}/${i}/${index}`;
         const start = from === a ? left : `${cut}/from`;
         const end = to === b ? right : `${cut}/to`;

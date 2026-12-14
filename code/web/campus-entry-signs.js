@@ -189,7 +189,10 @@ function walledGate(terrain, layout, signs, roadMarkings) {
       const y = terrain.heightAt(x, z);
       const span = Math.hypot(c - a, d - b);
       const heading = -Math.atan2(d - b, c - a);
-      box(group, stone, x, y + height * 0.43, z, span + 0.1, height * 1.14, 0.43).rotation.y = heading;
+      const wall=box(group, stone, x, y + height * 0.43, z, span + 0.1, height * 1.14, 0.43);
+      wall.rotation.y=heading;
+      wall.name='Loyola Boulevard · entry wall';
+      wall.userData.walkBlocker=wall.userData.walkSolid=true;
       box(group, cap, x, y + height + 0.052, z, span + 0.15, 0.104, 0.51).rotation.y = heading;
     }
   }

@@ -50,6 +50,7 @@ function beam(group,label,mat,from,to,height,depth) {
   const delta = end.clone().sub(start);
   const mesh = box(group,label,mat,start.lerp(end,.5).toArray(),[delta.length(),height,depth]);
   mesh.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),delta.normalize());
+  return mesh;
 }
 
 export function roadText(group,terrain,words,x,z,yaw,width,depth) {
@@ -191,10 +192,15 @@ function doNotEnter(signs,terrain,record) {
   root.name=record.label ?? 'Lot G north bend · Do Not Enter';
   if (record.id) root.userData.featureId = record.id;
   root.position.set(x,terrain.heightAt(x,z),z);
-  root.rotation.y=Math.PI-THREE.MathUtils.degToRad(record.heading_degrees);
+  // Match the +Z board-face convention used by STOP and the GIS export.
+  root.rotation.y=THREE.MathUtils.degToRad(record.heading_degrees);
   box(root,'Do Not Enter · post',metal,[0,1.12,0],[.044,2.24,.060]);
   const sign=new THREE.Mesh(new THREE.CircleGeometry(.328,40),trafficRed);
   sign.position.set(0,2.11,.035);
+  const reverse=new THREE.Mesh(sign.geometry,metal);
+  reverse.position.set(0,2.11,.029);
+  reverse.rotation.y=Math.PI;
+  root.add(reverse);
   root.add(sign);
   box(root,'Do Not Enter · white bar',paint,[0,2.11,.043],[.434,.067,.014]);
   if(typeof document!=='undefined'){
@@ -224,7 +230,12 @@ export function addDaumApproach(group,signs,vegetation,terrain,layout) {
     };
     for(let i=0;i<=steps;i++){
       box(group,'Rosecrans · court fence post',metal,point(i,.86),[.055,1.72,.055]);
-      if(i<steps) beam(group,'Rosecrans · court fence top rail',metal,point(i,1.67),point(i+1,1.67),.042,.042);
+      if(i<steps) {
+        beam(group,'Rosecrans · court fence top rail',metal,point(i,1.67),point(i+1,1.67),.042,.042);
+        const span=beam(group,'Rosecrans · court fence span',metal,point(i,.85),point(i+1,.85),1.64,.035);
+        span.visible=false;
+        span.userData.walkBlocker=true;
+      }
     }
   }
   for(const ring of layout.rosecrans.planting_islands_xz_m) {

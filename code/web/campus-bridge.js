@@ -97,7 +97,7 @@ export function buildLeaveyApproach(data, walkways, referenceElevation) {
     pavementAt(x, z, terrainHeight) {
       const metres = along(x, z);
       const fade = THREE.MathUtils.smoothstep(metres, length - 2, length + 3);
-      return THREE.MathUtils.lerp(grade(metres), terrainHeight + 0.19, fade);
+      return Math.max(terrainHeight + .065, THREE.MathUtils.lerp(grade(metres), terrainHeight + .19, fade));
     },
     gradeTerrain(x, z, height) {
       // A narrow cut keeps the coarse DEM from passing through the modeled landing.

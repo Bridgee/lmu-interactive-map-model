@@ -408,7 +408,7 @@ export function buildUniversityArrival(layout, terrain) {
     deck('Forecourt · transverse control joint', joint, t - .00048, t + .00048, -width / 2, width / 2, 22, 1, .201);
   }
   deck('Forecourt · trench drainage channel', drain, .103, .1085, -width / 2, width / 2, 32, 1, .207);
-  for (const offset of [-6.15, -3.53, -.90, 1.73, 4.36]) {
+  for (const offset of [-5.56, -2.94, -.31, 2.32, 4.95]) {
     const p = edge(.109, offset);
     p[1] += .31;
     part('University Hall · fixed entry bollard', bollard, concrete, p);

@@ -47,6 +47,7 @@ export function alignOutdoorWalkStops(data, layout) {
 export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
   const campus = campusRoadScope(data.campus_boundary);
   const blocked = [];
+  const thresholds = [];
   const atGround = (x,z) => terrain.heightAt(x,z)+.65;
   const add = (ring, holes, top = atGround) => {
     if (ring?.length >= 3) blocked.push(area(ring,holes,top));
@@ -62,6 +63,24 @@ export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
   if (drollingerSurface && drollinger?.garage) {
     const maximumGarageHeight = () => drollinger.deck_elevation_m - terrain.referenceElevation - .70;
     add(drollingerSurface.footprint_xz_m, [], maximumGarageHeight);
+    const well = drollinger.garage.east_reveal;
+    if (well) {
+      const [w,n,e,s] = well.bounds_xz_m;
+      for (const entry of [well.mid_entry, well.south_entry]) {
+        if (!entry) continue;
+        const [[east,z],[west]] = entry.axis_xz_m;
+        thresholds.push((x,v,y) => x>=west && x<=east && Math.abs(z-v)<=entry.width_m/2
+          && y>=well.turf_m-terrain.referenceElevation-.04);
+      }
+      const bridge = well.mid_entry;
+      if (!bridge) add([[w,n],[e,n],[e,s],[w,s]]);
+      else {
+        const z = bridge.axis_xz_m[0][1], half = bridge.width_m / 2;
+        add([[w,n],[e,n],[e,z-half],[w,z-half]], [], () => Infinity);
+        add([[w,z+half],[e,z+half],[e,s],[w,s]], [], () => Infinity);
+        add([[w,z-half],[e,z-half],[e,z+half],[w,z+half]], [], maximumGarageHeight);
+      }
+    }
     const connector = drollinger.garage.field_access;
     if (connector) {
       // The elevated landing projects past the field polygon, but the ground
@@ -73,6 +92,28 @@ export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
       const corner=(along,side)=>[x+dx*along+dz*side*half,z+dz*along-dx*side*half];
       add([corner(-1.58,-1),corner(.32,-1),corner(.32,1),corner(-1.58,1)], [], maximumGarageHeight);
     }
+  }
+  // The campus polygon extends onto the residential side of this fence.
+  // Block starts in that strip too, including after a camera or mode change.
+  const ridge = sites?.west_perimeter?.fences.find(f=>f.id==='way/817063227');
+  if (ridge) {
+    const line=ridge.line_xz_m;
+    add([...line,[-614,line.at(-1)[1]],[-614,line[0][1]]],[],()=>Infinity);
+  }
+  // A player re-entering Walk mode must not start in the slivers of
+  // residential land between the OSM polygon and an inset fence.
+  const edges=sites?.campus_edges?.segments;
+  if(edges?.length) {
+    const sides=sites.entry_signs.loyola_80th.walls;
+    const east=[],west=[];
+    for(const edge of edges) {
+      const side=edge.id.startsWith('lmu/edge/fordham-') || edge.id==='lmu/edge/south-lot-a' ? west : east;
+      side.push(...edge.line_xz_m);
+    }
+    east.push(...sides[1].line_xz_m.slice().reverse());
+    west.unshift(...sides[0].line_xz_m.slice().reverse());
+    add([...east,[east.at(-1)[0],410],[82,410],[82,east[0][1]]],[],()=>Infinity);
+    add([...west,[-407,west.at(-1)[1]],[-407,410],[west[0][0],410]],[],()=>Infinity);
   }
   const fountain = sites?.lincoln_entry?.fountain;
   if (fountain) {
@@ -108,7 +149,7 @@ export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
     if (!campus.includes([x,z]) || maloneServiceExclusion(malone,x,z) || blocked.some(excludes=>excludes(x,z,y))) return false;
     // The hidden DEM under a stair cannot veto a supported tread. The
     // controller still requires a real mesh in the cut and tests obstacles.
-    if (onStairCut?.(x,z)) return true;
+    if (onStairCut?.(x,z) || thresholds.some(contains => contains(x,z,y))) return true;
     const surface = terrain.heightAt(x,z);
     if (Math.abs(y-surface)>.28) return true;
     // Natural cliff faces can be continuous in a DEM while having no walkable

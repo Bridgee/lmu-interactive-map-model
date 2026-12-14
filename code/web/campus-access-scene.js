@@ -1,3 +1,4 @@
+import { registerWalkFixtures } from './campus-walk-fixtures.js';
 import { addVergeGrades } from './campus-verges.js';
 import { buildParkingStallLayer } from './campus-parking-stalls.js?v=stall-picking';
 import * as THREE from './vendor/three/three.module.min.js';
@@ -44,7 +45,7 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
   if (terrain) {
     maskUniversityGarageOpenings(terrain.surface.material, sites?.university_arrival);
     maskDelReyStairGround(terrain.surface.material, delRey?.stair);
-    maskDrollingerStairGround(terrain.surface.material, drollingerStair);
+    maskDrollingerStairGround(terrain.surface.material, drollingerStair, sites?.athletics?.fields?.drollinger?.garage?.east_reveal);
     maskMaloneServiceGround(terrain.surface.material,malone?.service_well);
     maskUniversityFlagpoleGround(terrain.surface.material, flagpoleTerrace);
     maskSheaTerrace(terrain.surface.material, sheaBuilding?.footprint_xz_m, sites?.shea_terrace);
@@ -73,7 +74,7 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
       ...(peaceGarden?.approach_detail ? [] : peaceGarden?.stairs ?? []), ...delReyWalkProfiles(delRey, terrain), ...hannonCourtProfiles(data,terrain,hannonCourt),
       ...arcOfTimeStairs(data,terrain,arcOfTime), ...spiritMarkWalkProfile(data,spiritMark,terrain),
       ...(sites ? lifeSciencesWalkProfiles(terrain) : []),
-      ...(lawtonStair ? [{ way_id: lawton.steps.way, profile: lawtonStair }] : [])], sites?.central?.regents_fan, pavementProfiles, physicalTrafficSigns(sites)) : null;
+      ...(lawtonStair ? [{ way_id: lawton.steps.way, profile: lawtonStair }] : [])], sites?.central?.regents_fan, pavementProfiles, physicalTrafficSigns(sites), sites?.streetscape?.junction_fit) : null;
   if (mobility) scene.add(mobility.group);
   const landmarkSites = sites ? buildLandmarkSites(data, sites, terrain) : null;
   if (landmarkSites) scene.add(landmarkSites.group, landmarkSites.vegetation);
@@ -116,6 +117,7 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
     if(point) joins.push({way,point,pavedSeam:true});
   }
   if (campus && terrain && sites) addVergeGrades(scene,terrain);
+  if (terrain && campus) registerWalkFixtures(scene);
   const freeWalk = terrain ? makeFreeWalk({
       joins,
       scene, buildings:model.meshes, bounds:data.view_bbox_xz_m, eyeHeight:EYE_HEIGHT,

@@ -1,6 +1,22 @@
 // This register augments the preserved OSM snapshot. Its drive trips model
 // campus-side visitor approaches and leave private circulation out of the map.
 export function applyTransportRegister(data, register, sites) {
+  // A directional OSM signal node describes controlled travel, not a
+  // surveyed pole. Only infer a facing when exactly one inbound way fits.
+  for (const signal of data.traffic_controls ?? []) {
+    if (signal.control !== 'traffic_signals' || !['forward','backward'].includes(signal.direction)) continue;
+    const matches = [];
+    for (const way of data.highways.filter(w => w.vehicle_candidate)) {
+      const i = way.osm_node_ids.indexOf(Number(signal.id.split('/')[1]));
+      const j = i + (signal.direction === 'forward' ? -1 : 1);
+      if (i < 0 || !way.centerline_xz_m[j]) continue;
+      const [x,z] = way.centerline_xz_m[i], [u,v] = way.centerline_xz_m[j];
+      if (Math.hypot(u-x,v-z)<.01) continue;
+      matches.push({way_id:way.id,from_node:way.osm_node_ids[j],
+        yaw_deg:Math.round(Math.atan2(u-x,v-z)*1800/Math.PI)/10,basis:'direction_tag_only'});
+    }
+    if (matches.length===1) signal.signal_approach = matches[0];
+  }
   data.roundabouts = (register.roundabouts ?? []).map((record) => ({
     ...record, xz_m: sites?.central?.[record.model_site]?.island_xz_m,
   }));

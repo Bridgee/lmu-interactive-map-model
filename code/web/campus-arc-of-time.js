@@ -114,6 +114,18 @@ export function buildArcOfTime(terrain,data,layout) {
     if(entry.id===layout.steps.way) continue;
     const way=data.highways.find(({id})=>id===entry.id);
     if(!way) continue;
+    // A skew strip stopped short of the concrete on both sides of this
+    // junction. Flare the landing to the transverse walk, retaining its OD.
+    if (entry.finish === 'pavers' && way.osm_node_ids.at(-1) === layout.end.node) {
+      const [[x,z],[u,v]] = way.centerline_xz_m;
+      const h = entry.width_m/2;
+      const pad = tintRing([[x-h,z],[x-h,v],[u+h,v],[u+h,z]],[],terrain,pavementLift,
+        surface.pavers,'Arc of Time · Foley crossing landing');
+      pad.userData.gradeSupport = true;
+      pad.userData.wayIds = [entry.id];
+      group.add(pad);
+      continue;
+    }
     strip(group,'Arc of Time · '+entry.finish,[way.centerline_xz_m],entry.width_m,terrain,pavementLift,surface[entry.finish]);
     const offset=entry.width_m/2+.015;
     const edges=[shoulder(way.centerline_xz_m,offset),shoulder(way.centerline_xz_m,-offset)];
