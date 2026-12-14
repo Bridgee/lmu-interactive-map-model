@@ -60,7 +60,6 @@ const campusURL = new URL('../../data/processed/westchester_campus_scene.json?v=
 const terrainURL = new URL('../../data/processed/westchester_campus_terrain.json', import.meta.url);
 const terrainPatchesURL = new URL('../../data/processed/westchester_terrain_patches.json?v=west-approach-grades', import.meta.url);
 const residenceRoofsURL = new URL('../../data/processed/westchester_residence_roofs.json?v=1', import.meta.url);
-const sceneURL = new URL('../../data/processed/westchester_engineering_scene.json', import.meta.url);
 const pilotURL = new URL('../../data/processed/westchester_pilot_scene.json', import.meta.url);
 const captureURL = new URL('../../data/processed/westchester_capture_stations.json?v=digital-twin', import.meta.url);
 const plantingURL = new URL('../../data/processed/westchester_planting.json?v=walk-site-review', import.meta.url);
@@ -70,9 +69,15 @@ const transportURL = new URL('../../data/processed/westchester_transport.json?v=
 const transportGeoURL = new URL('../../data/processed/westchester_transport.geojson?v=mobility-evidence', import.meta.url);
 const checkpointsURL = new URL('../../data/processed/westchester_field_checkpoints.geojson', import.meta.url);
 async function loadJSON(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Data request for ${url.pathname} returned ${response.status}`);
-  return response.json();
+  const controller = new AbortController();
+  const deadline = setTimeout(() => controller.abort(), 30000);
+  try {
+    const response = await fetch(url, {signal: controller.signal});
+    if (!response.ok) throw new Error(`Data request for ${url.pathname} returned ${response.status}`);
+    return await response.json();
+  } finally {
+    clearTimeout(deadline);
+  }
 }
 async function optionalJSON(url) {
   try {
@@ -83,17 +88,12 @@ async function optionalJSON(url) {
   }
 }
 
-async function loadScene() {
-  if (area === 'pilot') return loadJSON(pilotURL);
-  if (area === 'campus') {
-    const campus = await optionalJSON(campusURL);
-    if (campus) return campus;
-  }
-  return (await optionalJSON(sceneURL)) ?? loadJSON(pilotURL);
-}
-
+const status = el('status');
+const loading = el('loading-phase');
+loading.textContent = 'Loading campus data…';
 const [data, checkpoints, captureRegistry, plantingLayout, terrainSource, terrainPatchSource, siteLayout, roofSource, transportSource] = await Promise.all([
-  loadScene(),
+  // A partial pilot scene cannot stand in for a campus deep link.
+  loadJSON(area === 'pilot' ? pilotURL : campusURL),
   optionalJSON(checkpointsURL),
   optionalJSON(captureURL),
   area === 'pilot' ? null : optionalJSON(plantingURL),
@@ -109,7 +109,9 @@ if (data.schema_version !== 1 || data.buildings.length === 0) {
 
 const map = el('map');
 const viewport = el('viewport');
-const status = el('status');
+// Give the browser a paint opportunity before synchronous geometry work.
+loading.textContent = 'Building terrain and buildings…';
+await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
 const attribution = el('attribution');
 attribution.textContent = data.attribution;
 attribution.href = data.attribution_url;
@@ -828,6 +830,7 @@ function updateFountain(walking, time) {
   }
 }
 
+let firstFrame = true;
 function renderSoon() {
   if (animationFrame) return;
   animationFrame = requestAnimationFrame((time) => {
@@ -856,6 +859,10 @@ function renderSoon() {
     const renderCamera = walking ? renderedWalkCamera : camera;
     skySystem.frame(renderCamera, time);
     renderer.render(scene, renderCamera);
+    if (firstFrame && !renderer.getContext().isContextLost()) {
+      firstFrame = false;
+      status.hidden = true;
+    }
     clearTimeout(rainFrame);
     if (skySystem.raining && !rainMotion.matches && !document.hidden) rainFrame = setTimeout(renderSoon, 40);
     if (snapshotRequested) {
@@ -1604,7 +1611,8 @@ canvas.addEventListener('keydown', (event) => {
 });
 canvas.addEventListener('webglcontextlost', () => {
   walk?.pause();
-  status.textContent = 'The graphics context closed. Reload this page to reopen the preview.';
+  loading.textContent = 'The graphics context closed. Reload to reopen the map.';
+  el('reload-map').hidden = false;
   status.hidden = false;
 });
 
@@ -2837,4 +2845,5 @@ for (const id of visibleLayerControls) {
   });
 }
 syncWeather();
-status.hidden = true;
+loading.textContent = 'Drawing the first map view…';
+renderSoon();

@@ -109,6 +109,10 @@ main {
 }
 .map-pin[aria-pressed="true"] { background: #fff6f7; border-color: var(--accent); }
 .status {
+  z-index: 10;
+  margin: 0;
+  text-align: center;
+  line-height: 1.5;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -121,6 +125,7 @@ main {
   background: var(--paper);
   font-size: 14px;
 }
+#reload-map:not([hidden]) { display: block; margin: 10px auto 0; }
 .map-tools {
   position: absolute;
   top: var(--map-inset);
