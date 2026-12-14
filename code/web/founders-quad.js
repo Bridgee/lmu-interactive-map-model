@@ -53,6 +53,7 @@ function surface(group,name,points,color){
   item.name=name;
   item.receiveShadow=true;
   group.add(item);
+  return item;
 }
 
 function straightWall(group,terrain,record){
@@ -140,7 +141,9 @@ function tables(group,terrain,layout){
 }
 
 function courtPaving(group,terrain,layout){
-  group.add(tintRing(layout.front_court_xz_m,layout.court_cutouts_xz_m,terrain,FOUNDERS_COURT_LIFT,aggregate,'Founders Court · light aggregate paving'));
+  const court=tintRing(layout.front_court_xz_m,layout.court_cutouts_xz_m,terrain,FOUNDERS_COURT_LIFT,aggregate,'Founders Court · light aggregate paving');
+  court.userData.walkSurface=true;
+  group.add(court);
   // Clip the joints against planted cutouts as well as the outside pavement edge.
   const outlines=[layout.front_court_xz_m,...layout.court_cutouts_xz_m];
   surface(group,'Founders Court · concrete control joints',controlJoints(outlines,layout.slab_spacing_m,terrain),joints);
@@ -160,7 +163,7 @@ function roadEdge(group,terrain,spec){
     drapedStrip(strips,spec.sidewalk_xz_m[i-1],spec.sidewalk_xz_m[i],1.64,terrain,.227);
     drapedStrip(curbs,spec.curb_xz_m[i-1],spec.curb_xz_m[i],.148,terrain,.241);
   }
-  surface(group,'Whelan Lane north · sidewalk return',strips,walk);
+  surface(group,'Whelan Lane north · sidewalk return',strips,walk).userData.walkSurface=true;
   surface(group,'Whelan Lane north · red curb return',curbs,curb);
   const [x,z]=spec.hydrant_xz_m;
   const yellow=finish(0xcdaa44);

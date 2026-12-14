@@ -50,6 +50,11 @@ export function campusNetwork(data, mode, { avoidSteps = false } = {}) {
         const start = from === a ? left : `${cut}/from`;
         const end = to === b ? right : `${cut}/to`;
         for (const [id, point] of [[start, from], [end, to]]) {
+          // A reused node would silently teleport across unrelated walkways.
+          const known = points.get(id);
+          if (known && Math.hypot(known[0] - point[0], known[1] - point[1]) > 0.03) {
+            throw new Error(`Conflicting coordinates for ${mode} node ${id} on ${way.id}: ${known} / ${point}`);
+          }
           points.set(id, point);
           if (!edges.has(id)) edges.set(id, []);
         }

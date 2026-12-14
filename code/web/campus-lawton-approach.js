@@ -67,6 +67,7 @@ function box(group, name, mat, size, position, yaw = 0) {
   mesh.receiveShadow = true;
   mesh.castShadow = size[1] > .23;
   group.add(mesh);
+  return mesh;
 }
 const up = new THREE.Vector3(0,1,0);
 function rail(group,name,a,b,r = .031) {
@@ -89,6 +90,7 @@ function surface(group,name,vertices,mat) {
   mesh.name = name;
   mesh.receiveShadow = true;
   group.add(mesh);
+  return mesh;
 }
 
 function stairs(group,terrain,way,layout,width) {
@@ -101,15 +103,25 @@ function stairs(group,terrain,way,layout,width) {
     const {x,z,dx,dz} = pointAt(m);
     return [x - dz * offset,z + dx * offset];
   };
-  drapedStrip(bottoms,low,atDistance(0,0),width,{heightAt:()=>elevation(0)},0);
-  drapedStrip(tops,atDistance(length,0),high,width,{heightAt:()=>elevation(count-1)},0);
-  surface(group,'Hannon · bottom stair apron',bottoms,lightConcrete);
-  surface(group,'Hannon · upper stair landing',tops,lightConcrete);
+  // Blend the raised tread ends into the adjacent pavement at both edges.
+  function landing(vertices, start, end, y, ascending) {
+    const dx=end[0]-start[0], dz=end[1]-start[1];
+    const heightAt=(x,z)=>{
+      const t=THREE.MathUtils.clamp(((x-start[0])*dx+(z-start[1])*dz)/(dx*dx+dz*dz),0,1);
+      return THREE.MathUtils.lerp(terrain.heightAt(x,z)+.105,y,ascending?t:1-t);
+    };
+    drapedStrip(vertices,start,end,width,{heightAt},()=>0);
+  }
+  landing(bottoms,low,atDistance(0,0),elevation(0),true);
+  landing(tops,atDistance(length,0),high,elevation(count-1),false);
+  surface(group,'Hannon · bottom stair apron',bottoms,lightConcrete).userData.walkSurface = true;
+  surface(group,'Hannon · upper stair landing',tops,lightConcrete).userData.walkSurface = true;
   const yaw = -Math.atan2(high[1]-low[1],high[0]-low[0]);
   for (let i=0;i<count;i++) {
     const xz = atDistance((i+.5)*run,0), y=elevation(i);
     const depth = Math.max(.26,y-terrain.heightAt(...xz)+.23);
-    box(group,'Hannon · concrete tread',concrete,[run+.014,depth,width],[xz[0],y-depth/2,xz[1]],yaw);
+    const tread = box(group,'Hannon · concrete tread',concrete,[run+.014,depth,width],[xz[0],y-depth/2,xz[1]],yaw);
+    tread.userData.walkSurface = tread.userData.walkStair = true;
     box(group,'Hannon · stair nosing',joint,[.043,.021,width-.028],asPosition(atDistance(i*run+.044,0),y+.006),yaw);
   }
   const top = elevation(count-1)+layout.wall_height_m;
@@ -119,7 +131,7 @@ function stairs(group,terrain,way,layout,width) {
     const mid=atDistance(length/2,offset);
     const floor=terrain.heightAt(...mid)-.1;
     box(group,'Hannon · concrete stair side wall',lightConcrete,[length+.29,top-floor,layout.wall_width_m],
-      asPosition(mid,(top+floor)/2),yaw);
+      asPosition(mid,(top+floor)/2),yaw).userData.walkBlocker = true;
     const inner=side*(width/2-.086);
     rail(group,'Hannon · side-wall rail',asPosition(atDistance(.20,inner),elevation(0)+.74),
       asPosition(atDistance(length-.12,inner),elevation(count-1)+.74));
@@ -145,10 +157,12 @@ function pavedWalk(group,terrain,points,width,spacing,label,aggregate = false) {
     const [a,b]=points.slice(i-1,i+1);
     const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
     if(length<.01)continue;
-    drapedStrip(pavement,a,b,width,terrain,.225);
+    // Match the low library apron at the west end of the promenade.
+    const lift=m=>aggregate && i===points.length-1 ? .11+.115*THREE.MathUtils.smoothstep(length-m,0,4) : .225;
+    drapedStrip(pavement,a,b,width,terrain,t=>lift(t*length));
     const point=(m)=>a.map((value,j)=>THREE.MathUtils.lerp(value,b[j],m/length));
     for(let m=spacing-offset%spacing;m<length-.04;m+=spacing){
-      drapedStrip(joints,point(m),point(m+.018),width-.035,terrain,.230);
+      drapedStrip(joints,point(m),point(m+.018),width-.035,terrain,t=>lift(m+t*.018)+.005);
     }
     offset+=length;
   }

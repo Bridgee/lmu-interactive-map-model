@@ -1,7 +1,8 @@
+import { addVergeGrades } from './campus-verges.js';
 import { buildParkingStallLayer } from './campus-parking-stalls.js?v=stall-picking';
 import * as THREE from './vendor/three/three.module.min.js';
 import { physicalTrafficSigns } from './campus-transport.js?v=access-inventory';
-import { makeFreeWalk } from './campus-free-walk.js?v=walk-junctions';
+import { makeFreeWalk } from './campus-free-walk.js?v=grade-support';
 import { campusWalkLimits } from './campus-walk-limits.js?v=pool-deck';
 import { campusRoadScope } from './campus-road-scope.js';
 import { maskMaloneServiceGround } from './malone-service-frontage.js?v=chapel-service-planting';
@@ -14,7 +15,7 @@ import { EYE_HEIGHT } from './walk.js?v=campus-explorer';
 import { buildCampusTrees, buildLandscape } from './landscape.js?v=chapel-garden-seats';
 import { buildEngineeringDetails } from './engineering-details.js?v=whole-selection';
 import { buildWestchesterTerrain } from './westchester-terrain.js?v=walk-junctions';
-import { drollingerStairRecess, maskDrollingerStairGround } from './drollinger-parking.js?v=rains-crossing-surfaces';
+import { cutDrollingerStairOpening, drollingerStairRecess, maskDrollingerStairGround } from './drollinger-parking.js?v=rains-crossing-surfaces';
 import { buildMobilityAreas } from './campus-mobility-areas.js?v=walking-finish';
 import { buildCampusMobility, makeControls } from './campus-mobility.js?v=walk-junctions';
 import { maskUniversityGarageOpenings } from './campus-university-hall.js?v=garage-portals';
@@ -23,6 +24,7 @@ import { maskSheaTerrace } from './campus-shea-terrace.js?v=shea-terrace-detail'
 import { buildLandmarkSites } from './campus-landmark-sites.js?v=walk-junctions';
 import { spiritMarkWalkProfile } from './campus-spirit-mark.js?v=1';
 import { leaveyEastStairProfiles } from './leavey-east-stairs.js';
+import { eastWingRecess } from './leavey-east-stairs.js';
 import { sunkenGardenTerrainCut } from './sunken-garden-steps.js?v=stair-margins';
 import { buildStreetFrontages } from './campus-streetscape.js?v=whole-selection';
 import { lawtonStairProfile } from './campus-lawton-approach.js';
@@ -37,7 +39,8 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
     ? buildWestchesterTerrain(data, terrainSource, terrainPatchSource, sites, plantings)
     : { terrain: null, leaveyApproach: null };
   const sunkenGardenCut = terrain && sunkenGardenTerrainCut(sites?.north_quad?.sunken_stairways,
-    new Map(data.highways.map((way) => [way.id, way])), terrain.surface.material);
+    new Map(data.highways.map((way) => [way.id, way])), terrain.surface.material,
+    eastWingRecess(sites?.leavey?.landscape?.east_stair_walk?.wall_side_stair));
   if (terrain) {
     maskUniversityGarageOpenings(terrain.surface.material, sites?.university_arrival);
     maskDelReyStairGround(terrain.surface.material, delRey?.stair);
@@ -96,15 +99,44 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
   if (travelAreas) scene.add(travelAreas.group);
   const parkingStalls = travelAreas && buildParkingStallLayer(scene, terrain);
   if (parkingStalls) scene.add(parkingStalls.layer);
-  const allowsFootTravel = terrain && campusWalkLimits(data,sites,terrain);
+  const allowsFootTravel = terrain && campusWalkLimits(data,sites,terrain,sunkenGardenCut);
   const poolApron = sites?.athletics?.pool?.apron_ring_xz_m;
   const poolGround = poolApron && campusRoadScope({ footprint_xz_m: poolApron });
+  cutDrollingerStairOpening(scene,mobility,drollingerStair);
+  // Two raised sidewalk transitions between Drollinger and Lawton Plaza.
+  const joins = [];
+  if (drollingerStair) joins.push({way:'way/1305997892',point:drollingerStair.centerline_xz_m[0]});
+  const rains = data.highways.find(w=>w.id==='way/816965794');
+  const corner = rains?.centerline_xz_m[rains.osm_node_ids.indexOf(7630230492)];
+  if (corner) joins.push({way:rains.id,point:corner},{way:'way/816965793',point:corner});
+  // At these two joins a raised apron meets ordinary paving, not bare terrain.
+  for (const [way,node] of [['way/1191915544',7630064716],['way/1077827097',9882120392],['way/1077827098',9882120392]]) {
+    const road=data.highways.find(w=>w.id===way);
+    const point=road?.centerline_xz_m[road.osm_node_ids.indexOf(node)];
+    if(point) joins.push({way,point,pavedSeam:true});
+  }
+  if (campus && terrain && sites) addVergeGrades(scene,terrain);
   const freeWalk = terrain ? makeFreeWalk({
+      joins,
       scene, buildings:model.meshes, bounds:data.view_bbox_xz_m, eyeHeight:EYE_HEIGHT,
       groundHeight:(x,z)=>poolGround?.includes([x,z]) || sunkenGardenCut?.(x,z) || drollingerStairCut(x,z) || flagpoleTerrace?.recess(x,z) || (sites && lifeSciencesRecess(x,z))
         ? null : terrain.heightAt(x,z),
       allowed:(x,z,feet)=>allowsFootTravel(x,z,feet) && !(sites && lifeSciencesVehicleOnly(terrain,x,z,feet)),
     }) : null;
-  if (freeWalk && mobility) mobility.alignCorridors(freeWalk.visualSupport);
+  if (freeWalk && mobility) {
+    // Route and GIS heights refer to the same physical layer as the walker.
+    // Only snap within one permitted step of the authored profile. Keep the
+    // original profile inside voids or below other levels of a structure.
+    const approaches=new Set(data.highways.filter(w=>w.pedestrian_candidate||w.shared_parking_access).map(w=>w.id));
+    const baseHeight=mobility.walkHeight;
+    mobility.driveHeight=baseHeight;
+    mobility.walkHeight=(way,x,z)=>{
+      const h=baseHeight(way,x,z);
+      if(!approaches.has(way)) return h;
+      const p=freeWalk.routePosition([x,h+EYE_HEIGHT,z]);
+      return p && Math.abs(p[1]-EYE_HEIGHT-h)<=.34 ? p[1]-EYE_HEIGHT : h;
+    };
+    mobility.alignCorridors(freeWalk.visualSupport);
+  }
   return { residenceRoofs, infillBuildings, model, scene, centralStairs, mobility, travelAreas, parkingStalls, landmarkSites, landscape, freeWalk, terrain, stopLines };
 }

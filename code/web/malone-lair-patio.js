@@ -54,7 +54,8 @@ export function buildMaloneLairPatio(terrain, patio) {
   const [west, north, east, south] = patio.bounds_xz_m;
   const lift = patio.pavement_lift_m;
   const height = (x, z) => terrain.heightAt(x, z) + lift;
-  const pavement = new THREE.PlaneGeometry(east - west, south - north, 22, 18)
+  const cols=22, rows=18;
+  const pavement = new THREE.PlaneGeometry(east - west, south - north, cols, rows)
     .rotateX(-Math.PI / 2).translate((west + east) / 2, 0, (north + south) / 2);
   const positions = pavement.attributes.position;
   for (let i = 0; i < positions.count; i++) positions.setY(i, height(positions.getX(i), positions.getZ(i)));
@@ -64,6 +65,36 @@ export function buildMaloneLairPatio(terrain, patio) {
   deck.name = 'Lair patio · jointed cool gray concrete';
   deck.receiveShadow = true;
   group.add(deck);
+
+  // Match the actual deck edge vertices to the sill and side returns.
+  // This landing is inside the dining enclosure, never a public connector.
+  const door=patio.terrace_return;
+  const [lo,hi]=door.opening_z_m;
+  const sill=terrain.heightAt(door.wall_x_m,door.door_z_m)+door.threshold_lift_m;
+  const seam=[lo,hi];
+  for(let i=0;i<positions.count;i++) {
+    const z=positions.getZ(i);
+    if(Math.abs(positions.getX(i)-east)<.001 && z>lo && z<hi) seam.push(z);
+  }
+  seam.sort((a,b)=>a-b);
+  const edge=z=>{
+    const t=rows*(z-north)/(south-north), i=Math.floor(t);
+    return [east,THREE.MathUtils.lerp(positions.getY(i*(cols+1)+cols),positions.getY((i+1)*(cols+1)+cols),t-i),z];
+  };
+  const apron=[];
+  for(let i=1;i<seam.length;i++) {
+    const a=edge(seam[i-1]),b=edge(seam[i]);
+    const c=[door.wall_x_m,sill-.006,seam[i-1]],d=[door.wall_x_m,sill-.006,seam[i]];
+    apron.push(...a,...b,...c,...c,...b,...d);
+  }
+  const landing=new THREE.BufferGeometry();
+  landing.setAttribute('position',new THREE.Float32BufferAttribute(apron,3));
+  landing.computeVertexNormals();
+  setGroundUV(landing);
+  const pad=new THREE.Mesh(landing,deck.material);
+  pad.name='Lair patio · private threshold apron';
+  pad.receiveShadow=true;
+  group.add(pad);
 
   const scoring = [];
   for (let x = west + 2.45; x < east - .02; x += 2.45) {
@@ -111,6 +142,13 @@ export function buildMaloneLairPatio(terrain, patio) {
       const pz = THREE.MathUtils.lerp(a[1], b[1], i / count);
       box('Lair patio · square metal screen posts', post, [px, height(px, pz) + .524, pz], [.083, 1.069, .082]);
     }
+  }
+
+  // Cap free ends too. Shared corners already have a post on the next run.
+  for (const [,end] of patio.fence_runs_xz_m) {
+    if (patio.fence_runs_xz_m.some(([start])=>Math.hypot(start[0]-end[0],start[1]-end[1])<.04)) continue;
+    const [x,z]=end;
+    box('Lair patio · square metal screen posts',post,[x,height(x,z)+.524,z],[.083,1.069,.082]);
   }
 
   const trees = [];

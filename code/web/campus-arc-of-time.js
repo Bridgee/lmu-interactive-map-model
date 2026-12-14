@@ -55,11 +55,14 @@ function stairGround(terrain,layout) {
   return {heightAt:(x,z)=>survey(x,z,terrain.heightAt(x,z))+pavementLift-.25};
 }
 
+// Count the bottom landing as a surface. Three risers need four elevations.
+const treadCount = layout => layout.steps.count + 1;
+
 export function arcOfTimeStairs(data,terrain,layout) {
   if (!layout) return [];
   const way = data.highways.find(({id})=>id===layout.steps.way);
   if (!way) return [];
-  const profile=mappedStairProfile(way,stairGround(terrain,layout),layout.steps.count);
+  const profile=mappedStairProfile(way,stairGround(terrain,layout),treadCount(layout));
   return profile?[{way_id:way.id,profile}]:[];
 }
 
@@ -85,6 +88,7 @@ function strip(parent,name,lines,width,terrain,lift,material) {
   if (material.map) setGroundUV(geometry);
   const mesh=new THREE.Mesh(geometry,material);
   mesh.name=name;
+  if (width>.5) mesh.userData.walkFinish=mesh.userData.gradeSupport=true;
   mesh.receiveShadow=true;
   parent.add(mesh);
 }
@@ -104,7 +108,7 @@ export function buildArcOfTime(terrain,data,layout) {
   vegetation.name='Arc of Time · trees and gardens beside Seaver';
   const steps = data.highways.find(({id})=>id===layout.steps.way);
   if (steps) group.add(buildMappedStairs(steps,stairGround(terrain,layout),{
-    label:'Arc of Time · concrete steps at the Foley approach',width_m:layout.steps.width_m,model_treads:layout.steps.count,
+    label:'Arc of Time · concrete steps at the Foley approach',width_m:layout.steps.width_m,model_treads:treadCount(layout),
   }));
   for(const entry of layout.lines) {
     if(entry.id===layout.steps.way) continue;

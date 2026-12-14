@@ -18,6 +18,7 @@
     "LMU-HOUSING-TENDERICH": "https://studentaffairs.lmu.edu/housing/studenthousing/aboutlmustudenthousing/livingoptions/apartments/tenderich/",
     "LMU-LEAVEY-CHAPEL": "https://mission.lmu.edu/chaplain/gracefulplaces/leaveychapel/",
     "LMU-ATHLETICS-2020": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/lmulions.com/documents/2020/10/28/Visiting_Team_Guide.pdf#page=8",
+    "BCLA-THEATER-ACCESS": "https://bellarmine.lmu.edu/media/bcla/departments/classicsandarcheology/documents/Broccoli%20Theatre%20ADA%20Accommodations%C2%A0%281%29.pdf#page=1",
     "LMU-BROCCOLI": "https://cal.lmu.edu/broccoli_theater",
     "LMU-OFFICIAL-MAP": "https://map.concept3d.com/?id=777"
   },
@@ -77,7 +78,7 @@
     {"feature_ids":["way/420829719"],"sources":["LMU-HOUSING-TENDERICH"],"scope":"facility_only","detail":"Housing locates Tenderich by the basketball court near Hannon Apartments and McKay and lists an elevator. Verify the exterior route to the actual entrance and elevator level."},
     {"feature_ids":["way/420830433"],"sources":["LMU-LEAVEY-CHAPEL"],"scope":"facility_only","detail":"Campus Ministry confirms the chapel identity. Verify how the outdoor walks and the Leavey Center doors serve the chapel."},
     {"feature_ids":["way/420830479","way/420830771"],"sources":["LMU-ATHLETICS-2020"],"scope":"historical_facility_directory","detail":"The athletics guide identifies the two athletics facilities. Record current exterior entrances and distinguish team access from spectator circulation."},
-    {"feature_ids":["lmu/broccoli-theater"],"sources":["LMU-BROCCOLI"],"scope":"facility_only","detail":"The event listing confirms Broccoli Theater. Verify whether attendees use a door directly into the footprint or arrive through the School of Film and Television complex."},
+    {"feature_ids":["lmu/broccoli-theater"],"sources":["LMU-BROCCOLI","BCLA-THEATER-ACCESS"],"scope":"exterior_approach","detail":"The event listing identifies the theater. Archived BCLA guidance describes access beside Communication Arts and the HFP patio. Its Lot M reference does not establish the current designation, supply or footprint. Verify the north door and hours on site."},
     {"feature_ids":["way/420830503"],"sources":["LMU-FACILITIES-2026"],"scope":"accessible_entry_improvements","detail":"Campus updates document chapel access work. Record which doors, landings and approaches are served and measure the route before certifying accessibility."}
   ],
   "junction_evidence": [

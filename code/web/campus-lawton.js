@@ -102,6 +102,14 @@ export function lawtonStageRoofGeometry(footprint, stage, reference, base) {
     quad(positions,roof[j],roof[i],lip[j],lip[i]);
     quad(positions,lip[j],lip[i],inside[j],inside[i]);
   }
+  // Close the collision shell just above the visible black liner. Its
+  // down-facing underside distinguishes the covered stage from a solid roof.
+  const soffit=ringAt(frame,stage.frame_inset_fraction,.11);
+  for (let i=0;i<4;i++) {
+    const j=(i+1)%4;
+    quad(positions,inside[i],inside[j],soffit[i],soffit[j]);
+  }
+  quad(positions,soffit[1],soffit[0],soffit[2],soffit[3]);
   return positionsGeometry(positions);
 }
 
@@ -152,7 +160,8 @@ export function buildLawtonStage(footprint, stage, deckGeometry, terrain, base) 
     group.add(mesh);
     return mesh;
   }
-  add(deckGeometry,gray,'Raised concrete stage deck').userData.walkSurface = true;
+  const deck = add(deckGeometry,gray,'Raised concrete stage deck');
+  deck.userData.walkSolid = deck.userData.walkSurface = true;
   const under=ringAt(frame,stage.frame_inset_fraction,.121);
   const lining=[];
   quad(lining,under[1],under[0],under[2],under[3]);
@@ -166,7 +175,7 @@ export function buildLawtonStage(footprint, stage, deckGeometry, terrain, base) 
       const [x,z]=frame.at(THREE.MathUtils.lerp(inset,max,u/4),THREE.MathUtils.lerp(inset,max,v/4));
       const top=frame.roofAt(x,z)-.57;
       add(new THREE.CylinderGeometry(stage.column_diameter_m/2,stage.column_diameter_m/2,top-frame.deck,14)
-        .translate(x,(top+frame.deck)/2,z),steel,'Round HSS stage column');
+        .translate(x,(top+frame.deck)/2,z),steel,'Round HSS stage column').userData.walkBlocker=true;
     }
   }
   const beams=[];
@@ -210,9 +219,9 @@ export function buildLawtonStage(footprint, stage, deckGeometry, terrain, base) 
   ];
   for (const {from,to,width,y} of parts) {
     const size=y-ground+.19;
-    add(new THREE.BoxGeometry(width,size,to-from).rotateY(angle)
-      .translate(...shapeAt((from+to)/2,0,y-size/2)),gray,'Drollinger Stage · south concrete tread')
-      .userData.walkSurface=true;
+    const step = add(new THREE.BoxGeometry(width,size,to-from).rotateY(angle)
+      .translate(...shapeAt((from+to)/2,0,y-size/2)),gray,'Drollinger Stage · south concrete tread');
+    step.userData.walkSolid = step.userData.walkSurface = true;
   }
   const litStrip=new THREE.MeshStandardMaterial({color:0xb8ae99,emissive:0xffdeb1,emissiveIntensity:0});
   litStrip.userData.nightGlow='evening';

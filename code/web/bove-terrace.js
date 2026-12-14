@@ -49,6 +49,13 @@ export function buildBoveTerrace(spec, terrain) {
   const railPieces = [];
   for (const [ax,az,bx,bz] of [[left,wall,left,front],[left,front,right-.40,front]]) {
     const dx=bx-ax,dz=bz-az, run=Math.hypot(dx,dz);
+    // A ray at shoulder/leg height can slip between the thin horizontal
+    // rails when approaching from lower ground. Use their full envelope.
+    const guard = box('Bove garden · continuous rail collision',rail,
+      [(ax+bx)/2,.53,(az+bz)/2],[run+.045,1.06,.045]);
+    guard.rotation.y = -Math.atan2(dz,dx);
+    guard.visible = false;
+    guard.userData.walkBlocker = true;
     const bays = Math.ceil(run / 1.35);
     for (let i=0;i<=bays;i++) {
       railPieces.push(new THREE.BoxGeometry(.045,1.06,.045).translate(ax+dx*i/bays,.53,az+dz*i/bays));
@@ -61,7 +68,7 @@ export function buildBoveTerrace(spec, terrain) {
   const guardrail = new THREE.Mesh(mergeBuildingSolids(railPieces),rail);
   guardrail.name = 'Bove garden · dark horizontal guardrail';
   guardrail.castShadow = true;
-  guardrail.userData.walkBlocker = true;
+
   root.add(guardrail);
 
   const [bayStart, bayEnd] = spec.glazed_run_u_m;

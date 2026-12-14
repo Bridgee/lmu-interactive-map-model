@@ -14,7 +14,6 @@ const cap = finish(0xdbd1b9);
 const rib = finish(0xf0ece0, .85);
 const wallCore = finish(0xccd1cf, .91);
 const grasses = new THREE.MeshStandardMaterial({color:0x869157,roughness:.98,side:THREE.DoubleSide});
-const glass = finish(0x424f5b, 0.48);
 const grass = finish(0x777950);
 const white = finish(0xe7e0d1);
 const curbRed = finish(0xa25b50);
@@ -182,7 +181,7 @@ function crossings(terrain, lines, roadMarkings) {
 
 function walledGate(terrain, layout, signs, roadMarkings) {
   const group = new THREE.Group();
-  group.name = 'Loyola Boulevard at W 80th · entry walls, booth, and curb ramps';
+  group.name = 'Loyola Boulevard at W 80th · entry walls and curb ramps';
   for (const { line_xz_m: line, height_m: height } of layout.walls) {
     for (let i = 1; i < line.length; i++) {
       const [a, b] = line[i - 1], [c, d] = line[i];
@@ -201,18 +200,7 @@ function walledGate(terrain, layout, signs, roadMarkings) {
   sign.rotation.y = Math.PI - THREE.MathUtils.degToRad(heading);
   signs.add(sign);
 
-  const [bx, bz] = layout.booth_xz_m;
-  const booth = new THREE.Group();
-  const ground = terrain.heightAt(bx, bz);
-  booth.position.set(bx, ground + 0.13, bz);
-  booth.name = 'Loyola Boulevard · median booth';
-  box(booth, lightConcrete, 0, 0.59, 0, 2.16, 1.18, 3.05);
-  box(booth, glass, 0, 1.80, 0, 2.04, 1.28, 2.92);
-  for (const dx of [-1.02, 1.02]) {
-    for (const dz of [-1.44, 0, 1.44]) box(booth, white, dx, 1.79, dz, 0.11, 1.34, 0.12);
-  }
-  box(booth, lightConcrete, 0, 2.55, 0, 2.45, 0.28, 3.42);
-  group.add(booth);
+  // The mapped gatehouse is built once in campus-infill, with its picking and collision shell.
   const median = [];
   drapedStrip(median, layout.median_xz_m[0], layout.median_xz_m[1], 2.34, terrain, 0.143);
   surface(group, grass, median, 'Loyola Boulevard · planted median');

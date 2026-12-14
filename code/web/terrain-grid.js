@@ -186,3 +186,49 @@ export function terrainGrid([west, north, east, south], columns, rows, patches, 
 
   return { geometry, boundaries, heightAt, drapeTriangle };
 }
+
+// Subtract a convex CCW opening in XZ from non-indexed, world-space strips.
+// Each cut emits only the outside piece. The remainder goes to the next edge.
+// Remap vertex spans so GIS picking and finish queries use the same geometry.
+export function cutSurfaceOpening(mesh, ring, spans = []) {
+  const geometry = mesh.geometry, { position } = geometry.attributes;
+  if (geometry.index || position.itemSize !== 3 || position.count % 3) throw Error(mesh.name);
+  const xs=ring.map(v=>v[0]), zs=ring.map(v=>v[2]);
+  const lo=Math.min(...xs), hi=Math.max(...xs), top=Math.min(...zs), bottom=Math.max(...zs);
+  const src=position.array, edits=[];
+  for(let i=0;i<src.length;i+=9) {
+    if(Math.max(src[i],src[i+3],src[i+6])<lo || Math.min(src[i],src[i+3],src[i+6])>hi ||
+       Math.max(src[i+2],src[i+5],src[i+8])<top || Math.min(src[i+2],src[i+5],src[i+8])>bottom) continue;
+    let poly=[i,i+3,i+6].map(j=>[src[j],src[j+1],src[j+2]]);
+    const out=[];
+    for(let k=0;k<ring.length && poly.length>=3;k++) {
+      const a=ring[k], b=ring[(k+1)%ring.length];
+      const piece=clipToEdge(poly,a,b,-1);
+      for(let j=2;j<piece.length;j++) out.push(...piece[0],...piece[j-1],...piece[j]);
+      poly=clipToEdge(poly,a,b,1);
+    }
+    if(poly.length>=3) edits.push({i,out});
+  }
+  if(!edits.length) return false;
+  const dest=new Float32Array(src.length+edits.reduce((n,e)=>n+e.out.length-9,0));
+  let cursor=0,delta=0;
+  for(const {i,out} of edits) {
+    dest.set(src.subarray(cursor,i),cursor+delta);
+    dest.set(out,i+delta);
+    cursor=i+9;
+    delta+=out.length-9;
+  }
+  dest.set(src.subarray(cursor),cursor+delta);
+  const remap=n=>edits.reduce((v,e)=>v+(e.i<n*3 ? e.out.length/3-3 : 0),n);
+  for(const span of spans) {
+    const end=remap(span.start+span.count);
+    span.start=remap(span.start);
+    span.count=end-span.start;
+  }
+  geometry.setAttribute('position',new THREE.BufferAttribute(dest,3));
+  geometry.deleteAttribute('normal');
+  geometry.computeVertexNormals();
+  geometry.computeBoundingBox();
+  geometry.computeBoundingSphere();
+  return true;
+}

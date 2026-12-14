@@ -122,17 +122,20 @@ function surveyFlight(run, way, datum) {
   const [[x,z],[bx,bz]] = way.centerline_xz_m;
   const length = Math.hypot(bx-x,bz-z);
   const dx=(bx-x)/length,dz=(bz-z)/length;
-  const [begin,end] = run.flight_span_m, count=run.model_treads;
+  const [toe,end] = run.flight_span_m, count=run.model_treads;
   const [start, low, high, finish] = run.anchor_elevations_m.map(y=>y-datum);
+  // Preserve the surveyed approach gradient and the nine risers. Separate
+  // the first rise from the slope with a short level toe on the upper flight.
+  const begin=toe+(run.estimated_level_toe_m ?? 0);
   const tread=(end-begin)/count,rise=(high-low)/count;
   const point=(along,across=0)=>[x+dx*along+dz*across,z+dz*along-dx*across];
   const yAt=(along)=>{
-    if (along<begin) return THREE.MathUtils.lerp(start,low,Math.max(0,along)/begin);
+    if (along<begin) return THREE.MathUtils.lerp(start,low,THREE.MathUtils.clamp(along/toe,0,1));
     if (along>=end) return THREE.MathUtils.lerp(high,finish,Math.min(1,(along-end)/(length-end)));
     return low+rise*(Math.floor((along-begin)/tread)+1);
   };
   const heightAt=(u,v)=>yAt((u-x)*dx+(v-z)*dz);
-  return {begin,end,count,tread,rise,length,low,high,point,yAt,heightAt,yaw:-Math.atan2(dz,dx),width:run.width_m};
+  return {toe,begin,end,count,tread,rise,length,low,high,point,yAt,heightAt,yaw:-Math.atan2(dz,dx),width:run.width_m};
 }
 
 export function peaceGardenWalkSurfaces(layout, ways, terrain) {
@@ -162,7 +165,8 @@ export function peaceGardenTerrainControls(layout, ways) {
     if (!way) continue;
     const spec=surveyFlight(run,way,0);
     const [start,low,high,finish]=run.anchor_elevations_m;
-    const profile=[[0,start],[spec.begin,low],[spec.end,high],[spec.length,finish]];
+    const profile=[[0,start],[spec.toe,low],[spec.end,high],[spec.length,finish]];
+    if (spec.toe<spec.begin) profile.splice(2,0,[spec.begin,low]);
     controls.push({width_m:run.width_m,collar_m:1.0,shoulder_m:.09,
       knots_xzy_m:profile.map(([along,y])=>[...spec.point(along),y-.28])});
   }
@@ -215,7 +219,8 @@ export function buildPeaceGardenApproach(layout, ways, terrain, tintRing) {
     if (!spec) continue;
     const {point,begin,end,length,tread,rise,count,yAt,yaw,width}=spec;
     const foot={heightAt:(x,z)=>Math.min(spec.low,spec.heightAt(x,z))};
-    for (const [a,b,profile] of [[0,begin,foot],[end,length,spec]]) {
+    for (const [a,b,profile] of [[0,spec.toe,foot],[spec.toe,begin,foot],[end,length,spec]]) {
+      if (b<=a) continue;
       const pad=stripSurface('Peace Garden · concrete stair landing',[point(a),point(b)],width,profile,concrete);
       pad.userData.walkSurface=true;
       group.add(pad);

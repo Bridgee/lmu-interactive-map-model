@@ -163,7 +163,15 @@ function stRobertsEastEntry(group, entry, terrain, base, eave) {
     const path = entry.approach;
     const trail = [...path.points_xz_m,[x+.22,z]];
     const positions = [];
-    for (let i=1;i<trail.length;i++) drapedStrip(positions,trail[i-1],trail[i],path.width_m,terrain,.205);
+    // Overlap the two strips across the inside of the dogleg. Otherwise the
+    // ray at the vertex can fall between the two flat ends to bare terrain.
+    for (let i=1;i<trail.length;i++) {
+      const a=trail[i-1], b=trail[i], length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      if(length<.01) continue;
+      const before=a.map((v,j)=>v-(b[j]-v)*.06/length);
+      const after=b.map((v,j)=>v+(v-a[j])*.06/length);
+      drapedStrip(positions,before,after,path.width_m,terrain,.19);
+    }
     for (let i=1;i<positions.length;i+=3) positions[i]-=base;
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
@@ -702,7 +710,8 @@ export function buildCentralBuilding(feature, layout, terrain, base, foundation,
     if (layout.lair_patio) {
       const face = new THREE.Group();
       face.name = 'Malone · west-facing Lair patio return';
-      const wallX = -135.345, centerZ = -132.59;
+      const {wall_x_m:wallX,door_z_m:doorZ,threshold_lift_m:lift,threshold_depth_m:depth}=layout.lair_patio.terrace_return;
+      const centerZ = -132.59;
       const eave = local(48.19);
       face.position.set(wallX, 0, centerZ);
       face.rotation.y = Math.PI / 2;
@@ -713,10 +722,10 @@ export function buildCentralBuilding(feature, layout, terrain, base, foundation,
         mullionedGlass(face, 'Lair patio return · aluminum-framed window', x, y + 1.65, -.079, width, 1.55, columns, 2);
         addBox(face, trim, x, y + .85, -.166, width + .19, .077, .24).name = 'Lair patio return · glazing sill';
       }
-      const doorZ = -134.86, doorX = centerZ - doorZ;
-      const sill = terrain.heightAt(wallX, doorZ) - base + .23;
+      const doorX = centerZ - doorZ;
+      const sill = terrain.heightAt(wallX, doorZ) - base + lift;
       mullionedGlass(face, 'Lair patio return · terrace glazing and doors', doorX, sill + 1.19, -.10, 2.29, 2.34, 3, 2);
-      addBox(face, trim, doorX, sill - .066, -.30, 2.46, .14, .65).name = 'Lair patio return · door threshold';
+      addBox(face, trim, doorX, sill - .07, -depth/2, 2.46, .14, depth).name = 'Lair patio return · door threshold';
       for (const x of [-.29, .28]) {
         addBox(face, metal, doorX + x, sill + 1.0, -.246, .039, .273, .053).name = 'Lair patio return · door pull';
       }

@@ -4,14 +4,17 @@ import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-e
 import { signLettering } from './campus-sign-lettering.js';
 
 // CO Architects site plan items 5–7 and the two turning arrows at Ignatian Circle.
-const stair = { west: -137.16, east: -133.74, top: -4.9, foot: 2.7, landing: 6.95, treads: 19, drop: 3.12 };
+// B23 class 2 shows uninterrupted pavement at the old axis. The new
+// opening under the west eave, drop and lower door are plan estimates.
+const stair = { west: -131.43, east: -128.01, top: -4.9, foot: 2.7, landing: 6.95, treads: 19, drop: 3.12 };
 const garage = { back: -102.86, edge: -88.7, north: -33.98, south: -19.02, drop: 2.15 };
 const lanes = [
   { name: 'north entry', near: -33.8, far: -27.27, direction: -1 },
   { name: 'south exit', near: -26.26, far: -19.18, direction: 1 },
 ];
-const stairTop = [-135.46, stair.top];
-const stairBottom = [-135.46, stair.landing - .62];
+const stairAxis = (stair.west + stair.east) / 2;
+const stairTop = [stairAxis, stair.top];
+const stairBottom = [stairAxis, stair.landing - .62];
 const junction = 9882092121;
 const accessEndpoints = [
   { id: 'lsb-garage-stair-top', label: 'Life Sciences · Lot D pedestrian stair', node: 'lmu/lsb/garage-stair-top' },
@@ -94,10 +97,10 @@ export function maskLifeSciencesRecesses(material) {
 }
 
 function stairElevations(terrain) {
-  const top = terrain.heightAt(...stairTop)+.13;
+  const top = terrain.heightAt(...stairTop)+.12;
   const bottom = top-stair.drop;
   const run = (stair.foot-stair.top)/stair.treads;
-  const heightAt = (x,z) => top-stair.drop*THREE.MathUtils.clamp(Math.floor((z-stair.top)/run)+1,0,stair.treads)/stair.treads;
+  const heightAt = (x,z) => z <= stair.top ? top : top-stair.drop*THREE.MathUtils.clamp(Math.floor((z-stair.top)/run)+1,0,stair.treads)/stair.treads;
   return { top,bottom,run,heightAt };
 }
 
@@ -129,10 +132,15 @@ function block(group,name,material,position,dimensions,role) {
   return mesh;
 }
 
-function surface(group,name,material,[x1,z1,x2,z2],heightAt,travelArea) {
-  const [a,b,c,d]=[[x1,z1],[x1,z2],[x2,z1],[x2,z2]].map(([x,z])=>[x,heightAt(x,z),z]);
+function surface(group,name,material,[x1,z1,x2,z2],heightAt,travelArea,columns=1) {
+  const vertices=[];
+  for (let i=0;i<columns;i++) {
+    const left=THREE.MathUtils.lerp(x1,x2,i/columns), right=THREE.MathUtils.lerp(x1,x2,(i+1)/columns);
+    const [a,b,c,d]=[[left,z1],[left,z2],[right,z1],[right,z2]].map(([x,z])=>[x,heightAt(x,z),z]);
+    vertices.push(...a,...b,...c,...c,...b,...d);
+  }
   const geometry=new THREE.BufferGeometry();
-  geometry.setAttribute('position',new THREE.Float32BufferAttribute([a,b,c,c,b,d].flat(),3));
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
   geometry.computeVertexNormals();
   if (material.map) setGroundUV(geometry);
   const mesh=new THREE.Mesh(geometry,material);
@@ -220,7 +228,7 @@ export function buildLifeSciencesAccess(terrain) {
   const center=(stair.west+stair.east)/2, width=stair.east-stair.west;
   const grade= (x,z) => terrain.heightAt(x,z)+.12;
   surface(group,'Seaver-side stair · top approach',concrete,[-139.42,-7.34,stair.east,stair.top+.014],grade,
-    { id: 'lot-d-pedestrian-upper-landing', mode: 'walk', level: 'Upper outdoor landing', endpoint: 'lsb-garage-stair-top' });
+    { id: 'lot-d-pedestrian-upper-landing', mode: 'walk', level: 'Upper outdoor landing', endpoint: 'lsb-garage-stair-top' },12);
   surface(group,'Seaver-side approach to Lot D · bottom landing',concrete,
     [stair.west,stair.foot-.018,stair.east,stair.landing+.014],()=>bottom,
     { id: 'lot-d-pedestrian-lower-landing', mode: 'walk', level: 'Lower outdoor landing', endpoint: 'lsb-garage-pedestrian' });
@@ -237,6 +245,14 @@ export function buildLifeSciencesAccess(terrain) {
       block(group,'Lot D stair opening · concrete sidewall',concrete,[x,(bottom+cap)/2,(z+next)/2],
         [.19,cap-bottom,next-z+.013],'walkBlocker');
     }
+    // Keep the upper guard independent of the descending handrail.
+    for(let i=0;i<=10;i++) {
+      const z=THREE.MathUtils.lerp(stair.top,stair.landing,i/10);
+      const next=THREE.MathUtils.lerp(stair.top,stair.landing,(i+1)/10);
+      block(group,'Lot D upper guard post',metal,[x,edge(z)+.41,z],[.045,.86,.045]);
+      if(i<10) for(const lift of [.42,.84])
+        rail(group,'Lot D upper guard',[x,edge(z)+lift,z],[x,edge(next)+lift,next]);
+    }
     for(let z=stair.top;z<stair.landing-.18;z+=1.13) {
       const next=Math.min(z+1.13,stair.landing-.12);
       const first=heightAt(center,z)+.91, last=heightAt(center,next)+.91;
@@ -245,6 +261,9 @@ export function buildLifeSciencesAccess(terrain) {
       block(group,'Seaver-side stair · steel railing post',metal,[railX,first-.45,z],[.037,.91,.037]);
     }
   }
+  for(const lift of [.42,.84]) rail(group,'Lot D upper guard',
+    [stair.west,grade(stair.west,stair.landing)+.235+lift,stair.landing],
+    [stair.east,grade(stair.east,stair.landing)+.235+lift,stair.landing]);
   block(group,'Lot D lower landing · return wall',concrete,[center,(bottom+top)/2,stair.landing],[width,top-bottom,.19],'walkBlocker');
   pairOfDoors(group,'Lot D lower pedestrian doors',stair.east-.12,stair.foot+2.43,bottom,2.0,backdrop);
   const [doorX,doorZ]=northDoorPoints.at(-1);

@@ -689,7 +689,7 @@ export function buildAcademicBuilding(feature, layout, terrain, base, foundation
   return { geometry: mergeBuildingSolids(solids), group, top, color };
 }
 
-function hardscape(group, terrain, strips) {
+function hardscape(group, terrain, strips, support=false) {
   const vertices = [];
   for (const { line_xz_m: [a, b], width_m: width } of strips) drapedStrip(vertices, a, b, width, terrain, 0.219);
   const geometry = new THREE.BufferGeometry();
@@ -698,14 +698,22 @@ function hardscape(group, terrain, strips) {
   setGroundUV(geometry);
   const surface = new THREE.Mesh(geometry, groundMaterial('concrete', 0xc9c1b2));
   surface.receiveShadow = true;
-  surface.name = 'Academic access walks and courtyard concrete';
+  surface.name = support ? 'Von der Ahe · east stair approach slab' : 'Academic access walks and courtyard concrete';
+  if (support) surface.userData.walkFinish = surface.userData.gradeSupport = true;
   group.add(surface);
 }
 
 export function buildAcademicGround(terrain, layout) {
   const ground = new THREE.Group();
   ground.name = 'Alumni Mall · academic entrances and Dunning Courtyard';
-  hardscape(ground, terrain, layout.aprons);
+  // The eastern apron is already drawn. Use that same concrete as the
+  // walking surface so the last tread doesn't drop to bare terrain.
+  const steps = Object.values(layout.buildings).find(({ kind }) => kind === 'von').entry_steps;
+  const touchesFoot = ({line_xz_m}) => line_xz_m.some(([x,z]) =>
+    Math.hypot(x-steps.from_xz_m[0], z-steps.from_xz_m[1]) < .15);
+  const foot = layout.aprons.filter(touchesFoot);
+  if (foot.length) hardscape(ground, terrain, foot, true);
+  hardscape(ground, terrain, layout.aprons.filter(a=>!touchesFoot(a)));
   const communication = Object.values(layout.buildings).find(({kind}) => kind === 'communication')?.exterior_entries;
   if (communication) buildCommunicationArtsGround(ground, communication, terrain);
   const leavey = Object.values(layout.buildings).find(({ kind }) => kind === 'leavey-hall')?.exterior_review;
@@ -714,7 +722,6 @@ export function buildAcademicGround(terrain, layout) {
     if (leavey.collins_east) ground.add(buildLeaveyCenterApproaches(terrain,leavey));
     if (leavey.south_court) ground.add(buildLeaveySouthCourtGround(leavey.south_court,terrain));
   }
-  const steps = Object.values(layout.buildings).find(({ kind }) => kind === 'von').entry_steps;
   ground.add(buildMappedStairs({ centerline_xz_m: [steps.from_xz_m, steps.to_xz_m],
     step_count: steps.step_count, handrail: 'yes' }, terrain,
   { label: 'Von der Ahe · east concrete stair', width_m: steps.width_m }));

@@ -58,7 +58,8 @@
       "code": [
         "code/processing/build_pilot_data.py",
         "code/processing/build_campus_infill.py",
-        "code/processing/sync_campus_geojson.py"
+        "code/processing/sync_campus_geojson.py",
+        "code/processing/research/compare_osm_snapshot.py"
       ],
       "group": "geospatial-base",
       "records": [
@@ -125,7 +126,9 @@
       "code": [
         "code/processing/audit_campus_lidar.py",
         "code/processing/build_residence_roofs.py",
-        "code/web/campus-bridge.js"
+        "code/web/campus-bridge.js",
+        "code/processing/research/loyola_booth.py",
+        "code/processing/research/leavey_stair.py"
       ],
       "group": "geospatial-base",
       "records": [
@@ -427,7 +430,8 @@
       "code": [
         "code/web/model.js",
         "code/web/building-geometry.js",
-        "code/web/campus-landmark-sites.js"
+        "code/web/campus-landmark-sites.js",
+        "code/processing/audit_raised_support.mjs"
       ],
       "group": "campus-layout",
       "records": [
@@ -450,6 +454,16 @@
           "label": "Reference stations",
           "file": "data/processed/westchester_capture_stations.json",
           "pointer": "/stations"
+        },
+        {
+          "label": "Loyola Boulevard gatehouse",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/infill/buildings/way~11078085704"
+        },
+        {
+          "label": "Leavey 4 wall-side stair",
+          "file": "data/processed/westchester_landmark_sites.json",
+          "pointer": "/leavey/landscape/east_stair_walk/wall_side_stair"
         }
       ]
     },

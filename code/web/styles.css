@@ -770,6 +770,8 @@ main { max-width: 1920px; }
 .map[data-mode="walk"] .navigation-actions { grid-template-columns: 1fr; }
 .map[data-mode="walk"] :is(#show-campus-route, #clear-campus-route) { display: none; }
 #campus-route-status { margin-top: 8px; }
+#route-with-steps { margin-top: 6px; width: 100%; padding: 7px; color: var(--accent); border-color: var(--accent); white-space: normal; }
+#stall-approach, #area-reservation, #area-parking { display: block; margin-block: 6px; line-height: 1.4; }
 #map-layers[open] > summary { margin-bottom: 9px; }
 #map-layers #corridor-controls + div:not([hidden]) { margin-top: 5px; }
 

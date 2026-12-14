@@ -1,9 +1,10 @@
 {
   "schema_version": 2,
   "origin_wgs84": [-118.41445, 33.96955],
-  "reviewed_on": "2026-12-06",
+  "reviewed_on": "2026-12-12",
   "driving_profile": "visitor_campus_approach",
   "sources": {
+    "LMU-DPT-STAFF-2025": "https://admin.lmu.edu/media/admin/parking/DPT%20Manual%20041025%20vDC.pdf#page=26",
     "LMU-VISITOR": "https://admin.lmu.edu/parking/affiliatevisitorparking/",
     "LMU-DIRECTIONS": "https://www.lmu.edu/resources/campusmaps/westchestercampusdrivingdirections/",
     "LMU-PARKING-RULES": "https://admin.lmu.edu/media/admin/parking/DPT%20Manual%20041025%20vDC.pdf#page=22",
@@ -38,6 +39,7 @@
       "vehicle_frontage": {"way_id": "way/383826182", "source_ids": ["UH-D2", "UH-SHORT-STAY-AERIAL"]}}
   },
   "exterior_access_points": [
+    {"building_id": "lmu/broccoli-theater", "endpoint": "broccoli-north-patio", "role": "building_approach", "primary": true, "source_ids": ["LMU-BROCCOLI", "BCLA-THEATER-ACCESS", "FP-NORTH"]},
     {"building_id": "way/420830503", "endpoint": "chapel-front-doors", "role": "exterior_door_approach", "osm_entrance_id": "node/9882139564", "source_ids": ["CH-SOUTH-LMU", "SV-09"]},
     {"building_id": "way/420830503", "endpoint": "chapel-west-doors", "role": "door_landing", "osm_entrance_id": "node/12750774969", "source_ids": ["RP-N1"]},
     {"building_id": "way/420830480", "endpoint": "pereira-court-doors", "role": "exterior_door_approach"},
@@ -100,8 +102,8 @@
     "lot-u": {
       "name": "Lot U · University Hall Parking Garage", "drive_endpoint": "university-hall",
       "surface_roles": {"lot-u-north-ramp": "north_vehicle_ramp", "lot-u-south-ramp": "south_vehicle_ramp"},
-      "policy_summary": "LMU lists P2 and P3 for visitor and student parking. The preview reaches the north garage portal.",
-      "source_ids": ["LMU-VISITOR", "LMU-STUDENT-PARKING"]
+      "policy_summary": "LMU lists P2 and P3 for visitors and students. The 2025 manual reserves P1 for long-term faculty/staff permits on weekdays from 8 am to 5 pm. The preview ends at the north portal.",
+      "source_ids": ["LMU-VISITOR", "LMU-STUDENT-PARKING", "LMU-DPT-STAFF-2025"]
     }
   },
   "parking_level_inventory": [
@@ -110,6 +112,7 @@
     {"facility_id": "lot-h", "structure": "Lot H", "level": "Underground", "official_use": "student_parking_listed", "geometry_status": "interior_unmapped", "source_id": "LMU-STUDENT-PARKING"},
     {"facility_id": "lot-l", "structure": "Lot L", "level": "Upper parking floor", "geometry_status": "modeled_surface_interior_routing_unmapped", "area_id": "lot-l-upper-parking-floor", "source_id": "DL-F1"},
     {"facility_id": "lot-l", "structure": "Lot L", "level": "Lower parking floor", "geometry_status": "modeled_surface_interior_routing_unmapped", "area_id": "lot-l-lower-parking-floor", "source_id": "DL-W6"},
+    {"facility_id": "lot-u", "structure": "Lot U", "level": "P1", "official_use": "faculty_staff_reserved_weekday_hours", "geometry_status": "interior_unmapped", "source_id": "LMU-DPT-STAFF-2025"},
     {"facility_id": "lot-u", "structure": "Lot U", "level": "P2", "official_use": "visitor_pay_station", "geometry_status": "interior_unmapped", "source_id": "LMU-VISITOR"},
     {"facility_id": "lot-u", "structure": "Lot U", "level": "P3", "official_use": "visitor_pay_station", "geometry_status": "interior_unmapped", "source_id": "LMU-VISITOR"}
   ],

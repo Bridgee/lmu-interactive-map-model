@@ -39,8 +39,8 @@ function spatialIndex(meshes) {
 }
 
 // Rendered finishes are indexed by face because a single pavement mesh can
-// contain paths across the entire campus. They only affect the avatar's feet.
-function finishSampler(meshes) {
+// contain paths across the entire campus. Most only affect the avatar’s feet.
+function finishSampler(meshes, ways = null) {
   const size = 4;
   const cells = new Map();
   const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
@@ -48,7 +48,9 @@ function finishSampler(meshes) {
   for (const mesh of meshes) {
     mesh.updateWorldMatrix(true, false);
     const { index, attributes: { position } } = mesh.geometry;
-    for (let i = 0; i < (index?.count ?? position.count); i += 3) {
+    const spans = ways ? (mesh.userData.pavementSegments ?? []).filter(s=>ways.has(s.way_id))
+      : [{start:0, count:index?.count ?? position.count}];
+    for (const {start,count} of spans) for (let i = start; i < start+count; i += 3) {
       a.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(mesh.matrixWorld);
       b.fromBufferAttribute(position, index ? index.getX(i + 1) : i + 1).applyMatrix4(mesh.matrixWorld);
       c.fromBufferAttribute(position, index ? index.getX(i + 2) : i + 2).applyMatrix4(mesh.matrixWorld);
@@ -56,7 +58,11 @@ function finishSampler(meshes) {
       const cx = c.x - a.x, cy = c.y - a.y, cz = c.z - a.z;
       const area = bx * cz - bz * cx;
       if (Math.abs(area) < 1e-7 || Math.abs(area) < .55 * Math.hypot(by * cz - bz * cy, area, bx * cy - by * cx)) continue;
-      const face = [a.x, a.y, a.z, bx, by, bz, cx, cy, cz, 1 / area];
+      // Use a distance tolerance at shared float32 edges (sub-millimetre),
+      // independent of triangle aspect ratio or distance from campus origin.
+      const eps=.00008/Math.abs(area);
+      const face = [a.x, a.y, a.z, bx, by, bz, cx, cy, cz, 1 / area,
+        eps*Math.hypot(cx,cz),eps*Math.hypot(bx,bz),eps*Math.hypot(cx-bx,cz-bz)];
       const minX = Math.floor(Math.min(a.x, b.x, c.x) / size);
       const maxX = Math.floor(Math.max(a.x, b.x, c.x) / size);
       const minZ = Math.floor(Math.min(a.z, b.z, c.z) / size);
@@ -70,10 +76,10 @@ function finishSampler(meshes) {
   }
   return (x, z, feet, tolerance, ground) => {
     let result = ground;
-    for (const [ax, ay, az, bx, by, bz, cx, cy, cz, scale] of cells.get(key(Math.floor(x / size), Math.floor(z / size))) ?? []) {
+    for (const [ax, ay, az, bx, by, bz, cx, cy, cz, scale, eu, ev, ew] of cells.get(key(Math.floor(x / size), Math.floor(z / size))) ?? []) {
       const u = ((x - ax) * cz - (z - az) * cx) * scale;
       const v = (bx * (z - az) - bz * (x - ax)) * scale;
-      if (u < -1e-5 || v < -1e-5 || u + v > 1.00001) continue;
+      if (u < -eu || v < -ev || u + v > 1 + ew) continue;
       const y = ay + u * by + v * cy;
       if (Math.abs(y - feet) <= tolerance && (result === null || y > result)) result = y;
     }
@@ -81,7 +87,7 @@ function finishSampler(meshes) {
   };
 }
 
-export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight, allowed = () => true }) {
+export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight, allowed = () => true, joins = [] }) {
   const floorMeshes = [];
   const finishMeshes = [];
   const obstacles = [...buildings];
@@ -94,6 +100,13 @@ export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight
     if (object.userData.walkSolid) solids.push(object);
   });
   const floorsNear = spatialIndex(floorMeshes);
+  // Rains curb apron and jointed walk meet raised, rendered paving.
+  // Use the clipped triangles, including gaps cut for the Lot L west flight.
+  const pavingHeight = finishSampler(finishMeshes, new Set(joins.map(j=>j.way)));
+  // Ground-level finishes share the same clipped triangles as the render.
+  // Only add support over valid terrain. Elevated decks, planting and
+  // stair voids retain their own floors and collision rules.
+  const atGrade = finishSampler(finishMeshes.filter(m=>m.userData.pavementSegments || m.userData.gradeSupport));
   let finishHeight;
   const twoSided = new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
   const proxyMeshes = new Map();
@@ -141,6 +154,19 @@ export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight
     if (!within(x, z)) return null;
     const ground = groundHeight(x, z);
     let result = Number.isFinite(ground) && Math.abs(ground - feet) <= tolerance ? ground : null;
+    // Blend back to ordinary terrain support beyond each landing. Keep the
+    // underlying ground exclusions, stair faces and avatar finish test intact.
+    for (const {point:[u,v],pavedSeam} of joins) {
+      if (Math.abs(x-u)>6 || Math.abs(z-v)>6) continue;
+      const blend = 1-THREE.MathUtils.smoothstep(Math.hypot(x-u,z-v),1.7,6);
+      if (result!==null && blend>0) result += blend*(pavingHeight(x,z,feet,tolerance,result)-result);
+      // A terrain cut or a curb above the terrain tolerance may still have
+      // a real, clipped pavement triangle at the joint. Never bridge a void.
+      else if (result===null && pavedSeam && blend===1)
+        result=pavingHeight(x,z,feet,tolerance,null);
+    }
+    if (result!==null && Number.isFinite(ground))
+      result=atGrade(x,z,feet,tolerance,result);
     const nearby = floorsNear(x, z);
     if (!nearby.length) return result;
     ray.set(origin.set(x, feet + tolerance + 0.001, z), down);
@@ -265,7 +291,9 @@ export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight
         point = leg(point, dx / count, dz / count);
         if (!point) return false;
       }
-      return Math.abs(point[1] - target[1]) <= 0.52;
+      // A matching plan position on the terrain below a raised landing
+      // is not a connection. Use the same vertical tolerance as OD replay.
+      return Math.abs(point[1] - target[1]) <= 0.20;
     },
   };
 }

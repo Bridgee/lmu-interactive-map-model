@@ -104,7 +104,7 @@ export function sunkenGardenTerrainControls(layouts,ways) {
   });
 }
 
-export function sunkenGardenTerrainCut(layouts, ways, material) {
+export function sunkenGardenTerrainCut(layouts, ways, material, extraStrips=[]) {
   const strips=(layouts ?? []).flatMap(layout=>{
     const way=ways.get(layout.way_id);
     if (!way) return [];
@@ -117,7 +117,8 @@ export function sunkenGardenTerrainCut(layouts, ways, material) {
         frame.pointAt(b,width),frame.pointAt(a,width)]];
     });
   });
-  const boundaries=strips.map(strip=>strip.map(([x,z],i)=>{
+  // One shared mask for the visible terrain and the walking surface.
+  const boundaries=[...strips,...extraStrips].map(strip=>strip.map(([x,z],i)=>{
     const [u,v]=strip[(i+1)%strip.length];
     return [z-v,u-x,x*v-z*u];
   }));
@@ -309,6 +310,11 @@ export function buildSunkenGardenStairs(layouts,ways,terrain) {
       const [from,to]=stage.span_m, steps=stage.risers ?? 1;
       const section=(s,y)=>{
         const a=profile.pointAt(s,half), b=profile.pointAt(s,-half);
+        // Overlap the abutting sidewalk slightly at the terminal joint.
+        if (!stage.risers && (s<1e-6 || s>=profile.length-1e-6)) {
+          const lip=profile.pointAt(s),inside=profile.pointAt(s<1e-6?.006:profile.length-.006);
+          for (const p of [a,b]) for(let axis=0;axis<2;axis++) p[axis]+=lip[axis]-inside[axis];
+        }
         return [[a[0],y,a[1]],[b[0],y,b[1]]];
       };
       for (let i=0;i<steps;i++) {

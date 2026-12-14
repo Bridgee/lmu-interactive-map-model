@@ -297,7 +297,8 @@ const PLACE_DETAILS = {
   },
   'lmu/broccoli-theater': {
     summary: 'Screening theater fronting Fitzpatrick Pavilion. The lower metal-clad volume has a planted terrace above.',
-    aliases: ['Broccoli', 'Film screening'],
+    aliases: ['Broccoli', 'Broccoli Theatre', 'Film screening'],
+    campusRoute: { from: 'sftv-covered-walk', to: 'broccoli-north-patio', label: 'Show the walk from Fitzpatrick Pavilion', view: { view: '3d' } },
     officialUrl: 'https://cal.lmu.edu/broccoli_theater',
   },
   'way/420830500': {

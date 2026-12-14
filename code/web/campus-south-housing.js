@@ -415,6 +415,7 @@ function southQuadGround(group, terrain, layout) {
   ]) {
     for (const ring of rings) {
       const patch=tintRing(ring,[],terrain,lift,finish,name);
+      if (finish===paving) patch.userData.gradeSupport=true;
       setGroundUV(patch.geometry);
       group.add(patch);
     }

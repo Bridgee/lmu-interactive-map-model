@@ -138,7 +138,7 @@ function intervals(length, blocked) {
   return output;
 }
 
-function pavement(group, record, line, terrain, materials) {
+function pavement(group, record, line, terrain, materials, crossings) {
   const { frame, length } = line;
   const { width_m: width, label } = record;
   const half = width / 2;
@@ -224,20 +224,39 @@ function pavement(group, record, line, terrain, materials) {
     for (const row of parking.filter((row) => row.side === side)) {
       curbRuns.push([row.first_m - 1.1, row.last_m + 1]);
     }
+    // At mapped crossings ease the sidewalk and curb to the road deck.
+    // Filter by signed lateral distance so the opposite sidewalk is untouched.
+    const approaches=[];
+    if(record.sidewalk_sides.includes(side)) for(const [x,z] of crossings) {
+      const m=line.project([x,z]);
+      const [u,,v]=point(m,side*(half+.7),0);
+      if(Math.hypot(x-u,z-v)<1.75) approaches.push(m);
+    }
+    const curbPoint=(m,offset,y)=>{
+      const p=point(m,offset,y);
+      if (y>deck && approaches.length) {
+        const radius=Math.min(...approaches.map(center=>Math.abs(center-m)));
+        p[1]-=Math.min(.108,y-deck-.012)*(1-THREE.MathUtils.smoothstep(radius,.94,2.5));
+      }
+      return p;
+    };
     const lip = [], sideWall = [], walk = [], joints = [];
     for (const [a, b] of intervals(length, curbRuns)) {
-      ribbon(lip, point, a, b, starts, finishes, deck + .135);
-      ribbon(sideWall, point, a, b, starts, starts, deck - .014, deck + .135);
+      ribbon(lip, curbPoint, a, b, starts, finishes, deck + .135);
+      ribbon(sideWall, curbPoint, a, b, starts, starts, deck - .014, deck + .135);
       if (!record.sidewalk_sides.includes(side)) continue;
-      ribbon(walk, point, a, b, finishes, (half + 1.65) * side, deck + .12);
+      ribbon(walk, curbPoint, a, b, finishes, (half + 1.65) * side, deck + .12);
       for (let m = a + .65; m < b - .2; m += 2.15) {
-        ribbon(joints, point, m, m + .018, finishes, (half + 1.65) * side, deck + .123);
+        ribbon(joints, curbPoint, m, m + .018, finishes, (half + 1.65) * side, deck + .123);
       }
     }
     areaMesh(group, `${label} · curb cap`, lip, curb);
     areaMesh(group, `${label} · curb face`, sideWall, record.red_sides.includes(side) ? redCurb : curb);
     const sidewalk = areaMesh(group, `${label} · sidewalk panels`, walk, concrete);
-    if (sidewalk) sidewalk.userData.walkFinish = true;
+    if (sidewalk) {
+      sidewalk.userData.walkFinish = true;
+      if (record.id==='whelan-bluff-east') sidewalk.userData.walkSurface = true;
+    }
     areaMesh(group, `${label} · sidewalk joints`, joints, soil);
   }
 
@@ -360,15 +379,24 @@ export function stopMark(signs, record, groundHeight) {
 export function buildRainsCurbRamps(parent, terrain, ramps) {
   for (const { curb_xz_m:from, sidewalk_xz_m:to, width_m:width, dark_warning:warning } of ramps) {
     const steps=[];
-    drapedStrip(steps,from,to,width,terrain,t=>.219+.123*THREE.MathUtils.smoothstep(t,0,1));
+    drapedStrip(steps,from,to,width,terrain,t=>.219+.106*THREE.MathUtils.smoothstep(t,0,1));
     const slab=areaMesh(parent,'Rains crossing · sloped curb apron',steps,concrete);
     slab.userData.walkSurface = true;
+    slab.userData.curbApron = true;
+    // Continue the back of the curb ramp down to the adjoining path.
+    // The raised lip used to end abruptly over 30 cm above the terrain mesh.
+    const run=Math.hypot(to[0]-from[0],to[1]-from[1]);
+    const end=to.map((v,i)=>v+(v-from[i])*2.1/run);
+    const tail=[];
+    drapedStrip(tail,to,end,width,terrain,t=>.325-.173*THREE.MathUtils.smoothstep(t,0,1));
+    const tie=areaMesh(parent,'Rains crossing · sidewalk tie-in',tail,concrete);
+    tie.userData.walkSurface=tie.userData.curbApron=true;
     if (!warning) continue;
     const t0=.17,t1=.44;
     const interpolate = (t) => from.map((value,axis) => THREE.MathUtils.lerp(value,to[axis],t));
     const studs=[];
     drapedStrip(studs,interpolate(t0),interpolate(t1),width-.16,terrain,
-      t=>.224+.123*THREE.MathUtils.smoothstep(THREE.MathUtils.lerp(t0,t1,t),0,1));
+      t=>.224+.106*THREE.MathUtils.smoothstep(THREE.MathUtils.lerp(t0,t1,t),0,1));
     areaMesh(parent,'Rains crossing · dark detectable warning panel',studs,tactile);
     const next=to.map((x,axis)=>x-from[axis]);
     const length=Math.hypot(...next);
@@ -382,7 +410,7 @@ export function buildRainsCurbRamps(parent, terrain, ramps) {
       for (let j=0;j<across;j++) {
         const offset=((j+.5)/across-.5)*(width-.18);
         const u=x+normal[0]*offset,v=z+normal[1]*offset;
-        pose.position.set(u,terrain.heightAt(u,v)+.235+.123*THREE.MathUtils.smoothstep(t,0,1),v);
+        pose.position.set(u,terrain.heightAt(u,v)+.235+.106*THREE.MathUtils.smoothstep(t,0,1),v);
         pose.updateMatrix();
         bumps.setMatrixAt(i*across+j,pose.matrix);
       }
@@ -396,13 +424,15 @@ export function buildRainsCurbRamps(parent, terrain, ramps) {
 export function buildStreetscape(roads, signs, vegetation, ways, terrain, layout) {
   const materials = { asphalt: grain(asphalt, 213), concrete: grain(concrete, 228),
     weathered_asphalt: grain(finish(0x8b887e), 218) };
+  const crossings = [...ways.values()].filter(w=>w.footway==='crossing')
+    .flatMap(w=>[w.centerline_xz_m[0],w.centerline_xz_m.at(-1)]);
   for (const record of layout.roads) {
     const way = ways.get(record.way);
     const line = way && surveyedCenterline(way, record.nodes);
     if (!line) continue;
     const set = new THREE.Group();
     set.name = record.label;
-    const point = pavement(set, record, line, terrain, materials);
+    const point = pavement(set, record, line, terrain, materials, crossings);
     for (const banks of [layout.leavey_banks, layout.whelan_banks]) {
       if (record.id === banks?.ref_road) bunchGrass(vegetation, banks, record, line, point);
     }

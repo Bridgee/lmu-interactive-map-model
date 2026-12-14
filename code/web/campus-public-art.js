@@ -4,7 +4,7 @@ import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildBoveTerrace } from './bove-terrace.js?v=terrace-rails';
-import { buildSheaVirginMary, buildNineMuses, buildUtVitamHabeant, buildBodhiTree, buildFatimaShrine, buildFiatStatue, buildHankGathers, buildIgnatiusPilgrim, buildSeatOfWisdom, buildMotherAndChild, buildLawtonBust } from './campus-commemorative-art.js?v=shea-bronze';
+import { buildSheaVirginMary, buildNineMuses, buildUtVitamHabeant, buildBodhiTree, buildFatimaShrine, buildFiatStatue, buildHankGathers, buildIgnatiusPilgrim, buildSeatOfWisdom, buildMotherAndChild, buildLawtonBust } from './campus-commemorative-art.js?v=marble-volume';
 import { buildBerlinWall } from './berlin-wall.js';
 import { buildSlowTimeGarden } from './slow-time-garden.js';
 

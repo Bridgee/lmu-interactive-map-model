@@ -44,7 +44,7 @@ export function alignOutdoorWalkStops(data, layout) {
   }
 }
 
-export function campusWalkLimits(data, sites, terrain) {
+export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
   const campus = campusRoadScope(data.campus_boundary);
   const blocked = [];
   const atGround = (x,z) => terrain.heightAt(x,z)+.65;
@@ -106,6 +106,9 @@ export function campusWalkLimits(data, sites, terrain) {
   }
   return (x,z,y) => {
     if (!campus.includes([x,z]) || maloneServiceExclusion(malone,x,z) || blocked.some(excludes=>excludes(x,z,y))) return false;
+    // The hidden DEM under a stair cannot veto a supported tread. The
+    // controller still requires a real mesh in the cut and tests obstacles.
+    if (onStairCut?.(x,z)) return true;
     const surface = terrain.heightAt(x,z);
     if (Math.abs(y-surface)>.28) return true;
     // Natural cliff faces can be continuous in a DEM while having no walkable

@@ -101,7 +101,9 @@ export function addMbongiGround(group, markings, terrain, layout) {
   group.add(place);
   if (layout.bluff_bank) addMbongiBluffBank(place,terrain,layout.bluff_bank);
   place.add(tintRing(layout.apron_ring_xz_m, [], terrain, .346, concrete, 'Mbongi Spot · scored concrete apron'));
-  place.add(tintRing(layout.south_ramp_ring_xz_m, [], terrain, .224, concrete, 'Whelan Lane · south curb transition'));
+  const transition=tintRing(layout.south_ramp_ring_xz_m, [], terrain, .224, concrete, 'Whelan Lane · south curb transition');
+  transition.userData.gradeSupport=true;
+  place.add(transition);
   strips(place, 'Mbongi Spot · brick paving bands', layout.apron_bands, terrain, brick, .353);
   const line = layout.stop_bar_xz_m;
   const bar = strips(markings, 'Whelan Lane · chapel-side stop line', [{ endpoints: line, width: .34 }], terrain, paint, .241);

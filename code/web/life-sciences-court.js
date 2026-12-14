@@ -43,9 +43,14 @@ function slab(parent,name,finish,[x1,z1,x2,z2],heightAt) {
 
 const lowerCourt = (x) => 46.025+.017*(x+138.1);
 const upperCourt = (x) => 46.706+.007*(x+123.9);
-const mainStart = -125.2, mainEnd = -123.52, steps = 3;
+const steps = 3;
 
-function mainTread(x) {
+function flight(court) {
+  return [court.grade_x_elevation_m[3][0], court.upper_paving_xz_m[0]];
+}
+
+function mainTread(x,court) {
+  const [mainStart,mainEnd]=flight(court);
   if(x < mainStart) return lowerCourt(x);
   if(x >= mainEnd) return upperCourt(x);
   const index=Math.floor((x-mainStart)*steps/(mainEnd-mainStart))+1;
@@ -61,7 +66,7 @@ export function hannonCourtProfiles(data,terrain,court) {
     return way?[{way_id,profile:mappedStairProfile(way,floor,4)}]:[];
   });
   return [...profiles,{way_id:'lmu/hannon-court/entry-stairs',profile:{
-    heightAt:(x)=>mainTread(x)-terrain.referenceElevation,
+    heightAt:(x)=>mainTread(x,court)-terrain.referenceElevation,
   }}];
 }
 
@@ -116,7 +121,8 @@ export function buildHannonCourt(terrain,court) {
   const level = (y) => y-terrain.referenceElevation;
   const lower = (x) => level(lowerCourt(x));
   const upper = (x) => level(upperCourt(x));
-  const start = mainStart, end = mainEnd, north = 39.4, south = 57.15;
+  const [start,end]=flight(court);
+  const north = 39.4, south = 57.15;
   slab(group,'Light scored lower court',concrete,[-138.05,38.87,start,56.61],lower);
 
   const treadCount = steps;
@@ -178,7 +184,7 @@ export function buildHannonCourt(terrain,court) {
   }
 
   for (const [x,z,len] of court.benches_xz_m) {
-    const y = upper(Math.max(x,end));
+    const y = x>=end?upper(x):terrain.heightAt(x,z)+.055;
     for (let i=0;i<3;i++) part(group,'Hannon Courtyard timber seat slat',wood,
       [x,y+.43,z+i*.162],[len,.039,.144]);
     part(group,'Hannon Courtyard timber seat back',wood,[x,y+.78,z+.47],[len,.132,.044]);

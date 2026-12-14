@@ -202,15 +202,16 @@ export function lifeSciencesGreenRoof(terrain, base, buildingHeight = localRoofD
     return m;
   }
   // Registered orthophoto gives the footprint. Filtered USGS B23 returns give the deck and ramp profile.
+  // West deck edge fitted to the B23 roof band. Fascia extends a further 0.66 m.
   const profile = [
-    [-40.3, -138.62, -114.40, 55.52], [-36.2, -138.25, -114.62, 55.88],
-    [-31.0, -137.90, -114.70, 55.92], [-25.2, -137.48, -114.74, 55.91],
-    [-20.0, -137.05, -116.10, 55.57], [-15.0, -136.60, -120.05, 54.95],
-    [-10.0, -136.25, -121.10, 54.12], [-5.0, -135.86, -121.35, 53.12],
-    [0.0, -135.66, -121.55, 52.37], [4.0, -135.68, -121.67, 51.54],
-    [9.0, -136.02, -122.0, 50.64], [15.0, -136.62, -123.95, 49.73],
-    [21.0, -137.35, -124.12, 48.67], [27.0, -138.32, -124.38, 47.87],
-    [34.1, -139.52, -126.15, 46.70],
+    [-40.3, -133.85, -114.40, 55.52], [-36.2, -133.56, -114.62, 55.88],
+    [-31.0, -133.17, -114.70, 55.92], [-25.2, -132.74, -114.74, 55.91],
+    [-20.0, -132.26, -116.10, 55.57], [-15.0, -131.92, -120.05, 54.95],
+    [-10.0, -131.63, -121.10, 54.12], [-5.0, -131.22, -121.35, 53.12],
+    [0.0, -130.89, -121.55, 52.37], [4.0, -130.91, -121.67, 51.54],
+    [9.0, -131.29, -122.0, 50.64], [15.0, -131.92, -123.95, 49.73],
+    [21.0, -132.62, -124.12, 48.67], [27.0, -133.56, -124.38, 47.87],
+    [34.1, -134.76, -126.15, 46.70],
   ];
   const roofProfileAt = (z,column) => {
     const i = profile.findIndex(([end]) => end >= z);
@@ -227,7 +228,7 @@ export function lifeSciencesGreenRoof(terrain, base, buildingHeight = localRoofD
   };
   const topAt = (z) => local(roofProfileAt(z,3));
   const roofPath = [
-    [-132.9,-38.4], [-131.1,-33.4], [-128.1,-28.1], [-126.0,-22.1],
+    [-131.9,-38.4], [-131.1,-33.4], [-128.1,-28.1], [-126.0,-22.1],
     [-124.4,-16.0], [-123.7,-10.2], [-123.6,-4.8], [-123.8,3.4],
   ];
   const deckCenter = [-124.9, -28.2], deckRadius = [5.75, 5.72];
@@ -386,7 +387,7 @@ export function lifeSciencesGreenRoof(terrain, base, buildingHeight = localRoofD
     stairFoot-1.14,upperLanding,34.02, stairFoot-1.14,apronY,apronEnd, stairFoot+1.14,upperLanding,34.02,
     stairFoot+1.14,upperLanding,34.02, stairFoot-1.14,apronY,apronEnd, stairFoot+1.14,apronY,apronEnd,
   ],paving,terrainGroup).userData.walkSurface = true;
-  for (const [x,z,length] of [[-132.80,31.45,4.58],[-131.47,28.68,4.23],[-130.38,26.40,3.78]]) {
+  for (const [x,z,length] of [[-132.04,31.45,3.58],[-131.47,28.68,4.23],[-130.38,26.40,3.78]]) {
     const y=topAt(z)-.18;
     mesh('West green-roof base · broad concrete seating riser',box,deck,[x,y-.10,z],[length,.35,.55],terrainGroup);
   }

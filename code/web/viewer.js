@@ -5,8 +5,8 @@ import { makeWalkAvatar } from './walk-avatar.js?v=grade-review';
 import { campusClock, makeCampusWeather, weatherNames } from './campus-weather.js?v=interaction-audit';
 import { makeCampusSky } from './campus-sky.js?v=digital-twin';
 import { chapelIggyExhibit } from './chapel-iggy-exhibit.js?v=archive-14';
-import { buildCampusAccessScene } from './campus-access-scene.js?v=walk-junctions';
-import { prepareCampusAccess } from './campus-access.js?v=walk-support';
+import { buildCampusAccessScene } from './campus-access-scene.js?v=verges';
+import { prepareCampusAccess } from './campus-access.js?v=whelan-return';
 import { bindMapData } from './map-data.js?v=mobility-evidence';
 import { makeBuildingSelection } from './building-selection.js';
 import { renderTrafficLegend } from './campus-mobility.js?v=levecke-landing';
@@ -520,6 +520,8 @@ let displayedRouteBounds = null;
 let displayedRouteLine = null;
 const guidedRouteLine = route?.points.map(({ x, z }) => [x, z]);
 let minimapSelection = null;
+let reviewLayers;
+const reviewModule = el('map-layers').dataset.reviewModule;
 let frameSpan;
 let width;
 let height;
@@ -703,6 +705,7 @@ function locatePlace(record) {
 }
 
 function clearPlace() {
+  reviewLayers?.clear();
   if (activeBuilding) styleBuilding(activeBuilding, false);
   activeBuilding = null;
   minimapSelection = null;
@@ -876,11 +879,13 @@ function renderSoon() {
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
     }
+    const reviewing = !walking && !captureMap?.active;
+    reviewLayers?.update(reviewing, width, height);
     minimap({
       walking,
       focus: walking ? walkCamera.position : controls.target,
       heading: walking ? walkCamera.getWorldDirection(walkHeading) : null,
-      selected: minimapSelection,
+      selected: (reviewing && reviewLayers?.point) || minimapSelection,
       target: activeBuilding?.feature,
       viewport: viewMode === 'top' ? minimapCorners.map(({ x, y, point }) => {
         point.set(x, y, 0).unproject(camera);
@@ -1388,6 +1393,7 @@ function setLayersOpen(open) {
 }
 
 function showLayerDetail(active, id) {
+  if (active) reviewLayers?.base();
   selectedLayerId = id;
   if (active !== 'area-detail') {
     travelAreas?.highlight(null);
@@ -1503,6 +1509,8 @@ canvas.addEventListener('pointerup', (event) => {
     || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 5) return;
 
   const rect = canvas.getBoundingClientRect();
+  if (!explore?.active && !captureMap?.active &&
+      reviewLayers?.pick(event.clientX - rect.left, event.clientY - rect.top)) return;
   const pointer = new THREE.Vector2(
     ((event.clientX - rect.left) / rect.width) * 2 - 1,
     1 - ((event.clientY - rect.top) / rect.height) * 2,
@@ -1639,6 +1647,17 @@ function showTravelArea(record) {
     visitor_pay_station_listed: 'LMU lists a visitor pay station here. Follow the posted stall signs.',
     verify_current_access: 'Check the current lot signs for permit eligibility.',
   }[facility?.parking_policy] ?? 'Check posted stall markings and lot signs.';
+  // The restriction concerns one floor, even when selecting a garage portal.
+  const reserved = { 'lot-d': 'P3', 'lot-l': 'the lower parking floor', 'lot-u': 'P1' }[garage?.id];
+  const manual = el('area-reservation');
+  manual.hidden = !reserved;
+  if (reserved) {
+    manual.href = transport.sources['LMU-DPT-STAFF-2025'];
+    if (garage.id !== 'lot-u') {
+      policy.textContent += ' The 2025 manual reserves ' + reserved +
+        ' for long-term faculty/staff permits on weekdays from 8 am to 5 pm. Check posted signs.';
+    }
+  }
   const level = transport?.parking_level_inventory?.find(({ area_id }) => area_id === record.id);
   if (garage) {
     el('area-spec').textContent += ' · ' + garage.facility.name;
@@ -1667,6 +1686,14 @@ function showParkingStall(stall) {
     modeled_short_stay: 'Modeled short-stay marking.',
     modeled_accessible_marking: 'Modeled accessible marking.',
   }[stall.use] ?? 'Modeled stall outline.') + ' Check posted parking signs.';
+  const link = el('stall-approach');
+  const target = transport?.area_endpoints?.[stall.area_id];
+  const plan = target && planCampusRoute('drive', 'lincoln', target, false);
+  link.hidden = !plan?.result;
+  if (plan?.result) {
+    link.href = areaURL('campus', { route: 'drive', from: 'lincoln', to: target, view: '3d' });
+    el('parking-stall-info').textContent += ' From Lincoln to the lot approach only. No stall availability data.';
+  } else link.removeAttribute('href');
   el('parking-stall-gis').textContent = stall.id;
 }
 
@@ -1836,6 +1863,13 @@ function bindCampusRoutes() {
   const summary = el('campus-route-status');
   const avoidStepsInput = el('campus-route-avoid-steps');
   const alternate = el('campus-route-alternate');
+  const withSteps = el('route-with-steps');
+  withSteps.addEventListener('click', () => {
+    avoidStepsInput.checked = false;
+    syncRouteOptions();
+    previewRoute(false, viewMode === 'walk');
+    (viewMode === 'walk' ? playback : show).focus({ preventScroll: true });
+  });
   const playback = el('campus-route-playback');
   const endpoints = data.route_endpoints;
   const show = el('show-campus-route');
@@ -1861,7 +1895,7 @@ function bindCampusRoutes() {
     mobility.showRoute(null);
     displayedRouteBounds = displayedRouteLine = null;
     summary.textContent = '';
-    summary.hidden = alternate.hidden = clearWalk.hidden = true;
+    summary.hidden = withSteps.hidden = alternate.hidden = clearWalk.hidden = true;
     clear.disabled = true;
     const url = new URL(location.href);
     for (const key of ['route', 'from', 'to', 'steps']) url.searchParams.delete(key);
@@ -1902,7 +1936,9 @@ function bindCampusRoutes() {
     mobility.showRoute(result, mode.value);
     displayedRouteBounds = null;
     displayedRouteLine = result?.points ?? null;
-    clear.disabled = !result;
+    // A failed preview also owns a URL and a status. Let Clear release both.
+    clear.disabled = false;
+    withSteps.hidden = true;
     clearWalk.hidden = !(onGuidedRoute && result);
     summary.hidden = false;
     const url = new URL(window.location.href);
@@ -1923,7 +1959,16 @@ function bindCampusRoutes() {
     }
     if (!result) {
       if (start.id === end.id) summary.textContent = 'Choose two different locations.';
-      else if (avoidSteps) summary.textContent = 'No connection avoids all mapped steps for those points.';
+      else if (avoidSteps) {
+        const other = planCampusRoute('walk', from.value, to.value, false)?.result;
+        const stairRoute = other?.edges.some(edge => edge.stairs);
+        summary.textContent = stairRoute ? 'No mapped route avoids steps between these points.' :
+          'No mapped walking route connects these points, even with steps.';
+        if (stairRoute) {
+          withSteps.textContent = 'Allow steps and preview · ' + Math.round(other.metres).toLocaleString('en-US') + ' m';
+          withSteps.hidden = false;
+        }
+      }
       else summary.textContent = 'This map has no connected route for those points.';
       renderSoon();
       return;
@@ -2270,6 +2315,18 @@ bindButton('show-environment', () => {
   if (!opening) el('show-environment').focus({ preventScroll: true });
 });
 bindButton('show-map-layers', () => setLayersOpen(el('map-layers').hidden));
+// The static export omits the local research module and its data entirely.
+if (campus && terrain && reviewModule) {
+  import(reviewModule).then(({ mountReview }) => {
+    reviewLayers = mountReview({
+      map, panel: el('map-layers'), camera, controls, terrain, origin: data.origin_wgs84,
+      renderSoon, open: () => setLayersOpen(true),
+      reset: () => { clearPlace(); showLayerDetail(); },
+      preview
+    });
+    renderSoon();
+  }).catch(error => console.warn('Local GIS review unavailable', error));
+}
 lightHourInput.addEventListener('input', applyLighting);
 lightHourInput.addEventListener('change', () => {
   if (weatherInput.value === 'date') syncWeather();
@@ -2385,8 +2442,9 @@ el('minimap-dock').hidden = false;
 el('minimap-dock').addEventListener('toggle', renderSoon);
 bindButton('overview-map', () => {
   const point = viewMode === 'walk' ? walkCamera.position.clone() : controls.target.clone();
-  if (viewMode !== 'walk' && minimapSelection) {
-    const [x, z] = minimapSelection;
+  const selected = reviewLayers?.point ?? minimapSelection;
+  if (viewMode !== 'walk' && selected) {
+    const [x, z] = selected;
     point.set(x, (terrain?.heightAt(x, z) ?? 0) + 4, z);
   }
   showCampusMap('top', true);

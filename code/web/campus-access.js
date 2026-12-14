@@ -21,7 +21,7 @@ import { addGerstenCoveredWalk } from './campus-athletic-court.js?v=gersten-cove
 import { addUniversityForecourtWalk, scopeUniversityGarageRoads } from './campus-university-hall.js?v=garage-portals';
 import { addUniversityFlagpoleEndpoint } from './campus-university-terrace.js?v=walk-support';
 import { addMcCarthyEntryRoute } from './mccarthy-frontage.js?v=mccarthy-entry';
-import { addCommunicationArtsEntranceRoute } from './communication-arts-entries.js';
+import { addFitzpatrickApproach } from './communication-arts-entries.js';
 import { addMcKayQuadWalk } from './campus-south-housing.js?v=westchester-access';
 import { addNativeMeadowRoutes } from './campus-native-meadows.js?v=native-meadows';
 import { addEastAnnexAisleEndpoint } from './campus-eastern-aisle.js?v=east-annex-aisle';
@@ -88,6 +88,13 @@ export function prepareCampusAccess(data, sites, transport) {
   addFoundersRoutes(data, founders);
   const mbongi = sites?.north_quad?.mbongi_approach;
   addMbongiRoutes(data, mbongi);
+  const link=delRey?.lower_return;
+  if (link && !data.highways.some(w=>w.id===link.id) &&
+      [link.nodes[0],link.nodes.at(-1)].every(node=>data.highways.some(w=>w.osm_node_ids.includes(node)))) {
+    data.highways.push({id:link.id,name:link.label,highway:'footway',footway:'sidewalk',surface:'concrete',
+      pedestrian_candidate:true,vehicle_candidate:false,authored_pavement:true,width:String(link.width_m),
+      osm_node_ids:link.nodes,centerline_xz_m:link.xz_m,reference_alignment:link.source_ids,source_ids:link.source_ids});
+  }
   const whelanLot = sites?.north_quad?.whelan_lot;
   addWhelanLotEndpoints(data, whelanLot);
   if (palmEast) data.route_endpoints.walk.push(palmEast.endpoint);
@@ -104,7 +111,8 @@ export function prepareCampusAccess(data, sites, transport) {
   addJesuitCommonsPath(data, sites?.jesuit_community?.frontage);
   const fitzpatrick = sites?.central?.buildings?.['lmu/fitzpatrick-pavilion'];
   addFitzpatrickPassage(data,fitzpatrick);
-  addCommunicationArtsEntranceRoute(data, sites?.academic_core?.buildings?.['way/420830462']?.exterior_entries);
+  addFitzpatrickApproach(data, sites?.central?.buildings?.['lmu/broccoli-theater']?.north_approach);
+  addFitzpatrickApproach(data, sites?.academic_core?.buildings?.['way/420830462']?.exterior_entries?.east?.route);
   addDoolanStairApproaches(data,sites?.engineering_quad?.doolan_access);
   addEastHallNorthWalk(data,sites?.central?.buildings?.['way/420829708']?.north_court);
   const outdoorPassages = [sites?.pereira_passage && { ...sites.pereira_passage, label: 'Pereira Hall · covered passage' },

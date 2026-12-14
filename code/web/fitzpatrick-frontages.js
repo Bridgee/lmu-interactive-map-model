@@ -240,6 +240,7 @@ export function buildFitzpatrickCourts(terrain, layout, umbrellas) {
     setGroundUV(geometry);
     const mesh = new THREE.Mesh(geometry,pavement);
     mesh.name = 'Fitzpatrick · '+name;
+    mesh.userData.walkSurface = true;
     mesh.receiveShadow = true;
     group.add(mesh);
   };

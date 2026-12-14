@@ -126,8 +126,7 @@ export function buildCommunicationArtsGround(group, layout, terrain) {
   }
 }
 
-export function addCommunicationArtsEntranceRoute(data, layout) {
-  const route = layout?.east.route;
+export function addFitzpatrickApproach(data, route) {
   if (!route || data.highways.some(({id}) => id === route.id)) return;
   const passage = data.highways.find(({id}) => id === 'lmu/path/sftv-covered-walk');
   const junction = passage?.osm_node_ids.indexOf(route.junction_node) ?? -1;
@@ -136,7 +135,7 @@ export function addCommunicationArtsEntranceRoute(data, layout) {
     id: route.id, highway: 'footway', pedestrian_candidate: true, vehicle_candidate: false,
     centerline_xz_m: [passage.centerline_xz_m[junction], route.end_xz_m],
     osm_node_ids: [route.junction_node, route.endpoint.node], width: '2.15', surface: 'concrete',
-    authored_pavement: true, reference_alignment: ['COM-ENTRY-LMU','FP-TOUR-02'],
+    authored_pavement: true, reference_alignment: route.endpoint.source_ids ?? ['COM-ENTRY-LMU','FP-TOUR-02'],
   });
   data.route_endpoints.walk.push(route.endpoint);
 }

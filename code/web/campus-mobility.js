@@ -35,7 +35,7 @@ function stripMesh(positions, color, name, finish) {
   return mesh;
 }
 
-function wayWidth(way, walking) {
+export function wayWidth(way, walking) {
   if (/^\d+(\.\d+)?(?:\s*m)?$/.test(way.width ?? '')) return THREE.MathUtils.clamp(parseFloat(way.width), 1, 23);
   if (walking) return way.highway === 'steps' ? 1.8 : way.footway === 'crossing' ? 2.9 : 1.75;
   if (way.service === 'parking_aisle' || way.service === 'driveway') return 3.3;
@@ -325,7 +325,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
               pavementBend(positions, null, way.centerline_xz_m[i - 2], a, line[1], detail.width_m, landing, 0);
             }
           } else {
-            drapedStrip(positions, a, b, detail.width_m, terrain, 0.19);
+            drapedStrip(positions, a, b, detail.width_m, terrain, detail.paving_lift_m ?? .19);
           }
           const id = `pavement/${way.id}/${left}>${right}/${piece}`;
           const count = positions.length / 3 - start;
@@ -387,7 +387,12 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
   }
   if (sidewalkEdges.length) finishSurfaces.add(stripMesh(sidewalkEdges,null,'Raised sidewalk edges',groundMaterial('concrete',0xb2aa9b)));
   const detailedPaths = new THREE.Group();
-  for (const [color,positions] of verge) detailedPaths.add(stripMesh(positions,color,'Grass joints and walkway edge',groundMaterial('soil',color)));
+  for (const [color,positions] of verge) {
+    const backing=stripMesh(positions,color,'Grass joints and walkway edge',groundMaterial('soil',color));
+    // Open joints between slabs rest on the rendered base course.
+    backing.userData.walkFinish=backing.userData.gradeSupport=true;
+    detailedPaths.add(backing);
+  }
   for (const [key, positions] of paving) {
     const [kind, color, landing] = key.split(':');
     const mesh = stripMesh(positions, color, landing ? 'LeVecke · graded Leavey approach paving' : 'Paving on verified mapped walks',

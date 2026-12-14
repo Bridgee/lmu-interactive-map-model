@@ -25380,7 +25380,7 @@
       "detail": "Plan key 5 locates the Seaver-side pedestrian stair. Key 7 confirms underground parking. North arrows show separate entry and exit movements. Built photographs show the stair and planted roof.",
       "views": [
         {
-          "heading_degrees": 120,
+          "heading_degrees": 106,
           "detail": "Read plan keys 5, 6 and 7 and both vehicle directions.",
           "url": "https://api.coarchitects.com/wp-content/uploads/2022/09/LMU-Site-Plan.jpg",
           "link_label": "Open CO Architects site plan",
@@ -25398,10 +25398,10 @@
             "label": "Lot D stairs from the Seaver side",
             "feature_id": "way/703233794",
             "xz_m": [
-              -139.45,
+              -132.55,
               -8.4
             ],
-            "heading_degrees": 139,
+            "heading_degrees": 141,
             "pitch_degrees": -16,
             "horizontal_fov_degrees": 82,
             "eye_height_m": 1.65
@@ -25515,7 +25515,7 @@
       "position_basis": "Modeled public-side comparison anchor from registered source views. Confirm actual field station before capture.",
       "views": [
         {
-          "heading_degrees": 133,
+          "heading_degrees": 106,
           "detail": "Capture both rails, stairs and lower landing from above."
         },
         {

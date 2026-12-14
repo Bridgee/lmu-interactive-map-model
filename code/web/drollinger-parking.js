@@ -3,7 +3,8 @@ import { campusRoadScope } from './campus-road-scope.js';
 import { bindGarageSurface } from './campus-mobility-areas.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { drapedStrip } from './campus-terrain.js';
-import { groundMaterial } from './campus-ground-material.js?v=gis-exhibit';
+import { cutSurfaceOpening } from './terrain-grid.js';
+import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildMappedStairs } from './campus-stairs.js';
 
@@ -121,6 +122,24 @@ function stairFrame(spec) {
   const left = [forward[1],-forward[0]];
   const point = (along, across) => head.map((value,axis) => value+along*forward[axis]+across*left[axis]);
   return { head, toe, length, forward, left, point, end:length+spec.landing_length_m };
+}
+
+// Leave the warning strip and the top of the first tread intact. Keep ground
+// finishes, walk overlay and the physical apron out of the descending flight.
+export function cutDrollingerStairOpening(scene, mobility, spec) {
+  if (!spec || !mobility) return;
+  const { point, end } = stairFrame(spec);
+  const w = spec.width_m / 2;
+  const ring = [[.16,w],[end,w],[end,-w],[.16,-w]].map(([along,across]) => {
+    const [x,z] = point(along,across);
+    return [x,0,z];
+  });
+  function trim(mesh, ranges) {
+    if (cutSurfaceOpening(mesh,ring,ranges) && mesh.geometry.attributes.uv) setGroundUV(mesh.geometry);
+  }
+  scene.traverse(mesh => { if (mesh.userData.curbApron) trim(mesh); });
+  for (const mesh of mobility.detailedPaths.children) trim(mesh,mesh.userData.pavementSegments);
+  trim(mobility.paths,mobility.paths.userData.featureRanges);
 }
 
 export function drollingerStairRecess(spec) {

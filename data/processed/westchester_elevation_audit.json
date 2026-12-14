@@ -545,9 +545,9 @@
     }
   ],
   "ground_anchor_difference_rmse_m": 0.11,
-  "building_count": 88,
+  "building_count": 89,
   "building_comparison_counts": {
-    "height_available": 70,
+    "height_available": 71,
     "unmatched": 13,
     "ambiguous_footprint": 5
   },
@@ -601,8 +601,10 @@
       "model_roof_profile": {
         "basis": "USGS B23 lidar and DEM tied to reference imagery",
         "roof_planes_m": [
+          52.53,
           55.5,
           57.1,
+          58.56,
           58.7,
           60.7
         ],
@@ -659,7 +661,9 @@
           "AF-HANNON-SQ",
           "AF-HANNON-LANE",
           "AF-HANNON-EARTH",
-          "AF-B23"
+          "AF-B23",
+          "WHH-ROOF-AIR",
+          "WHH-ROOF-LMU"
         ]
       }
     },
@@ -701,7 +705,8 @@
           "RM-GMAP",
           "RM-EARTH",
           "LMU-MCC",
-          "MC-2026"
+          "MC-2026",
+          "MC-AERIAL-ENTRY"
         ]
       }
     },
@@ -787,7 +792,7 @@
     },
     {
       "id": "way/420670736",
-      "name": null,
+      "name": "Canisius House",
       "scene_height_m": 8.7,
       "scene_height_source": "osm_height_tag",
       "b23_footprint_vertex_ground_m": {
@@ -816,7 +821,17 @@
         "highest_over_median_ground_m": 6.42,
         "source_ids": [
           "WB-NAIP",
-          "WB-SV-NW"
+          "WB-SV-NW",
+          "JC-MAP",
+          "JC-FRONT",
+          "JC-MORLEY",
+          "JC-AERIAL",
+          "JC-N1",
+          "JC-N2",
+          "JC-N3",
+          "JC-CAN-WEST",
+          "JC-CAN-NORTH",
+          "JC-CAN-ROOF"
         ]
       }
     },
@@ -925,7 +940,14 @@
           "AF-LOT-F-S",
           "AF-LOT-F-EARTH",
           "AF-B23",
-          "EH-W1"
+          "EH-W1",
+          "FL-E5",
+          "FL-E6",
+          "EH-LOT-F-EAST",
+          "EH-SERVICE-WEST",
+          "EH-PARKING-NORTH",
+          "EH-LMU",
+          "RP-A2"
         ]
       }
     },
@@ -966,7 +988,9 @@
           "C-G3",
           "AF-EARTH",
           "AF-B23",
-          "AF-POND"
+          "AF-POND",
+          "FOLEY-CFA",
+          "FOLEY-PLAZA-2024"
         ]
       }
     },
@@ -1139,7 +1163,10 @@
           "AC-TOUR-VON",
           "AC-G3",
           "AC-EARTH",
-          "AC-B23"
+          "AC-B23",
+          "VA-SOLAR-AIR",
+          "VA-ATRIUM-TOUR",
+          "VA-SOLAR-LMU"
         ]
       }
     },
@@ -1323,7 +1350,7 @@
       "model_roof_profile": {
         "basis": "USGS B23 lidar and DEM tied to reference imagery",
         "roof_planes_m": [
-          49.57
+          49.59
         ],
         "highest_elevation_m": 51.1,
         "median_perimeter_ground_m": 45.51,
@@ -1333,13 +1360,17 @@
           "AF-IGN-E2",
           "AF-EARTH",
           "AF-B23",
-          "AF-WORK"
+          "AF-WORK",
+          "FA-SOUTH",
+          "FA-INBETWEEN",
+          "FA-NORTH-PHOTO",
+          "FA-ORTHO"
         ]
       }
     },
     {
       "id": "way/420830318",
-      "name": null,
+      "name": "Ignatian Commons",
       "scene_height_m": 7.7,
       "scene_height_source": "osm_height_tag",
       "b23_footprint_vertex_ground_m": {
@@ -1370,7 +1401,14 @@
         "highest_over_median_ground_m": 5.88,
         "source_ids": [
           "WB-NAIP",
-          "WB-SV-NW"
+          "WB-SV-NW",
+          "JC-MAP",
+          "JC-FRONT",
+          "JC-MORLEY",
+          "JC-AERIAL",
+          "JC-N1",
+          "JC-N2",
+          "JC-N3"
         ]
       }
     },
@@ -1472,7 +1510,11 @@
           "AF-EARTH",
           "AF-MAPS",
           "AF-COM-LMU",
-          "AF-B23"
+          "AF-B23",
+          "COM-ENTRY-LMU",
+          "COM-NORTH-LOAD",
+          "COM-SOUTH-EARTH",
+          "FP-TOUR-02"
         ]
       }
     },
@@ -1773,13 +1815,15 @@
         "source_ids": [
           "AF-EAST-ANNEX-AIR",
           "AF-RESEARCH-SV",
-          "AF-B23"
+          "AF-B23",
+          "EA-C4",
+          "EA-ORTHO"
         ]
       }
     },
     {
       "id": "way/420830640",
-      "name": null,
+      "name": "Casa Rodriguez",
       "scene_height_m": 3.3,
       "scene_height_source": "osm_height_tag",
       "b23_footprint_vertex_ground_m": {
@@ -1809,7 +1853,15 @@
         "highest_over_median_ground_m": 3.33,
         "source_ids": [
           "WB-NAIP",
-          "WB-SV-NW"
+          "WB-SV-NW",
+          "JC-MAP",
+          "JC-FRONT",
+          "JC-MORLEY",
+          "JC-AERIAL",
+          "JC-N1",
+          "JC-N2",
+          "JC-N3",
+          "JC-HILTON-2011"
         ]
       }
     },
@@ -1846,7 +1898,9 @@
         "source_ids": [
           "AF-EAST-ANNEX-AIR",
           "AF-NORTH-SV",
-          "AF-B23"
+          "AF-B23",
+          "EA-C1",
+          "EA-ORTHO"
         ]
       }
     },
@@ -1917,7 +1971,10 @@
         "highest_over_median_ground_m": 3.85,
         "source_ids": [
           "WB-NAIP",
-          "WB-SV-LOT-F-END"
+          "WB-SV-LOT-F-END",
+          "EA-SOUTH-MAP",
+          "EA-C5",
+          "EA-ORTHO"
         ]
       }
     },
@@ -1956,7 +2013,11 @@
           "WB-NAIP",
           "WB-LMU-MAP",
           "WB-SV-CAGE-W",
-          "WB-SV-CAGE-E"
+          "WB-SV-CAGE-E",
+          "PS-CAGE",
+          "PS-PARK",
+          "B23-LPC",
+          "PS-AERIAL"
         ]
       }
     },
@@ -2234,7 +2295,10 @@
           "AF-EAST-ANNEX-AIR",
           "AF-NORTH-SV",
           "AF-RESEARCH-SV",
-          "AF-B23"
+          "AF-B23",
+          "EA-C2",
+          "EA-C3",
+          "EA-ORTHO"
         ]
       }
     },
@@ -2318,7 +2382,16 @@
         "source_ids": [
           "AF-HILTON",
           "AF-HILTON-AERIAL",
-          "AF-B23"
+          "AF-B23",
+          "RP-H1",
+          "RP-H2",
+          "RP-H3",
+          "RP-H4",
+          "RP-H5",
+          "LS-02",
+          "LS-03",
+          "LS-04",
+          "LS-05"
         ]
       }
     },
@@ -2357,7 +2430,12 @@
           "WB-NAIP",
           "WB-LMU-MAP",
           "WB-EARTH",
-          "WB-MAPS-3D"
+          "WB-MAPS-3D",
+          "FL-E2",
+          "FL-E3",
+          "FL-E4",
+          "FL-E6",
+          "FMA-MAP"
         ]
       }
     },
@@ -2396,7 +2474,8 @@
           "WB-NAIP",
           "WB-LMU-MAP",
           "WB-EARTH",
-          "WB-MAPS-3D"
+          "WB-MAPS-3D",
+          "FMC-MAP"
         ]
       }
     },
@@ -2569,7 +2648,18 @@
         "source_ids": [
           "AF-LEAVEY-SV",
           "AF-LEAVEY-EARTH",
-          "AF-B23"
+          "AF-B23",
+          "LV-W1",
+          "LV-W2",
+          "LV-E1",
+          "LV-E2",
+          "LV-OFFICIAL",
+          "LV-AERIAL",
+          "LV-COLLINS-E",
+          "LV-EDGE-AIR",
+          "LV-SOUTH-COURT",
+          "LV-SOUTH-ENTRY-2018",
+          "LV-SOUTH-LIDAR"
         ]
       }
     },
@@ -2745,7 +2835,8 @@
         "highest_over_median_ground_m": 3.85,
         "source_ids": [
           "WB-NAIP",
-          "WB-LMU-MAP"
+          "WB-LMU-MAP",
+          "FMT-MAP"
         ]
       }
     },
@@ -2783,7 +2874,9 @@
         "source_ids": [
           "AF-BIRD",
           "AF-BIRD-EARTH",
-          "AF-B23"
+          "AF-B23",
+          "BN-W1",
+          "BN-W2"
         ]
       }
     },
@@ -2823,7 +2916,15 @@
         "highest_over_median_ground_m": 14.13,
         "source_ids": [
           "BL-LETTERS-PHOTO",
-          "BL-LETTERS-EARTH"
+          "BL-LETTERS-EARTH",
+          "JC-MORLEY",
+          "JC-AERIAL",
+          "JC-N1",
+          "JC-N2",
+          "JC-N3",
+          "XA-LMU-ENTRY",
+          "XA-AERIAL-FRONT",
+          "XA-LMU-BLUFF"
         ]
       }
     },
@@ -2912,9 +3013,9 @@
     },
     {
       "id": "way/1078085704",
-      "name": null,
-      "scene_height_m": 6.0,
-      "scene_height_source": "estimated_context_default",
+      "name": "Loyola Boulevard gatehouse",
+      "scene_height_m": 2.91,
+      "scene_height_source": "lidar_roof_and_dem",
       "b23_footprint_vertex_ground_m": {
         "minimum": 46.13,
         "maximum": 46.18,
@@ -2923,6 +3024,19 @@
       },
       "county_comparison": {
         "status": "unmatched"
+      },
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          49.1
+        ],
+        "highest_elevation_m": 49.1,
+        "median_perimeter_ground_m": 46.19,
+        "highest_over_median_ground_m": 2.91,
+        "source_ids": [
+          "WB-NAIP",
+          "B23-LPC-Loyola"
+        ]
       }
     },
     {
@@ -3128,6 +3242,7 @@
       "model_roof_profile": {
         "basis": "USGS B23 lidar and DEM tied to reference imagery",
         "roof_planes_m": [
+          48.31,
           50.38,
           51.12,
           53.93,
@@ -3144,7 +3259,13 @@
           "AC-SV-ARTS",
           "AC-G3",
           "AC-EARTH",
-          "AC-B23"
+          "AC-B23",
+          "BA-S1",
+          "BA-S2",
+          "BA-S3",
+          "BA-DUNNING-N",
+          "BA-LABAND",
+          "BA-HOGAN"
         ]
       }
     },
@@ -3176,6 +3297,47 @@
       },
       "county_comparison": {
         "status": "unmatched"
+      }
+    },
+    {
+      "id": "lmu/pereira-annex",
+      "name": "Pereira Annex",
+      "scene_height_m": 3.98,
+      "scene_height_source": "lidar_roof_and_dem",
+      "b23_footprint_vertex_ground_m": {
+        "minimum": 46.68,
+        "maximum": 47.29,
+        "median": 46.83,
+        "spread": 0.6
+      },
+      "county_comparison": {
+        "status": "height_available",
+        "id": "436035811593",
+        "source": "LARIAC2",
+        "approximate_footprint_iou": 0.775,
+        "next_best_iou": 0.0,
+        "height_ft": 11.62,
+        "height_m": 3.54,
+        "roof_elevation_ft_as_published": 165.24
+      },
+      "county_minus_scene_height_m": -0.44,
+      "model_roof_profile": {
+        "basis": "USGS B23 lidar and DEM tied to reference imagery",
+        "roof_planes_m": [
+          50.93
+        ],
+        "highest_elevation_m": 50.93,
+        "median_perimeter_ground_m": 46.951,
+        "highest_over_median_ground_m": 3.98,
+        "source_ids": [
+          "PA-OFFICIAL",
+          "PA-S1",
+          "PA-N2",
+          "PA-AIR",
+          "B23-LPC",
+          "PA-WEST-EARTH",
+          "PA-NORTH-EARTH"
+        ]
       }
     }
   ]

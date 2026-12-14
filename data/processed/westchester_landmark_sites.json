@@ -110,8 +110,8 @@
       },
       "portico_surface": {
         "edge_z_m": -293.84,
-        "inside_z_m": -294.73,
-        "width_m": 10.76
+        "inside_z_m": -296.12,
+        "width_m": 11.15
       },
       "covered_portico": {
         "building_id": "way/420830503",
@@ -872,13 +872,15 @@
             10.32
           ],
           "rise_m": [
-            42.86,
-            45.67
+            42.64,
+            44.5
           ],
           "width_m": 1.48,
-          "risers": 19,
+          "risers": 13,
           "top_landing_m": 1.15,
-          "basis": "One long, light-colored, building-side exterior flight is visible on the overhead and north-oblique views. Rise and stair head are estimated."
+          "basis": "Independent wall-side flight from aerial and oblique references. B23 ground bands near either end support provisional 42.64–44.50 m NAVD88. Only two classified points at lower end. Tread count and horizontal alignment estimated, not a routed link.",
+          "level_review": "westchester_leavey_stair.json",
+          "toe_extension_m": 0.46
         },
         "source_ids": [
           "LV-STAIR-EARTH",
@@ -960,19 +962,19 @@
                 ],
                 [
                   16.6,
-                  2.1
+                  1.7
                 ],
                 [
                   15.9,
-                  2.64
+                  1.79
                 ],
                 [
                   11.32,
-                  2.1
+                  1.84
                 ],
                 [
                   9.6,
-                  2.46
+                  1.86
                 ]
               ]
             }
@@ -994,38 +996,38 @@
           "tufts": [
             [
               10.2,
-              1.67,
-              0.37,
+              1.595,
+              0.18,
               0.42
             ],
             [
               10.9,
-              1.77,
-              0.37,
+              1.595,
+              0.18,
               0.45
             ],
             [
               11.61,
-              1.92,
-              0.33,
+              1.595,
+              0.18,
               0.43
             ],
             [
               12.76,
-              1.67,
-              0.37,
+              1.595,
+              0.18,
               0.51
             ],
             [
               14.06,
-              1.83,
-              0.36,
+              1.595,
+              0.18,
               0.48
             ],
             [
               15.31,
-              1.87,
-              0.46,
+              1.595,
+              0.18,
               0.51
             ],
             [
@@ -1188,6 +1190,7 @@
       "status": "mapped_alignment_visual_width_estimate"
     },
     "way/816965829": {
+      "paving_lift_m": 0.105,
       "width_m": 5.0,
       "color": "#bab3a5",
       "source_ids": [
@@ -1197,6 +1200,7 @@
       "status": "mapped_centerline_estimated_width"
     },
     "way/816965804": {
+      "paving_lift_m": 0.105,
       "width_m": 4.75,
       "color": "#a8a39a",
       "source_ids": [
@@ -1215,6 +1219,7 @@
       "status": "mapped_centerline_estimated_width"
     },
     "way/798209061": {
+      "paving_lift_m": 0.105,
       "width_m": 4.35,
       "color": "#c6bda9",
       "source_ids": [
@@ -3892,8 +3897,14 @@
         "node": 7630230581
       },
       "deck_preview": {
-        "start_xz_m": [-69, 106],
-        "look_at_xz_m": [-42, 102],
+        "start_xz_m": [
+          -69,
+          106
+        ],
+        "look_at_xz_m": [
+          -42,
+          102
+        ],
         "access": "virtual_preview_only",
         "access_source_url": "https://studentaffairs.lmu.edu/wellness/campusrecreationandstudentfacilities/facilities/burnsrecreationcenter/brcpool/"
       },
@@ -8902,20 +8913,30 @@
           "label": "Loyola Circle · east approach STOP",
           "osm_control_id": "node/9884183954",
           "text": "STOP",
-          "xz_m": [-182.5, 94.3],
+          "xz_m": [
+            -182.5,
+            94.3
+          ],
           "heading_degrees": 94,
           "match_basis": "same_approach",
-          "source_ids": ["SV-20"]
+          "source_ids": [
+            "SV-20"
+          ]
         },
         {
           "id": "lmu/traffic/loyola-circle-west-stop",
           "label": "Loyola Circle · west approach STOP",
           "osm_control_id": "node/7629988679",
           "text": "STOP",
-          "xz_m": [-228.5, 111.4],
+          "xz_m": [
+            -228.5,
+            111.4
+          ],
           "heading_degrees": -76,
           "match_basis": "same_approach",
-          "source_ids": ["osm"],
+          "source_ids": [
+            "osm"
+          ],
           "reference_status": "osm_control_estimated_board"
         }
       ],
@@ -10073,6 +10094,22 @@
             ],
             [
               -136.2,
+              -136.31
+            ],
+            [
+              -135.345,
+              -136.31
+            ],
+            [
+              -135.345,
+              -133.41
+            ],
+            [
+              -136.2,
+              -133.41
+            ],
+            [
+              -136.2,
               -121.45
             ],
             [
@@ -10123,10 +10160,51 @@
               ],
               [
                 -136.2,
-                -139.67
+                -133.41
+              ]
+            ],
+            [
+              [
+                -136.2,
+                -133.41
+              ],
+              [
+                -135.345,
+                -133.41
+              ]
+            ],
+            [
+              [
+                -135.345,
+                -136.31
+              ],
+              [
+                -136.2,
+                -136.31
+              ]
+            ],
+            [
+              [
+                -136.2,
+                -136.31
+              ],
+              [
+                -136.2,
+                -139.65
               ]
             ]
           ],
+          "terrace_return": {
+            "wall_x_m": -135.345,
+            "door_z_m": -134.86,
+            "opening_z_m": [
+              -136.31,
+              -133.41
+            ],
+            "threshold_lift_m": 0.23,
+            "threshold_depth_m": 0.65,
+            "basis": "AME-03 terrace opening and existing modeled west-facing return. Inferred screen returns bridge the modeled sill to the enclosed deck. Unsurveyed layout, no public entrance or new walk edge."
+          },
           "planters": [
             [
               -156.85,
@@ -10792,7 +10870,26 @@
           "FP-NORTH",
           "FP-EVENING",
           "FP-TOUR-02"
-        ]
+        ],
+        "north_approach": {
+          "id": "lmu/path/broccoli-north-patio",
+          "junction_node": -5527304,
+          "end_xz_m": [
+            -221.8,
+            -11.6
+          ],
+          "endpoint": {
+            "id": "broccoli-north-patio",
+            "label": "Broccoli Theater · north patio",
+            "node": -5531919,
+            "source_ids": [
+              "LMU-BROCCOLI",
+              "BCLA-THEATER-ACCESS",
+              "FP-NORTH"
+            ]
+          },
+          "status": "Modelled north patio near the entry casing, not door access or a certified accessible route. The BCLA directions describe the approach from the west but do not survey endpoints."
+        }
       },
       "way/420831404": {
         "kind": "bird-nest",
@@ -13739,31 +13836,95 @@
           "node": -18504
         }
       ],
+      "lower_return": {
+        "id": "campus/whelan-lower-return",
+        "label": "Whelan Lane · lower sidewalk to Mbongi crossing",
+        "width_m": 1.5,
+        "nodes": [
+          -18502,
+          -18521,
+          -18522,
+          -18523,
+          -18524,
+          -18525,
+          -18526,
+          -18703
+        ],
+        "xz_m": [
+          [
+            -17.52,
+            -341.4
+          ],
+          [
+            -23.75,
+            -348.55
+          ],
+          [
+            -47.63,
+            -372.68
+          ],
+          [
+            -51.54,
+            -376.03
+          ],
+          [
+            -55.57,
+            -378.35
+          ],
+          [
+            -61.46,
+            -378.6
+          ],
+          [
+            -72.16,
+            -375.34
+          ],
+          [
+            -78.95,
+            -373.82
+          ]
+        ],
+        "source_ids": [
+          "LH-14",
+          "FC-W1",
+          "FC-W2",
+          "FC-W3",
+          "FC-W4",
+          "FC-W5",
+          "BN-W1",
+          "BN-W2",
+          "BN-W3",
+          "BN-W4",
+          "BN-ORTHO",
+          "way/816074667"
+        ],
+        "basis": "2026-12-12 model fit to previously documented continuous south sidewalk and road bend. Width, offsets and heights estimated. Outdoor route only. Curb transitions, slope and permission not field verified."
+      },
       "sidewalk_runs_xz_m": [
         [
           [
-            -46.57,
-            -373.64
+            -47.63,
+            -372.68
           ],
           [
-            -22.85,
-            -349.47
+            -23.75,
+            -348.55
           ]
         ],
         [
           [
-            -22.85,
-            -349.47
+            -23.75,
+            -348.55
           ],
           [
-            -17.37,
-            -341.57
+            -17.52,
+            -341.4
           ]
         ],
         [
           [
-            -17.37,
-            -341.57
+            -17.52,
+            -341.4
           ],
           [
             -14.44,
@@ -13896,22 +14057,22 @@
       "red_curb_xz_m": [
         [
           [
-            -46.01,
-            -374.76
+            -47.02,
+            -373.32
           ],
           [
-            -18.19,
-            -345.92
+            -23.13,
+            -349.18
           ]
         ],
         [
           [
-            -17.59,
-            -345.95
+            -23.13,
+            -349.18
           ],
           [
-            -17.11,
-            -343.56
+            -18.14,
+            -343.41
           ]
         ],
         [
@@ -15080,38 +15241,30 @@
       "road_edge": {
         "sidewalk_xz_m": [
           [
-            -46.57,
-            -373.64
+            -47.63,
+            -372.68
           ],
           [
-            -50.12,
-            -377.49
+            -51.54,
+            -376.03
           ],
           [
-            -53.9,
-            -380.46
-          ],
-          [
-            -57.79,
-            -382.48
+            -55.57,
+            -378.35
           ]
         ],
         "curb_xz_m": [
           [
-            -45.97,
-            -374.31
+            -47.02,
+            -373.32
           ],
           [
-            -49.53,
-            -378.02
+            -51.06,
+            -376.71
           ],
           [
-            -53.36,
-            -381.03
-          ],
-          [
-            -57.08,
-            -383.22
+            -55.3,
+            -379.15
           ]
         ],
         "hydrant_xz_m": [
@@ -28901,10 +29054,6 @@
     },
     "loyola_80th": {
       "id": "loyola-80th-entry",
-      "booth_xz_m": [
-        -210.3,
-        343.85
-      ],
       "median_xz_m": [
         [
           -209.8,
@@ -28996,7 +29145,7 @@
           ]
         }
       ],
-      "status": "Street-facing walls and curb positions from June 2024. Booth observed October 2011 and checked against overhead median. School lettering approximates the historical photo, pending field confirmation of the 2025 replacement. Vehicle entry remains restricted in the route graph.",
+      "status": "Street-facing walls and curb positions from June 2024. One mapped median booth, B23 roof fit checked 2026-12-12. Glazing based on October 2011 reference. School lettering approximates the historical photo, pending field confirmation of the 2025 replacement. Vehicle entry remains restricted in the route graph.",
       "crossings_xz_m": [
         [
           [
@@ -29038,7 +29187,8 @@
             414.0
           ]
         ]
-      ]
+      ],
+      "booth_feature_id": "way/1078085704"
     },
     "ground_surfaces": [
       {
@@ -34654,12 +34804,12 @@
           45.99
         ],
         [
-          -125.2,
-          46.21
+          -123.06,
+          46.24
         ],
         [
-          -123.52,
-          46.67
+          -121.38,
+          46.68
         ],
         [
           -112.82,
@@ -34667,28 +34817,28 @@
         ]
       ],
       "upper_paving_xz_m": [
-        -123.52,
+        -121.38,
         39.4,
         -112.82,
         58.16
       ],
       "tree_beds_xz_m": [
         [
-          -118.75,
+          -117.7875,
           41.66,
-          8.25,
+          6.325,
           1.64
         ],
         [
-          -118.58,
+          -117.6025,
           49.54,
-          8.65,
+          6.695,
           1.83
         ],
         [
-          -118.57,
+          -117.6225,
           54.05,
-          8.55,
+          6.655,
           1.72
         ],
         [
@@ -34700,13 +34850,13 @@
       ],
       "trees": [
         [
-          -122.0,
+          -120.25,
           41.7,
           4.46,
           1.35
         ],
         [
-          -118.55,
+          -117.82,
           41.7,
           4.9,
           1.63
@@ -34718,13 +34868,13 @@
           1.57
         ],
         [
-          -121.8,
+          -120.25,
           49.63,
           4.56,
           1.52
         ],
         [
-          -118.5,
+          -117.82,
           49.6,
           4.98,
           1.61
@@ -34736,13 +34886,13 @@
           1.69
         ],
         [
-          -121.7,
+          -120.25,
           54.15,
           4.65,
           1.62
         ],
         [
-          -118.55,
+          -117.82,
           54.12,
           4.92,
           1.79
@@ -34779,15 +34929,15 @@
           7.2
         ],
         [
-          -122.34,
+          -118.17,
           57.55,
-          6.35
+          5.35
         ]
       ],
       "branch_node": 7629999400,
       "walk_tail_xz_m": [
         [
-          -123.52,
+          -121.38,
           45.28
         ],
         [
@@ -34800,7 +34950,7 @@
         "label": "Life Sciences · Hannon Courtyard atrium"
       },
       "source_url": "https://cse.lmu.edu/50/",
-      "status": "Built arrangement from CO Architects and LMU stop 6, footprint adjusted using Esri and OSM, level changes checked against USGS B23 bare-earth returns. Plant sizes are interpreted from aerial crowns and source photography."
+      "status": "CO Architects and LMU stop 6 layout with Esri and OSM. Main stair band adjusted 2026-12-12 from local USGS B23 sections across the plaza. Three risers, railings, beds, benches and trees remain modeled estimates. No door access verified."
     },
     "arc_of_time": {
       "id": "lmu/place/arc-of-time",
@@ -38322,17 +38472,26 @@
         "roof_elevation_m": 22.08
       },
       "way/1078085704": {
-        "kind": "field",
+        "kind": "gatehouse",
         "colors": {
           "roof": "#a6a599",
           "wall": "#c8c4b1"
         },
         "source_ids": [
-          "WB-NAIP"
+          "WB-NAIP",
+          "B23-LPC-Loyola"
         ],
-        "status": "The mapped structure is offset from the modeled median booth. Imagery does not establish a second structure. Field verification pending.",
+        "status": "Single OSM shell, B23 roof plane measured nearby. Wall positions and trim provisional. No entrance or gate rule inferred.",
         "median_perimeter_ground_m": 46.19,
-        "observed_levels": []
+        "observed_levels": [
+          {
+            "elevation_m": 49.1,
+            "return_count": 133
+          }
+        ],
+        "name": "Loyola Boulevard gatehouse",
+        "roof_elevation_m": 49.1,
+        "roof_analysis": "westchester_loyola_booth.json"
       },
       "lmu/pereira-annex": {
         "name": "Pereira Annex",
@@ -39099,7 +39258,10 @@
           "match_basis": "unmatched",
           "related_way_id": "way/806758860",
           "related_way_direction": "backward",
-          "source_ids": ["DG-N1", "DG-N2"],
+          "source_ids": [
+            "DG-N1",
+            "DG-N2"
+          ],
           "xz_m": [
             54.25,
             -207.61
@@ -40138,7 +40300,7 @@
           -141.35,
           -357.25
         ],
-        "heading_degrees": 34,
+        "heading_degrees": 143,
         "text": "STOP",
         "source_ids": [
           "BN-W5"
@@ -40153,7 +40315,7 @@
           -156.65,
           -278.38
         ],
-        "heading_degrees": 7,
+        "heading_degrees": 172,
         "text": "STOP",
         "source_ids": [
           "RP-N4",
@@ -40169,7 +40331,7 @@
           -438.35,
           -24.03
         ],
-        "heading_degrees": 224,
+        "heading_degrees": -44,
         "text": "STOP",
         "source_ids": [
           "DL-W8"
@@ -40184,7 +40346,7 @@
           -420.08,
           -49.31
         ],
-        "heading_degrees": 53,
+        "heading_degrees": 111,
         "text": "STOP",
         "source_ids": [
           "DL-W9"
@@ -40199,7 +40361,7 @@
           -423.18,
           -32.36
         ],
-        "heading_degrees": 134,
+        "heading_degrees": 44,
         "text": "STOP",
         "source_ids": [
           "DL-W9"
@@ -40247,7 +40409,7 @@
           -530.22,
           71.74
         ],
-        "heading_degrees": -134.3,
+        "heading_degrees": -44,
         "source_ids": [
           "DL-W4",
           "RR-JUNCTION-SV"
@@ -40263,7 +40425,7 @@
           -526.45,
           55.93
         ],
-        "heading_degrees": 46.1,
+        "heading_degrees": 136,
         "source_ids": [
           "DL-W5",
           "RR-JUNCTION-SV"
@@ -40279,7 +40441,7 @@
           -536.55,
           63.02
         ],
-        "heading_degrees": -48.7,
+        "heading_degrees": -131,
         "source_ids": [
           "SV-33",
           "RR-JUNCTION-SV"
@@ -45226,6 +45388,7 @@
         {
           "way_id": "way/817064720",
           "label": "Peace Garden · upper concrete flight",
+          "estimated_level_toe_m": 0.18,
           "width_m": 1.27,
           "model_treads": 9,
           "handrails": true,
@@ -47116,7 +47279,11 @@
         "id": "lmu/traffic/lot-a-loyola-stop",
         "match_basis": "same_approach",
         "osm_control_id": "node/7621560304",
-        "source_ids": ["LY-S1", "LY-S2", "LY-F1"],
+        "source_ids": [
+          "LY-S1",
+          "LY-S2",
+          "LY-F1"
+        ],
         "xz_m": [
           -219.73,
           229.73
@@ -47129,7 +47296,11 @@
         "id": "lmu/traffic/lot-a-driveway-stop",
         "match_basis": "same_approach",
         "osm_control_id": "node/7621560305",
-        "source_ids": ["LY-S1", "LY-S2", "LY-F1"],
+        "source_ids": [
+          "LY-S1",
+          "LY-S2",
+          "LY-F1"
+        ],
         "xz_m": [
           -222.4,
           239.58

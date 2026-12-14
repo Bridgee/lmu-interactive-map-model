@@ -16,6 +16,14 @@ function stairsFrame([a,b]) {
   };
 }
 
+export function eastWingRecess(wall) {
+  if (!wall) return [];
+  const frame=stairsFrame(wall.axis_xz_m);
+  const half=wall.width_m/2-.008;
+  const end=wall.flight_from_to_m[1]+wall.top_landing_m-.008;
+  return [[frame.point(.008-wall.toe_extension_m,-half),frame.point(end,-half),frame.point(end,half),frame.point(.008-wall.toe_extension_m,half)]];
+}
+
 export function addLeaveyEastStairRoute(data, layout) {
   if (!layout) return;
   const way=data.highways.find(({id})=>id===layout.way_id);
@@ -121,14 +129,16 @@ export function buildLeaveyEastStairGround(layout,terrain) {
   for (const stage of layout.centerline_surface) {
     const {from_m:a,to_m:b,floor_m:[bottom,top],risers}=stage;
     if (!risers) {
-      solid('Leavey 4 · continuous paver landing',slab(a,b,bottom-datum,top-datum,.22),[pavers,riserFinish]).userData.walkSurface=true;
+      const slabMesh = solid('Leavey 4 · continuous paver landing',slab(a,b,bottom-datum,top-datum,.22),[pavers,riserFinish]);
+      slabMesh.userData.walkSolid = slabMesh.userData.walkSurface = true;
       continue;
     }
     const run=(b-a)/risers,rise=(top-bottom)/risers;
     for(let index=0;index<risers;index++) {
       const y=bottom+(index+1)*rise-datum;
       const from=a+index*run,to=from+run;
-      solid('Leavey 4 · paver stair tread',slab(from,to,y,y,rise+.19),[pavers,riserFinish]).userData.walkSurface=true;
+      const slabMesh = solid('Leavey 4 · paver stair tread',slab(from,to,y,y,rise+.19),[pavers,riserFinish]);
+      slabMesh.userData.walkSolid = slabMesh.userData.walkSurface = true;
       solid('Leavey 4 · continuous tread nosing',slab(from,from+.046,y+.006,y+.006,.072),[edge,edge]);
     }
     for (const side of [-1,1]) {
@@ -188,14 +198,33 @@ export function buildLeaveyEastStairGround(layout,terrain) {
     const wing={centerline_xz_m:[local.point(a),local.point(b)],step_count:wall.risers};
     const supports={heightAt:(x,z)=>THREE.MathUtils.lerp(base,top,THREE.MathUtils.clamp((local.local(x,z)[0]-a)/(b-a),0,1))-.25};
     const stair=buildMappedStairs(wing,supports,{label:'Leavey 4 · independent white stair beside east wing',width_m:wall.width_m,handrails:true});
+    stair.traverse(mesh=>{ if (mesh.userData.walkStair) mesh.userData.walkSolid=true; });
     group.add(stair);
-    for (const [start,finish,y] of [[0,a,base],[b,b+wall.top_landing_m,top]]) {
+    // Match the cross slope at the low end without transferring that tilt to
+    // the stair treads. The terrain mask and apron share this same frame.
+    const apron=[];
+    const corners=(s)=>{
+      const near=local.point(-wall.toe_extension_m,s),far=local.point(a,s);
+      return [[near[0],terrain.heightAt(...near)+.016,near[1]],[far[0],base,far[1]]];
+    };
+    for (let i=0;i<6;i++) {
+      const [p,q]=corners((i/6-.5)*wall.width_m);
+      const [r,s]=corners(((i+1)/6-.5)*wall.width_m);
+      apron.push(...p,...r,...q,...r,...s,...q);
+    }
+    const ramp=new THREE.BufferGeometry();
+    ramp.setAttribute('position',new THREE.Float32BufferAttribute(apron,3));
+    ramp.computeVertexNormals();
+    const shoe=solid('Leavey 4 · sloped concrete toe',ramp,edge);
+    shoe.userData.walkSurface=true;
+    {
+      const start=b,finish=b+wall.top_landing_m,y=top;
       const landing=new THREE.BoxGeometry(finish-start,.22,wall.width_m+.17);
       const [x,z]=local.point((start+finish)/2);
       const platform=solid('Leavey 4 · east wing exterior landing',landing,edge);
       platform.position.set(x,y-.11,z);
       platform.rotation.y=local.yaw;
-      platform.userData.walkSurface=true;
+      platform.userData.walkSolid = platform.userData.walkSurface = true;
     }
     const flight=b-a, thickness=.15;
     const slope=Math.atan2(top-base,flight);

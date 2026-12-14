@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://bridgee.github.io/lmu-interactive-map-model/">
   <title>LMU Campus Digital Twin</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./code/web/styles.css?v=campus-toolbar">
+  <link rel="stylesheet" href="./code/web/styles.css?v=verges">
   <script type="importmap">
     {"imports":{"three":"./code/web/vendor/three/three.module.min.js"}}
   </script>
@@ -145,6 +145,7 @@
             <article class="building-detail" id="parking-stall-detail" hidden>
               <h3 id="parking-stall-title"></h3>
               <p class="field-note" id="parking-stall-info"></p>
+              <a id="stall-approach" hidden>Directions to the lot approach</a>
               <details class="place-technical"><summary>GIS record</summary><p class="field-note"><code id="parking-stall-gis"></code></p></details>
             </article>
             <div id="area-controls" hidden>
@@ -156,6 +157,7 @@
                 <p class="field-note" id="area-info"></p>
                 <a id="area-route" hidden>Plan a route to this approach</a>
                 <p id="area-policy" class="field-note" hidden></p>
+                <a id="area-reservation" target="_blank" rel="noopener" hidden>Reserved levels · LMU parking manual</a>
                 <a id="area-parking" href="https://admin.lmu.edu/parking/affiliatevisitorparking/" target="_blank" rel="noopener" hidden>LMU parking information</a>
                 <details id="area-technical" class="place-technical">
                   <summary>GIS record and sources</summary>
@@ -220,6 +222,7 @@
             </details>
           </form>
           <p id="campus-route-status" class="field-note" role="status" hidden></p>
+          <button id="route-with-steps" type="button" hidden></button>
           <a id="campus-route-alternate" hidden>Route to the fourth-floor bridge doors</a>
         </div>
         <div class="navigation-actions">
@@ -568,7 +571,7 @@
     if (location.protocol === 'file:') {
       status.textContent = 'Open the hosted map or use a local HTTP server.';
     } else {
-      import('./code/web/viewer.js?v=mobility-evidence').catch((error) => {
+      import('./code/web/viewer.js?v=verges').catch((error) => {
         console.error(error);
         status.textContent = 'The 3D preview could not load. Check that WebGL 2 is available and the server was started from the project folder.';
         status.setAttribute('role', 'alert');

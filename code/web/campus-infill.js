@@ -221,6 +221,30 @@ function workshopRoof(group, profile, roof, elevation) {
   return top;
 }
 
+function finishGatehouse(group, ring, top, roof) {
+  const [a,b,c,d] = ring;
+  const span = (p,q) => Math.hypot(q[0]-p[0], q[1]-p[1]);
+  const width = span(a,d), depth = span(a,b);
+  const frame = new THREE.Group();
+  frame.name = 'Loyola Boulevard · median booth';
+  frame.position.set((a[0]+c[0])/2,0,(a[1]+c[1])/2);
+  frame.rotation.y = Math.atan2(b[0]-a[0],b[1]-a[1]);
+  const sill = 1.25, head = top-.32;
+  for (const side of [-1,1]) {
+    box(frame,'Gatehouse · side glass',glass,side*(width/2+.022),(sill+head)/2,0,
+      .05,head-sill,depth-.1);
+    box(frame,'Gatehouse · end glass',glass,0,(sill+head)/2,side*(depth/2+.022),
+      width-.1,head-sill,.05);
+    for (const at of [-1,0,1]) {
+      box(frame,'Gatehouse · mullion',plaster,side*width/2,(sill+head)/2,at*(depth/2-.04),
+        .13,head-sill+.06,.12);
+    }
+  }
+  box(frame,'Gatehouse · sill',concrete,0,sill-.06,0,width+.15,.12,depth+.15);
+  box(frame,'Gatehouse · canopy',roof,0,top-.15,0,width+.68,.30,depth+.67);
+  group.add(frame);
+}
+
 export function buildCampusInfill(feature, review, terrain, base, foundation, extrude) {
   if (review.jesuit) return buildJesuitInfill(feature, review, terrain, base, foundation, extrude);
   const group = new THREE.Group();
@@ -234,7 +258,11 @@ export function buildCampusInfill(feature, review, terrain, base, foundation, ex
   let top = Math.max(1.15, median);
   let wallHeight = top - 0.10;
   let walls;
-  if (review.kind === 'daum') {
+  if (review.kind === 'gatehouse') {
+    wallHeight = top-.28;
+    walls = extrude(ring, holes, wallHeight + foundation).translate(0, -foundation, 0);
+    finishGatehouse(group,ring,top,roof);
+  } else if (review.kind === 'daum') {
     wallHeight = y(review.roof_profile.eaves_m) - 0.085;
     top = fitDaum(group, review.roof_profile, y, roof, ground, review.north_front);
     walls = mergeBuildingSolids(review.wall_parts.map(({ ring_xz_m, top_elevation_m }) =>

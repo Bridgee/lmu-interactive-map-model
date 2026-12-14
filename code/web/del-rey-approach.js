@@ -2,7 +2,7 @@ import { indexParkingPaint, stallBands } from './campus-parking-stalls.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { tintRing } from './campus-fields.js?v=lot-g-surface';
 import { drapedStrip } from './campus-terrain.js';
-import { buildMappedStairs, mappedStairProfile } from './campus-stairs.js';
+import { buildMappedStairs, mappedStairProfile, walkCornerTriangle } from './campus-stairs.js';
 import { addTrees } from './landscape.js?v=street-survey-2';
 import { signLettering } from './campus-sign-lettering.js';
 
@@ -29,6 +29,7 @@ function pathRecord(row, elevations) {
     highway: row.highway, footway: row.footway, step_count: row.treads,
     handrail: row.highway === 'steps' ? 'yes' : undefined,
     modeled_stair_segments: row.highway === 'steps' ? [[row.nodes[0], row.nodes.at(-1)]] : undefined,
+    authored_pavement: row.id===elevations.sidewalk.id,
     width: String(row.width_m),
     pedestrian_candidate: true, vehicle_candidate: false, source_ids: elevations.source_ids,
   };
@@ -41,7 +42,8 @@ export function addDelReyRoutes(data, layout) {
 }
 
 function sidewalkHeight(terrain, x, z) {
-  return terrain.heightAt(x + .91, z - .96) + .19;
+  // The curb-offset sample alone runs underground at the stair toe.
+  return Math.max(terrain.heightAt(x,z)+.045, terrain.heightAt(x + .91, z - .96) + .19);
 }
 
 function stairTerrain(terrain, spec) {
@@ -59,6 +61,11 @@ function stairTerrain(terrain, spec) {
 export function delReyWalkProfiles(layout, terrain) {
   if (!layout) return [];
   return [
+    // The lower link crosses both the Founders return and the Del Rey slab.
+    ...(layout.lower_return ? [{ way_id:layout.lower_return.id, profile:{
+      width:layout.lower_return.width_m,
+      heightAt:(x,z)=>terrain.heightAt(x,z)+(x<layout.lower_return.xz_m[2][0] ? .227 : .19),
+    } }] : []),
     { way_id: layout.sidewalk.id, profile: { heightAt: (x, z) => sidewalkHeight(terrain, x, z) } },
     { way_id: layout.stair.id, profile: mappedStairProfile(pathRecord(layout.stair,layout),stairTerrain(terrain,layout.stair)) },
   ];
@@ -199,14 +206,31 @@ function sidewalk(group,terrain,layout) {
   const slab=[],joints=[],curbs=[];
   const highSide={heightAt:(x,z)=>sidewalkHeight(terrain,x,z)};
   for(const [a,b] of layout.sidewalk_runs_xz_m){
-    drapedStrip(slab,a,b,1.79,highSide,0);
+    const west = layout.lower_return && a[0]<layout.lower_return.xz_m[0][0];
+    const grade = west ? terrain : highSide;
+    const lift = west ? .19 : 0;
+    drapedStrip(slab,a,b,1.79,grade,()=>lift);
     const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
     for(let m=1.16;m<length-.27;m+=2.64){
-      drapedStrip(joints,pointAt(a,b,m/length),pointAt(a,b,(m+.018)/length),1.76,highSide,.011);
+      drapedStrip(joints,pointAt(a,b,m/length),pointAt(a,b,(m+.018)/length),1.76,grade,lift+.011);
     }
   }
+  // Fill only the outside wedges between the three sets of square-ended
+  // paving strips. Use the same alignment and elevations as their edges.
+  const line=layout.lower_return?.xz_m;
+  if (line) for (const [i,first,last] of [[1,.895,.895],[2,.895,.82],[3,.82,.82]]) {
+    const turn=walkCornerTriangle(line[i-1],line[i],line[i+1],first,last);
+    for(const [j,[x,z]] of turn.entries()) {
+      const lift=i===1?.19:i===3?.227:[.207,.19,.227][j];
+      slab.push(x,terrain.heightAt(x,z)+lift,z);
+    }
+  }
+  // Carry the lower sidewalk to the first riser, without the generic
+  // terrain-following path overlay crossing this landing.
+  const toe=layout.stair.xz_m[0];
+  drapedStrip(slab,layout.sidewalk.xz_m.at(-2),toe,1.5,highSide,()=>0);
   for(const [a,b] of layout.red_curb_xz_m) drapedStrip(curbs,a,b,.163,terrain,.247);
-  surface(group,'Whelan Lane · Del Rey sidewalk',slab,paving);
+  surface(group,'Whelan Lane · Del Rey sidewalk',slab,paving).userData.walkSurface=true;
   surface(group,'Whelan Lane · sidewalk control joints',joints,joint);
   surface(group,'Whelan Lane · red curb segments',curbs,fireRed);
 }

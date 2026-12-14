@@ -7301,7 +7301,7 @@
     },
     {
       "id": "way/1078085704",
-      "name": null,
+      "name": "Loyola Boulevard gatehouse",
       "footprint_xz_m": [
         [
           -210.803,
@@ -7324,8 +7324,8 @@
           349.546
         ]
       ],
-      "height_m": 6.0,
-      "height_source": "estimated_context_default",
+      "height_m": 2.91,
+      "height_source": "lidar_roof_and_dem",
       "target": false
     },
     {
@@ -35048,8 +35048,8 @@
       "sign": null,
       "maxspeed": null,
       "crossing": null,
-      "vehicle_access": "private",
-      "foot": "yes"
+      "foot": "yes",
+      "vehicle_access": "private"
     },
     {
       "id": "node/7630772391",

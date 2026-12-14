@@ -28,3 +28,5 @@ iggy_archive,Iggy the Lion 3D Archive,https://bridgee.github.io/lmu-interactive-
 open_meteo_forecast,Open-Meteo Forecast API,https://open-meteo.com/en/docs,Campus fixed-coordinate current and forecast weather,Optional live gridded estimates
 open_meteo_archive,Open-Meteo Historical Weather API,https://open-meteo.com/en/docs/historical-weather-api,Historical hourly conditions,Optional archived gridded estimates
 lmu_bluff_letters,LMU Bluff Letters,https://www.lmu.edu/coo/build-better/,Official wording for bluff landmark,Used in map and capture reference labels
+lmu_lair_perimeter,LMU Lair renovation,https://newsroom.lmu.edu/campusnews/extensive-lair-upgrades-scheduled-to-begin-april-27/,Malone hallway entry and dedicated outdoor seating,Reviewed 2026-12-12. Boundary geometry estimated
+lmu_library_parking,Directions and Parking at the Library,"https://library.lmu.edu/directions,parking/",Drollinger Level 1 accessible spaces and assistance,Reviewed 2026-12-12. Exterior link unresolved

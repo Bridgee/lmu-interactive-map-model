@@ -83,9 +83,11 @@ export function buildMotherAndChild(entry,terrain) {
   const cast=finish(0x54635b,.57,.46);
   const darker=finish(0x4b544e,.62,.45);
   add('Mother and Child · low concrete setting',box([0,.036,0],[1.96,.095,.97]),baseStone);
-  add('Mother and Child · black marble slab',box([0,.345,0],[1.78,.181,.77]),marble,true);
+  // Ground falls across this pedestal. Horizontal probes can slip under
+  // the slab, so also exclude its occupied volume at spawn and on every step.
+  add('Mother and Child · black marble slab',box([0,.345,0],[1.78,.181,.77]),marble,true).userData.walkSolid = true;
   for (const side of [-1,1]) {
-    add('Mother and Child · marble slab support',box([side*.63,.155,0],[.20,.25,.53]),marble,true);
+    add('Mother and Child · marble slab support',box([side*.63,.155,0],[.20,.25,.53]),marble,true).userData.walkSolid = true;
   }
   plaque(['MOTHER AND CHILD','RENZO FENCI'],[.63,.438,.24],.23,.12,-Math.PI/2);
 

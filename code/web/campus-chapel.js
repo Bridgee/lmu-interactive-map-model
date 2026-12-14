@@ -198,11 +198,20 @@ export function buildChapelFrontEntry(terrain, forecourt) {
     rail.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),axis.normalize());
     rail.userData.walkBlocker = true;
   }
-  function deck(name, x, z0, z1, width, top, underside) {
+  function deck(name, x, z0, z1, width, top, underside, finish=true) {
     const depth = z0-z1;
+    for (const side of [-.5,0,.5]) for (const z of [z0,z1]) {
+      underside=Math.min(underside,terrain.heightAt(x+width*side,z)-.10);
+    }
     const support=box(name+' · concrete fascia',cap,[x,(top+underside)/2,(z0+z1)/2],
       [width,top-underside,depth]);
-    support.userData.walkBlocker = true;
+    // Closed concrete, including the soil below the entrance landing.
+    // A directional edge ray alone can admit feet under the slab on a slope.
+    support.userData.walkBlocker = support.userData.walkSolid = true;
+    // The top of the box uses local coordinates. It also supports the seam
+    // where a world-space float32 finish can round off the exact nosing.
+    support.userData.walkSurface = true;
+    if (!finish) return; // The sheltered portico has its own stone finish.
     const surface = new THREE.PlaneGeometry(width,depth).rotateX(-Math.PI/2);
     surface.translate(x,top+.002,(z0+z1)/2);
     setGroundUV(surface);
@@ -252,7 +261,7 @@ export function buildChapelFrontEntry(terrain, forecourt) {
     if (exteriorLanding) {
       const top=section.top_elevation_m-datum;
       deck('Chapel south · continuation to portico',x,to,exteriorLanding.inside_z_m,
-        exteriorLanding.width_m,top,top-.26);
+        exteriorLanding.width_m,top,top-.26,false);
     }
   }
   return group;

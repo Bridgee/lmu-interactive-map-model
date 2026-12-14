@@ -23,9 +23,9 @@
   "building_height_sources": {
     "osm_height_tag": 52,
     "lidar_roof_zones_and_dem": 17,
-    "lidar_roof_and_dem": 15,
+    "lidar_roof_and_dem": 16,
     "county_height_crosscheck_lidar": 1,
-    "estimated_context_default": 4
+    "estimated_context_default": 3
   },
   "highway_types": {
     "service": 57,

@@ -340,7 +340,7 @@ function buildAnnexRearApproach(group,terrain,layout) {
   const paving=groundMaterial('concrete',0xc6c1b2);
   if (layout.parking_ring_xz_m) {
     mappedSurface(group,'Pereira Annex · charcoal asphalt parking apron',
-      groundMaterial('asphalt',0x8a8379),layout.parking_ring_xz_m,terrain,.207);
+      groundMaterial('asphalt',0x8a8379),layout.parking_ring_xz_m,terrain,.207).userData.gradeSupport=true;
   }
   const levels={heightAt:(x,z)=>annexRampHeight(x,z,terrain)};
   mappedSurface(group,'Pereira Annex · curved north garden path',paving,layout.walk_ring_xz_m,terrain,lift)

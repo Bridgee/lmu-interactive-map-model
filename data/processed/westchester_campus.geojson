@@ -32768,8 +32768,8 @@
           9884183942
         ],
         "kind": "building",
-        "height_m": 6.0,
-        "height_source": "estimated_context_default"
+        "height_m": 2.91,
+        "height_source": "lidar_roof_and_dem"
       },
       "geometry": {
         "type": "Polygon",
