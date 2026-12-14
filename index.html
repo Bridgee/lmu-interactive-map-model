@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://bridgee.github.io/lmu-interactive-map-model/">
   <title>LMU Campus Digital Twin</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./code/web/styles.css?v=verges">
+  <link rel="stylesheet" href="./code/web/styles.css?v=toolbar">
   <script type="importmap">
     {"imports":{"three":"./code/web/vendor/three/three.module.min.js"}}
   </script>
@@ -567,6 +567,45 @@
 
   <noscript><p class="noscript">Enable JavaScript to use the 3D preview.</p></noscript>
   <script type="module">
+    // Position against the map's padding box, including in fullscreen and Walk.
+    const frame = document.querySelector('#map');
+    const actions = frame.querySelector('.map-actions');
+    const rail = frame.querySelector('.map-tools');
+    const mini = frame.querySelector('.minimap-dock');
+    const menus = [...actions.querySelectorAll('[aria-controls]')].map(button =>
+      [button, document.getElementById(button.getAttribute('aria-controls'))]);
+
+    function positionMenus() {
+      for (const [button, panel] of menus) {
+        if (panel.hidden || !button.offsetWidth) continue;
+        const bounds = frame.getBoundingClientRect();
+        const anchor = button.getBoundingClientRect();
+        const x = bounds.left + frame.clientLeft;
+        const y = bounds.top + frame.clientTop;
+        const gap = 8;
+        const right = rail.offsetWidth ? rail.getBoundingClientRect().left - x : frame.clientWidth;
+        const width = panel.getBoundingClientRect().width;
+        const center = anchor.left + anchor.width / 2 - x;
+        // Keep a focused map feature clickable while inspecting its layers.
+        // Always retain the button's centre above the panel, even near an edge.
+        const middle = frame.clientWidth / 2;
+        const clearFocus = panel.id === 'map-layers' && center >= middle + 3 * gap;
+        const preferred = Math.max(center - width / 2, clearFocus ? middle + gap : gap);
+        const left = Math.max(gap, Math.min(preferred, right - gap - width));
+        const top = anchor.bottom - y + gap;
+        const dock = mini.getBoundingClientRect();
+        const bottom = dock.width && left + width + gap > dock.left - x ? dock.top - y : frame.clientHeight;
+        panel.style.left = left + 'px';
+        panel.style.top = top + 'px';
+        panel.style.setProperty('--menu-space', Math.max(0, bottom - top - gap) + 'px');
+      }
+    }
+    const menuLayout = new ResizeObserver(positionMenus);
+    for (const node of [frame, rail, mini, actions, ...actions.children]) menuLayout.observe(node);
+    const menuState = new MutationObserver(positionMenus);
+    for (const [,panel] of menus) menuState.observe(panel, { attributes:true, attributeFilter:['hidden'] });
+    menuState.observe(frame, { attributes:true, attributeFilter:['data-mode','data-mascot-orbit'] });
+
     const status = document.querySelector('#status');
     if (location.protocol === 'file:') {
       status.textContent = 'Open the hosted map or use a local HTTP server.';

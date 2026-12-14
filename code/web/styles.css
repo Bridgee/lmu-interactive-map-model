@@ -511,12 +511,9 @@ main:has(.map[data-capture="true"]) aside > .panel:first-child { border-top: 1px
 .capture-view-actions a { font-size: 11px; }
 
 .environment-controls {
-  position: absolute;
   z-index: 6;
-  top: var(--environment-top);
-  right: var(--right-tool-inset);
-  width: min(232px, calc(100% - var(--right-tool-inset) - var(--map-inset)));
-  max-height: max(70px, min(335px, calc(100cqh - var(--environment-top) - var(--minimap-height) - var(--minimap-bottom) - 8px)));
+  --menu-width: 232px;
+  --menu-height: 335px;
   overflow: auto;
   scrollbar-gutter: stable;
   background: var(--paper);
@@ -745,9 +742,8 @@ main { max-width: 1920px; }
 .light-time-label output { min-width: 6em; text-align: end; }
 
 .campus-routes {
-  position: absolute; z-index: 5; top: var(--environment-top); right: var(--right-tool-inset);
-  width: min(320px, calc(100% - var(--right-tool-inset) - var(--map-inset)));
-  max-height: calc(100% - var(--environment-top) - 12px);
+  z-index: 5;
+  --menu-width: 320px;
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; gap: 6px;
   padding: 10px 12px;
   color: inherit; background: var(--paper); border: 1px solid var(--line);
@@ -941,7 +937,7 @@ main { max-width: 1920px; }
 }
 
 @container (width < 830px) {
-  .map:not([data-mode="walk"]) .map-actions { top: 58px; right: 65px; }
+  .map:not([data-mode="walk"]) .map-actions { top: 62px; right: 65px; }
 }
 @container (max-width: 510px) {
   .map:not([data-mode="walk"]) .map-actions { right: 57px; }
@@ -950,21 +946,24 @@ main { max-width: 1920px; }
 /* Keep the map tools in their respective corners across all views. */
 .map {
   --right-tool-inset: 66px;
-  --environment-top: 58px;
   --minimap-bottom: 16px;
   --minimap-height: 33px;
 }
 .map:has(.minimap-dock[open]) { --minimap-height: calc(clamp(91px, 14.6cqw, 168px) + 33px); }
-.map[data-mode="walk"] { --right-tool-inset: var(--map-inset); --environment-top: var(--walk-tools-top); }
+.map[data-mode="walk"] { --right-tool-inset: var(--map-inset); }
 .map .minimap-dock {
   inset: auto var(--map-inset) var(--minimap-bottom) auto;
 }
 
+.map > :is(.environment-controls, #map-layers, .campus-routes) {
+  position: absolute;
+  width: min(var(--menu-width), calc(100% - var(--right-tool-inset) - var(--map-inset)));
+  max-height: min(var(--menu-height, 100%), var(--menu-space, 100%));
+  overscroll-behavior: contain;
+}
 #map-layers {
-  position: absolute; z-index: 6;
-  top: var(--environment-top); right: var(--right-tool-inset);
-  width: min(293px, calc(100% - var(--right-tool-inset) - 12px));
-  max-height: calc(100% - var(--environment-top) - var(--minimap-height) - var(--minimap-bottom) - 8px);
+  z-index: 6;
+  --menu-width: 293px;
   overflow: auto; scrollbar-gutter: stable;
   background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
   box-shadow: 0 4px 18px #382a2230;
@@ -1015,15 +1014,9 @@ main { max-width: 1920px; }
 .photo-mode-button:disabled { opacity: .55; }
 .photo-mode-button:hover { background: #fff8e9; }
 .explore-pad button:is(:hover, :active) { background: #fff8e9; }
-@container (width < 830px) {
-  .map:not([data-mode="walk"]) :is(.environment-controls, #map-layers, .campus-routes) { --environment-top: 104px; }
-}
 @container (max-width: 510px) {
-  .map:not([data-mode="walk"]) :is(.environment-controls, #map-layers, .campus-routes) { --right-tool-inset: 57px; }
+  .map:not([data-mode="walk"]) > * { --right-tool-inset: 59px; }
   .map > * { --minimap-bottom: 9px; }
-  .map[data-mode="walk"] > :is(.environment-controls, #map-layers, .campus-routes) {
-    --right-tool-inset: var(--map-inset);
-  }
   .map[data-mode="walk"]:has(.minimap-dock[open]) > * { --minimap-height: 107px; }
   .map:has(.minimap-dock[open]) .walk-player {
     bottom: calc(var(--minimap-height) + var(--minimap-bottom) + 6px);
@@ -1090,37 +1083,29 @@ main { max-width: 1920px; }
 .walk-mode-switch button { line-height: 1.18; }
 .building-detail h3 { font-size: .94rem; }
 
-@container (min-width: 511px) {
-  .map:has(.minimap-dock[open]) .campus-routes {
-    right: max(var(--right-tool-inset), calc(var(--map-inset) + clamp(126px, 21cqw, 245px) + 9px));
-  }
+/* On short landscape displays, keep the panel scrollable and restore the
+   minimap with its original open state when the menu closes. */
+@container (height < 420px) {
+  .map:has(.map-actions [aria-expanded="true"]) .minimap-dock { display: none; }
 }
-@container (max-width: 510px) {
-  .map .campus-routes {
-    max-height: calc(100% - var(--environment-top) - var(--minimap-height) - var(--minimap-bottom) - 5px);
-  }
-  .map:not([data-mode="walk"]) .campus-routes { --right-tool-inset: var(--map-inset); }
+@container (width < 980px) {
   .map[data-mode="walk"]:has(:is(.campus-routes:not([hidden]), #map-layers:not([hidden]), .environment-controls:not([hidden]))) :is(.walk-mode-tools, .walking-dock, .walk-player, .selfie-dock) {
     visibility: hidden;
   }
 }
 @container (width < 830px) {
-  .map[data-mode="walk"] .walk-mode-tools { --walk-tools-top: 99px; }
-  .map[data-mode="walk"] > :is(.environment-controls, #map-layers, .campus-routes) { --environment-top: 99px; }
+  .map[data-mode="walk"] .walk-mode-tools { --walk-tools-top: 106px; }
   .map[data-mode="walk"] .map-actions {
-    top: 54px; left: var(--map-inset); right: var(--map-inset);
+    top: 62px; left: var(--map-inset); right: var(--map-inset);
     max-width: none; min-height: var(--ui-control); flex-wrap: nowrap;
   }
   .map[data-mode="walk"] .map-actions button { font-size: var(--ui-small); padding-inline: 5px; }
 }
-@container (max-width: 420px) {
+@container (max-width: 535px) {
   :is(#save-campus-view, #fullscreen-campus) > svg { display: block; }
   :is(#save-campus-view, #fullscreen-campus) > span { display: none; }
-  .map:not([data-mode="walk"]) .map-actions {
-    right: var(--map-inset); left: var(--map-inset); justify-content: start; max-width: none;
-  }
 }
-@container (max-width: 350px) {
+@container (max-width: 425px) {
   .map:not([data-mode="walk"]) .map-actions { flex-wrap: nowrap; }
   .map-actions button > span { display: none; }
   .map-actions button > svg { display: block; }
