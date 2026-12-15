@@ -253,7 +253,9 @@ export function buildLifeSciencesAccess(terrain) {
       if(i<10) for(const lift of [.42,.84])
         rail(group,'Lot D upper guard',[x,edge(z)+lift,z],[x,edge(next)+lift,next]);
     }
-    for(let z=stair.top;z<stair.landing-.18;z+=1.13) {
+    // Seat the first descending post on the first tread, clear of the
+    // landing. Estimated placement. The sidewall and upper guard stay put.
+    for(let z=stair.top+run*.75;z<stair.landing-.18;z+=1.13) {
       const next=Math.min(z+1.13,stair.landing-.12);
       const first=heightAt(center,z)+.91, last=heightAt(center,next)+.91;
       const railX=x+(x<center?.21:-.21);

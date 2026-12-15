@@ -171,6 +171,8 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
   const handledKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD',
     'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight']);
   const held = new Set();
+  const padPointers = new Map();
+  const moving = () => held.size > 0 || padPointers.size > 0;
   let active = false;
   let cameraLocked = false;
   let yaw = Math.PI;
@@ -279,7 +281,7 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
   pace.addEventListener('input', showPace);
 
   function advance(dt) {
-    const activeKey = (...codes) => codes.some((code) => held.has(code));
+    const activeKey = (...codes) => codes.some(code => held.has(code) || [...padPointers.values()].includes(code));
     const turn = Number(activeKey('ArrowLeft')) - Number(activeKey('ArrowRight'));
     yaw += turn * 1.45 * dt;
     const ahead = Number(activeKey('KeyW', 'ArrowUp')) - Number(activeKey('KeyS', 'ArrowDown'));
@@ -327,13 +329,13 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
   function tick(now) {
     frame = undefined;
     if (!active || cameraLocked) return;
-    if (!held.size && !destination) {
+    if (!moving() && !destination) {
       render();
       return;
     }
     advance(previous === undefined ? 0.016 : Math.min(0.06, (now - previous) / 1000));
     previous = now;
-    if (held.size || destination) frame = requestAnimationFrame(tick);
+    if (moving() || destination) frame = requestAnimationFrame(tick);
   }
 
   function press(code) {
@@ -344,6 +346,7 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
 
   function resetKeys() {
     held.clear();
+    padPointers.clear();
     showPace();
     if (!destination) {
       cancelAnimationFrame(frame);
@@ -373,7 +376,10 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
   });
   canvas.addEventListener('blur', resetKeys);
   canvas.addEventListener('pointerdown', (event) => {
-    if (!active || cameraLocked || !event.isPrimary || event.button !== 0) return;
+    // The primary touch may already be holding the movement pad. The first
+    // pointer on the canvas owns look until that particular pointer leaves.
+    if (!active || cameraLocked || drag || event.button !== 0) return;
+    if (event.pointerType === 'touch') event.preventDefault();
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     canvas.setPointerCapture(event.pointerId);
   });
@@ -387,20 +393,29 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
     drag.y = event.clientY;
     apply(camera.position.toArray());
   });
-  canvas.addEventListener('lostpointercapture', () => { drag = undefined; });
+  const releaseEvents = ['pointerup','pointercancel','lostpointercapture'];
+  for (const type of releaseEvents) canvas.addEventListener(type, event => {
+    if (event.pointerId === drag?.id) drag = undefined;
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetKeys();
+  });
 
   for (const button of movementPad.querySelectorAll('[data-explore-key]')) {
     const code = button.dataset.exploreKey;
     button.addEventListener('pointerdown', (event) => {
-      if (cameraLocked || event.button !== 0) return;
+      if (!active || cameraLocked || event.button !== 0) return;
       // Keep focus on the walk canvas so its blur handler does not release this direction.
       event.preventDefault();
       button.setPointerCapture(event.pointerId);
-      press(code);
+      padPointers.set(event.pointerId, code);
+      schedule();
     });
-    button.addEventListener('lostpointercapture', () => held.delete(code));
+    for (const type of releaseEvents) button.addEventListener(type, event => {
+      padPointers.delete(event.pointerId);
+    });
     button.addEventListener('click', ({ detail }) => {
-      if (detail || !active || cameraLocked) return;
+      if (detail || !active || cameraLocked || held.has(code)) return;
       held.add(code);
       advance(0.31);
       held.delete(code);

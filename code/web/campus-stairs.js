@@ -41,7 +41,7 @@ export function mappedStairProfile(way, terrain, fallback) {
     return { x: a[0] + t * (b[0] - a[0]), z: a[1] + t * (b[1] - a[1]), dx, dz };
   }
 
-  return { count, length, run, rise, elevation, pointAt, heightAt };
+  return { count, length, run, rise, elevation, pointAt, heightAt, distances };
 }
 
 // Fills the outside wedge left by two square-ended strips at a bend.
@@ -59,7 +59,7 @@ export function walkCornerTriangle(before, corner, after, incomingHalf, outgoing
   return turn > 0 ? [corner, b, a] : [corner, a, b];
 }
 
-export function buildMappedStairs(way, terrain, { label, width_m: width, model_treads: fallback, handrails = false }) {
+export function buildMappedStairs(way, terrain, { label, width_m: width, model_treads: fallback, handrails = false, postInset = .045, landingDepth = .58 }) {
   const stairs = new THREE.Group();
   stairs.name = label;
   const profile = mappedStairProfile(way, terrain, fallback);
@@ -99,15 +99,22 @@ export function buildMappedStairs(way, terrain, { label, width_m: width, model_t
     const post = new THREE.CylinderGeometry(0.032, 0.032, 0.94, 7);
     const up = new THREE.Vector3(0, 1, 0);
     // Leave space at each landing to turn across the end of the flight.
-    const setback = Math.min(.58, length * .22);
-    const subdivisions = Math.ceil((length - 2*setback) / 1.6);
+    const setback = Math.min(landingDepth, length * .22);
+    // Anchor bends at the intersection of the two offset runs. A single chord
+    // between regularly spaced posts cuts across the walking line at a bend.
+    const knots = [setback, ...profile.distances.filter(d=>d>setback && d<length-setback), length-setback];
+    const stations = [setback];
+    for (let j=1;j<knots.length;j++) {
+      const start=knots[j-1], end=knots[j], count=Math.ceil((end-start)/1.6);
+      for (let k=1;k<=count;k++) stations.push(k===count ? end : start+(end-start)*k/count);
+    }
     for (const side of [-1, 1]) {
       let previous;
-      for (let i = 0; i <= subdivisions; i++) {
-        const t = (setback + (length - 2*setback)*i/subdivisions)/length;
-        const { x, z, dx, dz } = pointAt(t * length);
-        const edge = side * (width / 2 - 0.045);
-        const top = new THREE.Vector3(x + dz * edge, elevation(t * (count - 1)) + 0.94, z - dx * edge);
+      for (const d of stations) {
+        const { x, z, dx, dz } = pointAt(d);
+        const next=pointAt(d+.00001);
+        const edge=side*(width/2-postInset)/Math.max(.8,1+dx*next.dx+dz*next.dz);
+        const top = new THREE.Vector3(x+(dz+next.dz)*edge, elevation(d/length*(count-1))+.94, z-(dx+next.dx)*edge);
         const support = new THREE.Mesh(post, metal);
         support.position.copy(top).y -= 0.47;
         support.castShadow = true;
@@ -121,9 +128,13 @@ export function buildMappedStairs(way, terrain, { label, width_m: width, model_t
           stairs.add(handrail);
           const span = new THREE.Mesh(new THREE.BoxGeometry(1,1,1),metal);
           span.name = label + ' · stair side guard';
-          span.scale.set(previous.distanceTo(top),.94,.06);
-          span.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),axis);
-          span.position.copy(handrail.position).y -= .43;
+          // Keep the collision surface plumb. A shortest-arc rotation of the
+          // entire box rolls the lower edge toward the centre of a steep stair.
+          const along=top.clone().sub(previous);
+          const across=new THREE.Vector3(-along.z,0,along.x).setLength(.07);
+          span.matrixAutoUpdate=false;
+          span.matrix.makeBasis(along,new THREE.Vector3(0,.94,0),across);
+          span.matrix.setPosition(handrail.position.clone().addScaledVector(up,-.47));
           span.visible = false;
           span.userData.walkBlocker = true;
           stairs.add(span);

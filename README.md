@@ -2,7 +2,7 @@
 
 [Open the interactive map](https://bridgee.github.io/lmu-interactive-map-model/).
 
-A 3D research prototype for exploring LMU’s Westchester campus. For official maps and campus directions, see [LMU Campus Maps](https://www.lmu.edu/resources/campusmaps/).
+Explore LMU’s Westchester campus in 3D. For official maps and campus directions, see [LMU Campus Maps](https://www.lmu.edu/resources/campusmaps/).
 
 This repository hosts the static web release. For a local preview, serve this directory over HTTP and open its root. The viewer requires WebGL 2 for 3D. Its 2D view, search, routing preview, and reference links share the same page.
 

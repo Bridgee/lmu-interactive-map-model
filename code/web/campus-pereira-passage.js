@@ -85,9 +85,13 @@ export function buildPereiraPassage(layout, terrain) {
   for (let i = 0; i < 7; i++) solid(shade, -44.0 + i * 0.31, terrain.heightAt(-43, 0.74) + 0.59, 0.93, 0.13, 1.22, 0.18);
   for (let i = 0; i < 4; i++) solid(shade, -43.07, terrain.heightAt(-43, 0.74) + 0.15 + i * 0.34, 0.93, 1.99, 0.12, 0.20);
 
-  function opening(name,[x,z],yaw,width,height,sill,{door=false, floor, transom=false}={}) {
+  function opening(name,[x,z],yaw,width,height,sill,{door=false, floor, transom=false, paired=width>1.45, estimated=false}={}) {
     const bay=new THREE.Group();
     bay.name=name;
+    if (estimated) {
+      bay.userData.buildingOwnerId=layout.building_id;
+      bay.userData.evidence='2026-12-15 user views and opposite wing. Location, openings and materials estimated. Access unverified.';
+    }
     bay.position.set(x,(floor ?? terrain.heightAt(x,z))+sill,z);
     bay.rotation.y=yaw;
     group.add(bay);
@@ -109,12 +113,17 @@ export function buildPereiraPassage(layout, terrain) {
       const bars=door ? [height-.71] : [height*.34,height*.67];
       for(const y of bars) detail('Horizontal steel framing',frame,0,y,.145,width,.038,.032);
     }
-    for(const dx of [-width/2,0,width/2]) detail('Vertical steel framing',frame,dx,height/2,.153,.047,height,.046);
+    for(const dx of (door&&!paired?[-width/2,width/2]:[-width/2,0,width/2])) detail('Vertical steel framing',frame,dx,height/2,.153,.047,height,.046);
     if (door) {
-      for(const dx of (width>1.45?[-.13,.13]:[width*.30])) {
+      for(const dx of (paired?[-.13,.13]:[width*.30])) {
         detail('Door pull',post,dx,1.02,.195,.031,.235,.061);
       }
-      if (width<1.45) detail('Door vision panel',glass,0,1.55,.138,width*.54,.38,.021);
+      const lights=paired?[-width*.25,width*.25]:[0];
+      for(const dx of lights){
+        const w=width*(paired ? .35 : .54);
+        detail('Door vision panel',glass,dx,1.46,.138,w,.76,.021);
+        detail('Door kick plate',post,dx,.16,.14,width*(paired ? .44 : .89),.21,.018);
+      }
     } else {
       detail('Projecting pale sill',plaster,0,-.055,.137,width+.19,.082,.235);
     }
@@ -137,9 +146,31 @@ export function buildPereiraPassage(layout, terrain) {
     for (const x of [-51.25,-47.7,-44.15,-41.99]) {
       solid(plaster,x,soffit-.042,(north+south)/2,.94,.065,.18).name='Pereira south passage · soffit fitting';
     }
-    for (const x of [-50.8,-47.2,-43.6]) {
-      opening('Pereira south passage · inset window',[x,south],Math.PI,1.16,1.37,1.02);
+    // Match the opposite passage. Door leaves are closed facade details.
+    for (const x of [-50.85,-45.73,-42.83]) {
+      opening('Pereira south passage · inset window',[x,south],Math.PI,1.16,1.37,1.02,{estimated:true});
     }
+    opening('Pereira south passage · south wall entrance',[-48.28,south],Math.PI,1.42,2.31,.12,
+      {door:true,transom:true,estimated:true});
+    opening('Pereira south passage · north wall return door',[-44.26,north],0,1.0,2.16,.11,
+      {door:true,estimated:true});
+
+    // Fill just the missing inner wall. engineering-frontages.js owns the
+    // adjoining return windows and both rows on the tall central block.
+    const corner=layout.south_passage.clearance_boundary_xz_m[1][0];
+    const wing=layout.solid_parts.find(p=>p.outer_xz_m.some(([x,z])=>x===corner&&z===south)).outer_xz_m;
+    function courtBay(a,b,s,door=false){
+      const dx=b[0]-a[0], dz=b[1]-a[1], length=Math.hypot(dx,dz);
+      const x=a[0]+dx*s/length, z=a[1]+dz*s/length;
+      const floor=terrain.heightAt(x,z-.2);
+      opening('Pereira south wing · '+(door?'quad double doors':'quad window'),
+        [x,z],Math.atan2(dz,-dx),door?1.84:1.58,door?2.48:1.31,door ? .12 : 1.265,
+        {door,transom:door,floor,estimated:true});
+    }
+    // Approximate the north wing spacing. The second door occupies the
+    // existing break between the recorded return window bays.
+    for (const s of [3.24,6.51,9.77,13.02,16.28,19.52]) courtBay(wing[3],wing[2],s,s===16.28);
+    courtBay(wing[1],wing[0],Math.hypot(wing[1][0]-wing[0][0],wing[1][1]-wing[0][1])-12.45,true);
   }
 
   // LMU's courtyard photograph shows the north row adjacent to the taller west wing.

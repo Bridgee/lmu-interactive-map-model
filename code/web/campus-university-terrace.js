@@ -154,7 +154,10 @@ export function buildUniversityFlagpoleStairs(terrace, terrain) {
     const { layout, definition, stairBase, span } = flight;
     stairLanes.add(span);
     group.add(buildMappedStairs(definition,stairBase, {
+      // Keep the return walk clear for its full half-width at the turn.
+      // Edge-mounted posts and end setbacks are estimates, not surveyed.
       label:`University Hall · flagpole garden stair ${index+1}`,width_m:layout.width_m,handrails:true,
+      postInset:.015,landingDepth:layout.width_m/2+.14,
     }));
     for (const side of [-1,1]) cheek(group,span,terrain,wall,side*(span.width/2+.08),0,span.length,() => .09);
     if (index === 0) {

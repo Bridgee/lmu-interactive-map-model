@@ -606,6 +606,11 @@ main:has(.map[data-capture="true"]) aside > .panel:first-child { border-top: 1px
 .place-technical { margin-top: 9px; font-size: 12px; }
 .place-technical summary, .map-credits summary { cursor: pointer; font-weight: 650; }
 .map-credits { margin: 10px 0; font-size: .875rem; }
+.map-data-links { font-size: var(--sidebar-note, .875rem); margin-bottom: 12px; }
+.map-data-links a { color: var(--accent); text-underline-offset: .16em; }
+.map .map-footer:has(.startup-credit:not([hidden])) { display: flex; z-index: 11; }
+.map .startup-credit { font-size: 11px; }
+.map .startup-credit:not([hidden]) + #gesture-hint { display: none; }
 .map-credit-links { display: flex; gap: 6px 16px; flex-wrap: wrap; padding-top: 8px; }
 .place-card-heading { display: flex; justify-content: space-between; align-items: start; gap: 6px; }
 .place-card-heading button { flex: none; background: transparent; border: 0; font-size: 19px; line-height: 1; }
@@ -1391,14 +1396,3 @@ main { max-width: 1920px; }
   .map[data-pocket] .minimap-dock .orientation span { display:none; }
   .map[data-pocket] .walk-overlay .walk-player { width: calc(100% - 137px); }
 }
-
-
-.site-header { flex-wrap: wrap; gap: 0.35rem 1rem; }
-.publish-credits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.8rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-.publish-credits a { color: var(--accent); text-underline-offset: 0.15em; }

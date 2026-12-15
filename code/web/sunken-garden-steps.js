@@ -195,10 +195,16 @@ function beam(group,name,material,A,B,width,height) {
 }
 
 function rail(group,frame,stage,side,width) {
-  const [start,end]=stage.span_m, count=Math.ceil((end-start)/1.55);
+  const [start,end]=stage.span_m;
+  // Follow the same corners as the stone edging, including intermediate turns.
+  const breaks=[start+.02,...frame.distance.filter(d=>d>start+.02 && d<end-.02),end-.02];
+  const stations=[breaks[0]];
+  for(let i=1;i<breaks.length;i++){
+    const a=breaks[i-1],b=breaks[i],n=Math.ceil((b-a)/1.55);
+    for(let j=1;j<=n;j++)stations.push(THREE.MathUtils.lerp(a,b,j/n));
+  }
   let last;
-  for (let i=0;i<=count;i++) {
-    const u=THREE.MathUtils.lerp(start+.02,end-.02,i/count);
+  for (const u of stations) {
     const [x,z]=frame.pointAt(u,side*(width/2-.105));
     const y=frame.heightAt(u,false)+.94;
     const post=new THREE.Mesh(new THREE.CylinderGeometry(.027,.027,.97,9),steel);
