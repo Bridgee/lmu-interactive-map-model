@@ -210,7 +210,14 @@ function ground(group, terrain, layout) {
   const pt = (point,h) => [point[0],terrain.heightAt(...point)+h,point[1]];
   for (const [i,b] of outer.slice(1).entries()) quad(skirt,pt(outer[i],.02),pt(b,.02),pt(b,.29),pt(outer[i],.29));
   piece(group,'Gersten east · round concrete planter wall',beam,skirt).userData.walkBlocker = true;
-  addTrees(group,[{xz_m:[x+.29,z-.48],ground_m:terrain.heightAt(x,z)+.23,form:'broadleaf',height_m:3.4}], paint(0x688052));
+  const plants = [{xz_m:[x+.29,z-.48],ground_m:terrain.heightAt(x,z)+.23,
+    form:'broadleaf',height_m:3.4,radius_m:1.32}];
+  for (let i=0;i<32;i++) {
+    const a=i*Math.PI/16, u=x+(rx-.61)*Math.cos(a), v=z+(rz-.61)*Math.sin(a);
+    plants.push({xz_m:[u,v],ground_m:terrain.heightAt(u,v)+.22,form:'broadleaf',
+      height_m:.4+.09*Math.cos(i*1.4),radius_m:.46,trunk_scale:.11});
+  }
+  addTrees(group,plants,paint(0x869140));
 }
 
 function stair(group, terrain, spec) {

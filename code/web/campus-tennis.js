@@ -121,13 +121,84 @@ function netAt(group, add, groundHeight, x0, x1, z) {
   add(white,[center,y+.025,z],[center,y+.914,z],.044,.019);
 }
 
+// West spectator terrace facing the Burns / Gersten forecourt. Side returns
+// and aisle positions are fitted to the photo set, not surveyed entrances.
+export const westTerrace = {
+  north:137.8, south:169.8, depth:2.76, rise:.525, aisleWidth:1.64,
+  aisles:[139.2,151.25,156.3,166.25],
+};
+
+function spectatorSteps(group,add,terrain,layout) {
+  const [west] = layout.bounds_xz_m;
+  const {north,south,depth,rise,aisleWidth,aisles} = westTerrace;
+  const head=west-depth, back=head-4.4;
+  const concrete=groundMaterial('concrete',0xd6ad90);
+  const faces=material(0xb78169), clip=material(0x858584);
+  const tops=[],walls=[],landing=[];
+  const quad=(buf,a,b,c,d)=>buf.push(...a,...b,...c,...c,...b,...d);
+  const foot=z=>terrain.heightAt(west,z)+.172;
+  const cuts=[north,...aisles.flatMap(z=>[z-aisleWidth/2,z+aisleWidth/2]),south];
+  // Shared stations keep adjacent runs and the top landing at the same elevation.
+  for(let k=1;k<cuts.length;k++){
+    const a=cuts[k-1], b=cuts[k], steps=k%2===0 ? 6 : 3;
+    const count=Math.ceil((b-a)/.5);
+    for(let j=0;j<count;j++){
+      const s=a+(b-a)*j/count, t=a+(b-a)*(j+1)/count;
+      const pt=(x,z,h)=>[x,foot(z)+h,z];
+      const rear=z=>[back,terrain.heightAt(back,z)+.035,z];
+      quad(landing,rear(s),rear(t),pt(head,s,rise),pt(head,t,rise));
+      for(let n=0;n<steps;n++){
+        const x=head+depth*n/steps, end=head+depth*(n+1)/steps;
+        const top=rise*(steps-n)/steps, low=rise*(steps-n-1)/steps;
+        quad(tops,pt(x,s,top),pt(x,t,top),pt(end,s,top),pt(end,t,top));
+        quad(walls,pt(end,s,top),pt(end,t,top),pt(end,s,low),pt(end,t,low));
+        if(steps===3 && j%4===2){
+          const z=(s+t)/2;
+          add(clip,pt(end-.085,z,top+.007),pt(end+.008,z,top+.007),.015,.055);
+          add(clip,pt(end+.008,z,top),pt(end+.008,z,top-.09),.016,.055);
+        }
+      }
+    }
+    // A half-riser cheek at each junction between seating and stair treads.
+    if(steps===6)for(const z of [a,b])for(let n=1;n<6;n+=2){
+      const x=head+depth*n/6, end=x+depth/6, h=foot(z)+rise*(6-n)/6;
+      quad(walls,[x,h,z],[end,h,z],[x,h+rise/6,z],[end,h+rise/6,z]);
+    }
+  }
+  for(const z of [north,south]){
+    let x=head;
+    for(let n=0;n<3;n++){
+      const end=x+depth/3, h=foot(z)+rise*(3-n)/3;
+      quad(walls,[x,h,z],[end,h,z],[x,terrain.heightAt(x,z),z],[end,terrain.heightAt(end,z),z]);
+      x=end;
+    }
+    quad(walls,[back,terrain.heightAt(back,z)+.035,z],[head,foot(z)+rise,z],
+      [back,terrain.heightAt(back,z),z],[head,terrain.heightAt(head,z),z]);
+  }
+  for(const [name,buf,finish] of [['spectator treads',tops,concrete],
+    ['riser faces',walls,faces],['west landing',landing,groundMaterial('concrete',0xd6c2ab)]]){
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(buf,3));
+    g.computeVertexNormals();
+    setGroundUV(g);
+    const mesh=new THREE.Mesh(g,finish);
+    mesh.name='Tennis Center · '+name;
+    mesh.receiveShadow=true;
+    mesh.userData.placeId=layout.id;
+    mesh.userData.walkSurface=buf!==walls;
+    mesh.userData.walkStair=buf===tops;
+    group.add(mesh);
+  }
+}
+
 function perimeter(group, add, groundHeight, layout) {
   const [west,north,east,south] = layout.bounds_xz_m;
   const [gateNorth,gateSouth] = layout.east_gate_z_m;
   const edge = [
     [[west,north],[east,north]], [[east,north],[east,gateNorth]],
     [[east,gateNorth],[east,gateSouth]], [[east,gateSouth],[east,south]],
-    [[east,south],[west,south]], [[west,south],[west,north]],
+    [[east,south],[west,south]], [[west,south],[west,westTerrace.south]],
+    [[west,westTerrace.north],[west,north]],
   ];
   for (const [i,[[x0,z0],[x1,z1]]] of edge.entries()) {
     const gate = i === 2, count = Math.ceil(Math.hypot(x1-x0,z1-z0)/(gate ? 1.8 : 3.75));
@@ -183,6 +254,35 @@ function perimeter(group, add, groundHeight, layout) {
     add(red,[x+.22,base+.73,z-.77],[x+.22,base+.73,z+.77],.22,.065);
     for (const end of [z-.60,z+.60]) add(steel,[x,base+.015,end],[x,base+.53,end],.045,.065);
   }
+  // The western view down the row has seating on the court dividers
+  // and small paired pennants facing the spectators.
+  for(const x of [-36,-16.7,2.6,21,40.7]){
+    for(const z of [151.9,158.1]){
+      const y=groundHeight(x,z);
+      add(red,[x,y+.44,z-.84],[x,y+.44,z+.84],.085,.4);
+      add(red,[x+.18,y+.75,z-.84],[x+.18,y+.75,z+.84],.22,.065);
+      for(const u of [z-.62,z+.62]){
+        add(steel,[x,y,u],[x,y+.42,u],.052);
+        add(steel,[x+.18,y+.43,u],[x+.18,y+.8,u],.04);
+      }
+    }
+  }
+  for(const z of [148.6,161.6]){
+    const x=west+1.25,y=groundHeight(x,z);
+    add(steel,[x,y,z],[x,y+5.5,z],.086);
+    for(const s of [-1,1]){
+      const a=z+.06*s,b=z+.66*s;
+      add(steel,[x,y+4.93,a],[x,y+4.93,b],.045);
+      meshPanel(group,'Tennis Center · west honors banner',z<155 ? red : bannerBlue,
+        [[x,y+3.68,a],[x,y+3.68,b],[x,y+4.92,a],[x,y+4.92,b]],[1,1]);
+      if(typeof document!=='undefined'){
+        const title=signLettering(['LMU','TENNIS'],.48,.42,{color:'#faf5ee'});
+        title.rotation.y=-Math.PI/2;
+        title.position.set(x-.012,y+4.42,(a+b)/2);
+        group.add(title);
+      }
+    }
+  }
   for (const [x,z,direction] of layout.light_mast_xz_m) {
     const base=groundHeight(x,z);
     const tip=[x,base+6.3,z+direction*.66];
@@ -207,6 +307,7 @@ export function buildTennisCenter(terrain, courts, layout, approach) {
     apron.userData.walkSurface=true;
     apron.userData.placeId=layout.id;
     group.add(apron);
+    spectatorSteps(group,add,terrain,layout);
   }
   if (approach) {
     const path = [];
