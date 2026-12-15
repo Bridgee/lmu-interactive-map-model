@@ -27,15 +27,15 @@ export function buildRoutedWalk(mapped, data, terrain, walkHeight, from, to, pas
   const at = (m, point) => sampled.at(THREE.MathUtils.clamp(m, 0, length) + first, point);
   const limits = data.buildings.map(({ id, footprint_xz_m: shell, inner_rings_xz_m: courts = [] }) => {
     const xs = shell.map(([x]) => x), zs = shell.map(([, z]) => z);
-    const passageRing = passages.find(({ building_id }) => building_id === id)?.clearance_boundary_xz_m;
-    return { shell, courts, passageRing, west: Math.min(...xs), east: Math.max(...xs), north: Math.min(...zs), south: Math.max(...zs) };
+    const passageRings = passages.filter(p => p.building_id === id).map(p => p.clearance_boundary_xz_m);
+    return { shell, courts, passageRings, west: Math.min(...xs), east: Math.max(...xs), north: Math.min(...zs), south: Math.max(...zs) };
   });
   const heightProbe = new THREE.Vector3();
   const clearAt = (m) => {
     const { x, z } = at(m, heightProbe);
-    return !limits.some(({ shell, courts, passageRing, west, east, north, south }) => {
+    return !limits.some(({ shell, courts, passageRings, west, east, north, south }) => {
       if (x <= west || x >= east || z <= north || z >= south || !contains(x, z, shell)) return false;
-      if (passageRing && contains(x, z, passageRing)) return false;
+      if (passageRings.some(ring => contains(x, z, ring))) return false;
       return !courts.some((ring) => contains(x, z, ring));
     });
   };

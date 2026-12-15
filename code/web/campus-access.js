@@ -122,7 +122,7 @@ export function prepareCampusAccess(data, sites, transport) {
   addDoolanStairApproaches(data,sites?.engineering_quad?.doolan_access);
   addEastHallNorthWalk(data,sites?.central?.buildings?.['way/420829708']?.north_court);
   const outdoorPassages = [sites?.pereira_passage && { ...sites.pereira_passage, label: 'Pereira Hall · covered passage' },
-    fitzpatrick?.through_walk,sites?.forecourt?.entry?.covered_portico].filter(Boolean);
+    sites?.pereira_passage?.south_passage, fitzpatrick?.through_walk,sites?.forecourt?.entry?.covered_portico].filter(Boolean);
   addStRobertsEastApproach(data,sites?.central?.buildings?.['way/420829717']?.east_entry);
   addStRobertsSouthApproach(data,sites?.central?.buildings?.['way/420829717']?.lawn_entry);
   addLeaveyEastStairRoute(data, sites?.leavey?.landscape?.east_stair_walk);

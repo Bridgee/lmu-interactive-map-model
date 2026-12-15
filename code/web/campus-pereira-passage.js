@@ -11,10 +11,7 @@ const courtApproach = [[-32.328,-1.364],[-28.3,-1.47],[courtDoor[0],-1.8]];
 export function addPereiraDoorApproaches(data) {
   const endpoints = data.route_endpoints?.walk;
   if (!endpoints || endpoints.some(({id})=>id==='pereira-court-doors')) return;
-  // The southern mapped segment crosses the enclosed wing. The confirmed
-  // open west breezeway is further north and has its own outdoor way.
-  const southWalk=data.highways.find(({id})=>id==='way/1077827125');
-  if (southWalk) southWalk.indoor_segments=[...(southWalk.indoor_segments ?? []),[9882139613,9882139614]];
+  // Both west-facing passages use their original OSM outdoor footways.
   const records = [
     ['pereira-court-doors','Pereira Hall · north court doors',9882139608,
       courtApproach.slice(1)],
@@ -42,7 +39,7 @@ export function buildPereiraShell(layout, terrain, base, foundation, extrudeFoot
   return mergeBuildingSolids([
     ...layout.solid_parts.map(({ outer_xz_m: ring, holes_xz_m: holes, roof_elevation_m: y }) =>
       extrudeFootprint(ring, holes, at(y) + foundation).translate(0, -foundation, 0)),
-    ...layout.canopy_parts.map(({ outer_xz_m: ring, holes_xz_m: holes }) =>
+    ...[...layout.canopy_parts, ...(layout.south_passage?.canopy_parts ?? [])].map(({ outer_xz_m: ring, holes_xz_m: holes }) =>
       extrudeFootprint(ring, holes, canopy - underside).translate(0, underside, 0)),
   ]);
 }
@@ -132,6 +129,17 @@ export function buildPereiraPassage(layout, terrain) {
   for (const x of [-51.25,-47.7,-44.15,-41.55]) {
     const y = layout.underside_elevation_m-terrain.referenceElevation-.10;
     solid(plaster,x,y,-2.16,.94,.062,.18).name='Pereira passage · recessed linear soffit fitting';
+  }
+
+  if (layout.south_passage) {
+    const [[,north],,[,south]] = layout.south_passage.clearance_boundary_xz_m;
+    const soffit = layout.underside_elevation_m - terrain.referenceElevation;
+    for (const x of [-51.25,-47.7,-44.15,-41.99]) {
+      solid(plaster,x,soffit-.042,(north+south)/2,.94,.065,.18).name='Pereira south passage · soffit fitting';
+    }
+    for (const x of [-50.8,-47.2,-43.6]) {
+      opening('Pereira south passage · inset window',[x,south],Math.PI,1.16,1.37,1.02);
+    }
   }
 
   // LMU's courtyard photograph shows the north row adjacent to the taller west wing.

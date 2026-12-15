@@ -23354,10 +23354,6 @@
         "roof_elevation_m": 56.03,
         "outer_xz_m": [
           [
-            -41.496,
-            43.947
-          ],
-          [
             -41.708,
             40.531
           ],
@@ -23390,20 +23386,12 @@
             39.876
           ],
           [
-            -52.725,
-            43.991
+            -52.733,
+            40.531
           ],
           [
-            -52.726,
-            44.1
-          ],
-          [
-            -41.487,
-            44.1
-          ],
-          [
-            -41.496,
-            43.947
+            -41.708,
+            40.531
           ]
         ],
         "holes_xz_m": []
@@ -23428,12 +23416,12 @@
             45.467
           ],
           [
-            -41.487,
-            44.1
+            -41.403,
+            46.85
           ],
           [
-            -52.726,
-            44.1
+            -52.753,
+            46.85
           ],
           [
             -52.946,
@@ -23503,7 +23491,8 @@
       }
     ],
     "underside_elevation_m": 50.98,
-    "canopy_top_elevation_m": 51.42,
+    "canopy_top_elevation_m": 52.48,
+    "canopy_evidence": "USGS 3DEP CA_LosAngeles_1_B23, NAVD88 m. Combined median of 2215 class 1 first returns within two roof footprints, reviewed 2026-12-14. Roof top only. Soffit and headroom estimates unverified.",
     "stairs": {
       "from_x_m": -54.4,
       "to_x_m": -52.15,
@@ -23523,7 +23512,74 @@
     ],
     "status": "Portal opening and ramp visible in May 2024 imagery. Dimensions and path curvature are approximate.",
     "highest_elevation_m": 56.03,
-    "median_perimeter_ground_m": 47.6
+    "median_perimeter_ground_m": 47.6,
+    "south_passage": {
+      "building_id": "way/420830480",
+      "label": "Pereira Hall · south covered passage",
+      "way_id": "way/1077827125",
+      "nodes": [
+        9882139613,
+        9882139614
+      ],
+      "source": "OSM 2026-12-04 footway and user correction 2026-12-14. Width, soffit, glazing and finishes estimated from the opposite wing. Roof elevation uses the shared B23 median. Field access, thresholds and operating hours unverified.",
+      "clearance_boundary_xz_m": [
+        [
+          -53.0,
+          40.531
+        ],
+        [
+          -41.403,
+          40.531
+        ],
+        [
+          -41.403,
+          46.85
+        ],
+        [
+          -53.0,
+          46.85
+        ],
+        [
+          -53.0,
+          40.531
+        ]
+      ],
+      "canopy_parts": [
+        {
+          "outer_xz_m": [
+            [
+              -52.733,
+              40.531
+            ],
+            [
+              -41.708,
+              40.531
+            ],
+            [
+              -41.403,
+              45.467
+            ],
+            [
+              -41.403,
+              46.85
+            ],
+            [
+              -52.753,
+              46.85
+            ],
+            [
+              -52.725,
+              43.991
+            ],
+            [
+              -52.733,
+              40.531
+            ]
+          ],
+          "holes_xz_m": []
+        }
+      ]
+    }
   },
   "lincoln_entry": {
     "source_ids": [

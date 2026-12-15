@@ -94,12 +94,28 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
     }
     add('Pereira west light eave', 'light', [0.96, 0.28, 35.0], [westWallX(center) - 0.34, 6.15, center]).rotation.y = wallAngle;
     if (terrain) {
-      const entryFloor = terrain.heightAt(-53.0, -13.5) - pereira.mesh.position.y;
-      for (let z = -21.9; z < -6.8; z += 3.0) {
-        add('Pereira north wing · window', 'glass', [0.11, 2.21, 2.58], [-52.66, entryFloor + 1.7, z]);
-        add('Pereira north wing · mullion', 'light', [0.12, 2.30, 0.15], [-52.76, entryFloor + 1.7, z]);
+      // Follow the surveyed plan offsets. The two single-storey ends face west.
+      for (const [side,x0,z0,x1,z1] of [
+        ['north',-52.493,-24.736,-52.632,-5.35],
+        ['south',-52.753,46.85,-52.946,66.708],
+      ]) {
+        const run = z1-z0, zMid = (z0+z1)/2;
+        const grade = terrain.heightAt((x0+x1)/2,zMid) - pereira.mesh.position.y;
+        const bay = (run-1.38)/6;
+        function trim(name, material, depth, height, width, outset, y, z) {
+          const x = x0+(x1-x0)*(z-z0)/run;
+          const part = add('Pereira '+side+' wing · '+name,material,[depth,height,width],[x-outset,grade+y,z]);
+          part.rotation.y = Math.atan2(x1-x0,run);
+        }
+        for (let i=0; i<6; i++) {
+          const z = z0+.69+(i+.5)*bay;
+          trim('window','glass',.10,2.21,bay-.19,.046,1.7,z);
+          trim('mullion','light',.12,2.30,.09,.116,1.7,z);
+          trim('transom','sash',.08,.056,bay-.19,.112,2.24,z);
+          trim('sill','light',.28,.11,bay-.08,.105,.57,z);
+        }
+        trim('soffit edge','light',.55,.23,run-.35,.22,3.56,zMid);
       }
-      add('Pereira north wing · soffit edge', 'light', [0.55, 0.23, 18.3], [-52.93, entryFloor + 3.56, -14.42]);
     }
     for (const item of group.children.slice(start)) item.position.y += pereira.mesh.position.y;
     if (quad && typeof document !== 'undefined') {
