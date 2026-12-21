@@ -345,6 +345,14 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
           } else if (landing) {
             const line = leaveyApproach.pavedLine(a, b, left, right);
             for (let j = 1; j < line.length; j++) drapedStrip(positions, line[j - 1], line[j], detail.width_m, landing, 0);
+            // A 4 cm backing under the Leavey bend closes the crack between
+            // independently clipped strips. Use the same grade and width.
+            if (left === 9882092153) {
+              const dx = line[1][0]-a[0], dz = line[1][1]-a[1];
+              const scale = .02 / Math.hypot(dx,dz);
+              const along = t => [a[0]+t*dx*scale, a[1]+t*dz*scale];
+              if (Number.isFinite(scale)) drapedStrip(positions,along(-1),along(1),detail.width_m,landing,0);
+            }
             for (let j = 1; j + 1 < line.length; j++) {
               pavementBend(positions, null, line[j - 1], line[j], line[j + 1], detail.width_m, landing, 0);
             }

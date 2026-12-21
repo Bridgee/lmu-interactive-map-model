@@ -454,7 +454,23 @@ export function buildStreetscape(roads, signs, vegetation, ways, terrain, layout
     if (!line) continue;
     const set = new THREE.Group();
     set.name = record.label;
-    const point = pavement(set, record, line, terrain, materials, crossings);
+    // At the two mapped walk junctions beside the chapel, carry the curb,
+    // joints and panels through the same local taper as the walk surface.
+    // This changes only the finish and does not register a road crossing.
+    const tieIns = [];
+    if (record.id === 'whelan-bluff-west') {
+      const walk = ways.get('way/1077827116');
+      for (const id of [9882139568, 9882139570]) {
+        const joint = walk?.centerline_xz_m[walk.osm_node_ids.indexOf(id)];
+        if (joint) tieIns.push(joint);
+      }
+    }
+    if (record.id === 'chapel-whelan') {
+      const walk = ways.get('way/816965798');
+      const joint = walk?.centerline_xz_m[walk.osm_node_ids.indexOf(7630230531)];
+      if (joint) tieIns.push(joint);
+    }
+    const point = pavement(set, record, line, terrain, materials, crossings.concat(tieIns));
     for (const banks of [layout.leavey_banks, layout.whelan_banks]) {
       if (record.id === banks?.ref_road) bunchGrass(vegetation, banks, record, line, point);
     }

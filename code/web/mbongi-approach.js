@@ -100,11 +100,36 @@ export function addMbongiGround(group, markings, terrain, layout) {
   place.name = 'Mbongi Spot · Whelan Lane approach';
   group.add(place);
   if (layout.bluff_bank) addMbongiBluffBank(place,terrain,layout.bluff_bank);
-  place.add(tintRing(layout.apron_ring_xz_m, [], terrain, .346, concrete, 'Mbongi Spot · scored concrete apron'));
+  const apron = tintRing(layout.apron_ring_xz_m, [], terrain, .346, concrete, 'Mbongi Spot · scored concrete apron');
+  place.add(apron);
   const transition=tintRing(layout.south_ramp_ring_xz_m, [], terrain, .224, concrete, 'Whelan Lane · south curb transition');
+  // Ease the road end of the existing panel to the asphalt plane. The
+  // far side keeps the authored plaza height and the same four corners.
+  const [start,end] = layout.south_ramp_ring_xz_m;
+  const dx = end[0]-start[0], dz = end[1]-start[1];
+  const edge = Math.hypot(dx,dz);
+  const vertices = transition.geometry.attributes.position;
+  for (let i=0; i<vertices.count; i++) {
+    const offset = ((vertices.getZ(i)-start[1])*dx-(vertices.getX(i)-start[0])*dz)/edge;
+    vertices.setY(i, vertices.getY(i)-.034*THREE.MathUtils.clamp(1-offset/2,0,1));
+  }
+  transition.geometry.computeVertexNormals();
   transition.userData.gradeSupport=true;
   place.add(transition);
-  strips(place, 'Mbongi Spot · brick paving bands', layout.apron_bands, terrain, brick, .353);
+  const bands = strips(place, 'Mbongi Spot · brick paving bands', layout.apron_bands, terrain, brick, .353);
+  // The other end of the crossing lands on the first corner of the apron.
+  // Keep the decorative inlay with its host slab at the lowered return.
+  const [x,z] = layout.apron_ring_xz_m[0];
+  for (const mesh of [apron,bands]) {
+    const p = mesh.geometry.attributes.position;
+    for (let i=0; i<p.count; i++) {
+      const distance = Math.hypot(p.getX(i)-x, p.getZ(i)-z);
+      p.setY(i, p.getY(i)-.17*(1-THREE.MathUtils.smoothstep(distance,.85,3.5)));
+    }
+    mesh.geometry.computeVertexNormals();
+    mesh.geometry.computeBoundingBox();
+    mesh.geometry.computeBoundingSphere();
+  }
   const line = layout.stop_bar_xz_m;
   const bar = strips(markings, 'Whelan Lane · chapel-side stop line', [{ endpoints: line, width: .34 }], terrain, paint, .241);
   registerStopLine(bar, {
