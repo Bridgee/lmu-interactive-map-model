@@ -107,6 +107,9 @@ export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight
   // Only add support over valid terrain. Elevated decks, planting and
   // stair voids retain their own floors and collision rules.
   const atGrade = finishSampler(finishMeshes.filter(m=>m.userData.pavementSegments || m.userData.gradeSupport));
+  const parkingJoints = finishMeshes.filter(m => m.userData.gradeJoint).map(mesh => ({
+    ...mesh.userData.gradeJoint, sample:finishSampler([mesh]),
+  }));
   let finishHeight;
   const twoSided = new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
   const proxyMeshes = new Map();
@@ -167,6 +170,15 @@ export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight
     }
     if (result!==null && Number.isFinite(ground))
       result=atGrade(x,z,feet,tolerance,result);
+    // Meet the visible lot at the walk, tapering to the existing terrain
+    // support away from the joint. Never create a floor over an excluded area.
+    if (result !== null && Number.isFinite(ground)) {
+      for (const {point:[u,v], inner, outer, sample} of parkingJoints) {
+        if (Math.abs(x-u)>=outer || Math.abs(z-v)>=outer) continue;
+        const weight = 1-THREE.MathUtils.smoothstep(Math.hypot(x-u,z-v), inner, outer);
+        if (weight>0) result += weight*(sample(x,z,feet,tolerance,result)-result);
+      }
+    }
     const nearby = floorsNear(x, z);
     if (!nearby.length) return result;
     ray.set(origin.set(x, feet + tolerance + 0.001, z), down);

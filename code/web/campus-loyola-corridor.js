@@ -41,6 +41,7 @@ function cover(parent, name, ring, terrain, lift, material) {
   const patch = tintRing(ring, [], terrain, lift, material, name);
   if (material.map) setGroundUV(patch.geometry);
   parent.add(patch);
+  return patch;
 }
 
 function pavedRoads(parent, layout, terrain) {
@@ -117,7 +118,11 @@ function pavementMarks(roadMarkings, terrain, layout) {
 }
 
 function parkingStalls(parent, roadMarkings, terrain, parking, lotRing, sourceIds) {
-  cover(parent, 'Hannon Parking Lot · continuous asphalt', lotRing, terrain, .175, groundMaterial('asphalt',0x77736e));
+  const asphalt = cover(parent, 'Hannon Parking Lot · continuous asphalt', lotRing, terrain, .175, groundMaterial('asphalt',0x77736e));
+  // Shared vertex of Lot A and way/817044123. Keep the support confined
+  // to the rendered asphalt, including the cutouts along the north edge.
+  const joint = lotRing.find(([x,z]) => Math.hypot(x+283.785,z-228.051)<.01);
+  if (joint) asphalt.userData.gradeJoint = { point:joint, inner:2, outer:7 };
   const marks = [];
   const stalls = [];
   for (const [bank, { z_m: z, x_m: [west, east], count, offset_m: offset, depth_m: depth }] of parking.banks.entries()) {

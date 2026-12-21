@@ -469,7 +469,23 @@ export function buildSouthHousingGround(data, terrain, layout) {
       group.add(bed);
     }
     const walk=[];
-    for (const [a,b,width] of apron.connectors) drapedStrip(walk,a,b,width,terrain,.212);
+    for (const [a,b,width] of apron.connectors) {
+      // Hannon's middle connector overlaps the north Lot A asphalt. Grade
+      // its final section down to the finish, preserving the mapped footprint.
+      if (Math.hypot(b[0]+284.65,b[1]-229.08)>.01) {
+        drapedStrip(walk,a,b,width,terrain,.212);
+        continue;
+      }
+      const length = Math.hypot(b[0]-a[0], b[1]-a[1]);
+      const toe = a.map((v,i) => THREE.MathUtils.lerp(v,b[i],1-.6/length));
+      drapedStrip(walk,a,toe,width,terrain,.212);
+      // Only the last 60 cm sit fully inside the parking footprint.
+      const vertices = [];
+      drapedStrip(vertices,toe,b,width,terrain,t => .212-.032*t);
+      const transition = strip(group,vertices,curb,'Hannon · Lot A graded connector');
+      setGroundUV(transition.geometry);
+      transition.userData.gradeSupport = transition.userData.walkFinish = true;
+    }
     const paving = strip(group,walk,curb,'Hannon and Tenderich · south approach slabs');
     setGroundUV(paving.geometry);
     const marks=[];
