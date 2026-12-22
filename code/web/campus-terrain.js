@@ -15,6 +15,40 @@ const colors = {
   drivable_area: new THREE.Color(0xc3c2ba),
 };
 
+const cover = { asphalt: 0x85817a, lawn: 0x879d60, hard: 0xd2ccbf };
+
+// Ground the model does not draw itself takes its finish from the lidar cover map
+// (code/processing/ground_cover.py), so lawn, asphalt and hard ground meet at measured edges.
+function coverGround(material) {
+  if (typeof Image === 'undefined') return;
+  const uniforms = { coverMap: { value: null }, coverReady: { value: 0 } };
+  new THREE.TextureLoader().load(new URL('../../assets/web/ground-cover.png?v=4', import.meta.url).href, (texture) => {
+    texture.flipY = false;
+    texture.generateMipmaps = false;
+    texture.minFilter = THREE.LinearFilter;
+    uniforms.coverMap.value = texture;
+    uniforms.coverReady.value = 1;
+  });
+  const [west, north, east, south] = coverBounds;
+  const tone = (hex) => `vec3(${new THREE.Color(hex).toArray().map((v) => v.toFixed(5))})`;
+  const prepare = material.onBeforeCompile.bind(material), key = material.customProgramCacheKey.bind(material);
+  material.onBeforeCompile = (shader, renderer) => {
+    prepare(shader, renderer);
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = 'attribute float coverOpen;\nvarying vec3 coverAt;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+      `#include <begin_vertex>\ncoverAt = vec3((position.x - (${west.toFixed(1)})) / ${(east - west).toFixed(1)}, (position.z - (${north.toFixed(1)})) / ${(south - north).toFixed(1)}, coverOpen);`);
+    shader.fragmentShader = 'uniform sampler2D coverMap;\nuniform float coverReady;\nvarying vec3 coverAt;\n' + shader.fragmentShader.replace('#include <color_fragment>',
+      `vec3 cell = texture2D(coverMap, coverAt.xy).rgb;
+      vec2 measured = cell.rg;
+      vec2 soft = max(fwidth(measured) * .7, vec2(.02));
+      vec2 kind = smoothstep(vec2(.5) - soft, vec2(.5) + soft, measured);
+      vec3 coverTone = mix(mix(${tone(cover.hard)}, ${tone(cover.lawn)}, kind.g), ${tone(cover.asphalt)}, kind.r);
+      diffuseColor.rgb *= mix(vColor.rgb, coverTone, coverReady * coverAt.z * smoothstep(.3, .7, cell.b));`);
+  };
+  material.customProgramCacheKey = () => key() + '|ground-cover';
+}
+const coverBounds = [-880, -500, 200, 500];
+
 function contains([x, z], points) {
   let inside = false;
   for (let i = 1; i < points.length; i++) {
@@ -74,6 +108,7 @@ export function campusTerrain(record, bounds, land, gradeTerrain, patches = []) 
   const { geometry, boundaries, heightAt, drapeTriangle } = terrainGrid(bounds, columns, rows, patches, rasterHeight);
   const position = geometry.attributes.position;
   const palette = new Float32Array(position.count * 3);
+  const open = new Float32Array(position.count);
   let minimum = Infinity;
   let maximum = -Infinity;
   for (let i = 0; i < position.count; i++) {
@@ -105,12 +140,15 @@ export function campusTerrain(record, bounds, land, gradeTerrain, patches = []) 
       color.multiplyScalar(1 + mottling);
     }
     color.toArray(palette, i * 3);
+    open[i] = isScrub || ground?.surface === 'water' || x < coverBounds[0] || x > coverBounds[2] || z < coverBounds[1] || z > coverBounds[3] ? 0 : 1;
   }
   geometry.setAttribute('color', new THREE.BufferAttribute(palette, 3));
+  geometry.setAttribute('coverOpen', new THREE.BufferAttribute(open, 1));
   geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
   setGroundUV(geometry);
   const surface = new THREE.Mesh(geometry, groundMaterial('terrain'));
+  coverGround(surface.material);
   surface.receiveShadow = true;
   surface.name = 'USGS 3DEP terrain';
 

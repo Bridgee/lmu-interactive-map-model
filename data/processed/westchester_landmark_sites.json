@@ -256,6 +256,328 @@
       "marking_width_m": 2.63,
       "first_bar_m": 0.64,
       "end_margin_m": 0.82
+    },
+    {
+      "id": "way/1077819735",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.15,
+      "end_margin_m": 0.1,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.178
+    },
+    {
+      "id": "way/816074664",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.15,
+      "end_margin_m": 0.1,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.135
+    },
+    {
+      "id": "way/816965795",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 3.169,
+      "end_margin_m": 1.71,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.244
+    },
+    {
+      "id": "way/816965799",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.956,
+      "end_margin_m": 0.302,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/816965801",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 3.765,
+      "end_margin_m": 0.903,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/816965802",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.15,
+      "end_margin_m": 0.1,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/1357151005",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 6.319,
+      "end_margin_m": 0.1,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/1357151006",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.15,
+      "end_margin_m": 7.278,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/816965809",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.15,
+      "end_margin_m": 5.65,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.135
+    },
+    {
+      "id": "way/816965815",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.451,
+      "end_margin_m": 1.404,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.221
+    },
+    {
+      "id": "way/817044119",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 3.381,
+      "end_margin_m": 2.321,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/817064710",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.451,
+      "end_margin_m": 1.004,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/817064711",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.752,
+      "end_margin_m": 0.2,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/817064712",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.951,
+      "end_margin_m": 0.901,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/817064714",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 1.161,
+      "end_margin_m": 0.807,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/1077827124",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.855,
+      "end_margin_m": 0.1,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.22
+    },
+    {
+      "id": "way/1388891311",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 3.753,
+      "end_margin_m": 1.401,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/1388891312",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 2.154,
+      "end_margin_m": 3.005,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.244
+    },
+    {
+      "id": "way/1388896112",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 2.564,
+      "end_margin_m": 1.307,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/1388896113",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 2.654,
+      "end_margin_m": 3.305,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.134
+    },
+    {
+      "id": "way/1388896114",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 2.055,
+      "end_margin_m": 1.303,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.134
+    },
+    {
+      "id": "way/1388897076",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.451,
+      "end_margin_m": 1.405,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.131
+    },
+    {
+      "id": "way/816941929",
+      "source_ids": [
+        "GM-VIEW"
+      ],
+      "register": "road_markings",
+      "status": "Zebra seen in the satellite view, 2026-12-21. Position from the mapped crossing.",
+      "first_bar_m": 0.15,
+      "end_margin_m": 0.705,
+      "bar_spacing_m": 1.22,
+      "bar_width_m": 0.61,
+      "marking_width_m": 2.9,
+      "lift_m": 0.221
     }
   ],
   "signs": [
@@ -2528,7 +2850,8 @@
     "CH-SOUTH-LABAND": "westchester_capture_stations.json#CH-SOUTH-LABAND",
     "FOLEY-CFA": "westchester_capture_stations.json#FOLEY-CFA",
     "FOLEY-PLAZA-2024": "westchester_capture_stations.json#FOLEY-PLAZA-2024",
-    "LH-ORTHO-20261213": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-118.41494%2C33.97125%2C-118.41356%2C33.97326&bboxSR=4326&imageSR=4326&size=636%2C1116&format=png32&adjustAspectRatio=false&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&f=image"
+    "LH-ORTHO-20261213": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-118.41494%2C33.97125%2C-118.41356%2C33.97326&bboxSR=4326&imageSR=4326&size=636%2C1116&format=png32&adjustAspectRatio=false&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&f=image",
+    "GM-VIEW": "https://www.google.com/maps/"
   },
   "hannon": {
     "feature_id": "way/420670217",
@@ -8788,14 +9111,14 @@
       {
         "id": "flagpoles-front-court",
         "from_xz_m": [
-          -203.8,
+          -204.4,
           79.6
         ],
         "to_xz_m": [
-          -203.8,
-          89.1
+          -204.4,
+          88.4
         ],
-        "width_m": 24.9,
+        "width_m": 22.8,
         "surface": "light"
       }
     ],
@@ -17164,22 +17487,6 @@
         "PALM SOUTH"
       ]
     },
-    "stops": [
-      {
-        "xz_m": [
-          -72.03,
-          -98.3
-        ],
-        "bearing_degrees": 180
-      },
-      {
-        "xz_m": [
-          -82.0,
-          -122.7
-        ],
-        "bearing_degrees": 0
-      }
-    ],
     "umbrellas_xz_m": [
       [
         -35.3,
@@ -17868,23 +18175,23 @@
       "mode": "walk",
       "ring_xz_m": [
         [
-          -191.35,
+          -193,
           79.6
         ],
         [
-          -191.35,
-          89.1
+          -193,
+          88.4
         ],
         [
-          -216.25,
-          89.1
+          -215.8,
+          88.4
         ],
         [
-          -216.25,
+          -215.8,
           79.6
         ],
         [
-          -191.35,
+          -193,
           79.6
         ]
       ],
@@ -40263,7 +40570,9 @@
             ],
             "side": 1
           }
-        ]
+        ],
+        "road_tone": "0x908b82",
+        "road_tone_basis": "Grey in the satellite view of 2026-12-21, close to the other campus roads. The beige strip beside it is the sidewalk."
       },
       {
         "id": "burns-lsb",
@@ -40727,7 +41036,9 @@
             ],
             "side": -1
           }
-        ]
+        ],
+        "road_tone": "0x908b82",
+        "road_tone_basis": "Grey in the satellite view of 2026-12-21, close to the other campus roads. The beige strip beside it is the sidewalk."
       },
       {
         "id": "rains-court-drive-apron",
@@ -41273,7 +41584,7 @@
       {
         "label": "Ignatian Circle · paved bend STOP",
         "id": "lmu/traffic/ignatian-paved-bend-stop",
-        "match_basis": "unmatched",
+        "match_basis": "same_approach",
         "xz_m": [
           -76.41,
           77.55
@@ -41292,8 +41603,9 @@
           "original_heading_degrees": 253,
           "basis": "estimated_approach_only",
           "entry": null,
-          "placement": "Burns-side return before Facilities Lane, facing upstream along 1842889130 to 1842897463. User correction 2026-12-13. Estimated post, actual stop bar and association unverified."
-        }
+          "placement": "Burns-side return before Facilities Lane, facing upstream along 1842889130 to 1842897463. User correction 2026-12-13. Estimated post, actual stop bar and association unverified. Confirmed on the right of the bend in Street View 2024-05."
+        },
+        "osm_control_id": "node/1842897463"
       },
       {
         "label": "Whelan Lane · STOP at the chapel lot",
@@ -41550,6 +41862,311 @@
           "basis": "modeled_incoming_tangent",
           "entry": "drive/way/389918052/7630064715>1842889132"
         }
+      },
+      {
+        "id": "lmu/traffic/ignatian-rosecrans-north",
+        "register": "road_markings",
+        "label": "Ignatian Circle · northbound STOP at Rosecrans Lane",
+        "text": "STOP",
+        "osm_control_id": "node/122812556",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -73.016,
+          -188.792
+        ],
+        "heading_degrees": -2.3,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2016-06. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/ignatian-rosecrans-south",
+        "register": "road_markings",
+        "label": "Ignatian Circle · southbound STOP at Rosecrans Lane",
+        "text": "STOP",
+        "osm_control_id": "node/1842889160",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -84.575,
+          -207.036
+        ],
+        "heading_degrees": -156.4,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2011-10. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/ignatian-foley-north",
+        "register": "road_markings",
+        "label": "Ignatian Circle · northbound STOP south of the brick crossing",
+        "text": "STOP",
+        "osm_control_id": "node/7621560320",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -73.835,
+          -98.557
+        ],
+        "heading_degrees": -1.4,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2024-05. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/ignatian-foley-south",
+        "register": "road_markings",
+        "label": "Ignatian Circle · southbound STOP north of the brick crossing",
+        "text": "STOP",
+        "osm_control_id": "node/7621560322",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -82.081,
+          -121.432
+        ],
+        "heading_degrees": 178.8,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2024-05. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/ignatian-sullivan-south",
+        "register": "road_markings",
+        "label": "Ignatian Circle · southbound STOP north of Life Sciences",
+        "text": "STOP",
+        "osm_control_id": "node/7621560319",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -82.545,
+          -50.8
+        ],
+        "heading_degrees": 179.5,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2024-05. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/ignatian-sullivan-north",
+        "register": "road_markings",
+        "label": "Ignatian Circle · northbound STOP beside Pereira Hall",
+        "text": "STOP",
+        "osm_control_id": "node/7621560317",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -72.713,
+          -27.55
+        ],
+        "heading_degrees": -0.7,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2024-05. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/ignatian-facilities-south",
+        "register": "road_markings",
+        "label": "Ignatian Circle · southbound STOP at Facilities Lane",
+        "text": "STOP",
+        "osm_control_id": "node/1842897463",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -85.54,
+          63.151
+        ],
+        "heading_degrees": 179.2,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2024-05. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/ignatian-leavey-south",
+        "register": "road_markings",
+        "label": "Ignatian Circle · southbound STOP at Leavey Road",
+        "text": "STOP",
+        "osm_control_id": "node/7621560338",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -320.498,
+          -58.851
+        ],
+        "heading_degrees": 176.6,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2024-05. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/leavey-ignatian-east",
+        "register": "road_markings",
+        "label": "Leavey Road · eastbound STOP at Ignatian Circle",
+        "text": "STOP",
+        "osm_control_id": "node/7621560340",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -334.634,
+          -41.861
+        ],
+        "heading_degrees": -90.9,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2025-09. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/leavey-garage-east",
+        "register": "road_markings",
+        "label": "Leavey Road · uphill STOP at the lower garage gate",
+        "text": "STOP",
+        "osm_control_id": "node/7630117776",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -588.466,
+          131.21
+        ],
+        "heading_degrees": -44.5,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2025-09. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/hughes-ignatian",
+        "register": "road_markings",
+        "label": "Hughes Terrace · STOP at Ignatian Circle",
+        "text": "STOP",
+        "osm_control_id": "node/7621560344",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -329.53,
+          -24.784
+        ],
+        "heading_degrees": -61.2,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2011-10. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/loyola-lot-a-north",
+        "register": "road_markings",
+        "label": "Loyola Boulevard · northbound STOP at Lot A north",
+        "text": "STOP",
+        "osm_control_id": "node/7621560306",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -196.02,
+          242.664
+        ],
+        "heading_degrees": -0.9,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2011-10. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/loyola-80th-south",
+        "register": "road_markings",
+        "label": "Loyola Boulevard · southbound STOP at W 80th Street",
+        "text": "STOP",
+        "osm_control_id": "node/7630772437",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -220.558,
+          391.294
+        ],
+        "heading_degrees": 179.9,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2025-09. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/facilities-west-stop",
+        "register": "road_markings",
+        "label": "Facilities Lane · westbound STOP at Ignatian Circle",
+        "text": "STOP",
+        "match_basis": "unmatched",
+        "xz_m": [
+          -69.578,
+          68.748
+        ],
+        "heading_degrees": 89.4,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2024-05. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/lot-b-north-stop",
+        "register": "road_markings",
+        "label": "Lot B · north driveway STOP",
+        "text": "STOP",
+        "osm_control_id": "node/11065798024",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -190.162,
+          172.196
+        ],
+        "heading_degrees": 89.2,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2011-10. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/lot-b-south-stop",
+        "register": "road_markings",
+        "label": "Lot B · south driveway STOP",
+        "text": "STOP",
+        "osm_control_id": "node/7621560303",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -191.578,
+          232.45
+        ],
+        "heading_degrees": 89.5,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2011-10. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/lot-a-south-stop",
+        "register": "road_markings",
+        "label": "Lot A south driveway · STOP",
+        "text": "STOP",
+        "osm_control_id": "node/10115232122",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -224.159,
+          324.678
+        ],
+        "heading_degrees": -89.5,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2011-10. Post set 0.65 m behind the model kerb, not measured"
+      },
+      {
+        "id": "lmu/traffic/rosecrans-ignatian",
+        "register": "road_markings",
+        "label": "Rosecrans Lane · STOP at Ignatian Circle",
+        "text": "STOP",
+        "osm_control_id": "node/7544291313",
+        "match_basis": "same_approach",
+        "xz_m": [
+          -68.415,
+          -205.845
+        ],
+        "heading_degrees": 92.8,
+        "source_ids": [
+          "GM-VIEW"
+        ],
+        "status": "Board seen in Street View 2024-05. Post set 0.65 m behind the model kerb, not measured"
       }
     ],
     "engineering_aisle": {
@@ -42841,9 +43458,9 @@
           "1842889128": 8.75,
           "5474810729": 8.75,
           "1842889130": 8.75,
-          "7621560316": 15.9,
-          "7621560317": 15.9,
-          "7621560318": 13.3,
+          "7621560316": 10.9,
+          "7621560317": 10.9,
+          "7621560318": 10.9,
           "7621560319": 6.3,
           "7621560320": 6.12,
           "7621560321": 9,
@@ -43048,6 +43665,300 @@
         },
         "basis": "2026-12-13 overlay review. Unverified paint cuts through Lot H stalls, detached from modeled kerbs or duplicated. Retain sketches for comparison only. No rule inferred."
       }
+    },
+    "ground_patches": {
+      "reviewed_on": "2026-12-22",
+      "level": "derived",
+      "basis": "Extent seen on the Google satellite and Street View (reference only) and measured on the USGS B23 lidar brightness",
+      "hidden_walk_segments": {
+        "way/545573227": [
+          "5272779072/7629988674"
+        ],
+        "way/545573228": [
+          "5457938464/5272779069"
+        ],
+        "way/770115476": [
+          "7202320636/7630117751",
+          "7630117752/7202320637",
+          "7202320637/7202320638",
+          "7202320638/7202320636"
+        ]
+      },
+      "patches": [
+        {
+          "id": "loyola-circle-north",
+          "label": "Loyola Circle · north asphalt to the flagpole court",
+          "finish": "asphalt",
+          "lift_m": 0.118,
+          "ring_xz_m": [
+            [
+              -220.5,
+              99.5
+            ],
+            [
+              -216.6,
+              95.6
+            ],
+            [
+              -213.6,
+              91.2
+            ],
+            [
+              -212.4,
+              88.4
+            ],
+            [
+              -196.6,
+              88.4
+            ],
+            [
+              -195.9,
+              91.6
+            ],
+            [
+              -194,
+              95.8
+            ],
+            [
+              -192.5,
+              101
+            ],
+            [
+              -218,
+              102
+            ]
+          ]
+        },
+        {
+          "id": "lmu-drive-university-hall",
+          "label": "LMU Drive · full-width asphalt at University Hall",
+          "finish": "asphalt",
+          "lift_m": 0.113,
+          "ring_xz_m": [
+            [
+              -780,
+              170.5
+            ],
+            [
+              -785,
+              174.6
+            ],
+            [
+              -788.3,
+              182.8
+            ],
+            [
+              -794.8,
+              196.9
+            ],
+            [
+              -799.5,
+              206
+            ],
+            [
+              -796.5,
+              212.5
+            ],
+            [
+              -791.6,
+              207.8
+            ],
+            [
+              -788.6,
+              205.4
+            ],
+            [
+              -786.6,
+              205.9
+            ],
+            [
+              -785.8,
+              208.2
+            ],
+            [
+              -787,
+              212.5
+            ],
+            [
+              -782.2,
+              214.6
+            ],
+            [
+              -775.3,
+              202.4
+            ],
+            [
+              -768.8,
+              190.4
+            ],
+            [
+              -764.5,
+              182
+            ],
+            [
+              -772.5,
+              180
+            ],
+            [
+              -777,
+              178
+            ]
+          ]
+        },
+        {
+          "id": "hughes-field-entrance",
+          "label": "Hughes Terrace · asphalt to the field gate",
+          "finish": "asphalt",
+          "lift_m": 0.118,
+          "ring_xz_m": [
+            [
+              -407,
+              114.7
+            ],
+            [
+              -398.9,
+              115
+            ],
+            [
+              -395.1,
+              110.5
+            ],
+            [
+              -394.6,
+              106.2
+            ],
+            [
+              -387,
+              106.2
+            ],
+            [
+              -388.1,
+              111.6
+            ],
+            [
+              -391.9,
+              117
+            ],
+            [
+              -392.2,
+              121.4
+            ],
+            [
+              -389.1,
+              126.8
+            ],
+            [
+              -383.7,
+              130.1
+            ],
+            [
+              -376.1,
+              131.4
+            ],
+            [
+              -376.1,
+              136.2
+            ],
+            [
+              -382.6,
+              135.3
+            ],
+            [
+              -389.5,
+              133.4
+            ],
+            [
+              -395,
+              132
+            ],
+            [
+              -397.9,
+              133.4
+            ],
+            [
+              -403.6,
+              129.7
+            ],
+            [
+              -403,
+              126
+            ],
+            [
+              -404.8,
+              124.6
+            ],
+            [
+              -407,
+              124.4
+            ]
+          ]
+        },
+        {
+          "id": "fordham-gate-drive",
+          "label": "Hughes Terrace · concrete drive outside the closed gate",
+          "finish": "concrete",
+          "lift_m": 0.13,
+          "ring_xz_m": [
+            [
+              -403.9,
+              129.7
+            ],
+            [
+              -397.8,
+              133.6
+            ],
+            [
+              -397.2,
+              136.6
+            ],
+            [
+              -400.4,
+              139.2
+            ],
+            [
+              -403.2,
+              136.3
+            ],
+            [
+              -407.4,
+              134.2
+            ]
+          ]
+        },
+        {
+          "id": "university-hall-threshold",
+          "label": "University Hall · concrete between the sidewalk and the forecourt",
+          "finish": "concrete",
+          "color": "#e0d6c3",
+          "lift_m": 0.192,
+          "ring_xz_m": [
+            [
+              -774.6,
+              201.3
+            ],
+            [
+              -772.3,
+              204.2
+            ],
+            [
+              -770.4,
+              204
+            ],
+            [
+              -763.2,
+              189.4
+            ],
+            [
+              -764.3,
+              187.7
+            ],
+            [
+              -767.9,
+              187.8
+            ]
+          ]
+        }
+      ]
     }
   },
   "jesuit_community": {
@@ -50519,6 +51430,7655 @@
           }
         ],
         "status": "Outdoor route hand-fitted to clear the modeled planter coping while retaining the original OSM junctions. Exact path clearance is estimated."
+      }
+    ]
+  },
+  "road_markings": {
+    "register": "data/registry/road_markings.json",
+    "reviewed_on": "2026-12-21",
+    "status": "Observed from above for what is painted, position derived from the model roads. Not measured on site.",
+    "lines": [
+      {
+        "id": "leavey-road/line-1",
+        "name": "Leavey Road · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -329.99,
+            -46.497,
+            0.131
+          ],
+          [
+            -335.987,
+            -46.611,
+            0.131
+          ],
+          [
+            -341.488,
+            -46.635,
+            0.131
+          ],
+          [
+            -346.989,
+            -46.66,
+            0.131
+          ],
+          [
+            -352.49,
+            -46.685,
+            0.131
+          ],
+          [
+            -357.991,
+            -46.71,
+            0.131
+          ],
+          [
+            -363.491,
+            -46.735,
+            0.131
+          ],
+          [
+            -368.992,
+            -46.759,
+            0.131
+          ],
+          [
+            -374.493,
+            -46.784,
+            0.131
+          ],
+          [
+            -379.994,
+            -46.809,
+            0.131
+          ],
+          [
+            -385.495,
+            -46.834,
+            0.131
+          ],
+          [
+            -390.995,
+            -46.859,
+            0.131
+          ],
+          [
+            -396.496,
+            -46.883,
+            0.131
+          ],
+          [
+            -401.997,
+            -46.908,
+            0.131
+          ],
+          [
+            -407.498,
+            -46.933,
+            0.131
+          ],
+          [
+            -408.991,
+            -46.94,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "leavey-road/line-1",
+        "name": "Leavey Road · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -329.985,
+            -46.717,
+            0.131
+          ],
+          [
+            -335.486,
+            -46.828,
+            0.131
+          ],
+          [
+            -340.987,
+            -46.853,
+            0.131
+          ],
+          [
+            -346.488,
+            -46.878,
+            0.131
+          ],
+          [
+            -351.989,
+            -46.903,
+            0.131
+          ],
+          [
+            -357.489,
+            -46.928,
+            0.131
+          ],
+          [
+            -362.99,
+            -46.952,
+            0.131
+          ],
+          [
+            -368.491,
+            -46.977,
+            0.131
+          ],
+          [
+            -373.992,
+            -47.002,
+            0.131
+          ],
+          [
+            -379.493,
+            -47.027,
+            0.131
+          ],
+          [
+            -384.993,
+            -47.052,
+            0.131
+          ],
+          [
+            -390.494,
+            -47.076,
+            0.131
+          ],
+          [
+            -395.995,
+            -47.101,
+            0.131
+          ],
+          [
+            -401.496,
+            -47.126,
+            0.131
+          ],
+          [
+            -406.997,
+            -47.151,
+            0.131
+          ],
+          [
+            -409.004,
+            -47.16,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "leavey-road/line-2",
+        "name": "Leavey Road · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -326.906,
+            -50.243,
+            0.131
+          ],
+          [
+            -332.904,
+            -50.379,
+            0.131
+          ],
+          [
+            -338.472,
+            -50.437,
+            0.131
+          ],
+          [
+            -343.973,
+            -50.462,
+            0.131
+          ],
+          [
+            -349.473,
+            -50.486,
+            0.131
+          ],
+          [
+            -354.974,
+            -50.511,
+            0.131
+          ],
+          [
+            -360.475,
+            -50.536,
+            0.131
+          ],
+          [
+            -364.475,
+            -50.554,
+            0.131
+          ],
+          [
+            -364.974,
+            -50.806,
+            0.131
+          ],
+          [
+            -370.475,
+            -50.831,
+            0.131
+          ],
+          [
+            -375.976,
+            -50.856,
+            0.131
+          ],
+          [
+            -381.476,
+            -50.881,
+            0.131
+          ],
+          [
+            -386.977,
+            -50.905,
+            0.131
+          ],
+          [
+            -392.478,
+            -50.93,
+            0.131
+          ],
+          [
+            -397.978,
+            -50.955,
+            0.131
+          ],
+          [
+            -403.479,
+            -50.98,
+            0.131
+          ],
+          [
+            -409.243,
+            -50.997,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "leavey-road/line-3",
+        "name": "Leavey Road · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -352.013,
+            -43.088,
+            0.131
+          ],
+          [
+            -357.513,
+            -43.113,
+            0.131
+          ],
+          [
+            -363.013,
+            -43.137,
+            0.131
+          ],
+          [
+            -364.513,
+            -43.144,
+            0.131
+          ],
+          [
+            -365.015,
+            -42.896,
+            0.131
+          ],
+          [
+            -370.515,
+            -42.921,
+            0.131
+          ],
+          [
+            -376.015,
+            -42.946,
+            0.131
+          ],
+          [
+            -381.515,
+            -42.971,
+            0.131
+          ],
+          [
+            -387.015,
+            -42.996,
+            0.131
+          ],
+          [
+            -392.515,
+            -43.02,
+            0.131
+          ],
+          [
+            -398.015,
+            -43.045,
+            0.131
+          ],
+          [
+            -403.515,
+            -43.07,
+            0.131
+          ],
+          [
+            -408.395,
+            -43.094,
+            0.131
+          ],
+          [
+            -408.752,
+            -43.102,
+            0.221
+          ]
+        ]
+      },
+      {
+        "id": "leavey-road/line-4",
+        "name": "Leavey Road · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -333.719,
+            -42.986,
+            0.131
+          ],
+          [
+            -334.918,
+            -43.01,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "leavey-road/line-4",
+        "name": "Leavey Road · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -337.318,
+            -43.022,
+            0.131
+          ],
+          [
+            -338.518,
+            -43.027,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "leavey-road/line-4",
+        "name": "Leavey Road · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -340.918,
+            -43.038,
+            0.131
+          ],
+          [
+            -342.118,
+            -43.043,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "leavey-road/line-4",
+        "name": "Leavey Road · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -344.518,
+            -43.054,
+            0.131
+          ],
+          [
+            -345.718,
+            -43.059,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "leavey-road/line-4",
+        "name": "Leavey Road · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -348.118,
+            -43.07,
+            0.131
+          ],
+          [
+            -349.318,
+            -43.076,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "hughes-terrace/line-1",
+        "name": "Hughes Terrace · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -329.497,
+            -28.636,
+            0.131
+          ],
+          [
+            -331.288,
+            -27.749,
+            0.131
+          ],
+          [
+            -331.723,
+            -27.509,
+            0.131
+          ],
+          [
+            -336.274,
+            -24.415,
+            0.131
+          ],
+          [
+            -340.831,
+            -21.316,
+            0.131
+          ],
+          [
+            -345.388,
+            -18.218,
+            0.131
+          ],
+          [
+            -349.945,
+            -15.12,
+            0.131
+          ],
+          [
+            -354.502,
+            -12.022,
+            0.131
+          ],
+          [
+            -359.059,
+            -8.924,
+            0.131
+          ],
+          [
+            -363.628,
+            -5.829,
+            0.131
+          ],
+          [
+            -368.59,
+            -3.415,
+            0.131
+          ],
+          [
+            -373.552,
+            -1.001,
+            0.131
+          ],
+          [
+            -374.024,
+            -0.827,
+            0.131
+          ],
+          [
+            -379.335,
+            0.672,
+            0.131
+          ],
+          [
+            -384.638,
+            2.168,
+            0.131
+          ],
+          [
+            -386.073,
+            2.573,
+            0.131
+          ],
+          [
+            -386.524,
+            2.764,
+            0.131
+          ],
+          [
+            -388.632,
+            4.046,
+            0.131
+          ],
+          [
+            -388.905,
+            4.436,
+            0.131
+          ],
+          [
+            -389.833,
+            6.174,
+            0.131
+          ],
+          [
+            -390.037,
+            6.617,
+            0.131
+          ],
+          [
+            -390.204,
+            8.091,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "hughes-terrace/line-1",
+        "name": "Hughes Terrace · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -329.146,
+            -29.056,
+            0.131
+          ],
+          [
+            -331.395,
+            -27.941,
+            0.131
+          ],
+          [
+            -331.835,
+            -27.698,
+            0.131
+          ],
+          [
+            -336.398,
+            -24.596,
+            0.131
+          ],
+          [
+            -340.955,
+            -21.498,
+            0.131
+          ],
+          [
+            -345.512,
+            -18.4,
+            0.131
+          ],
+          [
+            -350.069,
+            -15.302,
+            0.131
+          ],
+          [
+            -354.626,
+            -12.204,
+            0.131
+          ],
+          [
+            -359.183,
+            -9.106,
+            0.131
+          ],
+          [
+            -363.738,
+            -6.02,
+            0.131
+          ],
+          [
+            -368.686,
+            -3.613,
+            0.131
+          ],
+          [
+            -373.634,
+            -1.205,
+            0.131
+          ],
+          [
+            -374.098,
+            -1.034,
+            0.131
+          ],
+          [
+            -379.394,
+            0.46,
+            0.131
+          ],
+          [
+            -384.698,
+            1.957,
+            0.131
+          ],
+          [
+            -386.155,
+            2.368,
+            0.131
+          ],
+          [
+            -386.618,
+            2.565,
+            0.131
+          ],
+          [
+            -388.788,
+            3.891,
+            0.131
+          ],
+          [
+            -389.077,
+            4.299,
+            0.131
+          ],
+          [
+            -390.039,
+            6.095,
+            0.131
+          ],
+          [
+            -390.248,
+            6.554,
+            0.131
+          ],
+          [
+            -390.422,
+            8.066,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-1",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -316.654,
+            -56.028,
+            0.131
+          ],
+          [
+            -316.294,
+            -57.988,
+            0.131
+          ],
+          [
+            -316.266,
+            -58.482,
+            0.131
+          ],
+          [
+            -316.221,
+            -64.478,
+            0.131
+          ],
+          [
+            -316.18,
+            -69.981,
+            0.131
+          ],
+          [
+            -316.139,
+            -75.483,
+            0.131
+          ],
+          [
+            -316.098,
+            -80.986,
+            0.131
+          ],
+          [
+            -316.056,
+            -86.488,
+            0.131
+          ],
+          [
+            -316.015,
+            -91.991,
+            0.131
+          ],
+          [
+            -315.974,
+            -97.493,
+            0.131
+          ],
+          [
+            -315.966,
+            -98.493,
+            0.131
+          ],
+          [
+            -315.964,
+            -98.993,
+            0.288
+          ],
+          [
+            -315.981,
+            -99.992,
+            0.285
+          ],
+          [
+            -315.989,
+            -100.492,
+            0.278
+          ],
+          [
+            -315.998,
+            -100.992,
+            0.27
+          ],
+          [
+            -316.006,
+            -101.492,
+            0.267
+          ],
+          [
+            -316.014,
+            -101.992,
+            0.263
+          ],
+          [
+            -316.023,
+            -102.493,
+            0.255
+          ],
+          [
+            -316.09,
+            -106.494,
+            0.25
+          ],
+          [
+            -316.098,
+            -106.994,
+            0.247
+          ],
+          [
+            -316.107,
+            -107.494,
+            0.243
+          ],
+          [
+            -316.115,
+            -107.994,
+            0.24
+          ],
+          [
+            -316.123,
+            -108.495,
+            0.236
+          ],
+          [
+            -316.132,
+            -108.995,
+            0.234
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-1",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -316.15,
+            -115.0,
+            0.254
+          ],
+          [
+            -316.147,
+            -115.5,
+            0.256
+          ],
+          [
+            -316.143,
+            -116.0,
+            0.26
+          ],
+          [
+            -316.125,
+            -118.502,
+            0.255
+          ],
+          [
+            -316.114,
+            -120.002,
+            0.26
+          ],
+          [
+            -316.103,
+            -121.503,
+            0.265
+          ],
+          [
+            -316.096,
+            -122.503,
+            0.269
+          ],
+          [
+            -316.081,
+            -124.504,
+            0.264
+          ],
+          [
+            -316.052,
+            -128.506,
+            0.268
+          ],
+          [
+            -316.023,
+            -132.508,
+            0.262
+          ],
+          [
+            -316.012,
+            -134.009,
+            0.258
+          ],
+          [
+            -316.005,
+            -135.009,
+            0.253
+          ],
+          [
+            -315.994,
+            -136.51,
+            0.253
+          ],
+          [
+            -315.991,
+            -137.01,
+            0.258
+          ],
+          [
+            -315.972,
+            -139.511,
+            0.256
+          ],
+          [
+            -315.97,
+            -140.011,
+            0.131
+          ],
+          [
+            -315.96,
+            -145.514,
+            0.131
+          ],
+          [
+            -315.949,
+            -151.016,
+            0.131
+          ],
+          [
+            -315.938,
+            -156.519,
+            0.131
+          ],
+          [
+            -315.927,
+            -162.022,
+            0.131
+          ],
+          [
+            -315.916,
+            -167.524,
+            0.131
+          ],
+          [
+            -315.905,
+            -173.027,
+            0.131
+          ],
+          [
+            -315.896,
+            -178.529,
+            0.131
+          ],
+          [
+            -315.9,
+            -179.029,
+            0.131
+          ],
+          [
+            -315.904,
+            -179.529,
+            0.221
+          ],
+          [
+            -315.919,
+            -185.033,
+            0.221
+          ],
+          [
+            -315.918,
+            -185.533,
+            0.131
+          ],
+          [
+            -315.909,
+            -191.036,
+            0.131
+          ],
+          [
+            -315.893,
+            -194.542,
+            0.131
+          ],
+          [
+            -315.45,
+            -200.031,
+            0.131
+          ],
+          [
+            -315.007,
+            -205.521,
+            0.131
+          ],
+          [
+            -314.966,
+            -206.024,
+            0.131
+          ],
+          [
+            -313.506,
+            -211.339,
+            0.131
+          ],
+          [
+            -312.298,
+            -215.683,
+            0.131
+          ],
+          [
+            -310.179,
+            -220.769,
+            0.131
+          ],
+          [
+            -308.061,
+            -225.853,
+            0.131
+          ],
+          [
+            -307.866,
+            -226.319,
+            0.131
+          ],
+          [
+            -307.617,
+            -226.756,
+            0.131
+          ],
+          [
+            -304.456,
+            -231.271,
+            0.131
+          ],
+          [
+            -301.298,
+            -235.78,
+            0.131
+          ],
+          [
+            -300.708,
+            -236.598,
+            0.131
+          ],
+          [
+            -296.724,
+            -240.408,
+            0.131
+          ],
+          [
+            -292.746,
+            -244.21,
+            0.131
+          ],
+          [
+            -288.768,
+            -248.013,
+            0.131
+          ],
+          [
+            -285.165,
+            -251.481,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-1",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -281.527,
+            -254.918,
+            0.131
+          ],
+          [
+            -277.465,
+            -258.631,
+            0.131
+          ],
+          [
+            -273.403,
+            -262.343,
+            0.131
+          ],
+          [
+            -270.813,
+            -264.709,
+            0.131
+          ],
+          [
+            -270.42,
+            -265.023,
+            0.131
+          ],
+          [
+            -265.762,
+            -267.986,
+            0.131
+          ],
+          [
+            -262.482,
+            -269.27,
+            0.131
+          ],
+          [
+            -259.016,
+            -269.869,
+            0.131
+          ],
+          [
+            -253.523,
+            -270.272,
+            0.131
+          ],
+          [
+            -250.028,
+            -270.529,
+            0.131
+          ],
+          [
+            -249.527,
+            -270.552,
+            0.131
+          ],
+          [
+            -247.522,
+            -270.547,
+            0.131
+          ],
+          [
+            -247.022,
+            -270.671,
+            0.131
+          ],
+          [
+            -243.52,
+            -270.663,
+            0.131
+          ],
+          [
+            -243.02,
+            -270.536,
+            0.131
+          ],
+          [
+            -237.517,
+            -270.524,
+            0.131
+          ],
+          [
+            -232.015,
+            -270.511,
+            0.131
+          ],
+          [
+            -226.512,
+            -270.498,
+            0.131
+          ],
+          [
+            -221.009,
+            -270.485,
+            0.131
+          ],
+          [
+            -215.507,
+            -270.472,
+            0.131
+          ],
+          [
+            -210.004,
+            -270.46,
+            0.131
+          ],
+          [
+            -204.501,
+            -270.447,
+            0.131
+          ],
+          [
+            -203.501,
+            -270.445,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-1",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -316.438,
+            -55.989,
+            0.131
+          ],
+          [
+            -316.075,
+            -57.965,
+            0.131
+          ],
+          [
+            -316.047,
+            -58.467,
+            0.131
+          ],
+          [
+            -316.005,
+            -63.976,
+            0.131
+          ],
+          [
+            -315.964,
+            -69.479,
+            0.131
+          ],
+          [
+            -315.923,
+            -74.981,
+            0.131
+          ],
+          [
+            -315.881,
+            -80.484,
+            0.131
+          ],
+          [
+            -315.84,
+            -85.986,
+            0.131
+          ],
+          [
+            -315.799,
+            -91.489,
+            0.131
+          ],
+          [
+            -315.757,
+            -96.991,
+            0.131
+          ],
+          [
+            -315.746,
+            -98.493,
+            0.131
+          ],
+          [
+            -315.744,
+            -98.994,
+            0.292
+          ],
+          [
+            -315.761,
+            -99.995,
+            0.288
+          ],
+          [
+            -315.769,
+            -100.496,
+            0.281
+          ],
+          [
+            -315.778,
+            -100.996,
+            0.273
+          ],
+          [
+            -315.786,
+            -101.496,
+            0.27
+          ],
+          [
+            -315.794,
+            -101.996,
+            0.265
+          ],
+          [
+            -315.803,
+            -102.496,
+            0.257
+          ],
+          [
+            -315.862,
+            -105.997,
+            0.255
+          ],
+          [
+            -315.87,
+            -106.498,
+            0.251
+          ],
+          [
+            -315.887,
+            -107.498,
+            0.245
+          ],
+          [
+            -315.895,
+            -107.998,
+            0.241
+          ],
+          [
+            -315.912,
+            -108.999,
+            0.235
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-1",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -315.93,
+            -114.998,
+            0.254
+          ],
+          [
+            -315.927,
+            -115.499,
+            0.256
+          ],
+          [
+            -315.923,
+            -115.999,
+            0.26
+          ],
+          [
+            -315.883,
+            -121.501,
+            0.265
+          ],
+          [
+            -315.876,
+            -122.502,
+            0.269
+          ],
+          [
+            -315.868,
+            -123.502,
+            0.273
+          ],
+          [
+            -315.865,
+            -124.003,
+            0.27
+          ],
+          [
+            -315.861,
+            -124.503,
+            0.266
+          ],
+          [
+            -315.832,
+            -128.505,
+            0.27
+          ],
+          [
+            -315.803,
+            -132.507,
+            0.265
+          ],
+          [
+            -315.789,
+            -134.507,
+            0.259
+          ],
+          [
+            -315.781,
+            -135.508,
+            0.255
+          ],
+          [
+            -315.774,
+            -136.508,
+            0.255
+          ],
+          [
+            -315.771,
+            -137.009,
+            0.26
+          ],
+          [
+            -315.752,
+            -139.51,
+            0.259
+          ],
+          [
+            -315.75,
+            -140.01,
+            0.131
+          ],
+          [
+            -315.74,
+            -145.513,
+            0.131
+          ],
+          [
+            -315.729,
+            -151.016,
+            0.131
+          ],
+          [
+            -315.718,
+            -156.519,
+            0.131
+          ],
+          [
+            -315.707,
+            -162.021,
+            0.131
+          ],
+          [
+            -315.696,
+            -167.524,
+            0.131
+          ],
+          [
+            -315.685,
+            -173.027,
+            0.131
+          ],
+          [
+            -315.676,
+            -178.53,
+            0.131
+          ],
+          [
+            -315.7,
+            -184.032,
+            0.131
+          ],
+          [
+            -315.692,
+            -189.535,
+            0.131
+          ],
+          [
+            -315.674,
+            -194.532,
+            0.131
+          ],
+          [
+            -315.191,
+            -200.512,
+            0.131
+          ],
+          [
+            -314.749,
+            -205.987,
+            0.131
+          ],
+          [
+            -313.16,
+            -211.763,
+            0.131
+          ],
+          [
+            -312.09,
+            -215.611,
+            0.131
+          ],
+          [
+            -309.784,
+            -221.146,
+            0.131
+          ],
+          [
+            -307.672,
+            -226.217,
+            0.131
+          ],
+          [
+            -307.427,
+            -226.645,
+            0.131
+          ],
+          [
+            -303.989,
+            -231.554,
+            0.131
+          ],
+          [
+            -300.542,
+            -236.454,
+            0.131
+          ],
+          [
+            -296.21,
+            -240.594,
+            0.131
+          ],
+          [
+            -292.232,
+            -244.397,
+            0.131
+          ],
+          [
+            -288.255,
+            -248.199,
+            0.131
+          ],
+          [
+            -284.654,
+            -251.673,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-1",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -281.379,
+            -254.756,
+            0.131
+          ],
+          [
+            -277.317,
+            -258.468,
+            0.131
+          ],
+          [
+            -273.254,
+            -262.18,
+            0.131
+          ],
+          [
+            -270.675,
+            -264.538,
+            0.131
+          ],
+          [
+            -270.288,
+            -264.846,
+            0.131
+          ],
+          [
+            -265.661,
+            -267.791,
+            0.131
+          ],
+          [
+            -262.424,
+            -269.057,
+            0.131
+          ],
+          [
+            -258.99,
+            -269.65,
+            0.131
+          ],
+          [
+            -253.008,
+            -270.09,
+            0.131
+          ],
+          [
+            -249.52,
+            -270.332,
+            0.131
+          ],
+          [
+            -247.523,
+            -270.327,
+            0.131
+          ],
+          [
+            -247.022,
+            -270.451,
+            0.131
+          ],
+          [
+            -243.52,
+            -270.443,
+            0.131
+          ],
+          [
+            -243.021,
+            -270.316,
+            0.131
+          ],
+          [
+            -237.518,
+            -270.304,
+            0.131
+          ],
+          [
+            -232.015,
+            -270.291,
+            0.131
+          ],
+          [
+            -226.512,
+            -270.278,
+            0.131
+          ],
+          [
+            -221.01,
+            -270.265,
+            0.131
+          ],
+          [
+            -215.507,
+            -270.252,
+            0.131
+          ],
+          [
+            -210.004,
+            -270.24,
+            0.131
+          ],
+          [
+            -204.502,
+            -270.227,
+            0.131
+          ],
+          [
+            -203.501,
+            -270.225,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-2",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -130.915,
+            -263.514,
+            0.221
+          ],
+          [
+            -130.539,
+            -263.18,
+            0.131
+          ],
+          [
+            -126.465,
+            -259.477,
+            0.131
+          ],
+          [
+            -122.026,
+            -255.441,
+            0.131
+          ],
+          [
+            -119.806,
+            -253.423,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-2",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -116.91,
+            -250.658,
+            0.131
+          ],
+          [
+            -112.677,
+            -246.407,
+            0.131
+          ],
+          [
+            -108.796,
+            -242.51,
+            0.131
+          ],
+          [
+            -104.915,
+            -238.613,
+            0.131
+          ],
+          [
+            -100.682,
+            -234.361,
+            0.131
+          ],
+          [
+            -96.448,
+            -230.11,
+            0.131
+          ],
+          [
+            -92.215,
+            -225.859,
+            0.131
+          ],
+          [
+            -87.981,
+            -221.608,
+            0.131
+          ],
+          [
+            -87.27,
+            -220.893,
+            0.131
+          ],
+          [
+            -86.938,
+            -220.516,
+            0.131
+          ],
+          [
+            -83.952,
+            -215.885,
+            0.131
+          ],
+          [
+            -82.324,
+            -213.359,
+            0.131
+          ],
+          [
+            -82.066,
+            -212.928,
+            0.131
+          ],
+          [
+            -79.859,
+            -207.881,
+            0.131
+          ],
+          [
+            -78.86,
+            -205.586,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-2",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -77.368,
+            -201.869,
+            0.131
+          ],
+          [
+            -76.844,
+            -200.434,
+            0.131
+          ],
+          [
+            -76.688,
+            -199.942,
+            0.131
+          ],
+          [
+            -76.725,
+            -198.905,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-2",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -77.032,
+            -194.408,
+            0.131
+          ],
+          [
+            -77.274,
+            -188.413,
+            0.131
+          ],
+          [
+            -77.516,
+            -182.418,
+            0.131
+          ],
+          [
+            -77.758,
+            -176.424,
+            0.131
+          ],
+          [
+            -78.0,
+            -170.429,
+            0.131
+          ],
+          [
+            -78.061,
+            -168.936,
+            0.131
+          ],
+          [
+            -78.057,
+            -168.44,
+            0.131
+          ],
+          [
+            -77.436,
+            -162.48,
+            0.131
+          ],
+          [
+            -76.974,
+            -157.999,
+            0.131
+          ],
+          [
+            -76.917,
+            -152.494,
+            0.131
+          ],
+          [
+            -76.855,
+            -146.495,
+            0.131
+          ],
+          [
+            -76.798,
+            -140.995,
+            0.131
+          ],
+          [
+            -76.736,
+            -134.996,
+            0.131
+          ],
+          [
+            -76.674,
+            -128.997,
+            0.131
+          ],
+          [
+            -76.661,
+            -127.496,
+            0.131
+          ],
+          [
+            -76.728,
+            -126.996,
+            0.131
+          ],
+          [
+            -76.733,
+            -126.495,
+            0.131
+          ],
+          [
+            -76.8,
+            -125.996,
+            0.131
+          ],
+          [
+            -76.805,
+            -125.496,
+            0.131
+          ],
+          [
+            -76.747,
+            -124.995,
+            0.131
+          ],
+          [
+            -76.751,
+            -124.496,
+            0.131
+          ],
+          [
+            -76.693,
+            -123.995,
+            0.131
+          ],
+          [
+            -76.746,
+            -120.494,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-2",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -131.05,
+            -263.34,
+            0.221
+          ],
+          [
+            -130.679,
+            -263.01,
+            0.131
+          ],
+          [
+            -126.243,
+            -258.978,
+            0.131
+          ],
+          [
+            -121.804,
+            -254.942,
+            0.131
+          ],
+          [
+            -119.954,
+            -253.261,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-2",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -117.066,
+            -250.503,
+            0.131
+          ],
+          [
+            -112.833,
+            -246.252,
+            0.131
+          ],
+          [
+            -108.952,
+            -242.355,
+            0.131
+          ],
+          [
+            -105.071,
+            -238.458,
+            0.131
+          ],
+          [
+            -100.838,
+            -234.206,
+            0.131
+          ],
+          [
+            -96.604,
+            -229.955,
+            0.131
+          ],
+          [
+            -92.371,
+            -225.704,
+            0.131
+          ],
+          [
+            -88.49,
+            -221.807,
+            0.131
+          ],
+          [
+            -87.437,
+            -220.75,
+            0.131
+          ],
+          [
+            -87.111,
+            -220.38,
+            0.131
+          ],
+          [
+            -83.866,
+            -215.346,
+            0.131
+          ],
+          [
+            -82.515,
+            -213.25,
+            0.131
+          ],
+          [
+            -82.26,
+            -212.825,
+            0.131
+          ],
+          [
+            -79.86,
+            -207.335,
+            0.131
+          ],
+          [
+            -79.064,
+            -205.504,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-2",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -77.575,
+            -201.794,
+            0.131
+          ],
+          [
+            -77.058,
+            -200.384,
+            0.131
+          ],
+          [
+            -76.905,
+            -199.91,
+            0.131
+          ],
+          [
+            -76.945,
+            -198.908,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-2",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -77.232,
+            -194.916,
+            0.131
+          ],
+          [
+            -77.474,
+            -188.922,
+            0.131
+          ],
+          [
+            -77.716,
+            -182.927,
+            0.131
+          ],
+          [
+            -77.958,
+            -176.932,
+            0.131
+          ],
+          [
+            -78.2,
+            -170.937,
+            0.131
+          ],
+          [
+            -78.281,
+            -168.933,
+            0.131
+          ],
+          [
+            -78.277,
+            -168.431,
+            0.131
+          ],
+          [
+            -77.707,
+            -162.954,
+            0.131
+          ],
+          [
+            -77.193,
+            -157.986,
+            0.131
+          ],
+          [
+            -77.132,
+            -151.992,
+            0.131
+          ],
+          [
+            -77.07,
+            -145.993,
+            0.131
+          ],
+          [
+            -77.013,
+            -140.493,
+            0.131
+          ],
+          [
+            -76.951,
+            -134.494,
+            0.131
+          ],
+          [
+            -76.889,
+            -128.495,
+            0.131
+          ],
+          [
+            -76.881,
+            -127.496,
+            0.131
+          ],
+          [
+            -76.948,
+            -126.997,
+            0.131
+          ],
+          [
+            -76.953,
+            -126.497,
+            0.131
+          ],
+          [
+            -77.02,
+            -125.998,
+            0.131
+          ],
+          [
+            -77.025,
+            -125.498,
+            0.131
+          ],
+          [
+            -76.967,
+            -124.998,
+            0.131
+          ],
+          [
+            -76.971,
+            -124.498,
+            0.131
+          ],
+          [
+            -76.913,
+            -123.997,
+            0.131
+          ],
+          [
+            -76.966,
+            -120.5,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-3",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -77.313,
+            -104.997,
+            0.131
+          ],
+          [
+            -77.465,
+            -98.999,
+            0.131
+          ],
+          [
+            -77.593,
+            -93.499,
+            0.131
+          ],
+          [
+            -77.721,
+            -87.998,
+            0.131
+          ],
+          [
+            -77.849,
+            -82.498,
+            0.131
+          ],
+          [
+            -77.977,
+            -76.998,
+            0.131
+          ],
+          [
+            -78.104,
+            -71.498,
+            0.131
+          ],
+          [
+            -78.232,
+            -65.998,
+            0.131
+          ],
+          [
+            -78.36,
+            -60.498,
+            0.131
+          ],
+          [
+            -78.487,
+            -54.998,
+            0.131
+          ],
+          [
+            -78.592,
+            -50.5,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-3",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -77.533,
+            -105.005,
+            0.131
+          ],
+          [
+            -77.673,
+            -99.504,
+            0.131
+          ],
+          [
+            -77.802,
+            -94.004,
+            0.131
+          ],
+          [
+            -77.929,
+            -88.504,
+            0.131
+          ],
+          [
+            -78.057,
+            -83.003,
+            0.131
+          ],
+          [
+            -78.185,
+            -77.503,
+            0.131
+          ],
+          [
+            -78.313,
+            -72.003,
+            0.131
+          ],
+          [
+            -78.44,
+            -66.503,
+            0.131
+          ],
+          [
+            -78.568,
+            -61.003,
+            0.131
+          ],
+          [
+            -78.696,
+            -55.503,
+            0.131
+          ],
+          [
+            -78.812,
+            -50.501,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-4a",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -80.09,
+            -27.2,
+            0.22
+          ],
+          [
+            -80.105,
+            -21.681,
+            0.22
+          ],
+          [
+            -80.12,
+            -16.163,
+            0.22
+          ],
+          [
+            -80.135,
+            -10.645,
+            0.22
+          ],
+          [
+            -80.149,
+            -5.127,
+            0.22
+          ],
+          [
+            -80.164,
+            0.392,
+            0.22
+          ],
+          [
+            -80.179,
+            5.91,
+            0.22
+          ],
+          [
+            -80.176,
+            11.427,
+            0.22
+          ],
+          [
+            -80.121,
+            16.945,
+            0.22
+          ],
+          [
+            -80.046,
+            22.462,
+            0.22
+          ],
+          [
+            -79.947,
+            27.979,
+            0.22
+          ],
+          [
+            -79.849,
+            33.496,
+            0.22
+          ],
+          [
+            -79.84,
+            33.998,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-4a",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -80.31,
+            -27.2,
+            0.22
+          ],
+          [
+            -80.325,
+            -21.682,
+            0.22
+          ],
+          [
+            -80.34,
+            -16.164,
+            0.22
+          ],
+          [
+            -80.355,
+            -10.645,
+            0.22
+          ],
+          [
+            -80.369,
+            -5.127,
+            0.22
+          ],
+          [
+            -80.384,
+            0.391,
+            0.22
+          ],
+          [
+            -80.399,
+            5.909,
+            0.22
+          ],
+          [
+            -80.396,
+            11.429,
+            0.22
+          ],
+          [
+            -80.341,
+            16.947,
+            0.22
+          ],
+          [
+            -80.266,
+            22.466,
+            0.22
+          ],
+          [
+            -80.167,
+            27.983,
+            0.22
+          ],
+          [
+            -80.069,
+            33.5,
+            0.22
+          ],
+          [
+            -80.06,
+            34.002,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-4b",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -79.667,
+            33.99,
+            0.22
+          ],
+          [
+            -79.756,
+            39.96,
+            0.22
+          ],
+          [
+            -79.778,
+            41.452,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-4b",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -79.828,
+            44.935,
+            0.22
+          ],
+          [
+            -79.91,
+            50.904,
+            0.22
+          ],
+          [
+            -79.993,
+            56.874,
+            0.22
+          ],
+          [
+            -80.075,
+            62.844,
+            0.22
+          ],
+          [
+            -80.109,
+            65.332,
+            0.22
+          ],
+          [
+            -79.991,
+            65.831,
+            0.22
+          ],
+          [
+            -80.019,
+            67.821,
+            0.22
+          ],
+          [
+            -80.151,
+            68.317,
+            0.22
+          ],
+          [
+            -80.193,
+            71.314,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-4b",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -79.887,
+            33.987,
+            0.22
+          ],
+          [
+            -79.976,
+            39.957,
+            0.22
+          ],
+          [
+            -79.998,
+            41.449,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-4b",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -80.048,
+            44.932,
+            0.22
+          ],
+          [
+            -80.13,
+            50.901,
+            0.22
+          ],
+          [
+            -80.213,
+            56.871,
+            0.22
+          ],
+          [
+            -80.295,
+            62.841,
+            0.22
+          ],
+          [
+            -80.329,
+            65.329,
+            0.22
+          ],
+          [
+            -80.211,
+            65.828,
+            0.22
+          ],
+          [
+            -80.239,
+            67.818,
+            0.22
+          ],
+          [
+            -80.371,
+            68.314,
+            0.22
+          ],
+          [
+            -80.411,
+            71.286,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-5",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -170.635,
+            93.211,
+            0.131
+          ],
+          [
+            -165.808,
+            91.82,
+            0.131
+          ],
+          [
+            -160.829,
+            91.104,
+            0.131
+          ],
+          [
+            -156.31,
+            90.941,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-5",
+        "name": "Ignatian Circle · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -170.575,
+            93.423,
+            0.131
+          ],
+          [
+            -165.76,
+            92.035,
+            0.131
+          ],
+          [
+            -160.809,
+            91.324,
+            0.131
+          ],
+          [
+            -156.302,
+            91.161,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/line-6",
+        "name": "Ignatian Circle · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -76.7,
+            -26.3,
+            0.22
+          ],
+          [
+            -76.7,
+            -20.485,
+            0.22
+          ],
+          [
+            -76.7,
+            -20.0,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/ring-1",
+        "name": "Ignatian Circle · yellow lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -196.65,
+            110.7,
+            0.131
+          ],
+          [
+            -196.694,
+            111.531,
+            0.131
+          ],
+          [
+            -196.824,
+            112.353,
+            0.131
+          ],
+          [
+            -197.039,
+            113.157,
+            0.131
+          ],
+          [
+            -197.337,
+            113.934,
+            0.131
+          ],
+          [
+            -197.715,
+            114.675,
+            0.131
+          ],
+          [
+            -198.168,
+            115.373,
+            0.131
+          ],
+          [
+            -198.692,
+            116.02,
+            0.131
+          ],
+          [
+            -199.28,
+            116.608,
+            0.131
+          ],
+          [
+            -199.927,
+            117.132,
+            0.131
+          ],
+          [
+            -200.625,
+            117.585,
+            0.131
+          ],
+          [
+            -201.366,
+            117.963,
+            0.131
+          ],
+          [
+            -202.143,
+            118.261,
+            0.131
+          ],
+          [
+            -202.947,
+            118.476,
+            0.131
+          ],
+          [
+            -203.769,
+            118.606,
+            0.131
+          ],
+          [
+            -204.6,
+            118.65,
+            0.131
+          ],
+          [
+            -205.431,
+            118.606,
+            0.131
+          ],
+          [
+            -206.253,
+            118.476,
+            0.131
+          ],
+          [
+            -207.057,
+            118.261,
+            0.131
+          ],
+          [
+            -207.834,
+            117.963,
+            0.131
+          ],
+          [
+            -208.575,
+            117.585,
+            0.131
+          ],
+          [
+            -209.273,
+            117.132,
+            0.131
+          ],
+          [
+            -209.92,
+            116.608,
+            0.131
+          ],
+          [
+            -210.508,
+            116.02,
+            0.131
+          ],
+          [
+            -210.778,
+            115.703,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/ring-1",
+        "name": "Ignatian Circle · yellow lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -212.161,
+            108.243,
+            0.131
+          ],
+          [
+            -211.863,
+            107.466,
+            0.131
+          ],
+          [
+            -211.485,
+            106.725,
+            0.131
+          ],
+          [
+            -211.032,
+            106.027,
+            0.131
+          ],
+          [
+            -210.508,
+            105.38,
+            0.131
+          ],
+          [
+            -209.92,
+            104.792,
+            0.131
+          ],
+          [
+            -209.273,
+            104.268,
+            0.131
+          ],
+          [
+            -208.575,
+            103.815,
+            0.131
+          ],
+          [
+            -207.834,
+            103.437,
+            0.131
+          ],
+          [
+            -207.057,
+            103.139,
+            0.131
+          ],
+          [
+            -206.253,
+            102.924,
+            0.131
+          ],
+          [
+            -205.431,
+            102.794,
+            0.131
+          ],
+          [
+            -204.6,
+            102.75,
+            0.131
+          ],
+          [
+            -203.769,
+            102.794,
+            0.131
+          ],
+          [
+            -202.947,
+            102.924,
+            0.131
+          ],
+          [
+            -202.143,
+            103.139,
+            0.131
+          ],
+          [
+            -201.366,
+            103.437,
+            0.131
+          ],
+          [
+            -200.625,
+            103.815,
+            0.131
+          ],
+          [
+            -199.927,
+            104.268,
+            0.131
+          ],
+          [
+            -199.28,
+            104.792,
+            0.131
+          ],
+          [
+            -198.692,
+            105.38,
+            0.131
+          ],
+          [
+            -198.168,
+            106.027,
+            0.131
+          ],
+          [
+            -197.715,
+            106.725,
+            0.131
+          ],
+          [
+            -197.337,
+            107.466,
+            0.131
+          ],
+          [
+            -197.039,
+            108.243,
+            0.131
+          ],
+          [
+            -196.824,
+            109.047,
+            0.131
+          ],
+          [
+            -196.694,
+            109.869,
+            0.131
+          ],
+          [
+            -196.65,
+            110.7,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-1",
+        "name": "LMU Drive · yellow lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -684.021,
+            145.138,
+            0.131
+          ],
+          [
+            -688.123,
+            141.456,
+            0.131
+          ],
+          [
+            -692.224,
+            137.774,
+            0.131
+          ],
+          [
+            -696.326,
+            134.092,
+            0.131
+          ],
+          [
+            -700.428,
+            130.409,
+            0.131
+          ],
+          [
+            -704.529,
+            126.727,
+            0.131
+          ],
+          [
+            -705.933,
+            125.459,
+            0.131
+          ],
+          [
+            -706.299,
+            125.212,
+            0.131
+          ],
+          [
+            -711.465,
+            122.334,
+            0.131
+          ],
+          [
+            -713.993,
+            120.918,
+            0.131
+          ],
+          [
+            -714.389,
+            120.738,
+            0.131
+          ],
+          [
+            -720.077,
+            119.226,
+            0.131
+          ],
+          [
+            -722.87,
+            118.474,
+            0.131
+          ],
+          [
+            -723.301,
+            118.41,
+            0.131
+          ],
+          [
+            -729.196,
+            118.314,
+            0.131
+          ],
+          [
+            -730.558,
+            118.282,
+            0.131
+          ],
+          [
+            -736.288,
+            119.559,
+            0.131
+          ],
+          [
+            -738.169,
+            119.974,
+            0.131
+          ],
+          [
+            -738.606,
+            120.104,
+            0.131
+          ],
+          [
+            -744.088,
+            122.359,
+            0.131
+          ],
+          [
+            -745.357,
+            122.873,
+            0.131
+          ],
+          [
+            -750.151,
+            126.252,
+            0.131
+          ],
+          [
+            -750.876,
+            126.753,
+            0.131
+          ],
+          [
+            -754.734,
+            131.157,
+            0.131
+          ],
+          [
+            -757.957,
+            134.854,
+            0.131
+          ],
+          [
+            -761.029,
+            139.907,
+            0.131
+          ],
+          [
+            -761.794,
+            141.162,
+            0.131
+          ],
+          [
+            -764.559,
+            146.447,
+            0.131
+          ],
+          [
+            -767.104,
+            151.337,
+            0.131
+          ],
+          [
+            -767.567,
+            152.226,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-2",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -679.113,
+            147.363,
+            0.131
+          ],
+          [
+            -681.235,
+            144.421,
+            0.131
+          ],
+          [
+            -685.418,
+            140.645,
+            0.131
+          ],
+          [
+            -689.512,
+            136.97,
+            0.131
+          ],
+          [
+            -693.606,
+            133.295,
+            0.131
+          ],
+          [
+            -697.7,
+            129.62,
+            0.131
+          ],
+          [
+            -701.794,
+            125.944,
+            0.131
+          ],
+          [
+            -704.484,
+            123.535,
+            0.131
+          ],
+          [
+            -704.94,
+            123.221,
+            0.131
+          ],
+          [
+            -709.831,
+            120.486,
+            0.131
+          ],
+          [
+            -712.981,
+            118.733,
+            0.131
+          ],
+          [
+            -713.489,
+            118.498,
+            0.131
+          ],
+          [
+            -718.93,
+            117.038,
+            0.131
+          ],
+          [
+            -722.418,
+            116.111,
+            0.131
+          ],
+          [
+            -722.968,
+            116.018,
+            0.131
+          ],
+          [
+            -728.593,
+            115.914,
+            0.131
+          ],
+          [
+            -730.726,
+            115.884,
+            0.131
+          ],
+          [
+            -736.248,
+            117.082,
+            0.131
+          ],
+          [
+            -738.759,
+            117.641,
+            0.131
+          ],
+          [
+            -739.281,
+            117.783,
+            0.131
+          ],
+          [
+            -744.457,
+            119.906,
+            0.131
+          ],
+          [
+            -746.419,
+            120.718,
+            0.131
+          ],
+          [
+            -751.053,
+            123.94,
+            0.131
+          ],
+          [
+            -752.376,
+            124.878,
+            0.131
+          ],
+          [
+            -752.781,
+            125.262,
+            0.131
+          ],
+          [
+            -756.473,
+            129.485,
+            0.131
+          ],
+          [
+            -759.822,
+            133.327,
+            0.131
+          ],
+          [
+            -762.756,
+            138.109,
+            0.131
+          ],
+          [
+            -764.07,
+            140.29,
+            0.131
+          ],
+          [
+            -766.627,
+            145.201,
+            0.131
+          ],
+          [
+            -769.167,
+            150.081,
+            0.131
+          ],
+          [
+            -771.708,
+            154.961,
+            0.131
+          ],
+          [
+            -774.248,
+            159.842,
+            0.131
+          ],
+          [
+            -774.709,
+            160.729,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-2",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -776.54,
+            164.305,
+            0.131
+          ],
+          [
+            -779.016,
+            169.218,
+            0.131
+          ],
+          [
+            -780.141,
+            171.451,
+            0.131
+          ],
+          [
+            -780.813,
+            171.673,
+            0.129
+          ],
+          [
+            -781.038,
+            172.12,
+            0.129
+          ],
+          [
+            -781.709,
+            172.341,
+            0.129
+          ],
+          [
+            -781.934,
+            172.788,
+            0.129
+          ],
+          [
+            -782.606,
+            173.01,
+            0.129
+          ],
+          [
+            -782.831,
+            173.456,
+            0.129
+          ],
+          [
+            -783.279,
+            173.791,
+            0.129
+          ],
+          [
+            -783.504,
+            174.237,
+            0.129
+          ],
+          [
+            -783.953,
+            174.571,
+            0.129
+          ],
+          [
+            -786.428,
+            179.485,
+            0.129
+          ],
+          [
+            -787.328,
+            181.272,
+            0.129
+          ],
+          [
+            -787.33,
+            181.831,
+            0.129
+          ],
+          [
+            -789.802,
+            186.736,
+            0.129
+          ],
+          [
+            -789.805,
+            187.291,
+            0.129
+          ],
+          [
+            -792.308,
+            192.186,
+            0.129
+          ],
+          [
+            -792.313,
+            192.745,
+            0.129
+          ],
+          [
+            -794.817,
+            197.644,
+            0.129
+          ],
+          [
+            -797.322,
+            202.542,
+            0.129
+          ],
+          [
+            -799.144,
+            206.105,
+            0.129
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-2",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -798.486,
+            207.564,
+            0.131
+          ],
+          [
+            -800.991,
+            212.463,
+            0.131
+          ],
+          [
+            -803.496,
+            217.361,
+            0.131
+          ],
+          [
+            -806.0,
+            222.26,
+            0.131
+          ],
+          [
+            -808.505,
+            227.159,
+            0.131
+          ],
+          [
+            -811.01,
+            232.057,
+            0.131
+          ],
+          [
+            -813.514,
+            236.972,
+            0.131
+          ],
+          [
+            -815.941,
+            241.915,
+            0.131
+          ],
+          [
+            -818.365,
+            246.854,
+            0.131
+          ],
+          [
+            -820.129,
+            250.446,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-3",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -835.08,
+            310.556,
+            0.131
+          ],
+          [
+            -832.731,
+            306.644,
+            0.131
+          ],
+          [
+            -830.296,
+            301.655,
+            0.131
+          ],
+          [
+            -827.882,
+            296.708,
+            0.131
+          ],
+          [
+            -825.469,
+            291.761,
+            0.131
+          ],
+          [
+            -823.055,
+            286.815,
+            0.131
+          ],
+          [
+            -820.642,
+            281.868,
+            0.131
+          ],
+          [
+            -817.979,
+            276.506,
+            0.131
+          ],
+          [
+            -815.494,
+            271.595,
+            0.131
+          ],
+          [
+            -813.009,
+            266.683,
+            0.131
+          ],
+          [
+            -810.524,
+            261.772,
+            0.131
+          ],
+          [
+            -808.039,
+            256.863,
+            0.131
+          ],
+          [
+            -805.541,
+            251.96,
+            0.131
+          ],
+          [
+            -803.043,
+            247.056,
+            0.131
+          ],
+          [
+            -800.544,
+            242.151,
+            0.131
+          ],
+          [
+            -798.045,
+            237.247,
+            0.131
+          ],
+          [
+            -795.547,
+            232.343,
+            0.131
+          ],
+          [
+            -793.048,
+            227.439,
+            0.131
+          ],
+          [
+            -790.55,
+            222.534,
+            0.131
+          ],
+          [
+            -788.051,
+            217.63,
+            0.131
+          ],
+          [
+            -785.78,
+            213.172,
+            0.131
+          ],
+          [
+            -782.434,
+            214.315,
+            0.129
+          ],
+          [
+            -780.617,
+            210.748,
+            0.129
+          ],
+          [
+            -780.167,
+            210.415,
+            0.129
+          ],
+          [
+            -777.668,
+            205.511,
+            0.129
+          ],
+          [
+            -777.218,
+            205.179,
+            0.129
+          ],
+          [
+            -774.72,
+            200.275,
+            0.129
+          ],
+          [
+            -772.451,
+            195.822,
+            0.129
+          ],
+          [
+            -772.449,
+            195.267,
+            0.129
+          ],
+          [
+            -769.704,
+            189.939,
+            0.129
+          ],
+          [
+            -767.184,
+            185.046,
+            0.129
+          ],
+          [
+            -766.267,
+            183.266,
+            0.129
+          ],
+          [
+            -769.372,
+            181.104,
+            0.131
+          ],
+          [
+            -766.851,
+            176.211,
+            0.131
+          ],
+          [
+            -764.331,
+            171.318,
+            0.131
+          ],
+          [
+            -763.872,
+            170.429,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-3",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -762.325,
+            167.21,
+            0.131
+          ],
+          [
+            -760.091,
+            162.18,
+            0.131
+          ],
+          [
+            -758.289,
+            158.117,
+            0.131
+          ],
+          [
+            -758.078,
+            157.701,
+            0.131
+          ],
+          [
+            -754.98,
+            152.634,
+            0.131
+          ],
+          [
+            -753.983,
+            151.018,
+            0.131
+          ],
+          [
+            -750.193,
+            146.573,
+            0.131
+          ],
+          [
+            -749.876,
+            146.244,
+            0.131
+          ],
+          [
+            -745.337,
+            142.445,
+            0.131
+          ],
+          [
+            -743.88,
+            141.219,
+            0.131
+          ],
+          [
+            -743.508,
+            140.971,
+            0.131
+          ],
+          [
+            -738.307,
+            138.164,
+            0.131
+          ],
+          [
+            -736.206,
+            137.023,
+            0.131
+          ],
+          [
+            -735.813,
+            136.847,
+            0.131
+          ],
+          [
+            -730.105,
+            135.48,
+            0.131
+          ],
+          [
+            -728.286,
+            135.048,
+            0.131
+          ],
+          [
+            -722.402,
+            134.881,
+            0.131
+          ],
+          [
+            -719.506,
+            134.791,
+            0.131
+          ],
+          [
+            -719.071,
+            134.808,
+            0.131
+          ],
+          [
+            -713.334,
+            136.076,
+            0.131
+          ],
+          [
+            -710.535,
+            136.684,
+            0.131
+          ],
+          [
+            -710.14,
+            136.846,
+            0.131
+          ],
+          [
+            -704.954,
+            139.621,
+            0.131
+          ],
+          [
+            -700.098,
+            142.212,
+            0.131
+          ],
+          [
+            -695.242,
+            144.804,
+            0.131
+          ],
+          [
+            -690.386,
+            147.395,
+            0.131
+          ],
+          [
+            -685.53,
+            149.987,
+            0.131
+          ],
+          [
+            -681.959,
+            151.892,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-4",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -820.453,
+            253.77,
+            0.131
+          ],
+          [
+            -821.901,
+            256.624,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-4",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -824.706,
+            262.153,
+            0.131
+          ],
+          [
+            -826.153,
+            265.007,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-4",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -828.958,
+            270.536,
+            0.131
+          ],
+          [
+            -830.406,
+            273.39,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-4",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -833.211,
+            278.919,
+            0.131
+          ],
+          [
+            -834.659,
+            281.773,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-5",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -837.246,
+            286.872,
+            0.131
+          ],
+          [
+            -838.718,
+            289.714,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-5",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -841.57,
+            295.219,
+            0.131
+          ],
+          [
+            -843.041,
+            298.061,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-5",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -846.116,
+            303.443,
+            0.131
+          ],
+          [
+            -847.749,
+            306.194,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-5",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -850.914,
+            311.526,
+            0.131
+          ],
+          [
+            -851.474,
+            312.432,
+            0.131
+          ],
+          [
+            -852.789,
+            314.112,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-5",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -856.642,
+            318.97,
+            0.131
+          ],
+          [
+            -858.155,
+            320.877,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-6",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -858.377,
+            321.157,
+            0.131
+          ],
+          [
+            -860.628,
+            323.432,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-6",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -864.988,
+            327.839,
+            0.131
+          ],
+          [
+            -867.239,
+            330.114,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-6",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -871.612,
+            334.508,
+            0.131
+          ],
+          [
+            -874.084,
+            336.539,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-6",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -878.882,
+            340.466,
+            0.131
+          ],
+          [
+            -881.359,
+            342.493,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-6",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -886.157,
+            346.419,
+            0.131
+          ],
+          [
+            -888.633,
+            348.446,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-6",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -893.431,
+            352.373,
+            0.131
+          ],
+          [
+            -895.908,
+            354.4,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-6",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -900.706,
+            358.326,
+            0.131
+          ],
+          [
+            -903.182,
+            360.353,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-7",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -905.07,
+            361.924,
+            0.131
+          ],
+          [
+            -907.432,
+            364.082,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-7",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -912.01,
+            368.264,
+            0.131
+          ],
+          [
+            -914.372,
+            370.422,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-7",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -918.56,
+            374.992,
+            0.131
+          ],
+          [
+            -920.708,
+            377.364,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-7",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -924.656,
+            382.138,
+            0.131
+          ],
+          [
+            -926.603,
+            384.678,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-8",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -929.757,
+            410.104,
+            0.131
+          ],
+          [
+            -929.543,
+            409.616,
+            0.131
+          ],
+          [
+            -928.176,
+            407.326,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-8",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -924.986,
+            402.01,
+            0.131
+          ],
+          [
+            -923.339,
+            399.267,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-8",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -919.667,
+            394.279,
+            0.131
+          ],
+          [
+            -917.705,
+            391.751,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-8",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -913.904,
+            386.853,
+            0.131
+          ],
+          [
+            -912.596,
+            385.168,
+            0.131
+          ],
+          [
+            -912.241,
+            384.771,
+            0.131
+          ],
+          [
+            -911.862,
+            384.396,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-8",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -907.427,
+            380.063,
+            0.131
+          ],
+          [
+            -905.138,
+            377.827,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-8",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -900.703,
+            373.494,
+            0.131
+          ],
+          [
+            -898.414,
+            371.258,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-9",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -896.009,
+            368.99,
+            0.131
+          ],
+          [
+            -894.654,
+            367.805,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-9",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -893.299,
+            366.62,
+            0.131
+          ],
+          [
+            -891.944,
+            365.436,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-9",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -890.588,
+            364.251,
+            0.131
+          ],
+          [
+            -889.233,
+            363.066,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-9",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -887.878,
+            361.882,
+            0.131
+          ],
+          [
+            -886.523,
+            360.697,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-9",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -885.168,
+            359.512,
+            0.131
+          ],
+          [
+            -883.788,
+            358.356,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-9",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -882.394,
+            357.217,
+            0.131
+          ],
+          [
+            -881.0,
+            356.079,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-9",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -879.606,
+            354.941,
+            0.131
+          ],
+          [
+            -878.211,
+            353.802,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-9",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -876.817,
+            352.664,
+            0.131
+          ],
+          [
+            -875.423,
+            351.525,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-9",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -874.029,
+            350.387,
+            0.131
+          ],
+          [
+            -872.634,
+            349.248,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-9",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -871.24,
+            348.11,
+            0.131
+          ],
+          [
+            -869.846,
+            346.971,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-10",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -860.188,
+            338.772,
+            0.131
+          ],
+          [
+            -856.085,
+            334.49,
+            0.131
+          ],
+          [
+            -851.991,
+            330.199,
+            0.131
+          ],
+          [
+            -849.944,
+            328.054,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-11",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -822.865,
+            252.546,
+            0.131
+          ],
+          [
+            -825.355,
+            257.454,
+            0.131
+          ],
+          [
+            -827.845,
+            262.362,
+            0.131
+          ],
+          [
+            -830.334,
+            267.269,
+            0.131
+          ],
+          [
+            -832.824,
+            272.177,
+            0.131
+          ],
+          [
+            -835.313,
+            277.084,
+            0.131
+          ],
+          [
+            -837.803,
+            281.992,
+            0.131
+          ],
+          [
+            -839.613,
+            285.561,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-12",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -839.648,
+            285.628,
+            0.131
+          ],
+          [
+            -842.18,
+            290.517,
+            0.131
+          ],
+          [
+            -844.712,
+            295.405,
+            0.131
+          ],
+          [
+            -846.288,
+            298.436,
+            0.131
+          ],
+          [
+            -849.319,
+            303.539,
+            0.131
+          ],
+          [
+            -852.129,
+            308.273,
+            0.131
+          ],
+          [
+            -853.58,
+            310.727,
+            0.131
+          ],
+          [
+            -853.825,
+            311.071,
+            0.131
+          ],
+          [
+            -857.475,
+            315.667,
+            0.131
+          ],
+          [
+            -860.274,
+            319.196,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-13",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -930.209,
+            392.155,
+            0.131
+          ],
+          [
+            -933.454,
+            397.186,
+            0.131
+          ],
+          [
+            -936.691,
+            402.204,
+            0.131
+          ],
+          [
+            -937.197,
+            402.992,
+            0.131
+          ],
+          [
+            -939.927,
+            408.24,
+            0.131
+          ],
+          [
+            -942.664,
+            413.498,
+            0.131
+          ],
+          [
+            -942.863,
+            413.919,
+            0.131
+          ],
+          [
+            -945.062,
+            419.417,
+            0.131
+          ],
+          [
+            -947.286,
+            424.974,
+            0.131
+          ],
+          [
+            -947.842,
+            426.364,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/line-14",
+        "name": "LMU Drive · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -932.856,
+            390.448,
+            0.131
+          ],
+          [
+            -936.101,
+            395.478,
+            0.131
+          ],
+          [
+            -939.076,
+            400.089,
+            0.131
+          ],
+          [
+            -939.923,
+            401.413,
+            0.131
+          ],
+          [
+            -942.491,
+            406.343,
+            0.131
+          ],
+          [
+            -945.024,
+            411.211,
+            0.131
+          ],
+          [
+            -945.51,
+            412.148,
+            0.131
+          ],
+          [
+            -945.736,
+            412.628,
+            0.131
+          ],
+          [
+            -947.801,
+            417.783,
+            0.131
+          ],
+          [
+            -950.025,
+            423.341,
+            0.131
+          ],
+          [
+            -950.766,
+            425.193,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-1",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -212.032,
+            126.0,
+            0.131
+          ],
+          [
+            -212.028,
+            129.4,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-1",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -212.019,
+            135.6,
+            0.131
+          ],
+          [
+            -212.015,
+            139.0,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-1",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -212.006,
+            145.2,
+            0.131
+          ],
+          [
+            -212.052,
+            148.6,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-1",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -212.048,
+            154.785,
+            0.131
+          ],
+          [
+            -212.115,
+            158.185,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-1",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -212.236,
+            164.384,
+            0.131
+          ],
+          [
+            -212.248,
+            164.995,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-2",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -212.421,
+            173.992,
+            0.131
+          ],
+          [
+            -212.48,
+            177.392,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-2",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -212.587,
+            183.591,
+            0.131
+          ],
+          [
+            -212.646,
+            186.99,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-2",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -212.752,
+            193.189,
+            0.131
+          ],
+          [
+            -212.811,
+            196.589,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-2",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -212.918,
+            202.788,
+            0.131
+          ],
+          [
+            -212.976,
+            206.187,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-2",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -213.083,
+            212.386,
+            0.131
+          ],
+          [
+            -213.094,
+            212.993,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-3",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -215.634,
+            347.002,
+            0.213
+          ],
+          [
+            -215.715,
+            350.401,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-3",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -215.862,
+            356.599,
+            0.213
+          ],
+          [
+            -215.943,
+            359.998,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-3",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -216.091,
+            366.196,
+            0.213
+          ],
+          [
+            -216.172,
+            369.595,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-3",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -216.32,
+            375.793,
+            0.213
+          ],
+          [
+            -216.401,
+            379.192,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-3",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -216.548,
+            385.391,
+            0.213
+          ],
+          [
+            -216.56,
+            385.876,
+            0.213
+          ],
+          [
+            -216.616,
+            386.358,
+            0.213
+          ],
+          [
+            -216.638,
+            386.842,
+            0.131
+          ],
+          [
+            -216.703,
+            387.81,
+            0.131
+          ],
+          [
+            -216.704,
+            388.781,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-4",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -200.138,
+            225.99,
+            0.213
+          ],
+          [
+            -200.057,
+            222.591,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-4",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -199.924,
+            216.992,
+            0.213
+          ],
+          [
+            -199.855,
+            214.079,
+            0.213
+          ],
+          [
+            -199.941,
+            213.603,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-4",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -199.836,
+            208.007,
+            0.131
+          ],
+          [
+            -199.755,
+            204.608,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-4",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -199.622,
+            199.01,
+            0.131
+          ],
+          [
+            -199.541,
+            195.611,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-4",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -199.408,
+            190.012,
+            0.131
+          ],
+          [
+            -199.352,
+            186.613,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-4",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -199.302,
+            181.013,
+            0.131
+          ],
+          [
+            -199.275,
+            177.998,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -200.685,
+            252.0,
+            0.213
+          ],
+          [
+            -200.753,
+            255.4,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -200.879,
+            261.598,
+            0.213
+          ],
+          [
+            -200.947,
+            264.998,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -201.072,
+            271.196,
+            0.213
+          ],
+          [
+            -201.141,
+            274.596,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -201.266,
+            280.794,
+            0.213
+          ],
+          [
+            -201.335,
+            284.194,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -201.46,
+            290.392,
+            0.213
+          ],
+          [
+            -201.528,
+            293.792,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -201.528,
+            299.978,
+            0.213
+          ],
+          [
+            -201.597,
+            303.377,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -201.722,
+            309.576,
+            0.213
+          ],
+          [
+            -201.791,
+            312.975,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -204.491,
+            316.958,
+            0.213
+          ],
+          [
+            -204.547,
+            320.357,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -202.549,
+            324.884,
+            0.213
+          ],
+          [
+            -202.073,
+            324.98,
+            0.213
+          ],
+          [
+            -201.981,
+            325.387,
+            0.213
+          ],
+          [
+            -202.009,
+            327.815,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -202.081,
+            334.015,
+            0.213
+          ],
+          [
+            -202.126,
+            337.415,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -202.215,
+            343.614,
+            0.213
+          ],
+          [
+            -202.263,
+            347.014,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -202.351,
+            353.213,
+            0.213
+          ],
+          [
+            -202.4,
+            356.613,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -202.488,
+            362.812,
+            0.213
+          ],
+          [
+            -202.536,
+            366.212,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -202.625,
+            372.411,
+            0.213
+          ],
+          [
+            -202.673,
+            375.811,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-5",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -202.761,
+            382.01,
+            0.213
+          ],
+          [
+            -202.81,
+            385.41,
+            0.213
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-6",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -200.858,
+            166.004,
+            0.131
+          ],
+          [
+            -200.87,
+            160.499,
+            0.131
+          ],
+          [
+            -200.882,
+            154.994,
+            0.131
+          ],
+          [
+            -200.895,
+            149.489,
+            0.131
+          ],
+          [
+            -200.907,
+            143.984,
+            0.131
+          ],
+          [
+            -200.919,
+            138.479,
+            0.131
+          ],
+          [
+            -200.931,
+            132.974,
+            0.131
+          ],
+          [
+            -200.943,
+            129.62,
+            0.131
+          ],
+          [
+            -200.923,
+            129.206,
+            0.131
+          ],
+          [
+            -200.722,
+            127.892,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-7",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.2,
+        "path_xz_lift_m": [
+          [
+            -204.8,
+            123.2,
+            0.131
+          ],
+          [
+            -204.126,
+            123.013,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-7",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.2,
+        "path_xz_lift_m": [
+          [
+            -203.547,
+            122.852,
+            0.131
+          ],
+          [
+            -202.873,
+            122.665,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-7",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.2,
+        "path_xz_lift_m": [
+          [
+            -202.295,
+            122.504,
+            0.131
+          ],
+          [
+            -201.62,
+            122.317,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-7",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.2,
+        "path_xz_lift_m": [
+          [
+            -201.053,
+            122.123,
+            0.131
+          ],
+          [
+            -200.413,
+            121.84,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-7",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.2,
+        "path_xz_lift_m": [
+          [
+            -199.867,
+            121.591,
+            0.131
+          ],
+          [
+            -199.231,
+            121.3,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/line-7",
+        "name": "Loyola Boulevard · white lane and edge lines",
+        "color": "white",
+        "width_m": 0.2,
+        "path_xz_lift_m": [
+          [
+            -198.685,
+            121.05,
+            0.131
+          ],
+          [
+            -198.049,
+            120.759,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "drollinger-garage-drive/line-1",
+        "name": "Drollinger garage drive · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -418.391,
+            -22.216,
+            0.114
+          ],
+          [
+            -418.321,
+            -21.722,
+            0.117
+          ],
+          [
+            -418.25,
+            -21.228,
+            0.123
+          ],
+          [
+            -418.179,
+            -20.734,
+            0.126
+          ],
+          [
+            -418.109,
+            -20.24,
+            0.121
+          ],
+          [
+            -417.968,
+            -19.252,
+            0.121
+          ],
+          [
+            -417.897,
+            -18.758,
+            0.126
+          ],
+          [
+            -417.827,
+            -18.264,
+            0.131
+          ],
+          [
+            -417.76,
+            -17.769,
+            0.13
+          ],
+          [
+            -417.696,
+            -17.274,
+            0.134
+          ],
+          [
+            -417.57,
+            -16.283,
+            0.141
+          ],
+          [
+            -417.507,
+            -15.789,
+            0.14
+          ],
+          [
+            -417.444,
+            -15.294,
+            0.136
+          ],
+          [
+            -417.38,
+            -14.799,
+            0.134
+          ],
+          [
+            -417.317,
+            -14.304,
+            0.129
+          ],
+          [
+            -417.254,
+            -13.809,
+            0.119
+          ],
+          [
+            -417.191,
+            -13.314,
+            0.102
+          ]
+        ]
+      },
+      {
+        "id": "drollinger-garage-drive/line-1",
+        "name": "Drollinger garage drive · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -418.609,
+            -22.184,
+            0.117
+          ],
+          [
+            -418.538,
+            -21.691,
+            0.118
+          ],
+          [
+            -418.468,
+            -21.197,
+            0.124
+          ],
+          [
+            -418.397,
+            -20.703,
+            0.13
+          ],
+          [
+            -418.256,
+            -19.715,
+            0.124
+          ],
+          [
+            -418.186,
+            -19.221,
+            0.127
+          ],
+          [
+            -418.115,
+            -18.727,
+            0.131
+          ],
+          [
+            -418.045,
+            -18.234,
+            0.135
+          ],
+          [
+            -417.978,
+            -17.74,
+            0.132
+          ],
+          [
+            -417.915,
+            -17.245,
+            0.136
+          ],
+          [
+            -417.851,
+            -16.75,
+            0.14
+          ],
+          [
+            -417.725,
+            -15.761,
+            0.144
+          ],
+          [
+            -417.662,
+            -15.266,
+            0.132
+          ],
+          [
+            -417.599,
+            -14.771,
+            0.132
+          ],
+          [
+            -417.535,
+            -14.276,
+            0.127
+          ],
+          [
+            -417.472,
+            -13.781,
+            0.118
+          ],
+          [
+            -417.409,
+            -13.286,
+            0.103
+          ]
+        ]
+      },
+      {
+        "id": "facilities-lane/line-1",
+        "name": "Facilities Lane · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -68.5,
+            70.69,
+            0.131
+          ],
+          [
+            -62.5,
+            70.69,
+            0.131
+          ],
+          [
+            -56.5,
+            70.69,
+            0.131
+          ],
+          [
+            -55.0,
+            70.69,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "facilities-lane/line-1",
+        "name": "Facilities Lane · yellow centre lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -68.5,
+            70.91,
+            0.131
+          ],
+          [
+            -62.5,
+            70.91,
+            0.131
+          ],
+          [
+            -56.5,
+            70.91,
+            0.131
+          ],
+          [
+            -55.0,
+            70.91,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "east-aisle/line-1",
+        "name": "East aisle · yellow lines",
+        "color": "yellow",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            29.7,
+            -18.1,
+            0.131
+          ],
+          [
+            35.644,
+            -18.1,
+            0.131
+          ],
+          [
+            41.588,
+            -18.1,
+            0.131
+          ],
+          [
+            46.542,
+            -18.1,
+            0.131
+          ],
+          [
+            47.037,
+            -18.1,
+            0.216
+          ],
+          [
+            51.0,
+            -18.1,
+            0.216
+          ]
+        ]
+      },
+      {
+        "id": "facilities-lane/bar-1",
+        "name": "Facilities Lane · yellow stripes",
+        "color": "yellow",
+        "width_m": 0.85,
+        "path_xz_lift_m": [
+          [
+            -52.1,
+            68.2,
+            0.227
+          ],
+          [
+            -52.1,
+            73.625,
+            0.227
+          ],
+          [
+            -52.1,
+            74.4,
+            0.227
+          ]
+        ]
+      },
+      {
+        "id": "facilities-lane/bar-2",
+        "name": "Facilities Lane · yellow stripes",
+        "color": "yellow",
+        "width_m": 0.85,
+        "path_xz_lift_m": [
+          [
+            -12.6,
+            68.2,
+            0.227
+          ],
+          [
+            -12.6,
+            73.625,
+            0.227
+          ],
+          [
+            -12.6,
+            74.4,
+            0.227
+          ]
+        ]
+      },
+      {
+        "id": "leavey-road/stop-1",
+        "name": "Leavey Road · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -334.164,
+            -46.542,
+            0.131
+          ],
+          [
+            -334.231,
+            -42.877,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "leavey-road/stop-2",
+        "name": "Leavey Road · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -591.229,
+            127.9,
+            0.221
+          ],
+          [
+            -588.973,
+            130.121,
+            0.221
+          ]
+        ]
+      },
+      {
+        "id": "hughes-terrace/stop-1",
+        "name": "Hughes Terrace · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -330.568,
+            -28.05,
+            0.131
+          ],
+          [
+            -329.486,
+            -25.89,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lot-m/stop-1",
+        "name": "Lot M · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -307.238,
+            -33.398,
+            0.131
+          ],
+          [
+            -307.561,
+            -37.535,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-1",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -316.417,
+            -57.594,
+            0.131
+          ],
+          [
+            -319.554,
+            -58.019,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-2",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -77.218,
+            -188.561,
+            0.131
+          ],
+          [
+            -74.056,
+            -188.434,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-3",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -77.015,
+            -120.528,
+            0.131
+          ],
+          [
+            -81.178,
+            -120.642,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-4",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -77.414,
+            -99.042,
+            0.131
+          ],
+          [
+            -74.75,
+            -98.978,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-5",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -78.86,
+            -50.223,
+            0.22
+          ],
+          [
+            -81.525,
+            -50.224,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-6",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -79.71,
+            -27.045,
+            0.22
+          ],
+          [
+            -73.795,
+            -26.967,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-7",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -80.33,
+            61.723,
+            0.22
+          ],
+          [
+            -84.494,
+            61.666,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-8",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -82.344,
+            79.801,
+            0.221
+          ],
+          [
+            -78.745,
+            81.342,
+            0.221
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-9",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -170.649,
+            93.163,
+            0.131
+          ],
+          [
+            -171.734,
+            89.401,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-10",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -227.115,
+            103.81,
+            0.131
+          ],
+          [
+            -229.003,
+            108.628,
+            0.131
+          ],
+          [
+            -229.632,
+            110.234,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "loyola-boulevard/stop-2",
+        "name": "Loyola Boulevard · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -213.883,
+            391.303,
+            0.131
+          ],
+          [
+            -219.533,
+            391.295,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "facilities-lane/stop-1",
+        "name": "Facilities Lane · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -70.303,
+            71.331,
+            0.131
+          ],
+          [
+            -70.287,
+            69.666,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lmu-drive/stop-1",
+        "name": "LMU Drive · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -944.895,
+            426.403,
+            0.131
+          ],
+          [
+            -949.914,
+            424.394,
+            0.131
+          ],
+          [
+            -952.926,
+            423.189,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lot-a/bar-1",
+        "name": "Lot A · painted stop lines",
+        "color": "white",
+        "width_m": 0.32,
+        "path_xz_lift_m": [
+          [
+            -221.6,
+            235.6,
+            0.211
+          ],
+          [
+            -221.6,
+            239.0,
+            0.211
+          ]
+        ]
+      },
+      {
+        "id": "lot-b/bar-1",
+        "name": "Lot B · painted stop lines",
+        "color": "white",
+        "width_m": 0.32,
+        "path_xz_lift_m": [
+          [
+            -190.7,
+            173.15,
+            0.131
+          ],
+          [
+            -190.7,
+            175.4,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lot-b/stop-south",
+        "name": "Lot B · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -190.999,
+            235.045,
+            0.127
+          ],
+          [
+            -190.985,
+            233.38,
+            0.127
+          ]
+        ]
+      },
+      {
+        "id": "ignatian-circle/stop-rosecrans-south",
+        "name": "Ignatian Circle · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -80.406,
+            -208.46,
+            0.131
+          ],
+          [
+            -83.535,
+            -207.091,
+            0.131
+          ]
+        ]
+      },
+      {
+        "id": "lot-a/stop-south",
+        "name": "Lot A · painted stop lines",
+        "color": "white",
+        "width_m": 0.35,
+        "path_xz_lift_m": [
+          [
+            -223.598,
+            320.308,
+            0.211
+          ],
+          [
+            -223.573,
+            323.597,
+            0.211
+          ]
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "id": "leavey-road/stop-1",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Leavey Road · painted STOP letters",
+        "at": [
+          -336.87,
+          -44.732
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          1.0,
+          0.005
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "leavey-road/stop-2",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Leavey Road · painted STOP letters",
+        "at": [
+          -591.992,
+          130.935
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.701,
+          -0.713
+        ],
+        "lift_m": 0.221
+      },
+      {
+        "id": "hughes-terrace/stop-1",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Hughes Terrace · painted STOP letters",
+        "at": [
+          -332.181,
+          -25.677
+        ],
+        "width_m": 2.065,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.827,
+          -0.562
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lot-m/stop-1",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Lot M · painted STOP letters",
+        "at": [
+          -304.7,
+          -35.464
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          -1.0,
+          -0.001
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/stop-1",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -317.885,
+          -60.276
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          -0.007,
+          1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/stop-2",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -75.746,
+          -185.8
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.04,
+          -0.999
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/stop-3",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -79.028,
+          -125.943
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          -0.009,
+          1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/stop-4",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -76.145,
+          -96.312
+        ],
+        "width_m": 2.315,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.023,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/stop-5",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -80.138,
+          -52.957
+        ],
+        "width_m": 2.315,
+        "depth_m": 1.9,
+        "heading_xz": [
+          -0.023,
+          1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/stop-6",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -78.271,
+          -24.325
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.015,
+          -1.0
+        ],
+        "lift_m": 0.22
+      },
+      {
+        "id": "ignatian-circle/stop-6",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -75.314,
+          -24.281
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.015,
+          -1.0
+        ],
+        "lift_m": 0.22
+      },
+      {
+        "id": "ignatian-circle/stop-7",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -82.375,
+          58.995
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          -0.014,
+          1.0
+        ],
+        "lift_m": 0.22
+      },
+      {
+        "id": "ignatian-circle/stop-8",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -81.872,
+          83.169
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.486,
+          -0.874
+        ],
+        "lift_m": 0.221
+      },
+      {
+        "id": "ignatian-circle/stop-9",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -168.597,
+          90.534
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          -0.961,
+          0.277
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/stop-10",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -230.887,
+          106.037
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.931,
+          0.365
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/stop-1",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Loyola Boulevard · painted STOP letters",
+        "at": [
+          -202.262,
+          244.662
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.02,
+          -1.0
+        ],
+        "lift_m": 0.213
+      },
+      {
+        "id": "loyola-boulevard/stop-1",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Loyola Boulevard · painted STOP letters",
+        "at": [
+          -198.813,
+          244.732
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.02,
+          -1.0
+        ],
+        "lift_m": 0.213
+      },
+      {
+        "id": "loyola-boulevard/stop-2",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Loyola Boulevard · painted STOP letters",
+        "at": [
+          -215.291,
+          388.601
+        ],
+        "width_m": 2.475,
+        "depth_m": 1.9,
+        "heading_xz": [
+          -0.001,
+          1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/stop-2",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Loyola Boulevard · painted STOP letters",
+        "at": [
+          -218.116,
+          388.597
+        ],
+        "width_m": 2.475,
+        "depth_m": 1.9,
+        "heading_xz": [
+          -0.001,
+          1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "facilities-lane/stop-1",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Facilities Lane · painted STOP letters",
+        "at": [
+          -67.595,
+          70.525
+        ],
+        "width_m": 1.315,
+        "depth_m": 1.9,
+        "heading_xz": [
+          -1.0,
+          -0.01
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "drollinger-garage-drive/word-1",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Drollinger garage drive · painted STOP letters",
+        "at": [
+          -439.7,
+          -22.8
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.7,
+        "heading_xz": [
+          0.839,
+          -0.545
+        ],
+        "lift_m": 0.221
+      },
+      {
+        "id": "drollinger-garage-drive/word-2",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Drollinger garage drive · painted STOP letters",
+        "at": [
+          -416.6,
+          -46.1
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.7,
+        "heading_xz": [
+          -0.99,
+          0.139
+        ],
+        "lift_m": 0.221
+      },
+      {
+        "id": "drollinger-garage-drive/word-3",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Drollinger garage drive · painted STOP letters",
+        "at": [
+          -420.2,
+          -31.0
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.7,
+        "heading_xz": [
+          -0.53,
+          -0.848
+        ],
+        "lift_m": 0.113
+      },
+      {
+        "id": "lot-a/word-1",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Lot A · painted STOP letters",
+        "at": [
+          -224.4,
+          237.2
+        ],
+        "width_m": 2.7,
+        "depth_m": 1.7,
+        "heading_xz": [
+          1.0,
+          0.0
+        ],
+        "lift_m": 0.211
+      },
+      {
+        "id": "lot-b/word-1",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Lot B · painted STOP letters",
+        "at": [
+          -187.6,
+          174.35
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.7,
+        "moved_onto_road_m": 0.75,
+        "heading_xz": [
+          -1.0,
+          0.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/arrow-1",
+        "kind": "arrow",
+        "shape": "left",
+        "name": "Ignatian Circle · painted arrows",
+        "at": [
+          -78.3,
+          -18.0
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          0.0,
+          -1.0
+        ],
+        "lift_m": 0.22
+      },
+      {
+        "id": "lmu-drive/arrow-1",
+        "kind": "arrow",
+        "shape": "right",
+        "name": "LMU Drive · painted arrows",
+        "at": [
+          -933.4,
+          390.3
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          -0.588,
+          0.809
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/arrow-2",
+        "kind": "arrow",
+        "shape": "left_right",
+        "name": "LMU Drive · painted arrows",
+        "at": [
+          -930.8,
+          392.6
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          -0.588,
+          0.809
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/arrow-3",
+        "kind": "arrow",
+        "shape": "left",
+        "name": "LMU Drive · painted arrows",
+        "at": [
+          -928.647,
+          393.83
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "moved_onto_road_m": 0.8,
+        "heading_xz": [
+          -0.588,
+          0.809
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/arrow-4",
+        "kind": "arrow",
+        "shape": "left_right",
+        "name": "LMU Drive · painted arrows",
+        "at": [
+          -947.0,
+          424.4
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          -0.391,
+          0.921
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/arrow-6",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "LMU Drive · painted arrows",
+        "at": [
+          -902.809,
+          378.561
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "moved_onto_road_m": 0.6,
+        "heading_xz": [
+          0.731,
+          -0.682
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/arrow-7",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "LMU Drive · painted arrows",
+        "at": [
+          -893.055,
+          369.376
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "moved_onto_road_m": 1.4,
+        "heading_xz": [
+          0.731,
+          -0.682
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/arrow-1",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Loyola Boulevard · painted arrows",
+        "at": [
+          -201.0,
+          181.0
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          0.0,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/arrow-2",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Loyola Boulevard · painted arrows",
+        "at": [
+          -202.7,
+          163.2
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          0.0,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/arrow-3",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Loyola Boulevard · painted arrows",
+        "at": [
+          -203.0,
+          144.0
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          0.0,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/arrow-4",
+        "kind": "arrow",
+        "shape": "right",
+        "name": "Loyola Boulevard · painted arrows",
+        "at": [
+          -203.1,
+          126.5
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          0.0,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/arrow-5",
+        "kind": "arrow",
+        "shape": "merge_left",
+        "name": "Loyola Boulevard · painted arrows",
+        "at": [
+          -197.6,
+          184.0
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          0.0,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/arrow-6",
+        "kind": "arrow",
+        "shape": "merge_left",
+        "name": "Loyola Boulevard · painted arrows",
+        "at": [
+          -197.8,
+          205.6
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          0.0,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/word-1",
+        "kind": "word",
+        "text": "MERGE",
+        "name": "Loyola Boulevard · painted word markings",
+        "at": [
+          -197.95,
+          208.6
+        ],
+        "width_m": 2.2,
+        "depth_m": 1.0,
+        "moved_onto_road_m": 0.15,
+        "heading_xz": [
+          0.0,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/word-1",
+        "kind": "word",
+        "text": "VISITORS",
+        "name": "LMU Drive · painted word markings",
+        "at": [
+          -930.953,
+          417.512
+        ],
+        "width_m": 2.3,
+        "depth_m": 1.2,
+        "moved_onto_road_m": 0.4,
+        "heading_xz": [
+          0.469,
+          -0.883
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/word-2",
+        "kind": "word",
+        "text": "LEFT",
+        "name": "LMU Drive · painted word markings",
+        "at": [
+          -929.03,
+          413.118
+        ],
+        "width_m": 2.3,
+        "depth_m": 1.2,
+        "moved_onto_road_m": 0.6,
+        "heading_xz": [
+          0.469,
+          -0.883
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/word-3",
+        "kind": "word",
+        "text": "LANE",
+        "name": "LMU Drive · painted word markings",
+        "at": [
+          -926.83,
+          408.818
+        ],
+        "width_m": 2.3,
+        "depth_m": 1.2,
+        "moved_onto_road_m": 0.6,
+        "heading_xz": [
+          0.469,
+          -0.883
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lot-a/arrow-1",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot A · painted arrows",
+        "at": [
+          -241.7,
+          234.9
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          -1.0,
+          0.0
+        ],
+        "lift_m": 0.191
+      },
+      {
+        "id": "lot-a/arrow-2",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot A · painted arrows",
+        "at": [
+          -241.7,
+          238.7
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          1.0,
+          0.0
+        ],
+        "lift_m": 0.191
+      },
+      {
+        "id": "lot-a/arrow-3",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot A · painted arrows",
+        "at": [
+          -241.7,
+          252.8
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          -1.0,
+          0.0
+        ],
+        "lift_m": 0.191
+      },
+      {
+        "id": "lot-a/arrow-4",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot A · painted arrows",
+        "at": [
+          -241.7,
+          267.9
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          1.0,
+          0.0
+        ],
+        "lift_m": 0.191
+      },
+      {
+        "id": "lot-a/arrow-5",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot A · painted arrows",
+        "at": [
+          -241.7,
+          283.0
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          -1.0,
+          0.0
+        ],
+        "lift_m": 0.191
+      },
+      {
+        "id": "lot-a/arrow-6",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot A · painted arrows",
+        "at": [
+          -241.7,
+          298.2
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          1.0,
+          0.0
+        ],
+        "lift_m": 0.191
+      },
+      {
+        "id": "lot-a/arrow-7",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot A · painted arrows",
+        "at": [
+          -241.7,
+          313.8
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          -1.0,
+          0.0
+        ],
+        "lift_m": 0.191
+      },
+      {
+        "id": "lot-a/arrow-8",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot A · painted arrows",
+        "at": [
+          -241.7,
+          329.2
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          1.0,
+          0.0
+        ],
+        "lift_m": 0.191
+      },
+      {
+        "id": "lot-a/arrow-9",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot A · painted arrows",
+        "at": [
+          -241.7,
+          343.9
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          -1.0,
+          0.0
+        ],
+        "lift_m": 0.191
+      },
+      {
+        "id": "lot-a/arrow-10",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot A · painted arrows",
+        "at": [
+          -241.7,
+          359.0
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          1.0,
+          0.0
+        ],
+        "lift_m": 0.191
+      },
+      {
+        "id": "rosecrans-lane/arrow-1",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Rosecrans Lane · painted arrows",
+        "at": [
+          52.0,
+          -203.7
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          -1.0,
+          0.0
+        ],
+        "lift_m": 0.244
+      },
+      {
+        "id": "rosecrans-lane/arrow-2",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Rosecrans Lane · painted arrows",
+        "at": [
+          52.0,
+          -199.8
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "heading_xz": [
+          1.0,
+          0.0
+        ],
+        "lift_m": 0.244
+      },
+      {
+        "id": "lot-k-entrance/arrow-1",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot K entrance · painted arrows",
+        "at": [
+          -251.046,
+          -283.199
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "moved_onto_road_m": 0.6,
+        "heading_xz": [
+          -0.669,
+          -0.743
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lot-k-entrance/arrow-2",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "Lot K entrance · painted arrows",
+        "at": [
+          -253.16,
+          -282.337
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "moved_onto_road_m": 1.4,
+        "heading_xz": [
+          0.669,
+          0.743
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "east-aisle/arrow-1",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "East aisle · painted arrows",
+        "at": [
+          38.7,
+          -18.8
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "moved_onto_road_m": 1.2,
+        "heading_xz": [
+          -1.0,
+          0.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "east-aisle/arrow-2",
+        "kind": "arrow",
+        "shape": "straight",
+        "name": "East aisle · painted arrows",
+        "at": [
+          38.7,
+          -16.6
+        ],
+        "width_m": 1.5,
+        "depth_m": 2.9,
+        "moved_onto_road_m": 0.4,
+        "heading_xz": [
+          1.0,
+          0.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/cushion-1",
+        "kind": "cushion",
+        "name": "Ignatian Circle · speed cushion markings",
+        "at": [
+          -271.896,
+          -265.59
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          -0.768,
+          0.64
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/cushion-1",
+        "kind": "cushion",
+        "name": "Ignatian Circle · speed cushion markings",
+        "at": [
+          -269.984,
+          -263.298
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          0.768,
+          -0.64
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/cushion-2",
+        "kind": "cushion",
+        "name": "Ignatian Circle · speed cushion markings",
+        "at": [
+          -317.599,
+          -142.203
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          -0.002,
+          1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/cushion-2",
+        "kind": "cushion",
+        "name": "Ignatian Circle · speed cushion markings",
+        "at": [
+          -314.114,
+          -142.196
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          0.002,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "ignatian-circle/cushion-3",
+        "kind": "cushion",
+        "name": "Ignatian Circle · speed cushion markings",
+        "at": [
+          -318.463,
+          56.201
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          -0.005,
+          1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/cushion-1",
+        "kind": "cushion",
+        "name": "Loyola Boulevard · speed cushion markings",
+        "at": [
+          -210.663,
+          146.628
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          -0.013,
+          1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/cushion-1",
+        "kind": "cushion",
+        "name": "Loyola Boulevard · speed cushion markings",
+        "at": [
+          -213.363,
+          146.593
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          -0.013,
+          1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/cushion-2",
+        "kind": "cushion",
+        "name": "Loyola Boulevard · speed cushion markings",
+        "at": [
+          -200.78,
+          188.278
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          0.016,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/cushion-2",
+        "kind": "cushion",
+        "name": "Loyola Boulevard · speed cushion markings",
+        "at": [
+          -197.955,
+          188.323
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          0.016,
+          -1.0
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "loyola-boulevard/cushion-3",
+        "kind": "cushion",
+        "name": "Loyola Boulevard · speed cushion markings",
+        "at": [
+          -213.799,
+          339.521
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          -0.022,
+          1.0
+        ],
+        "lift_m": 0.213
+      },
+      {
+        "id": "loyola-boulevard/cushion-3",
+        "kind": "cushion",
+        "name": "Loyola Boulevard · speed cushion markings",
+        "at": [
+          -217.373,
+          339.443
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          -0.022,
+          1.0
+        ],
+        "lift_m": 0.213
+      },
+      {
+        "id": "lmu-drive/cushion-1",
+        "kind": "cushion",
+        "name": "LMU Drive · speed cushion markings",
+        "at": [
+          -820.57,
+          278.973
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          0.442,
+          -0.897
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/cushion-2",
+        "kind": "cushion",
+        "name": "LMU Drive · speed cushion markings",
+        "at": [
+          -750.718,
+          145.382
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          0.719,
+          -0.695
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/cushion-3",
+        "kind": "cushion",
+        "name": "LMU Drive · speed cushion markings",
+        "at": [
+          -812.703,
+          238.055
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          -0.441,
+          0.897
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/cushion-4",
+        "kind": "cushion",
+        "name": "LMU Drive · speed cushion markings",
+        "at": [
+          -860.115,
+          336.668
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          0.69,
+          -0.723
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lmu-drive/cushion-4",
+        "kind": "cushion",
+        "name": "LMU Drive · speed cushion markings",
+        "at": [
+          -858.072,
+          338.618
+        ],
+        "width_m": 2.3,
+        "depth_m": 3.0,
+        "heading_xz": [
+          0.69,
+          -0.723
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "leavey-road/cushion-1",
+        "kind": "pads",
+        "name": "Leavey Road · speed cushion markings",
+        "at": [
+          -571.61,
+          105.4
+        ],
+        "width_m": 2.3,
+        "depth_m": 1.8,
+        "heading_xz": [
+          -0.704,
+          0.71
+        ],
+        "lift_m": 0.221
+      },
+      {
+        "id": "leavey-road/cushion-1",
+        "kind": "pads",
+        "name": "Leavey Road · speed cushion markings",
+        "at": [
+          -569.134,
+          107.854
+        ],
+        "width_m": 2.3,
+        "depth_m": 1.8,
+        "heading_xz": [
+          0.704,
+          -0.71
+        ],
+        "lift_m": 0.221
+      },
+      {
+        "id": "leavey-road/cushion-2",
+        "kind": "pads",
+        "name": "Leavey Road · speed cushion markings",
+        "at": [
+          -562.846,
+          96.558
+        ],
+        "width_m": 2.3,
+        "depth_m": 1.8,
+        "heading_xz": [
+          -0.704,
+          0.71
+        ],
+        "lift_m": 0.221
+      },
+      {
+        "id": "leavey-road/cushion-2",
+        "kind": "pads",
+        "name": "Leavey Road · speed cushion markings",
+        "at": [
+          -560.37,
+          99.012
+        ],
+        "width_m": 2.3,
+        "depth_m": 1.8,
+        "heading_xz": [
+          0.704,
+          -0.71
+        ],
+        "lift_m": 0.221
+      },
+      {
+        "id": "lot-b/stop-south",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Lot B · painted STOP letters",
+        "at": [
+          -188.292,
+          234.234
+        ],
+        "width_m": 1.315,
+        "depth_m": 1.9,
+        "heading_xz": [
+          -1.0,
+          -0.008
+        ],
+        "lift_m": 0.127
+      },
+      {
+        "id": "ignatian-circle/stop-rosecrans-south",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Ignatian Circle · painted STOP letters",
+        "at": [
+          -83.052,
+          -210.249
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          0.401,
+          0.916
+        ],
+        "lift_m": 0.131
+      },
+      {
+        "id": "lot-a/stop-south",
+        "kind": "word",
+        "text": "STOP",
+        "name": "Lot A · painted STOP letters",
+        "at": [
+          -226.282,
+          321.977
+        ],
+        "width_m": 2.6,
+        "depth_m": 1.9,
+        "heading_xz": [
+          1.0,
+          -0.009
+        ],
+        "lift_m": 0.211
       }
     ]
   }

@@ -37,6 +37,7 @@ import { buildRobertsNorthLink } from './st-roberts-north-link.js?v=walk-junctio
 import { buildSunkenGardenStairs } from './sunken-garden-steps.js?v=stair-margins';
 import { buildLeaveyCourtyard, buildLeaveyPlazaGround } from './campus-leavey.js?v=rains-crossing-surfaces';
 import { buildStreetscape } from './campus-streetscape.js?v=grade-review';
+import { buildRoadMarkings } from './campus-road-markings.js';
 import { drapedStrip } from './campus-terrain.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 import { buildJesuitGround } from './jesuit-community.js?v=canisius-terrace';
@@ -354,5 +355,6 @@ export function buildLandmarkSites(data, sites, terrain) {
   if (whelan) addWhelanEntranceGround(group,vegetation,terrain,whelan);
   if (sites.north_quad?.whelan_lot) addWhelanLotDetails(group, roadMarkings, terrain, sites.north_quad.whelan_lot);
   if (sites.streetscape) buildStreetscape(roadMarkings, signs, vegetation, ways, terrain, sites.streetscape);
+  if (sites.road_markings) buildRoadMarkings(roadMarkings, terrain, sites.road_markings);
   return { group, signs, roadMarkings, crossingMarkings, vegetation };
 }

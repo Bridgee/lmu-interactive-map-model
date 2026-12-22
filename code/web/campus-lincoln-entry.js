@@ -229,7 +229,12 @@ function directionalSign(group, x, y, z, angle) {
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
   const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.77, 0.325),
-    new THREE.MeshStandardMaterial({ map, side: THREE.DoubleSide, roughness: 0.89 }));
+    new THREE.MeshStandardMaterial({ map, roughness: 0.89 }));
+  // Bare back, so the text never shows mirrored
+  const back = new THREE.Mesh(panel.geometry, new THREE.MeshStandardMaterial({ color: 0xa9a79e, roughness: .8 }));
+  back.rotation.y = Math.PI;
+  back.name = 'Deliveries sign · back';
+  panel.add(back);
   panel.position.set(x, y, z);
   panel.rotation.y = angle;
   group.add(panel);

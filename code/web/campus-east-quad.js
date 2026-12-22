@@ -349,32 +349,21 @@ export function buildEastBuilding(feature, layout, terrain, base, foundation, ex
   return { geometry: mergeBuildingSolids(solids), group, top, color };
 }
 
-function textFace(lines, stop = false) {
+function textFace(lines) {
   const canvas = document.createElement('canvas');
   canvas.width = 320;
-  canvas.height = stop ? 320 : 156;
+  canvas.height = 156;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = stop ? '#ac3431' : '#cdbda3';
-  if (stop) {
-    ctx.beginPath();
-    for (const [i, xy] of [[100,7],[220,7],[313,100],[313,220],[220,313],[100,313],[7,220],[7,100]].entries()) {
-      if (i === 0) ctx.moveTo(...xy);
-      else ctx.lineTo(...xy);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.lineWidth = 13;
-    ctx.strokeStyle = '#fcf4e6';
-    ctx.stroke();
-  } else ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = stop ? '#fff9ef' : '#463e32';
-  ctx.font = stop ? 'bold 87px Arial' : 'bold 27px Arial';
+  ctx.fillStyle = '#cdbda3';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#463e32';
+  ctx.font = 'bold 27px Arial';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  lines.forEach((line, i) => ctx.fillText(line, 160, stop ? 160 : 39 + i * 39));
+  lines.forEach((line, i) => ctx.fillText(line, 160, 39 + i * 39));
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
-  return new THREE.MeshStandardMaterial({ map, roughness: 0.86, transparent: stop, alphaTest: 0.5, side: THREE.DoubleSide });
+  return new THREE.MeshStandardMaterial({ map, roughness: 0.86 });
 }
 
 export function buildEastQuadGround(terrain, layout, signs, roadMarkings) {
@@ -438,20 +427,6 @@ export function buildEastQuadGround(terrain, layout, signs, roadMarkings) {
   addBox(name, stone, 0, 0, -0.14, wayfinding.width_m, wayfinding.height_m, 0.28);
   name.add(new THREE.Mesh(new THREE.PlaneGeometry(wayfinding.width_m, wayfinding.height_m), textFace(wayfinding.lines)));
   signs.add(name);
-  const stopFinish = textFace(['STOP'], true);
-  for (const { xz_m: point, bearing_degrees: bearing } of layout.stops) {
-    const [x, z] = point;
-    const stop = new THREE.Group();
-    stop.name = 'Ignatian Circle · stop sign';
-    stop.position.set(x, at(point), z);
-    stop.rotation.y = Math.PI - THREE.MathUtils.degToRad(bearing);
-    addBox(stop, metal, 0, 1.08, 0, 0.055, 2.16, 0.055);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.68), stopFinish);
-    face.position.set(0, 2.26, 0.04);
-    stop.add(face);
-    signs.add(stop);
-  }
-
   const umbrella = new THREE.ConeGeometry(1.38, 0.28, 8);
   const tabletop = new THREE.CylinderGeometry(0.68, 0.68, 0.045, 12);
   for (const point of layout.umbrellas_xz_m) {

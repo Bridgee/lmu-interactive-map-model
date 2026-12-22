@@ -572,7 +572,7 @@ export function buildEastParking(terrain, layout) {
   const group = new THREE.Group();
   group.name = layout.label;
   const [west, north, east, south] = layout.bounds_xz_m;
-  const asphalt = surface(0x737575), curb = surface(0xbab7a9), gray = surface(0xa0a39c);
+  const asphalt = groundMaterial('asphalt', 0x878075), curb = surface(0xbab7a9), gray = surface(0xa0a39c);
   group.add(tintRing([[west, north], [east, north], [east, south], [west, south]], [], terrain,
     0.20, asphalt, 'Lot F · continuous asphalt'));
   const stripes = [];

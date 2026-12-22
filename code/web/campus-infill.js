@@ -2,6 +2,7 @@ import { indexParkingPaint, stallBands } from './campus-parking-stalls.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { tintRing } from './campus-fields.js?v=lot-g-surface';
+import { groundMaterial } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { finishFacilitiesBuilding, finishPereiraAnnex } from './campus-facilities.js?v=pereira-annex-rear';
@@ -18,7 +19,7 @@ const concrete = paint(0xbab4a6);
 const rollup = paint(0x918f81);
 const lawn = new THREE.MeshStandardMaterial({ color: 0x6c804f, roughness: 1, side: THREE.DoubleSide });
 const hedge = paint(0x435834);
-const asphalt = new THREE.MeshStandardMaterial({ color: 0x73726d, roughness: 1, side: THREE.DoubleSide });
+const asphalt = groundMaterial('asphalt', 0x878075);
 const brickRed = new THREE.MeshStandardMaterial({ color: 0xad5146, roughness: 1, side: THREE.DoubleSide });
 const stripes = new THREE.MeshStandardMaterial({ color: 0xe8e4d6, roughness: 1, side: THREE.DoubleSide });
 

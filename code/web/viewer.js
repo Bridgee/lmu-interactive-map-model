@@ -63,7 +63,7 @@ const residenceRoofsURL = new URL('../../data/processed/westchester_residence_ro
 const pilotURL = new URL('../../data/processed/westchester_pilot_scene.json', import.meta.url);
 const captureURL = new URL('../../data/processed/westchester_capture_stations.json?v=digital-twin', import.meta.url);
 const plantingURL = new URL('../../data/processed/westchester_planting.json?v=walk-site-review', import.meta.url);
-const sitesURL = new URL('../../data/processed/westchester_landmark_sites.json?v=walk-junctions', import.meta.url);
+const sitesURL = new URL('../../data/processed/westchester_landmark_sites.json?v=ground-cover', import.meta.url);
 const sceneryURL = new URL('../../data/processed/westchester_walk_scenery.json?v=bluff-detail', import.meta.url);
 const transportURL = new URL('../../data/processed/westchester_transport.json?v=mobility-evidence', import.meta.url);
 const transportGeoURL = new URL('../../data/processed/westchester_transport.geojson?v=mobility-evidence', import.meta.url);
@@ -2333,7 +2333,7 @@ if (campus && terrain && reviewModule) {
       map, panel: el('map-layers'), camera, controls, terrain, origin: data.origin_wgs84,
       renderSoon, open: () => setLayersOpen(true),
       reset: () => { clearPlace(); showLayerDetail(); },
-      preview
+      preview, card: () => activeBuilding?.feature.id ?? activeOutdoorPlace?.id
     });
     renderSoon();
   }).catch(error => console.warn('Local GIS review unavailable', error));

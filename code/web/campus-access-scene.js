@@ -31,6 +31,14 @@ import { buildStreetFrontages } from './campus-streetscape.js?v=whole-selection'
 import { lawtonStairProfile } from './campus-lawton-approach.js';
 import { delReyWalkProfiles, maskDelReyStairGround } from './del-rey-approach.js?v=access-inventory';
 
+const upperFinishes = new Set(['Curb returns at mapped crossings', 'Junction · contiguous asphalt apron',
+  'LMU Drive · full-width asphalt at University Hall', 'Hughes Terrace · asphalt to the field gate',
+  'Loyola Circle · north asphalt to the flagpole court', 'Pereira Annex · charcoal asphalt parking apron',
+  'Gersten forecourt · concrete approach to Tennis Center', 'Whelan Lane · Lot W entrance · asphalt parking lane',
+  'Rosecrans Lane · planted traffic island', 'Palm Quad · drought-tolerant planting bed',
+  'Gersten south · asphalt service apron', 'McCarthy court · rose-tinted concrete',
+  'Pereira south · formed concrete apron and door approach', 'Ignatian Commons · shade garden']);
+
 export function buildCampusAccessScene({ data, sites, plantings, terrainSource, terrainPatchSource, roofSource, access, transport }) {
   const campus = Boolean(data.campus_boundary);
   const { hannonCourt, arcOfTime, malone, lawton, delRey, drollingerStair, peaceGarden, spiritMark } = access;
@@ -69,6 +77,9 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
     })) : [];
   const centralStairs = sites?.central?.stairways ?? [];
   const lawtonStair = lawton && lawtonStairProfile(data.highways.find(({id}) => id === lawton.steps.way), terrain, lawton.steps);
+  // Whole pavement areas where a strip per mapped line left gaps, stubs and overlaps
+  data.ground_patches = sites?.streetscape?.ground_patches?.patches;
+  data.pavement_hidden = sites?.streetscape?.ground_patches?.hidden_walk_segments;
   const mobility = terrain ? buildCampusMobility(data, terrain, sites?.walkways, leaveyApproach,
     [...(sites?.leavey?.landscape?.stairways ?? []), ...leaveyEastStairProfiles(sites?.leavey?.landscape?.east_stair_walk,terrain), ...centralStairs, ...doolanWalk, ...(sites?.academic_core?.stairs ?? []),
       ...(peaceGarden?.approach_detail ? [] : peaceGarden?.stairs ?? []), ...delReyWalkProfiles(delRey, terrain), ...hannonCourtProfiles(data,terrain,hannonCourt),
@@ -79,6 +90,12 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
   const landmarkSites = sites ? buildLandmarkSites(data, sites, terrain) : null;
   if (landmarkSites) scene.add(landmarkSites.group, landmarkSites.vegetation);
   if (sites?.streetscape) scene.add(buildStreetFrontages(model.buildings, terrain, sites.streetscape));
+
+  // These finishes lie within millimetres of the pavement around them. Draw them on top; heights stay as they are.
+  scene.traverse(({ name, material }) => {
+    if (!material || Array.isArray(material) || !upperFinishes.has(name)) return;
+    Object.assign(material, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 });
+  });
 
   const landscape = campus ? (terrain ? buildCampusTrees(data, plantings, terrain, model.buildings) : null)
     : data.land_surfaces ? buildLandscape(data, plantings) : null;

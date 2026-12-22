@@ -134,48 +134,52 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
   const ignatian = highways.find((way) => way.id === 'way/383830063');
   if (ignatian) {
     // SV-02/05–08: roadway and sidewalks follow the OSM centerline. Widths and marks are visual estimates.
+    // Kerbs measured in the lidar put this street at about 10.9 m from the Burns bend to the Foley Annex.
+    // Satellite views add a loading bay on the Life Sciences side. Earlier the asphalt was drawn up to 16 m wide,
+    // with a jump at each map node. The outer edges of both sidewalks stay where they were.
     const way = ignatian.centerline_xz_m;
+    const { smoothstep, lerp } = THREE.MathUtils;
+    const outer = z => lerp(3.15,6.65,smoothstep(z,-50.448,-46.832)) + 1.35*smoothstep(z,-46.832,-27) - 3.625*smoothstep(z,43,71.32);
+    const east = z => lerp(3.15,5.45,smoothstep(z,-50.448,-45.2)) - 1.075*smoothstep(z,46,71.32);
+    const west = z => east(z) + 2.4*smoothstep(z,-24.5,-20.5)*(1-smoothstep(z,21,25));
+    const strips = new Map();
     for (let i = 1; i < way.length; i++) {
       const segment = clipSegment(way[i - 1], way[i], [-93, -50.448, -61, 71.322]);
       if (!segment) continue;
       const [x1, z1, x2, z2] = segment;
-      const length = Math.hypot(x2 - x1, z2 - z1);
-      const angle = Math.atan2(x2 - x1, z2 - z1);
-      const addStrip = (label, material, width, xOffset, top, endWidth = width, endOffset = xOffset) => {
-        if (terrain) {
-          const positions = [];
-          const edge = (x,z,offset,w) => [[x+offset-w/2,.17+top,z],[x+offset+w/2,.17+top,z]];
-          const [a,b]=edge(x1,z1,xOffset,width), [c,d]=edge(x2,z2,endOffset,endWidth);
-          for (const face of [[a,b,c],[b,d,c]]) {
-            if (!terrain.drapeTriangle?.(positions,...face)) {
-              for (const [x,lift,z] of face) positions.push(x,terrain.heightAt(x,z)+lift,z);
-            }
-          }
-          const geometry = new THREE.BufferGeometry();
-          geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-          geometry.computeVertexNormals();
-          if (material === 'asphalt' || material === 'sidewalk') setGroundUV(geometry);
-          const strip = add(label,material,[1,1,1],[0,0,0]);
-          strip.geometry = geometry;
-          strip.userData.walkFinish = true;
-          strip.castShadow = false;
-          return;
-        }
-        const center = [(x1 + x2) / 2 + xOffset, top - 0.012, (z1 + z2) / 2];
-        const strip = add(label, material, [width, 0.024, length + 0.02], center);
-        strip.rotation.y = angle;
+      const pieces = Math.max(1, Math.ceil(Math.hypot(x2 - x1, z2 - z1) / 1.2));
+      const [wide1, wide2] = [outer(z1), outer(z2)];
+      const at = t => {
+        const x = lerp(x1,x2,t), z = lerp(z1,z2,t), rim = lerp(wide1,wide2,t);
+        return { x, z, l: -west(z), r: east(z), lo: -rim-2.225, ro: rim+2.38 };
       };
-      // Ease the broad engineering frontage into the narrower surveyed
-      // Burns section. Keep the adjoining sidewalk and curb on this edge.
-      const half = z => THREE.MathUtils.lerp(3.15,6.65,THREE.MathUtils.smoothstep(z,-50.448,-46.832)) +
-        1.35*THREE.MathUtils.smoothstep(z,-46.832,-27) -
-        3.625*THREE.MathUtils.smoothstep(z,43,71.32);
-      const a=half(z1), b=half(z2);
-      addStrip('Ignatian asphalt surface', 'asphalt', 2*a, 0, 0.034, 2*b);
-      addStrip('Life Sciences sidewalk', 'sidewalk', 2.25, -a-1.10, 0.039, 2.25, -b-1.10);
-      addStrip('Pereira sidewalk', 'sidewalk', 2.40, a+1.18, 0.039, 2.40, b+1.18);
-      // Leave the Facilities drive mouth open on the east side.
-      if (Math.max(z1,z2) < 71) addStrip('Ignatian painted curb', 'curb', 0.14, a+.06, 0.045, .14, b+.06);
+      for (let k = 0; k < pieces; k++) {
+        const p = at(k/pieces), q = at((k+1)/pieces);
+        const addStrip = (label, material, from, to, top) => {
+          if (!strips.has(label)) strips.set(label, { material, positions: [] });
+          const { positions } = strips.get(label), lift = .17 + top;
+          const [a,b,c,d] = [[p,from],[p,to],[q,from],[q,to]].map(([s,edge]) => [s.x+edge(s),lift,s.z]);
+          for (const face of [[a,b,c],[b,d,c]]) {
+            if (terrain?.drapeTriangle?.(positions,...face)) continue;
+            for (const [x,y,z] of face) positions.push(x,(terrain?.heightAt(x,z) ?? -.17)+y,z);
+          }
+        };
+        addStrip('Ignatian asphalt surface', 'asphalt', s => s.l, s => s.r, 0.034);
+        addStrip('Life Sciences sidewalk', 'sidewalk', s => s.lo, s => s.l+.025, 0.039);
+        addStrip('Pereira sidewalk', 'sidewalk', s => s.r-.02, s => s.ro, 0.039);
+        // Leave the Facilities drive mouth open on the east side.
+        if (Math.max(p.z,q.z) < 70) addStrip('Ignatian painted curb', 'curb', s => s.r-.01, s => s.r+.13, 0.045);
+      }
+    }
+    for (const [label, { material, positions }] of strips) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+      geometry.computeVertexNormals();
+      if (material !== 'curb') setGroundUV(geometry);
+      const strip = add(label,material,[1,1,1],[0,0,0]);
+      strip.geometry = geometry;
+      strip.userData.walkFinish = true;
+      strip.castShadow = false;
     }
     for (let x = -84.6; x <= -72.8; x += 1.14) {
       const stripe = add('Ignatian crosswalk stripe · approximate', 'roadPaint', [0.58, 0.009, 2.3], [x, 0.037, -43.1]);

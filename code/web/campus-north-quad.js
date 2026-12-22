@@ -268,9 +268,13 @@ export function buildNorthQuadGround(terrain, layout, signs, roadMarkings) {
   for (const { label: letter, xz_m: [x, z], facing_degrees: bearing } of layout.lot_signs) {
     const y = terrain.heightAt(x, z);
     component(signs, pole, rail, x, y + 1.075, z);
-    const front = new THREE.MeshStandardMaterial({ map: lotSignTexture(letter), roughness: 0.80, side: THREE.DoubleSide });
+    const front = new THREE.MeshStandardMaterial({ map: lotSignTexture(letter), roughness: 0.80 });
     const yaw = Math.PI - turn(bearing);
     component(signs, plate, front, x + Math.sin(yaw) * 0.04, y + 1.97, z + Math.cos(yaw) * 0.04).rotation.y = yaw;
+    // Bare back, so the letter never shows mirrored
+    const back = component(signs, plate, rail, x + Math.sin(yaw) * 0.035, y + 1.97, z + Math.cos(yaw) * 0.035);
+    back.rotation.y = yaw + Math.PI;
+    back.name = 'Lot letter sign · back';
   }
   return group;
 }

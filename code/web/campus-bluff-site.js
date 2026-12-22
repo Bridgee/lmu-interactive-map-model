@@ -530,7 +530,7 @@ export function buildXavierEntryGarden(terrain, spec) {
   paving.userData.walkSurface = true;
   group.add(paving);
   for (const patch of spec.planting) {
-    group.add(tintRing(patch,[],terrain,.097,groundMaterial('soil',0x62503f),'Xavier · mulched entrance border'));
+    group.add(tintRing(patch,[],terrain,.113,groundMaterial('soil',0x62503f),'Xavier · mulched entrance border'));
   }
   const leaves = new THREE.MeshStandardMaterial({color:0x5d773f,roughness:.93});
   const trees = spec.palms.map(([x,z,height]) => ({ xz_m:[x,z], ground_m:terrain.heightAt(x,z)+.06,

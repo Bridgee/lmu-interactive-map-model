@@ -319,6 +319,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
       previousPavement = null;
       distance += Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]);
       const left = way.osm_node_ids[i - 1], right = way.osm_node_ids[i];
+      if (walking && data.pavement_hidden?.[way.id]?.includes(`${left}/${right}`)) continue;
       if (walking && (!isOutdoorSegment(way, left, right) || hasModeledStairs(way, left, right))) continue;
       const clipped = clipSegment(line[i - 1], line[i], scope);
       if (!clipped) continue;
@@ -444,6 +445,12 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
     apron.userData.wayIds = join.ways;
     apron.userData.gradeSupport = apron.userData.walkFinish = true;
     finishSurfaces.add(apron);
+  }
+  for (const { id, label, finish, color, lift_m: lift, ring_xz_m: ring } of data.ground_patches ?? []) {
+    const patch = tintRing(ring, [], terrain, lift, groundMaterial(finish, color), label);
+    patch.userData.featureId = 'ground-patch/' + id;
+    patch.userData.gradeSupport = patch.userData.walkFinish = true;
+    finishSurfaces.add(patch);
   }
   if (sidewalkEdges.length) finishSurfaces.add(stripMesh(sidewalkEdges,null,'Raised sidewalk edges',groundMaterial('concrete',0xb2aa9b)));
   const detailedPaths = new THREE.Group();

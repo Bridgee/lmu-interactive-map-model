@@ -205,7 +205,9 @@ export function universityGarageGrade(layout, reference) {
 export function maskUniversityGarageOpenings(material, layout) {
   if (!layout?.garage_ramps.length) return;
   const cuts = layout.garage_ramps.map((ramp) => ({ ramp, ...garageFrame(ramp, 0) }));
-  material.onBeforeCompile = (shader) => {
+  const prepare = material.onBeforeCompile.bind(material), key = material.customProgramCacheKey.bind(material);
+  material.onBeforeCompile = (shader, renderer) => {
+    prepare(shader, renderer);
     shader.vertexShader = 'varying vec2 garageWorldXZ;\n' + shader.vertexShader.replace(
       '#include <begin_vertex>', '#include <begin_vertex>\ngarageWorldXZ = position.xz;');
     const tests = cuts.map(({ x, z, ux, uz, length, ramp }, i) => {
@@ -219,7 +221,7 @@ export function maskUniversityGarageOpenings(material, layout) {
     shader.fragmentShader = 'varying vec2 garageWorldXZ;\n' + shader.fragmentShader.replace(
       '#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + tests);
   };
-  material.customProgramCacheKey = () => JSON.stringify(layout.garage_ramps);
+  material.customProgramCacheKey = () => key() + JSON.stringify(layout.garage_ramps);
 }
 
 export function universityGarageProfiles(layout, terrain) {

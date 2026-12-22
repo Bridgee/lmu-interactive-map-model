@@ -163,7 +163,7 @@ function pavement(group, record, line, terrain, materials, crossings) {
   ribbon(surface, point, 0, length, -half, half, deck);
   // Match generic asphalt on the unsurveyed continuation. A circular fillet
   // closes the outside of the bend between two separately surveyed ways.
-  const roadFinish = hilton || record.id === 'burns-lsb' ? groundMaterial('asphalt') : materials[record.finish];
+  const roadFinish = hilton || record.id === 'burns-lsb' ? groundMaterial('asphalt') : record.road_tone ? grain(finish(Number(record.road_tone)), 222) : materials[record.finish];
   if (record.id === 'hilton-north') {
     const { x, z } = frame(0);
     const rim = Array.from({length:24}, (_,i) => [x + 3.06*Math.cos(i*Math.PI/12),z + 3.06*Math.sin(i*Math.PI/12)]);
@@ -360,7 +360,7 @@ function shrubBeds(group, terrain, records, groundCover, label = 'Life Sciences 
 export function stopMark(signs, record, groundHeight) {
   const [x, z] = record.xz_m;
   const ground = groundHeight(x, z);
-  const post = box(signs, 'Observed sign · steel post', steel, [x, ground + .97, z], [.055, 1.94, .055]);
+  const post = box(signs, 'Observed sign on a steel post', steel, [x, ground + .97, z], [.055, 1.94, .055]);
   const board = new THREE.Group();
   board.name = record.label;
   if (record.id) {
@@ -711,7 +711,7 @@ function surveyedPlanting(group, terrain, layout) {
     form: 'broadleaf', xz_m: [x,z], height_m: height, radius_m: radius, ground_m: terrain.heightAt(x,z),
   }));
   if (broadleaf.length) addTrees(group, broadleaf, finish(0x758951));
-  if (chapel?.lawn_xz_m) group.add(tintRing(chapel.lawn_xz_m, [], terrain, .053, finish(0x829e57), 'Chapel east · Whelan lawn'));
+  if (chapel?.lawn_xz_m) group.add(tintRing(chapel.lawn_xz_m, [], terrain, .035, finish(0x829e57), 'Chapel east · Whelan lawn'));
   if (burns?.border_xz_m) {
     group.add(tintRing(burns.border_xz_m, [], terrain, .28, finish(0x70844d), 'Burns · planted frontage border'));
     const mauve = finish(0xa16e91);

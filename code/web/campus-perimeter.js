@@ -199,11 +199,6 @@ export function addWestPerimeter(group,terrain,spec,hall,tintRing,edges) {
       group.add(tintRing([...edge(w/2),...edge(-w/2).reverse()],[],terrain,lift,mat,road.label));
     }
   }
-  const gate=spec.gate.line_xz_m;
-  const drive=spec.roads[2].line_xz_m[0];
-  paint([drive,gate[1],[-396,126.6]],6.9,.165,'pavers',0xad9f8a,'Fordham · gated return');
-  group.add(tintRing([[-400,114.6],[-395.6,113.9],[-392,115.8],[-392,125],[-395,130],[-400,128]],
-    [],terrain,.17,groundMaterial('pavers',0xb9aa91),'Hughes · field apron'));
   const layout=spec.upper_edge;
   const [first,last]=layout.posts_xz_m;
   for(let i=0;i<layout.post_count;i++) {
@@ -212,7 +207,7 @@ export function addWestPerimeter(group,terrain,spec,hall,tintRing,edges) {
   }
   const lawn=groundMaterial('grass',0x829555);
   group.add(tintRing([uv([76,-261]),[-628,216],[-657,311],[-663,356],[-663,391],
-    [-698,414],[-751,434],[-759,447],[-742,480],uv([77,54])],[],terrain,.049,lawn,'Altavan · grass slope'));
+    [-698,414],[-751,434],[-759,447],[-742,480],uv([77,54])],[],terrain,.032,lawn,'Altavan · grass slope'));
   paint([[-658,318.3],[-662,318.3]],3.6,.098,'concrete',0xc7bdab,'Altavan · verge pad');
   paint([[-748,437],[-751,433]],5.6,.138,'concrete',0xc7bdab,'Campion · closed fence apron');
   function bush(p,i) {
@@ -237,7 +232,7 @@ export function addWestPerimeter(group,terrain,spec,hall,tintRing,edges) {
       rail(a,b,ya,yb,.43,coping);
     });
     const [[x,z],[u,v]]=line;
-    group.add(tintRing([[x-8,z],[x,z],[u,v-.2],[u-8,v-.2]].map(uv),[],terrain,.064,
+    group.add(tintRing([[x-8,z],[x,z],[u,v-.2],[u-8,v-.2]].map(uv),[],terrain,.079,
       lawn,'University Hall · planted terrace '+(i+1)));
   }
   batch('University Hall · wall coping',cube,stone,coping);
@@ -252,7 +247,7 @@ export function addWestPerimeter(group,terrain,spec,hall,tintRing,edges) {
   }
   for(const v of layout.hedge_along_m) paint([[77.4,v],[84,v]].map(uv),1.45,.105,'pavers',0xb9a382,'University Hall · planting break');
   for(const line of [[[-407,126],[-427,126]], [[-402,113],[-408,113]], [[-397,135],[-395,139]],
-      [[-398,112.6],[-395,109]], [[-404.7,128.9],[-408.8,122.6]], [[-399,129],[-404,124]],
+      [[-398,112.6],[-395,109]], [[-404.7,128.9],[-408.8,122.6]], [[-403.6,128.8],[-406.2,125.2]],
       [[-758,442],[-754,453]], [[-739,430],[-727,427]], [[-676,313],[-672,302]]]) {
     intervals(line,1.14,(a,b,i)=>bush(a,i));
   }

@@ -30,3 +30,4 @@ open_meteo_archive,Open-Meteo Historical Weather API,https://open-meteo.com/en/d
 lmu_bluff_letters,LMU Bluff Letters,https://www.lmu.edu/coo/build-better/,Official wording for bluff landmark,Used in map and capture reference labels
 lmu_lair_perimeter,LMU Lair renovation,https://newsroom.lmu.edu/campusnews/extensive-lair-upgrades-scheduled-to-begin-april-27/,Malone hallway entry and dedicated outdoor seating,Reviewed 2026-12-12. Boundary geometry estimated
 lmu_library_parking,Directions and Parking at the Library,"https://library.lmu.edu/directions,parking/",Drollinger Level 1 accessible spaces and assistance,Reviewed 2026-12-12. Exterior link unresolved
+usgs_b23_ground,USGS 3DEP lidar B23 ground intensity,https://www.usgs.gov/3d-elevation-program,Asphalt and planting shown on ground the model does not draw,"Derived 2026-12-22 from archived 2023 public-domain tiles, 0.5 m cells"

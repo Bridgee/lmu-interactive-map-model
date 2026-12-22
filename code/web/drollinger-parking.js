@@ -324,7 +324,7 @@ function fieldThresholds(group,garage,terrain,tintRing,metal) {
     const half=entry.width_m/2;
     const level=x=>fieldEntryHeight(entry,garage,terrain.referenceElevation,x);
     const ring=[[left,z-half],[right,z-half],[right,z+half],[left,z+half]];
-    const landing=tintRing(ring,[],{heightAt:level},0,groundMaterial(bridge?'concrete':'pavers',bridge?0xc6c1b8:0xb9aa91),entry.id);
+    const landing=tintRing(ring,[],{heightAt:level},0,bridge?groundMaterial('concrete',0xc6c1b8):groundMaterial('asphalt'),entry.id);
     landing.userData.walkSurface=true;
     landing.userData.featureId=entry.id;
     group.add(landing);
