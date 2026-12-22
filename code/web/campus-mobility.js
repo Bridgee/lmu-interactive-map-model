@@ -385,8 +385,11 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
         } else {
           const nominal = wayWidth(way, walking);
           const sections = !walking && junctions?.widths_m?.[way.id];
-          const widthAt = p => sections ? THREE.MathUtils.lerp(sections[left] ?? nominal, sections[right] ?? nominal,
-            Math.min(1, Math.hypot(p[0]-line[i-1][0], p[1]-line[i-1][1]) / Math.max(.001,distance-offset))) : nominal;
+          // A strip below a measured carriageway outline stays inside it.
+          const caps = !walking && junctions?.outline_caps_m?.[way.id];
+          const between = (record, p, fallback) => THREE.MathUtils.lerp(record[left] ?? fallback, record[right] ?? fallback,
+            Math.min(1, Math.hypot(p[0]-line[i-1][0], p[1]-line[i-1][1]) / Math.max(.001,distance-offset)));
+          const widthAt = p => Math.min(sections ? between(sections, p, nominal) : nominal, caps ? between(caps, p, 99) : 99);
           const width = widthAt(a), endWidth = widthAt(b);
           // A crossing is a walking alignment, not a second road extending to
           // both sidewalk centres. Only its approaches beyond the roadway show.
@@ -446,8 +449,8 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
     apron.userData.gradeSupport = apron.userData.walkFinish = true;
     finishSurfaces.add(apron);
   }
-  for (const { id, label, finish, color, lift_m: lift, ring_xz_m: ring } of data.ground_patches ?? []) {
-    const patch = tintRing(ring, [], terrain, lift, groundMaterial(finish, color), label);
+  for (const { id, label, finish, color, lift_m: lift, ring_xz_m: ring, holes_xz_m: holes } of data.ground_patches ?? []) {
+    const patch = tintRing(ring, holes ?? [], terrain, lift, groundMaterial(finish, color), label);
     patch.userData.featureId = 'ground-patch/' + id;
     patch.userData.gradeSupport = patch.userData.walkFinish = true;
     finishSurfaces.add(patch);

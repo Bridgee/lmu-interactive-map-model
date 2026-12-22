@@ -478,12 +478,16 @@ export function buildCentralGround(terrain, central, signs, roadMarkings, rounda
     island.userData.featureId = roundabout.id;
     island.userData.osmWayId = roundabout.ring_way_id;
   }
-  for (let i = 0; i < 18; i++) {
-    const angle = i * Math.PI * 2 / 18;
-    const xx = x + Math.cos(angle) * r * 0.77;
-    const zz = z + Math.sin(angle) * r * 0.77;
-    component(foliage, i % 4 === 1 ? palette.roses : palette.shrub, xx, terrain.heightAt(xx, zz) + 0.35,
-      zz, 0.76, 0.24, 0.47, roadMarkings);
+  // Low drought planting fills the island in the aerial and Street View images.
+  const planting = [palette.shrub, material(0x8d8a45), material(0xa08f3f)];
+  for (const [share, count] of [[.12, 3], [.36, 9], [.60, 15], [.83, 21]]) {
+    for (let i = 0; i < count; i++) {
+      const angle = (i + share * 3) * Math.PI * 2 / count;
+      const xx = x + Math.cos(angle) * r * share, zz = z + Math.sin(angle) * r * share;
+      const size = .82 + .2 * Math.sin(i * 2.4 + share * 9);
+      component(foliage, planting[(i * 5 + count) % 3], xx, terrain.heightAt(xx, zz) + .37,
+        zz, size, .3 + .07 * Math.cos(i * 1.7), size * .9, roadMarkings);
+    }
   }
   for (const { from_xz_m: from, to_xz_m: to, width_m: width } of circle.median_strips) {
     const points = [];

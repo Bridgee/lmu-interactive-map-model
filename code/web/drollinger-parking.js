@@ -8,6 +8,7 @@ import { cutSurfaceOpening } from './terrain-grid.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildMappedStairs } from './campus-stairs.js';
+import { buildGardenGrasses } from './interfaith-garden.js?v=measured-approach';
 
 const material = (color) => new THREE.MeshStandardMaterial({ color, roughness: .92, side: THREE.DoubleSide });
 const concrete = material(0xbab5a8);
@@ -525,6 +526,138 @@ function addWestStair(group, spec, terrain, tintRing) {
   back.userData.walkBlocker = true;
 }
 
+/** One mesh for many upright pieces. Each piece runs from a to b, and both ends have their own bottom and top. */
+function pieces(group,name,finish,list,blocker=false) {
+  const vertices=[];
+  for (const { a, b, from, to, depth } of list) {
+    const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    if (length<.005) continue;
+    const nx=-(b[1]-a[1])/length*depth/2, nz=(b[0]-a[0])/length*depth/2;
+    const c=[];
+    for (const [p,[low,high]] of [[a,from],[b,to]]) {
+      for (const side of [-1,1]) for (const y of [low,high]) c.push([p[0]+nx*side,y,p[1]+nz*side]);
+    }
+    for (const face of [[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[1,5,7,3],[0,2,6,4]]) {
+      for (const i of [0,1,2,0,2,3]) vertices.push(...c[face[i]]);
+    }
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geometry.computeVertexNormals();
+  const mesh=new THREE.Mesh(geometry,finish);
+  mesh.name=name;
+  mesh.castShadow=mesh.receiveShadow=true;
+  if (blocker) mesh.userData.walkBlocker=true;
+  group.add(mesh);
+  return mesh;
+}
+
+function addRecyclingYard(group,service,terrain,tintRing) {
+  const yard=service.yard, ground=p=>terrain.heightAt(...p);
+  const green=material(0x3f6a55), slat=material(0x51665b), screen=material(0x7f918a);
+  const lay=(ring,finish,label,lift)=>{ const mesh=tintRing(ring,[],terrain,lift,finish,label); group.add(mesh); return mesh; };
+  const mulch=groundMaterial('soil',0x7d6550), pale=groundMaterial('concrete',0xcfc7b6);
+  for (const key of ['bed_xz_m','road_bed_xz_m','corner_bed_xz_m']) lay(yard[key],mulch,'Recycling Center · planted edge',.19);
+  const along=(line,size,visit)=>{
+    for (let i=1;i<line.length;i++) {
+      const [a,b]=[line[i-1],line[i]], count=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/size));
+      for (let n=0;n<count;n++) visit(lineBetween(a,b,n/count),lineBetween(a,b,(n+1)/count),n);
+    }
+  };
+  // Clipped hedges with a slightly uneven face.
+  const leaves=[[],[]];
+  for (const line of service.hedges_xz_m) {
+    let last=yard.hedge_height_m;
+    along(line,.75,(a,b,n)=>{
+      const next=yard.hedge_height_m+.07*Math.sin(n*2.3+a[0]);
+      leaves[n%2].push({ a, b, from:[ground(a)-.1,ground(a)+last], to:[ground(b)-.1,ground(b)+next],
+        depth:yard.hedge_width_m+.09*Math.sin(n*1.7+a[1]) });
+      last=next;
+    });
+  }
+  pieces(group,'Recycling Center · clipped hedge',hedge,leaves[0],true);
+  pieces(group,'Recycling Center · clipped hedge, sunlit leaves',material(0x55694a),leaves[1],true);
+  // Metal gates of narrow upright slats. The sliding one stands open along the hedge.
+  const slats=[], frames=[];
+  const [gateA,gateB]=service.gate_xz_m;
+  const gates=[yard.open_gate_xz_m.slice(1),yard.side_gate_xz_m,yard.garage_gate_xz_m];
+  for (const [a,b] of gates) {
+    const count=Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/.16), base=Math.max(ground(a),ground(b))+.2, head=base+1.95;
+    for (let i=0;i<count;i++) {
+      slats.push({ a:lineBetween(a,b,(i+.2)/count), b:lineBetween(a,b,(i+.8)/count), from:[base,head], to:[base,head], depth:.045 });
+    }
+    for (const y of [base,head-.06]) frames.push({ a, b, from:[y,y+.07], to:[y,y+.07], depth:.075 });
+    for (const [p,q] of [[a,lineBetween(a,b,.03)],[lineBetween(a,b,.97),b]]) {
+      frames.push({ a:p, b:q, from:[ground(p)-.1,head+.08], to:[ground(q)-.1,head+.08], depth:.09 });
+    }
+  }
+  pieces(group,'Recycling Center · green metal gates',slat,slats,true);
+  pieces(group,'Recycling Center · gate frames',green,frames);
+  for (const p of [gateA,gateB]) {
+    for (const shift of [.35,.95]) {
+      const q=[p[0]+shift*.7+.5,p[1]-shift*.1+.75], y=ground(q);
+      beam(group,'Recycling Center · yellow protection bollard',yellow,[q[0]-.06,q[1]],[q[0]+.06,q[1]],y,y+1.15,.12);
+    }
+  }
+  roadPaint(group,terrain,gateA,gateB,.053,'Recycling Center · sliding gate track');
+  // Screened chain-link climbs beside the outdoor stair, then an open fence closes the uphill side.
+  const cloth=[], posts=[];
+  const fence=(line,height,target)=>along(line,2.35,(a,b)=>{
+    const low=ground(a)+.06, high=ground(b)+.06;
+    target.push({ a, b, from:[low,low+height], to:[high,high+height], depth:.03 });
+    posts.push({ a, b, from:[low+height,low+height+.055], to:[high+height,high+height+.055], depth:.055 });
+    for (const [p,y] of [[a,low],[b,high]]) posts.push({ a:[p[0]-.035,p[1]], b:[p[0]+.035,p[1]], from:[y-.2,y+height+.07], to:[y-.2,y+height+.07], depth:.07 });
+  });
+  const open=[];
+  fence(yard.screen_fence_xz_m,yard.fence_height_m,cloth);
+  fence(yard.back_fence_xz_m,yard.back_fence_height_m,open);
+  pieces(group,'Recycling Center · screened chain-link fence',screen,cloth,true);
+  const wire=new THREE.MeshStandardMaterial({ color:0x4d7563, transparent:true, opacity:.34, depthWrite:false, roughness:.9, side:THREE.DoubleSide });
+  pieces(group,'Recycling Center · open chain-link fence',wire,open,true).castShadow=false;
+  pieces(group,'Recycling Center · green fence posts and rails',green,posts);
+  // Outdoor concrete stair with metal handrails.
+  const { walk_xz_m:walk, centerline_xz_m:line, width_m:width, treads }=yard.stair;
+  const band=(points,half)=>{
+    const [left,right]=[[],[]];
+    points.forEach((p,i)=>{
+      const [a,b]=[points[Math.max(0,i-1)],points[Math.min(points.length-1,i+1)]], size=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      const nx=-(b[1]-a[1])/size*half, nz=(b[0]-a[0])/size*half;
+      left.push([p[0]+nx,p[1]+nz]); right.unshift([p[0]-nx,p[1]-nz]);
+    });
+    return [...left,...right];
+  };
+  for (const [points,label] of [[walk,'Recycling Center · walk from Leavey Road to the outdoor stair'],[yard.back_walk_xz_m,'Recycling Center · concrete path above the yard']]) {
+    const mesh=lay(band(points,width/2),pale,label,.2);
+    mesh.userData.walkSurface=mesh.userData.walkFinish=true;
+  }
+  group.add(buildMappedStairs({ centerline_xz_m:line },terrain,{ label:'Recycling Center · outdoor concrete stair', width_m:width, model_treads:treads, handrails:true }));
+  // Loose equipment, planting and the umbrella over the garden.
+  for (const { xz_m:[x,z], heading_deg:heading, size_m:[length,depth,height], color } of yard.containers) {
+    const t=heading*Math.PI/180, dx=Math.cos(t)*length/2, dz=Math.sin(t)*length/2, y=ground([x,z])+.15;
+    const a=[x-dx,z-dz], b=[x+dx,z+dz];
+    pieces(group,'Recycling Center · dumpster',material(color),[{ a, b, from:[y,y+height], to:[y,y+height], depth }],true);
+    pieces(group,'Recycling Center · dumpster load',dark,[{ a:lineBetween(a,b,.05), b:lineBetween(a,b,.95), from:[y+height-.05,y+height+.015], to:[y+height-.05,y+height+.015], depth:depth*.86 }]);
+  }
+  const bush=new THREE.IcosahedronGeometry(1,1), leaf=[plants,material(0x55743d)];
+  yard.shrubs_xzrh_m.forEach(([x,z,r,h],i)=>{
+    const mesh=new THREE.Mesh(bush,leaf[i%2]);
+    mesh.name='Recycling Center · garden shrub';
+    mesh.position.set(x,ground([x,z])+h*.45,z); mesh.scale.set(r,h*.55,r); mesh.castShadow=mesh.receiveShadow=true; group.add(mesh);
+  });
+  const [ux,uz]=yard.umbrella_xz_m, uy=ground([ux,uz]);
+  beam(group,'Recycling Center · umbrella pole',trim,[ux-.03,uz],[ux+.03,uz],uy,uy+2.35,.06);
+  const shade=new THREE.Mesh(new THREE.ConeGeometry(1.5,.6,8),material(0xeee9dc));
+  shade.name='Recycling Center · white umbrella'; shade.position.set(ux,uy+2.45,uz); shade.castShadow=true; group.add(shade);
+  const [hx,hz]=yard.hydrant_xz_m, hy=ground([hx,hz])+.12, hydrant=new THREE.Group();
+  hydrant.name='Leavey Road · yellow fire hydrant';
+  const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.12,.14,.62,12),yellow), cap=new THREE.Mesh(new THREE.SphereGeometry(.14,12,6),yellow);
+  barrel.position.set(hx,hy+.31,hz); cap.position.set(hx,hy+.63,hz); barrel.castShadow=cap.castShadow=true;
+  barrel.name=cap.name='Leavey Road · yellow fire hydrant';
+  hydrant.add(barrel,cap); group.add(hydrant);
+  beam(group,'Leavey Road · hydrant side cap',yellow,[hx-.2,hz],[hx+.2,hz],hy+.36,hy+.5,.14);
+  group.add(buildGardenGrasses(yard,terrain,'Leavey Road · bunchgrasses beside the stair'));
+}
+
 export function buildDrollingerGarage(field, spec, terrain, tintRing) {
   function pavement(surface, ring, finish, label, lift = .25) {
     const mesh = tintRing(ring, [], surface, lift, finish, label);
@@ -597,23 +730,13 @@ export function buildDrollingerGarage(field, spec, terrain, tintRing) {
       beam(group,'Lot L · raised island curb',concrete,a,b,y+.15,y+.36,.16);
     }
   }
-  const [gateA,gateB]=service.gate_xz_m;
-  for (const p of [gateA,gateB]) {
-    const y=terrain.heightAt(...p);
-    beam(group,'Recycling Center · metal gate post',trim,[p[0]-.075,p[1]],[p[0]+.075,p[1]],y,y+2.04,.15);
-    const offset=[p[0]+.44,p[1]-.41], yy=terrain.heightAt(...offset);
-    beam(group,'Recycling Center · yellow protection bollard',yellow,[offset[0]-.057,offset[1]],[offset[0]+.057,offset[1]],yy,yy+.92,.12);
-  }
-  roadPaint(group,terrain,gateA,gateB,.053,'Recycling Center · sliding gate track');
-  for (const [a,b] of service.hedges_xz_m) {
-    const y=terrain.heightAt(...lineBetween(a,b,.5));
-    beam(group,'Recycling Center · hedge flanking driveway',hedge,a,b,y,y+1.89,1.12);
-  }
+  addRecyclingYard(group,service,terrain,tintRing);
   for (const [i, line] of main.stop_bars_xz_m.entries()) {
     const bar = roadPaint(group, terrain, ...line, .30, 'Lot L · junction stop line');
     registerStopLine(bar, { id: `lot-l-junction-${i + 1}`, line, width_m: .30, source_ids: main.source_ids });
   }
   namePanel(group,['DROLLINGER','PARKING PLAZA'],-417.48,-11.77,upper+2.82,Math.PI,5.8,.63);
-  namePanel(group,['LMU','Recycling Center'],-554.61,124.69,roof-1.24,-Math.PI/2,3.45,1.38,material(0x30618a));
+  const { sign } = service.yard;
+  namePanel(group,sign.lines,...sign.xz_m,roof-1.45,-Math.PI/2,...sign.size_m,material(0x2c67b0));
   return group;
 }

@@ -23,7 +23,7 @@ const kerbWidth = .45;
 function coverGround(material) {
   if (typeof Image === 'undefined') return;
   const uniforms = { coverMap: { value: null }, coverReady: { value: 0 } };
-  new THREE.TextureLoader().load(new URL('../../assets/web/ground-cover.png?v=5', import.meta.url).href, (texture) => {
+  new THREE.TextureLoader().load(new URL('../../assets/web/ground-cover.png?v=6', import.meta.url).href, (texture) => {
     texture.flipY = false;
     texture.generateMipmaps = false;
     texture.minFilter = THREE.LinearFilter;
