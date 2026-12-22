@@ -41,8 +41,20 @@ import { addWhelanEntranceRoute } from './whelan-frontage.js';
 import { addMbongiRoutes } from './mbongi-approach.js';
 import { addFoundersRoutes } from './founders-quad.js?v=west-doors';
 
+// Mapped sidewalk nodes that a measured kerb reached, set back to the middle of the sidewalk. IDs and the mapped position are kept.
+function alignMappedWalks(data, record) {
+  if (!record) return;
+  for (const way of data.highways) {
+    if (!way.osm_node_ids.some((node) => record.nodes[node])) continue;
+    way.mapped_centerline_xz_m ??= way.centerline_xz_m;
+    way.centerline_xz_m = way.osm_node_ids.map((node, i) => record.nodes[node]?.xz_m ?? way.mapped_centerline_xz_m[i]);
+    way.reference_alignment = [...new Set([...(Array.isArray(way.reference_alignment) ? way.reference_alignment : []), ...record.source_ids])];
+  }
+}
+
 // Apply the same campus access amendments for the viewer, GIS export and audits.
 export function prepareCampusAccess(data, sites, transport) {
+  alignMappedWalks(data, sites?.walk_alignments);
   useCampusGateEndpoints(data);
   if(sites?.campus_edges) {
     data.perimeterBarriers=[

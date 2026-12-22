@@ -294,6 +294,13 @@ export function buildCampusTrees(data, layout, terrain, buildings) {
       if (!material) continue;
       const roof = patch.elevation === 'roof';
       if (roof && !building) continue;
+      if (!roof && !patch.height_m) {
+        // A bed follows the ground. Flat triangles between its corners sink into a slope.
+        const bed = tintRing(patch.ring_xz_m, [], terrain, .055, material, zone.label);
+        delete bed.userData.walkFinish;
+        group.add(bed);
+        continue;
+      }
       const y = roof ? building.mesh.position.y + building.feature.height_m + 0.022 : 0.055;
       const mesh = surfaceMesh(patch.ring_xz_m, material, y, patch.height_m);
       if (!roof) {

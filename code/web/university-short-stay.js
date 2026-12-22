@@ -30,7 +30,7 @@ export function addUniversityShortStayGround(ground, paintGroup, terrain, spec) 
     group.add(pave);
     const draw=(label,finish,a,b,w,lift)=>{
       const positions=[];
-      drapedStrip(positions,a,b,w,terrain,lift);
+      drapedStrip(positions,a,b,w,terrain,lift,.01,true);
       const geometry=new THREE.BufferGeometry();
       geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
       geometry.computeVertexNormals();
@@ -43,12 +43,12 @@ export function addUniversityShortStayGround(ground, paintGroup, terrain, spec) 
     for(let i=0;i<=count;i++){
       const t=i/count;
       const from=lerp(A,D,t), to=lerp(B,C,t);
-      draw('LMU Drive · white edge of short-stay parking stall',white,from,to,.194,.124);
-      draw('LMU Drive · green inner line of short-stay parking stall',green,from,to,.072,.130);
+      draw('LMU Drive · white edge of short-stay parking stall',white,from,to,.194,.136);
+      draw('LMU Drive · green inner line of short-stay parking stall',green,from,to,.072,.142);
     }
     for(const [a,b] of [[A,D],[B,C]]){
-      draw('LMU Drive · white parking-lane edge',white,a,b,.197,.125);
-      draw('LMU Drive · green parking-lane line',green,a,b,.070,.132);
+      draw('LMU Drive · white parking-lane edge',white,a,b,.197,.137);
+      draw('LMU Drive · green parking-lane line',green,a,b,.070,.144);
     }
     for(let i=0;i<count;i++){
       const t=(i+.20)/count;
@@ -58,7 +58,7 @@ export function addUniversityShortStayGround(ground, paintGroup, terrain, spec) 
       letter.name='LMU Drive · painted short-stay pavement lettering';
       letter.rotation.order='YXZ';
       letter.rotation.set(-Math.PI/2,Math.atan2(b[0]-a[0],b[1]-a[1])-Math.PI/2,0);
-      letter.position.set(p[0],terrain.heightAt(...p)+.144,p[1]);
+      letter.position.set(p[0],terrain.heightAt(...p)+.15,p[1]);
       paintGroup.add(letter);
     }
   }
@@ -67,7 +67,9 @@ export function addUniversityShortStayGround(ground, paintGroup, terrain, spec) 
     const center=lerp(a,b,.5), dx=b[0]-a[0],dz=b[1]-a[1];
     const part=new THREE.Mesh(geometry,finish);
     part.name=name;
-    part.position.set(center[0],terrain.heightAt(...center)+lift+height/2,center[1]);
+    // The wall stands on the edge of the bank: its height follows the even sidewalk 1 m to the road side.
+    const foot=terrain.heightAt(center[0]-dz/Math.hypot(dx,dz),center[1]+dx/Math.hypot(dx,dz));
+    part.position.set(center[0],foot+lift+height/2,center[1]);
     part.rotation.y=-Math.atan2(dz,dx);
     part.scale.set(Math.hypot(dx,dz),height,depth);
     part.receiveShadow=part.castShadow=true;
@@ -81,7 +83,7 @@ export function addUniversityShortStayGround(ground, paintGroup, terrain, spec) 
     for(let j=0;j<panels;j++){
       const start=lerp(a,b,j/panels),end=lerp(a,b,(j+1)/panels);
       const crown=.99+.14*Math.floor(j/3)/Math.max(1,panels/3);
-      block('LMU Drive · precast roadside concrete panel',wall,start,end,crown+.19,.26,-.19).userData.walkBlocker=true;
+      block('LMU Drive · precast roadside concrete panel',wall,start,end,crown+1,.26,-1).userData.walkBlocker=true;
       block('LMU Drive · pale roadside concrete wall cap',cap,start,end,.103,.337,crown-.038);
       const joint=lerp(start,end,.988);
       block('LMU Drive · formwork joint between wall panels',seam,joint,end,crown,.268,-.032);

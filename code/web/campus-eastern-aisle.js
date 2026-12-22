@@ -110,7 +110,7 @@ function parkingRows(group, marks, terrain, layout) {
       for (let i = 0; i <= count; i++) {
         const z = start + i*bayWidth;
         const paint = compact ? muted : stripes;
-        for (const delta of [-0.078,0.078]) drapedStrip(paint,[far,z+delta],[near,z+delta],0.066,terrain,PAINT_LIFT);
+        for (const delta of [-0.078,0.078]) drapedStrip(paint,[far,z+delta],[near,z+delta],0.066,terrain,PAINT_LIFT,.01,true);
         if (i === count) continue;
         const center = z + bayWidth / 2;
         if (stops) {

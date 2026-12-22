@@ -23,7 +23,7 @@ const kerbWidth = .45;
 function coverGround(material) {
   if (typeof Image === 'undefined') return;
   const uniforms = { coverMap: { value: null }, coverReady: { value: 0 } };
-  new THREE.TextureLoader().load(new URL('../../assets/web/ground-cover.png?v=6', import.meta.url).href, (texture) => {
+  new THREE.TextureLoader().load(new URL('../../assets/web/ground-cover.png?v=7', import.meta.url).href, (texture) => {
     texture.flipY = false;
     texture.generateMipmaps = false;
     texture.minFilter = THREE.LinearFilter;
@@ -76,7 +76,7 @@ function rasterSampler(bounds, dataset, scale) {
   };
 }
 
-export function campusTerrain(record, bounds, land, gradeTerrain, patches = []) {
+export function campusTerrain(record, bounds, land, gradeTerrain, patches = [], roadDetail = null) {
   const [west, north, east, south] = bounds;
   const [sourceWest, sourceNorth, sourceEast, sourceSouth] = record.pixel_center_bounds_xz_m;
   const columns = Math.round(record.columns * (east - west) / (sourceEast - sourceWest));
@@ -107,7 +107,7 @@ export function campusTerrain(record, bounds, land, gradeTerrain, patches = []) 
     }
     return gradeTerrain ? gradeTerrain(x, z, height) : height;
   }
-  const { geometry, boundaries, heightAt, drapeTriangle } = terrainGrid(bounds, columns, rows, patches, rasterHeight);
+  const { geometry, boundaries, heightAt, drapeTriangle } = terrainGrid(bounds, columns, rows, patches, rasterHeight, roadDetail);
   const position = geometry.attributes.position;
   const palette = new Float32Array(position.count * 3);
   const open = new Float32Array(position.count);

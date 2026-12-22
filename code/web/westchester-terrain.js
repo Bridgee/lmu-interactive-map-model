@@ -23,6 +23,7 @@ import { chapelFrontProfiles, chapelWestRampProfile } from './campus-chapel.js?v
 import { FOUNDERS_COURT_LIFT } from './founders-quad.js?v=west-doors';
 import { maloneTerraceRampProfile } from './malone-terrace-ramp.js';
 import { MALONE_WEST_APRON_LIFT } from './campus-central-buildings.js?v=malone-west-entrance';
+import { roadGrades } from './road-grades.js';
 
 function gradeSurveyedPaths(surveys, datum) {
   const reaches = surveys.map(({ width_m: width, collar_m: collar = 1.6, shoulder_m: shoulder = .2, knots_xzy_m: knots }) => {
@@ -97,7 +98,12 @@ export function buildWestchesterTerrain(data, terrainSource, terrainPatchSource,
   const hannonCourtGrade = gradeHannonCourt(hannonCourt,terrainSource?.reference_elevation_m);
   const arcStairGrade=gradeArcOfTimeStair(arcOfTime,terrainSource?.reference_elevation_m);
   const rainsRoadside = gradeRainsRoadside(sites?.west_housing?.rains_roadside, terrainSource.reference_elevation_m);
-  const gradeTerrain = (x, z, height) => {
+  const matchingPatches = terrainPatchSource?.schema_version === 1
+    && terrainPatchSource.origin_wgs84.join(',') === data.origin_wgs84.join(',')
+    && terrainPatchSource.reference_elevation_m === terrainSource.reference_elevation_m;
+  const roads = matchingPatches ? roadGrades(terrainPatchSource.road_grades) : null;
+  const gradeTerrain = (x, z, source) => {
+    const height = roads?.grade(x, z, source) ?? source;
     const westCampus = localPavement(x, z, leaveyApproach?.gradeTerrain(x, z, height) ?? height);
     const rainsGrade = rainsRoadside?.(x,z,westCampus) ?? westCampus;
     const westEntry = lincolnGrade?.(x, z, rainsGrade) ?? rainsGrade;
@@ -109,16 +115,14 @@ export function buildWestchesterTerrain(data, terrainSource, terrainPatchSource,
     const courtGrade = hannonCourtGrade?.(x,z,gardenGrade) ?? gardenGrade;
     return arcStairGrade?.(x,z,courtGrade) ?? courtGrade;
   };
-  const terrainPatches = terrainPatchSource?.schema_version === 1
-    && terrainPatchSource.origin_wgs84.join(',') === data.origin_wgs84.join(',')
-    && terrainPatchSource.reference_elevation_m === terrainSource.reference_elevation_m ? terrainPatchSource.patches : [];
+  const terrainPatches = matchingPatches ? terrainPatchSource.patches : [];
   const bluffBankSurfaces = mbongiBank ? [
     { surface:'mulch', footprint_xz_m:mbongiBank.mulch_ring_xz_m },
     { surface:'bluff_lawn', footprint_xz_m:mbongiBank.lawn_ring_xz_m },
   ] : [];
   const terrain = campusTerrain(terrainSource, data.view_bbox_xz_m, [...bluffBankSurfaces, ...(drollinger?.garage?.ground_surfaces ?? []), ...(data.land_surfaces ?? []), ...interpretedLawns, ...(sites?.bluff?.ground_surfaces ?? []),
       ...(sites?.entry_signs?.ground_surfaces ?? []), ...(sites?.academic_core?.ground_surfaces ?? [])],
-      gradeTerrain, terrainPatches);
+      gradeTerrain, terrainPatches, roads?.detail);
   const pavementProfiles = universityGarageProfiles(sites?.university_arrival, terrain);
   for (const [id, profile] of peaceGardenWalkSurfaces(garden,wayById,terrain)) {
     pavementProfiles.set(id, profile.tread ? {...profile,stairs:true} : profile);

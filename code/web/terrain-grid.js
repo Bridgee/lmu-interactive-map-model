@@ -21,9 +21,9 @@ function clipToEdge(vertices, start, end, sign) {
   return polygon;
 }
 
-// Refine only cells that intersect the detailed DEM. Fan the transition cells to
+// Refine only cells that intersect the detailed DEM or lie beside a road (roadDetail 1, or 2 for one step more). Fan the transition cells to
 // their shared edge vertices so the detailed and coarse meshes stay continuous.
-export function terrainGrid([west, north, east, south], columns, rows, patches, elevation) {
+export function terrainGrid([west, north, east, south], columns, rows, patches, elevation, roadDetail = null) {
   const cellColumns = columns - 1;
   const cellRows = rows - 1;
   const dx = (east - west) / cellColumns;
@@ -40,7 +40,7 @@ export function terrainGrid([west, north, east, south], columns, rows, patches, 
   const dense = new Uint8Array(cellColumns * cellRows);
   const starts = new Uint32Array(dense.length + 1);
   const cellIndex = (x, z) => z * cellColumns + x;
-  const refined = (x, z) => x >= 0 && x < cellColumns && z >= 0 && z < cellRows && dense[cellIndex(x, z)];
+  const level = (x, z) => x >= 0 && x < cellColumns && z >= 0 && z < cellRows ? dense[cellIndex(x, z)] : 0;
 
   function vertex(i, j) {
     const id = key(i, j);
@@ -60,12 +60,20 @@ export function terrainGrid([west, north, east, south], columns, rows, patches, 
     const d = vertex(x + size, z + size);
     indices.push(a, c, b, b, c, d);
   }
+  // A square as a fan around its middle, with vertices every gap along each side: west, south, east, north.
+  function fan(x, z, size, gaps) {
+    const sides = [[x, z, 0, 1], [x, z + size, 1, 0], [x + size, z + size, 0, -1], [x + size, z, -1, 0]];
+    const ring = sides.flatMap(([a, b, sx, sz], side) =>
+      Array.from({ length: size / gaps[side] }, (_, k) => vertex(a + sx * k * gaps[side], b + sz * k * gaps[side])));
+    const center = vertex(x + size / 2, z + size / 2);
+    for (let k = 0; k < ring.length; k++) indices.push(center, ring[k], ring[(k + 1) % ring.length]);
+  }
   for (let j = 0; j < cellRows; j++) {
     const z = north + j * dz;
     for (let i = 0; i < cellColumns; i++) {
       const x = west + i * dx;
-      dense[cellIndex(i, j)] = Number(patches.some(({ bounds_xz_m: [left, top, right, bottom] }) =>
-        x < right && x + dx > left && z < bottom && z + dz > top));
+      dense[cellIndex(i, j)] = Math.max(Number(patches.some(({ bounds_xz_m: [left, top, right, bottom] }) =>
+        x < right && x + dx > left && z < bottom && z + dz > top)), roadDetail?.(x, z, x + dx, z + dz) ?? 0);
     }
   }
   for (let j = 0; j < cellRows; j++) {
@@ -74,25 +82,23 @@ export function terrainGrid([west, north, east, south], columns, rows, patches, 
       const z = j * units;
       const cell = cellIndex(i, j);
       starts[cell] = indices.length;
+      const neighbors = [level(i - 1, j), level(i, j + 1), level(i + 1, j), level(i, j - 1)];
       if (dense[cell]) {
-        for (let v = 0; v < units; v += 2) {
-          for (let u = 0; u < units; u += 2) quad(x + u, z + v, 2);
+        const size = dense[cell] === 2 ? 1 : 2;
+        for (let v = 0; v < units; v += size) {
+          for (let u = 0; u < units; u += size) {
+            const finer = size === 2 && [u === 0, v + 2 === units, u + 2 === units, v === 0].map((edge, k) => edge && neighbors[k] === 2);
+            if (finer && finer.some(Boolean)) fan(x + u, z + v, 2, finer.map((edge) => (edge ? 1 : 2)));
+            else quad(x + u, z + v, size);
+          }
         }
         continue;
       }
-      const neighbors = [refined(i - 1, j), refined(i, j + 1), refined(i + 1, j), refined(i, j - 1)];
       if (!neighbors.some(Boolean)) {
         quad(x, z, units);
         continue;
       }
-      const edges = [[x, z, 0, 1], [x, z + units, 1, 0], [x + units, z + units, 0, -1], [x + units, z, -1, 0]];
-      const ring = [];
-      edges.forEach(([a, b, sx, sz], edge) => {
-        const gap = neighbors[edge] ? 2 : units;
-        for (let t = 0; t < units; t += gap) ring.push(vertex(a + sx * t, b + sz * t));
-      });
-      const center = vertex(x + units / 2, z + units / 2);
-      for (let k = 0; k < ring.length; k++) indices.push(center, ring[k], ring[(k + 1) % ring.length]);
+      fan(x, z, units, neighbors.map((detail) => [units, 2, 1][detail]));
     }
   }
   starts[dense.length] = indices.length;
