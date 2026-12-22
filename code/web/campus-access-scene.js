@@ -38,6 +38,8 @@ const upperFinishes = new Set(['Curb returns at mapped crossings', 'Junction · 
   'Rosecrans Lane · planted traffic island', 'Palm Quad · drought-tolerant planting bed',
   'Gersten south · asphalt service apron', 'McCarthy court · rose-tinted concrete',
   'Pereira south · formed concrete apron and door approach', 'Ignatian Commons · shade garden']);
+// Road paint stays above those finishes from every angle.
+const roadPaint = /^Zebra markings|crosswalk stripe|crosswalk marks|zebra (?:bars|crossings)|painted (?:STOP|stop|arrows|word)|(?:white|yellow) .*lines?$|cent(?:er|re) (?:lines?|paint)|edge paint|short-stay|parking-lane line|speed cushion markings/;
 
 export function buildCampusAccessScene({ data, sites, plantings, terrainSource, terrainPatchSource, roofSource, access, transport }) {
   const campus = Boolean(data.campus_boundary);
@@ -93,8 +95,9 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
 
   // These finishes lie within millimetres of the pavement around them. Draw them on top; heights stay as they are.
   scene.traverse(({ name, material }) => {
-    if (!material || Array.isArray(material) || !upperFinishes.has(name)) return;
-    Object.assign(material, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 });
+    if (!material || Array.isArray(material)) return;
+    const paint = roadPaint.test(name);
+    if (paint || upperFinishes.has(name)) Object.assign(material, { polygonOffset: true, polygonOffsetFactor: paint ? -3 : -2, polygonOffsetUnits: paint ? -16 : -8 });
   });
 
   const landscape = campus ? (terrain ? buildCampusTrees(data, plantings, terrain, model.buildings) : null)

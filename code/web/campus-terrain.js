@@ -15,14 +15,15 @@ const colors = {
   drivable_area: new THREE.Color(0xc3c2ba),
 };
 
-const cover = { asphalt: 0x85817a, lawn: 0x879d60, hard: 0xd2ccbf };
+const cover = { asphalt: 0x85817a, lawn: 0x879d60, hard: 0xd2ccbf, kerb: 0xdbd6ca };
+const kerbWidth = .45;
 
-// Ground the model does not draw itself takes its finish from the lidar cover map
-// (code/processing/ground_cover.py), so lawn, asphalt and hard ground meet at measured edges.
+// Ground the model does not draw itself takes one finish per block from the cover map (code/processing/ground_cover.py).
+// Blocks end at modelled edges, and every carriageway keeps a straight pale kerb.
 function coverGround(material) {
   if (typeof Image === 'undefined') return;
   const uniforms = { coverMap: { value: null }, coverReady: { value: 0 } };
-  new THREE.TextureLoader().load(new URL('../../assets/web/ground-cover.png?v=4', import.meta.url).href, (texture) => {
+  new THREE.TextureLoader().load(new URL('../../assets/web/ground-cover.png?v=5', import.meta.url).href, (texture) => {
     texture.flipY = false;
     texture.generateMipmaps = false;
     texture.minFilter = THREE.LinearFilter;
@@ -39,15 +40,16 @@ function coverGround(material) {
       `#include <begin_vertex>\ncoverAt = vec3((position.x - (${west.toFixed(1)})) / ${(east - west).toFixed(1)}, (position.z - (${north.toFixed(1)})) / ${(south - north).toFixed(1)}, coverOpen);`);
     shader.fragmentShader = 'uniform sampler2D coverMap;\nuniform float coverReady;\nvarying vec3 coverAt;\n' + shader.fragmentShader.replace('#include <color_fragment>',
       `vec3 cell = texture2D(coverMap, coverAt.xy).rgb;
-      vec2 measured = cell.rg;
-      vec2 soft = max(fwidth(measured) * .7, vec2(.02));
-      vec2 kind = smoothstep(vec2(.5) - soft, vec2(.5) + soft, measured);
-      vec3 coverTone = mix(mix(${tone(cover.hard)}, ${tone(cover.lawn)}, kind.g), ${tone(cover.asphalt)}, kind.r);
-      diffuseColor.rgb *= mix(vColor.rgb, coverTone, coverReady * coverAt.z * smoothstep(.3, .7, cell.b));`);
+      float fromRoad = cell.b * 3. - 1., soft = max(fwidth(fromRoad), .02);
+      float outside = smoothstep(-.5, .5, fromRoad / soft), pastKerb = smoothstep(-.5, .5, (fromRoad - ${kerbWidth.toFixed(2)}) / soft);
+      vec3 coverTone = mix(mix(${tone(cover.hard)}, ${tone(cover.lawn)}, step(.5, cell.r)), ${tone(cover.asphalt)}, step(.75, cell.g));
+      vec3 beside = mix(vColor.rgb, coverTone, coverAt.z * step(.25, cell.g));
+      beside = mix(${tone(cover.kerb)}, beside, max(pastKerb, step(.75, cell.g)));
+      diffuseColor.rgb *= mix(vColor.rgb, mix(${tone(cover.asphalt)}, beside, outside), coverReady);`);
   };
   material.customProgramCacheKey = () => key() + '|ground-cover';
 }
-const coverBounds = [-880, -500, 200, 500];
+const coverBounds = [-1000, -500, 200, 560];
 
 function contains([x, z], points) {
   let inside = false;
