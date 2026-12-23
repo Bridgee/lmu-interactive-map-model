@@ -1,9 +1,10 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { drapedStrip } from './campus-terrain.js?v=walking-finish';
+import { laneLayerId } from './campus-map-layers.js';
 
-// One line per lane in place of one line per carriageway. A darker line has a
+// One line per lane, a layer of its own above the corridors. A darker line has a
 // sourced lane count, a paler one an assumed count.
-const known = new THREE.Color(0x694777), assumed = new THREE.Color(0xa58ab4);
+const known = new THREE.Color(0x255f9e), assumed = new THREE.Color(0x86acd4);
 const width = .46, turnWidth = .24, spacing = 22;
 
 const lengthOf = (line) => line.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - line[i][0], p[1] - line[i][1]), 0);
@@ -30,7 +31,7 @@ export function laneMiddle(line, reach = 6) {
 export function drawLanes(lanes, surfaceFor, terrain, arrow) {
   const positions = [], colors = [], ranges = [], byRoad = new Map(), travelled = new Map();
   function add(ids, way, sourced, draw) {
-    const surface = surfaceFor(way), lift = surface === terrain ? .275 : .075;
+    const surface = surfaceFor(way), lift = surface === terrain ? .305 : .1;
     const start = positions.length / 3;
     draw(surface, surface === terrain ? lift : () => lift, lift);
     const count = positions.length / 3 - start, { r, g, b } = sourced ? known : assumed;
@@ -69,7 +70,8 @@ export function drawLanes(lanes, surfaceFor, terrain, arrow) {
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   geometry.computeVertexNormals();
   const layer = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, toneMapped: false }));
-  layer.name = 'Mapped drive corridors';
+  layer.name = 'Driving lanes';
+  layer.userData.mapLayerId = laneLayerId;
   layer.receiveShadow = true;
   layer.userData.featureRanges = ranges;
   return { layer, byRoad };

@@ -1591,6 +1591,7 @@ function syncMapLayers() {
     mobility.detailedPaths.visible = true;
     mobility.paths.visible = el('paths').checked;
     mobility.roads.visible = el('roads').checked;
+    if (mobility.lanes) mobility.lanes.visible = el('lanes').checked;
     mobility.routeOverlay.visible = !walking;
     mobility.arrows.visible = el('traffic-directions').checked;
     mobility.traffic.visible = el('traffic-signs').checked;
@@ -2267,8 +2268,8 @@ if (campus) {
   }
   el('terrain-attribution').hidden = !terrain;
   el('path-label').textContent = 'Mapped walking corridors';
-  el('road-label').textContent = data.lanes ? 'Driving lanes' : 'Mapped driving corridors';
-  el('lane-note').hidden = !data.lanes;
+  el('road-label').textContent = 'Mapped driving corridors';
+  el('lane-layer').hidden = el('lane-note').hidden = !data.lanes;
   el('traffic-layer-controls').hidden = !mobility;
   el('traffic-layer-gis').hidden = !mobility;
   el('traffic-signs').addEventListener('change', syncMapLayers);
@@ -2635,6 +2636,7 @@ el('place-search').addEventListener('submit', (event) => {
 refreshPlaceResults();
 el('paths').addEventListener('change', syncMapLayers);
 el('roads').addEventListener('change', syncMapLayers);
+el('lanes').addEventListener('change', syncMapLayers);
 if (walk || explore) {
   bindButton('walk', () => {
     if (viewMode === 'walk') return;
@@ -2834,7 +2836,7 @@ if (mobility && transport && preview.has('review') && !captureMap?.active && vie
   updatePriorityReviews(preview.get('review'));
 }
 const visibleLayerControls = [
-  'paths', 'roads', 'area-walk', 'area-drive', 'parking-stalls', 'traffic-directions', 'traffic-signs',
+  'paths', 'roads', 'lanes', 'area-walk', 'area-drive', 'parking-stalls', 'traffic-directions', 'traffic-signs',
 ];
 if (preview.has('layers')) {
   const restored = new Set(preview.get('layers').split(','));

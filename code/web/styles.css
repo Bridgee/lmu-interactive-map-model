@@ -205,6 +205,7 @@ aside {
 .swatch.building { background: var(--building-color); }
 .swatch.path { background: var(--path); }
 .swatch.road { background: var(--road); }
+.swatch.lane { background: #255f9e; }
 .swatch.area-walk { background: #2c8278; }
 .swatch.area-drive { background: #b2753d; }
 .swatch.parking-stall { border: 2px solid #f1b861; background: #6c563c24; box-sizing: border-box; }

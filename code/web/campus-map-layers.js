@@ -1,5 +1,7 @@
 import { parkingStallLayerId } from './campus-parking-stalls.js';
 export const corridorLayerId = (mode) => `${mode}-corridors`;
+// One line per lane, drawn above the corridors. The lane data is a separate file
+export const laneLayerId = 'drive-lanes';
 export const travelAreaLayerId = (mode) => `${mode}-areas`;
 export const trafficLayerId = 'traffic-controls';
 export const priorityReviewLayerId = 'traffic-priority-review';

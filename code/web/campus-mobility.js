@@ -258,16 +258,12 @@ function drawCorridors(network, mode, ways, surfaceFor, terrain, lanes) {
       if (!placed) addDirection(longest);
     }
   }
-  if (laneLines) {
-    laneLines.layer.userData.mapLayerId = corridorLayerId(mode);
-    return { layer: laneLines.layer, arrows, arrowBacks, arrowRanges };
-  }
   const layer = stripMesh(positions, null, `Mapped ${mode} corridors`, new THREE.MeshBasicMaterial({
     color: mode === 'walk' ? 0x237976 : 0x694777, side: THREE.DoubleSide, toneMapped: false,
   }));
   layer.userData.mapLayerId = corridorLayerId(mode);
   layer.userData.featureRanges = [...segments.values()].map(({ start, count, ids, lift }) => ({ start, count, ids, lift }));
-  return { layer, arrows, arrowBacks, arrowRanges };
+  return { layer, lanes: laneLines?.layer ?? null, arrows, arrowBacks, arrowRanges };
 }
 
 export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach, mappedStairs = [], regentsFan, pavementProfiles = new Map(), observedSigns = [], junctions) {
@@ -482,7 +478,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
   }
   const ways = new Map(data.highways.map((way) => [way.id, way]));
   const { layer: paths } = drawCorridors(campusNetwork(data, 'walk'), 'walk', ways, surfaceFor, terrain);
-  const { layer: roads, arrows: flow, arrowBacks, arrowRanges } = drawCorridors(campusNetwork(data, 'drive'), 'drive', ways, surfaceFor, terrain, data.lanes);
+  const { layer: roads, lanes, arrows: flow, arrowBacks, arrowRanges } = drawCorridors(campusNetwork(data, 'drive'), 'drive', ways, surfaceFor, terrain, data.lanes);
   const arrows = new THREE.Group();
   arrows.name = 'Mapped one-way directions';
   const arrowInk = new THREE.MeshBasicMaterial({ color: 0xfff7de, side: THREE.DoubleSide, toneMapped: false });
@@ -508,6 +504,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
   const traffic = makeControls(controls.filter(({ xz_m }) => campus.includes(xz_m)), terrain);
   // The campus outline is an administrative limit, shown dashed on the minimap.
   group.add(finishSurfaces,detailedPaths,elevated, roads, paths, arrows, traffic);
+  if (lanes) group.add(lanes);
   const highlight = new THREE.Group();
   group.add(highlight);
 
@@ -549,6 +546,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
   function alignCorridors(support) {
     for (const [mesh, ranges, gap] of [
       [paths, paths.userData.featureRanges, .078], [roads, roads.userData.featureRanges, .052],
+      ...(lanes ? [[lanes, lanes.userData.featureRanges, .082]] : []),
       [arrowOutline, arrowRanges.map(({ backStart, backCount, lift }) => ({ start: backStart, count: backCount, lift })), .147],
       [arrowFaces, arrowRanges.map(({ start, count, lift }) => ({ start, count, lift: lift + .018 })), .165],
     ]) {
@@ -564,5 +562,5 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
       mesh.geometry.computeBoundingSphere();
     }
   }
-  return { group, paths, alignCorridors, finishSurfaces, detailedPaths, roads, arrows, traffic, routeOverlay: highlight, showRoute, routePositions, walkHeight };
+  return { group, paths, alignCorridors, finishSurfaces, detailedPaths, roads, lanes, arrows, traffic, routeOverlay: highlight, showRoute, routePositions, walkHeight };
 }
