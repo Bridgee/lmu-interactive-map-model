@@ -8,6 +8,7 @@ import { campusRoadScope } from './campus-road-scope.js';
 import { clipSegment } from './model.js?v=westchester-access';
 import { groundKind, groundMaterial, mappedGroundKind, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 import { corridorLayerId, trafficLayerId } from './campus-map-layers.js';
+import { drawLanes, laneMiddle } from './campus-lanes.js';
 import { buildElevatedWalks } from './campus-bridge.js?v=walk-junctions';
 
 const signTypes = {
@@ -197,7 +198,7 @@ function pavementBend(positions, edge, a, b, c, width, terrain, lift) {
   edge.push(...start, ...lowStart, ...finish, ...finish, ...lowStart, ...lowFinish);
 }
 
-function drawCorridors(network, mode, ways, surfaceFor, terrain) {
+function drawCorridors(network, mode, ways, surfaceFor, terrain, lanes) {
   const positions = [];
   const arrows = [];
   const arrowBacks = [];
@@ -222,6 +223,7 @@ function drawCorridors(network, mode, ways, surfaceFor, terrain) {
       segments.set(key, { a, b, surface, metres, way, lift: groundLift, start, count: positions.length / 3 - start, ids: [key] });
     }
   }
+  const laneLines = lanes && drawLanes(lanes, surfaceFor, terrain, arrow);
   if (mode === 'drive') {
     const oneWay = new Map();
     for (const segment of segments.values()) {
@@ -234,8 +236,10 @@ function drawCorridors(network, mode, ways, surfaceFor, terrain) {
       const backStart = arrowBacks.length / 3;
       const length = Math.min(3.15, metres * .69);
       const height = lift + .14;
-      arrow(arrowBacks, a, b, surface, length, height);
-      arrow(arrows, a, b, surface, length * .72, height + .018);
+      for (const [from, to] of laneLines?.byRoad.get(ids[0])?.map((line) => laneMiddle(line)) ?? [[a, b]]) {
+        arrow(arrowBacks, from, to, surface, length, height);
+        arrow(arrows, from, to, surface, length * .72, height + .018);
+      }
       arrowRanges.push({ way, id: ids[0], a, b, start, count: arrows.length / 3 - start,
         backStart, backCount: arrowBacks.length / 3 - backStart, lift: height });
     }
@@ -253,6 +257,10 @@ function drawCorridors(network, mode, ways, surfaceFor, terrain) {
       }
       if (!placed) addDirection(longest);
     }
+  }
+  if (laneLines) {
+    laneLines.layer.userData.mapLayerId = corridorLayerId(mode);
+    return { layer: laneLines.layer, arrows, arrowBacks, arrowRanges };
   }
   const layer = stripMesh(positions, null, `Mapped ${mode} corridors`, new THREE.MeshBasicMaterial({
     color: mode === 'walk' ? 0x237976 : 0x694777, side: THREE.DoubleSide, toneMapped: false,
@@ -474,7 +482,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
   }
   const ways = new Map(data.highways.map((way) => [way.id, way]));
   const { layer: paths } = drawCorridors(campusNetwork(data, 'walk'), 'walk', ways, surfaceFor, terrain);
-  const { layer: roads, arrows: flow, arrowBacks, arrowRanges } = drawCorridors(campusNetwork(data, 'drive'), 'drive', ways, surfaceFor, terrain);
+  const { layer: roads, arrows: flow, arrowBacks, arrowRanges } = drawCorridors(campusNetwork(data, 'drive'), 'drive', ways, surfaceFor, terrain, data.lanes);
   const arrows = new THREE.Group();
   arrows.name = 'Mapped one-way directions';
   const arrowInk = new THREE.MeshBasicMaterial({ color: 0xfff7de, side: THREE.DoubleSide, toneMapped: false });

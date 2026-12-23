@@ -64,6 +64,7 @@ const pilotURL = new URL('../../data/processed/westchester_pilot_scene.json', im
 const captureURL = new URL('../../data/processed/westchester_capture_stations.json?v=digital-twin', import.meta.url);
 const plantingURL = new URL('../../data/processed/westchester_planting.json?v=walk-site-review', import.meta.url);
 const sitesURL = new URL('../../data/processed/westchester_landmark_sites.json?v=ground-cover', import.meta.url);
+const lanesURL = new URL('../../data/processed/westchester_campus_lanes.json?v=1', import.meta.url);
 const sceneryURL = new URL('../../data/processed/westchester_walk_scenery.json?v=bluff-detail', import.meta.url);
 const transportURL = new URL('../../data/processed/westchester_transport.json?v=mobility-evidence', import.meta.url);
 const transportGeoURL = new URL('../../data/processed/westchester_transport.geojson?v=mobility-evidence', import.meta.url);
@@ -91,7 +92,7 @@ async function optionalJSON(url) {
 const status = el('status');
 const loading = el('loading-phase');
 loading.textContent = 'Loading campus data…';
-const [data, checkpoints, captureRegistry, plantingLayout, terrainSource, terrainPatchSource, siteLayout, roofSource, transportSource] = await Promise.all([
+const [data, checkpoints, captureRegistry, plantingLayout, terrainSource, terrainPatchSource, siteLayout, roofSource, transportSource, laneSource] = await Promise.all([
   // A partial pilot scene cannot stand in for a campus deep link.
   loadJSON(area === 'pilot' ? pilotURL : campusURL),
   optionalJSON(checkpointsURL),
@@ -102,10 +103,12 @@ const [data, checkpoints, captureRegistry, plantingLayout, terrainSource, terrai
   area === 'campus' ? optionalJSON(sitesURL) : null,
   area === 'campus' ? optionalJSON(residenceRoofsURL) : null,
   area === 'campus' ? optionalJSON(transportURL) : null,
+  area === 'campus' ? optionalJSON(lanesURL) : null,
 ]);
 if (data.schema_version !== 1 || data.buildings.length === 0) {
   throw new Error('Unsupported or empty campus scene');
 }
+if (laneSource?.schema_version === 1 && laneSource.origin_wgs84.join(',') === data.origin_wgs84.join(',')) data.lanes = laneSource;
 
 const map = el('map');
 const viewport = el('viewport');
@@ -2264,7 +2267,8 @@ if (campus) {
   }
   el('terrain-attribution').hidden = !terrain;
   el('path-label').textContent = 'Mapped walking corridors';
-  el('road-label').textContent = 'Mapped driving corridors';
+  el('road-label').textContent = data.lanes ? 'Driving lanes' : 'Mapped driving corridors';
+  el('lane-note').hidden = !data.lanes;
   el('traffic-layer-controls').hidden = !mobility;
   el('traffic-layer-gis').hidden = !mobility;
   el('traffic-signs').addEventListener('change', syncMapLayers);
