@@ -55,6 +55,7 @@ function pavedRoads(parent, layout, terrain) {
   for (const { line: [from, to], width_m: width, concrete } of layout.driveways) {
     drapedStrip(concrete ? apronVertices : asphaltVertices, from, to, width, terrain, concrete ? .210 : .195);
   }
+  if (layout.gate_widening_xz_m) cover(parent, 'Loyola Boulevard · third entry lane at the gatehouse', layout.gate_widening_xz_m, terrain, .196, asphalt);
   insertMesh(parent, 'Loyola Boulevard · two asphalt carriageways and parking mouths', asphaltVertices, asphalt);
   insertMesh(parent, 'Lot A · concrete driveway thresholds', apronVertices, crossingConcrete);
 }

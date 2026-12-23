@@ -305,15 +305,12 @@ export function buildSiteDetails(buildings, terrain, doolanAccess) {
   const lot = new THREE.Group();
   lot.name = 'Parking aisle and E marker · provisional';
   lot.userData.featureId = 'way/173488484';
-  box(lot, 'asphalt', [16, 0.018, 67], [18.03, 0.009, 35.25]);
+  const aisle = box(lot, 'asphalt', [16, 0.018, 67], [18.03, 0.009, 35.25]);
+  aisle.material = aisle.material.clone();
+  aisle.material.color.setHex(0x78756b);
   if (!eastPlatform) box(lot, 'concrete', [1.32, 0.024, 20.44], [9.67, 0.012, 36.63]);
   box(lot, 'concrete', [19.5, 0.026, 1.1], [-0.4, 0.013, 46.38]);
-  for (const z of [24.5, 28.0, 31.5, 35, 38.5, 42, 50.75, 54.25, 57.75, 61.25]) {
-    for (const x of [eastPlatform && z < 45 ? 14.05 : 12.1, 23.6]) box(lot, 'stripe', [4.25, 0.008, 0.065], [x, 0.024, z]);
-  }
-  for (const z of [26.25, 29.75, 33.25, 36.75, 40.25, 52.5, 56, 59.5]) {
-    for (const x of [eastPlatform && z < 45 ? 12.08 : 10.35, 25.34]) box(lot, 'curb', [0.14, 0.09, 1.65], [x, 0.066, z]);
-  }
+  // Rows of Lot E are listed in data/registry/road_markings.json. The aisle takes the color of the asphalt around it.
   // EH-W1: the E tag is high on a pale pole, left of the low canopy in the reference view.
   const poleZ = 41.45;
   const tagY = 3.32;

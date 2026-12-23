@@ -19,19 +19,22 @@ export function indexParkingPaint(mesh, areaId, sources, stalls, layoutId = area
   }));
 }
 
-export function buildParkingStallLayer(scene, terrain) {
+export function buildParkingStallLayer(scene, terrain, painted = []) {
   const points = [];
   const pickPoints = [];
   const records = [];
-  scene.traverse((mesh) => {
-    for (const stall of mesh.userData.parkingStalls ?? []) {
+  const add = (stalls) => {
+    for (const stall of stalls) {
       const { ring_xz_m: ring } = stall;
       for (const [i, a] of ring.entries()) drapedStrip(points, a, ring[(i + 1) % ring.length], .14, terrain, .39);
       const corners = ring.map(([x, z]) => [x, terrain.heightAt(x, z) + .39, z]);
       pickPoints.push(...corners[0], ...corners[1], ...corners[2], ...corners[0], ...corners[2], ...corners[3]);
       records.push({ ...stall, map_layer: parkingStallLayerId });
     }
-  });
+  };
+  scene.traverse((mesh) => add(mesh.userData.parkingStalls ?? []));
+  // Stalls whose paint is drawn as plain lines, outlined from the campus database
+  add(painted.map(({ facility, name, ...stall }) => ({ ...stall, facility_name: name, area_id: facility, use: 'unspecified' })));
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
   const material = new THREE.MeshBasicMaterial({ color: 0xf1b861, side: THREE.DoubleSide });

@@ -206,6 +206,54 @@ export function addTrees(group, trees, foliage) {
   return frondMaterial;
 }
 
+// Trees measured one by one in the lidar: x, z, height, crown radius, kind. Coarser leaves than a hand-placed tree, there are about two thousand
+function addSurveyedTrees(records, terrain, foliage) {
+  const group = new THREE.Group();
+  group.name = 'Lidar trees';
+  const palms = records.filter(([, , , , kind]) => kind === 'p'), broad = records.filter(([, , , , kind]) => kind !== 'p');
+  const bark = new THREE.MeshStandardMaterial({ roughness: .94 }), leaf = new THREE.IcosahedronGeometry(1, 1), spots = leaf.attributes.position;
+  for (let i = 0; i < spots.count; i++) {
+    const [x, y, z] = [spots.getX(i), spots.getY(i), spots.getZ(i)], v = 1 + .1 * Math.sin(x * 9 + z * 7) * Math.cos(y * 8 - z * 4);
+    spots.setXYZ(i, x * v, y * v, z * v);
+  }
+  const parts = broad.map(([, , , r]) => (r < 2.5 ? 4 : r < 4.5 ? 6 : 9));
+  const fronds = foliage.clone();
+  fronds.side = THREE.DoubleSide;
+  const make = (shape, material, count, name) => {
+    const mesh = new THREE.InstancedMesh(shape, material, count);
+    mesh.name = name;
+    mesh.castShadow = mesh.receiveShadow = true;
+    if (count) group.add(mesh);
+    return mesh;
+  };
+  const trunks = make(new THREE.CylinderGeometry(.09, .15, 1, 5), bark, records.length, 'Tree trunks');
+  const crowns = make(leaf, foliage, parts.reduce((a, b) => a + b, 0), 'Broadleaf crowns'), fans = make(palmFrondGeometry(), fronds, palms.length * 8, 'Palm crowns');
+  const pose = new THREE.Object3D(), tint = new THREE.Color();
+  const place = (mesh, i, x, y, z, a, b, c, yaw, color) => {
+    pose.position.set(x, y, z); pose.scale.set(a, b, c); pose.rotation.set(0, yaw, 0); pose.updateMatrix();
+    mesh.setMatrixAt(i, pose.matrix); mesh.setColorAt(i, color);
+  };
+  [...broad, ...palms].forEach(([x, z, h, r, kind], i) => {
+    const tall = h * (kind === 'p' ? .95 : .66), girth = kind === 'p' ? 1.25 : THREE.MathUtils.clamp(.5 + r * .3, .7, 3.2);
+    place(trunks, i, x, terrain.heightAt(x, z) + tall / 2, z, girth, tall, girth, i, tint.setHex(kind === 'p' ? 0x9a8a70 : 0x85735b));
+  });
+  let next = 0;
+  broad.forEach(([x, z, h, r], i) => {
+    // A broad crown sits high on its trunk, a slender one reaches down. Clumps turn round the middle, the last ones higher up
+    const depth = Math.min(h * .72, Math.max(1.5 * r, h * .42)), middle = terrain.heightAt(x, z) + h - depth / 2, tone = .7 + (i * .618 % 1) * .26, n = parts[i] - 1;
+    place(crowns, next++, x, middle + depth * .1, z, r * .62, depth * .4, r * .62, i, tint.setScalar(tone));
+    for (let k = 0; k < n; k++) {
+      const upper = n > 5 && k >= 5, turn = i * 1.93 + (upper ? .6 + (k - 5) * 2.094 : k * 6.283 / Math.min(n, 5)), out = r * (upper ? .34 : .53), size = n > 3 ? .43 : .52;
+      place(crowns, next++, x + Math.sin(turn) * out, middle + depth * (upper ? .2 : -.1 + .05 * (k % 3)), z + Math.cos(turn) * out,
+        r * (size + .05 * (k % 2)), depth * (.27 + .04 * (k % 2)), r * (size + .03 * (k % 3)), turn, tint.setScalar(tone * (.84 + .09 * (k % 4))));
+    }
+  });
+  palms.forEach(([x, z, h, r], i) => {
+    for (let k = 0; k < 8; k++) place(fans, i * 8 + k, x, terrain.heightAt(x, z) + h * .95, z, r * .62, r * (1 + .12 * (k % 3)), r * (1.05 - .1 * (k % 3)), i + k * .785, tint.setScalar(.73 + (k % 3) * .14));
+  });
+  return { group, fronds };
+}
+
 export function buildLandscape(data, layout) {
   const group = new THREE.Group();
   const vegetation = new THREE.Group();
@@ -321,14 +369,17 @@ export function buildCampusTrees(data, layout, terrain, buildings) {
   const palms = addTrees(group, trees.map((tree) => ({
     ...tree, ground_m: terrain.heightAt(...tree.xz_m) + (tree.grade_offset_m ?? 0),
   })), foliage);
+  const surveyed = data.surveyedTrees && addSurveyedTrees(data.surveyedTrees, terrain, foliage);
+  if (surveyed) group.add(surveyed.group);
   return {
-    group, vegetation: group, treeCount: trees.length,
+    group, vegetation: group, treeCount: trees.length + (data.surveyedTrees?.length ?? 0),
     setSeason(season) {
       foliage.color.setHex(palettes[season][3]);
       lawn.color.setHex(palettes[season][0]);
       beds.get('low_planting').color.setHex(palettes[season][1]);
       beds.get('meadow').color.setHex(palettes[season][2]);
       palms.color.setHex(0x93a879);
+      surveyed?.fronds.color.setHex(0x93a879);
     },
   };
 }

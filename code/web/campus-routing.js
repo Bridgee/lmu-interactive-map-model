@@ -155,8 +155,8 @@ export function findCampusRoute(network, from, to, { allowTransition } = {}) {
       steps.reverse();
       return {
         points: [network.points.get(from), ...steps.map(({ node }) => network.points.get(node))],
-        edges: steps.map(({ node, way, metres, steps: stairs, crossing, road, direction }) =>
-          ({ node, way, metres, stairs, crossing, road, direction })),
+        edges: steps.map(({ node, prior, way, metres, steps: stairs, crossing, road, direction }) =>
+          ({ node, from: prior, way, metres, stairs, crossing, road, direction })),
         controls: routeControls(network, steps),
         metres: steps.reduce((total, step) => total + step.metres, 0),
       };

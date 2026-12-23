@@ -23,8 +23,17 @@ const shapes = {
   pads: [...box(-.9, -1, -.35, -.45), ...box(.35, -1, .9, -.45), ...box(-.9, .45, -.35, 1), ...box(.35, .45, .9, 1)],
 };
 
+const wheel = Array.from({ length: 14 }, (_, i) => [Math.cos((.75 + i / 13 * 1.35) * Math.PI), Math.sin((.75 + i / 13 * 1.35) * Math.PI)]);
+const wheelchair = [
+  ...wheel.slice(1).flatMap(([c, s], i) => {
+    const [a, b] = wheel[i], at = (x, y, r) => [-.08 + x * r, -.24 + y * r];
+    return [[at(a, b, .5), at(c, s, .5), at(c, s, .36)], [at(a, b, .5), at(c, s, .36), at(a, b, .36)]];
+  }),
+  ...box(-.2, -.1, -.02, .5), ...box(-.22, .56, 0, .78), ...box(-.05, .2, .32, .32), ...box(-.05, -.12, .42, .02), ...box(.3, -.52, .44, .02), ...box(.4, -.62, .66, -.5),
+];
+
 export function buildRoadMarkings(parent, terrain, layout) {
-  const finishes = { yellow: paint(0xd6ab55), white: paint(0xf3eddd) }, groups = new Map();
+  const finishes = { yellow: paint(0xd6ab55), white: paint(0xf3eddd), blue: paint(0x4a7fb5), red: paint(0xb5493f) }, groups = new Map();
   const add = (name, color, faces) => {
     const key = name + color;
     if (!groups.has(key)) groups.set(key, { name, color, positions: [], ids: new Set() });
@@ -48,6 +57,12 @@ export function buildRoadMarkings(parent, terrain, layout) {
   for (const mark of layout.symbols) {
     const { id, name, kind, at: [x, z], heading_xz: [hx, hz], width_m: width, depth_m: depth, lift_m: lift } = mark;
     const place = (u, v) => [x + hx * v * depth / 2 - hz * u * width / 2, lift, z + hz * v * depth / 2 + hx * u * width / 2];
+    if (kind === 'access') {   // blue field, white wheelchair seen by a driver who pulls in
+      const lifted = (d) => ([u, v]) => { const [a, y, b] = place(u, v); return [a, y + d, b]; };
+      add(name, 'blue', box(-1, -1, 1, 1).map((f) => f.map(lifted(0)))).add(id);
+      add(name, 'white', wheelchair.map((f) => f.map(lifted(.004)))).add(id);
+      continue;
+    }
     if (kind !== 'word') { add(name, 'white', shapes[mark.shape ?? kind].map((f) => f.map(([u, v]) => place(u, v)))).add(id); continue; }
     if (typeof document === 'undefined') continue;
     const word = signLettering(mark.text, width, depth, { color: '#efe9da' }), positions = [], uv = [], rows = 5, columns = 5;

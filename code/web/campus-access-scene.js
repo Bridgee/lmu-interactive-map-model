@@ -1,6 +1,7 @@
 import { registerWalkFixtures } from './campus-walk-fixtures.js';
 import { addVergeGrades } from './campus-verges.js';
 import { buildParkingStallLayer } from './campus-parking-stalls.js?v=stall-picking';
+import { keepAboveGround } from './campus-map-layers.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { physicalTrafficSigns } from './campus-transport.js?v=access-inventory';
 import { makeFreeWalk } from './campus-free-walk.js?v=grade-support';
@@ -114,12 +115,16 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
       xz_m: record.line[0].map((axis, i) => (axis + record.line[1][i]) / 2),
     })), terrain);
     for (const marker of [...lineMarkers.children]) mobility.traffic.add(marker);
+    // Stop lines drawn with the other road paint, listed in the campus database
+    const further = (data.lanes?.stop_lines ?? []).filter(({ xz_m: [x, z] }) => !lineMarkers.children.some(({ position }) => Math.hypot(position.x - x, position.z - z) < 3));
+    const paint = makeControls(further.map((record) => ({ ...record, name: 'Painted stop line', control: 'stop_line', modelSigns: [] })), terrain);
+    for (const marker of [...paint.children]) mobility.traffic.add(marker);
   }
   const travelAreas = terrain && data.land_surfaces
     ? buildMobilityAreas(terrain, data.land_surfaces, sites?.mobility_areas ?? [], scene, transport?.parking_facilities) : null;
   if (travelAreas) scene.add(travelAreas.group);
-  const parkingStalls = travelAreas && buildParkingStallLayer(scene, terrain);
-  if (parkingStalls) scene.add(parkingStalls.layer);
+  const parkingStalls = travelAreas && buildParkingStallLayer(scene, terrain, data.lanes?.stalls);
+  if (parkingStalls) scene.add(keepAboveGround(parkingStalls.layer));
   const allowsFootTravel = terrain && campusWalkLimits(data,sites,terrain,sunkenGardenCut);
   const poolApron = sites?.athletics?.pool?.apron_ring_xz_m;
   const poolGround = poolApron && campusRoadScope({ footprint_xz_m: poolApron });

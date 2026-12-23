@@ -205,8 +205,8 @@ function walledGate(terrain, layout, signs, roadMarkings) {
 
   // The mapped gatehouse is built once in campus-infill, with its picking and collision shell.
   const median = [];
-  drapedStrip(median, layout.median_xz_m[0], layout.median_xz_m[1], 2.34, terrain, 0.143);
-  surface(group, grass, median, 'Loyola Boulevard · planted median');
+  if (layout.median_xz_m) drapedStrip(median, layout.median_xz_m[0], layout.median_xz_m[1], 2.34, terrain, 0.143);
+  if (layout.median_xz_m) surface(group, grass, median, 'Loyola Boulevard · planted median');
   const redEdge = [];
   const tactile = [];
   for (const { ramp_xz_m: point, red_curb_xz_m: [a, b] } of layout.curb_ramps) {

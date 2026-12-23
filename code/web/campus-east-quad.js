@@ -37,6 +37,8 @@ const lamp = material(0xeee2bf, 0.55);
 lamp.emissive.setHex(0xcbb077);
 lamp.userData.nightGlow = true;
 const awning = material(0xbc562d);
+const roofTile = new THREE.MeshStandardMaterial({ color: 0x99594a, roughness: .95, side: THREE.DoubleSide });
+const gable = new THREE.MeshStandardMaterial({ color: 0xe9e5da, roughness: .9, side: THREE.DoubleSide });
 const ground = new THREE.MeshStandardMaterial({ color: 0xd0c5af, roughness: 0.96, side: THREE.DoubleSide });
 const gravel = new THREE.MeshStandardMaterial({ color: 0xb3a88d, roughness: 1, side: THREE.DoubleSide });
 const shrubs = material(0xffffff, 1);
@@ -332,6 +334,29 @@ function addDohenyTower(group, terrain, base, tower, highest, y) {
   group.add(pavilion);
 }
 
+// Two tiled slopes and their plastered gable ends over a straight ridge
+function addTileRoof(group, { ridge_xz_m: [[x, z], [u, v]], half_width_m: half, ridge_elevation_m: ridge, eaves_elevation_m: eaves }, y) {
+  const length = Math.hypot(u - x, v - z), [nx, nz] = [-(v - z) / length * half, (u - x) / length * half];
+  const top = y(ridge), low = y(eaves), thick = .16;
+  const slopes = [], gables = [];
+  const quad = (a, b, c, d) => slopes.push(...a, ...b, ...c, ...c, ...b, ...d);
+  for (const side of [-1, 1]) {
+    const edge = ([px, pz], h) => [px + nx * side, h, pz + nz * side];
+    quad([x, top, z], [u, top, v], edge([x, z], low), edge([u, v], low));
+    quad(edge([x, z], low), edge([u, v], low), edge([x, z], low - thick), edge([u, v], low - thick));
+  }
+  for (const [px, pz] of [[x, z], [u, v]]) gables.push(px, top - .02, pz, px + nx, low - .02, pz + nz, px - nx, low - .02, pz - nz);
+  for (const [name, points, finish] of [['Doheny Hall · red tile slopes', slopes, roofTile], ['Doheny Hall · gable ends', gables, gable]]) {
+    const shape = new THREE.BufferGeometry();
+    shape.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+    shape.computeVertexNormals();
+    const mesh = new THREE.Mesh(shape, finish);
+    mesh.name = name;
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+}
+
 export function buildEastBuilding(feature, layout, terrain, base, foundation, extrudeFootprint) {
   const group = new THREE.Group();
   group.name = `${feature.name} · roof and exterior`;
@@ -343,6 +368,7 @@ export function buildEastBuilding(feature, layout, terrain, base, foundation, ex
     solids.push(extrudeFootprint(zone.ring_xz_m, [], y(zone.roof_elevation_m) - roof + 0.01).translate(0, roof - 0.01, 0));
   }
   if (layout.kind !== 'engineering-roof') addHousingFacade(group, feature, layout, base, terrain, y);
+  for (const slope of layout.tile_roofs ?? []) addTileRoof(group, slope, y);
   if (layout.tower) addDohenyTower(group, terrain, base, layout.tower, top, y);
   if (layout.exterior_stair) addPalmNorthStair(group, terrain, base, layout.exterior_stair);
   const color = layout.kind === 'doheny' ? 0xe9e5da : layout.kind === 'palm' ? 0xe8e2d5 : 0xe5e6e1;

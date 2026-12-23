@@ -208,6 +208,7 @@ aside {
 .swatch.lane { background: #255f9e; }
 .swatch.area-walk { background: #2c8278; }
 .swatch.area-drive { background: #b2753d; }
+.swatch.area-garage { background: #7a5a86; }
 .swatch.parking-stall { border: 2px solid #f1b861; background: #6c563c24; box-sizing: border-box; }
 .swatch.one-way { background: var(--road); color: #fff7de; text-align: center; line-height: 10px; font-size: 12px; }
 .building-detail { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
@@ -996,9 +997,14 @@ main { max-width: 1920px; }
 #map-layers .map-layer-fields { padding: 8px 12px 12px; }
 #map-layers label { min-height: 26px; margin-top: 2px; line-height: 1.25; }
 #map-layers input { flex: none; }
-#map-layers :is(#corridor-controls, #travel-areas, #traffic-layer-controls, #priority-review-tools):not([hidden]) {
-  padding-top: 6px; margin-top: 6px; border-top: 1px solid var(--line);
-}
+#map-layers .layer-group { min-width: 0; margin: 6px 0 0; padding: 6px 0 0; border: 0; border-top: 1px solid var(--line); }
+#map-layers .layer-group legend { float: left; width: 100%; padding: 0; font-weight: 700; }
+#map-layers .layer-group legend + * { clear: both; }
+#map-layers .layer-group > label { margin-left: 22px; }
+#map-layers .layer-group > .field-note { margin: 4px 0 4px 22px; }
+#map-layers #area-controls { margin: 6px 0 0 22px; }
+.sign-key { display: inline-flex; flex: 0 0 16px; }
+.sign-key canvas { width: 16px; height: 16px; }
 #show-map-layers[aria-expanded="true"] { color: var(--accent); border-color: #b9a1a8; }
 .field-tools > .capture-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 
@@ -1072,13 +1078,6 @@ main { max-width: 1920px; }
   .walk-mode-switch button { padding-inline: 3px; }
 }
 
-.traffic-sign-legend {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px;
-  margin: 3px 0 6px; padding: 0 0 0 24px; list-style: none;
-  font-size: 11px; line-height: 1.25; color: var(--muted);
-}
-.traffic-sign-legend li { display: flex; align-items: center; gap: 4px; }
-.traffic-sign-legend canvas { width: 21px; height: 21px; flex: none; }
 
 
 #fullscreen-campus[aria-pressed="false"] .reduce-icon,

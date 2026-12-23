@@ -5,7 +5,9 @@ import { drapedStrip } from './campus-terrain.js';
 
 const courtDoor = [-25.46,-3.042];
 const eastDoor = [3.10,62.28];
-const eastApproach = [[-10.184,46.155],[4.74,46.12],[5.37,48.17],[5.37,eastDoor[1]],[4.23,eastDoor[1]]];
+// USGS B23 lidar: a ramp along the wall from z 56.5 up to a landing at 46.57 m, 0.75 m above the car aisle beside it.
+const eastRamp = { x:[2.95,4.65], z:[56.5,60], end_z:64.4, floor_m:46.57 };
+const eastApproach = [[-10.184,46.155],[4.4,46.12],[4.4,56],[3.95,60.1],[3.95,eastDoor[1]]];
 const courtApproach = [[-32.328,-1.364],[-28.3,-1.47],[courtDoor[0],-1.8]];
 
 export function addPereiraDoorApproaches(data) {
@@ -47,6 +49,7 @@ export function buildPereiraShell(layout, terrain, base, foundation, extrudeFoot
 export function buildPereiraPassage(layout, terrain) {
   const group = new THREE.Group();
   group.name = 'Pereira Hall · covered walkway, near-side steps and handrail';
+  const at = (absolute) => absolute - terrain.referenceElevation;
   const slab = new THREE.MeshStandardMaterial({ color: 0xc7bfad, roughness: 0.95 });
   const post = new THREE.MeshStandardMaterial({ color: 0x626461, roughness: 0.72 });
   const shade = new THREE.MeshStandardMaterial({ color: 0xa69a81, roughness: 0.95 });
@@ -185,9 +188,10 @@ export function buildPereiraPassage(layout, terrain) {
     step.name='Pereira north wing · two court entry treads';
     step.userData.walkSurface=true;
   }
-  for(const [name,points] of [['Pereira east doors · approach pavement',eastApproach],['Pereira court doors · approach pavement',courtApproach]]) {
+  for(const [name,points] of [['Pereira east doors · approach pavement',[...eastApproach.slice(0,2),[4.4,eastRamp.z[0]]]],['Pereira court doors · approach pavement',courtApproach]]) {
     const positions=[];
     for(let i=1;i<points.length;i++) drapedStrip(positions,points[i-1],points[i],1.30,terrain,.118);
+    if(points[0]===eastApproach[0]) drapedStrip(positions,[4.62,46.9],[4.62,64.6],2.86,terrain,.07);      // wall to kerb, one paving
     const pavement=new THREE.BufferGeometry();
     pavement.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
     pavement.computeVertexNormals();
@@ -204,20 +208,38 @@ export function buildPereiraPassage(layout, terrain) {
 
   // FL-E6 looking west: one glazed transom above double doors, two windows and a roof ladder.
   const yaw=Math.PI/2;
-  const grade=terrain.heightAt(4.45,eastDoor[1]);
-  const eastFloor=grade+.24;
+  const eastFloor=at(eastRamp.floor_m), windowFloor=at(46.425);
   for(const z of [50.96,56.61]) {
-    opening('Pereira south wing · east end steel window',[3.19,z],yaw,2.55,1.52,0,{floor:eastFloor+2.25});
+    opening('Pereira south wing · east end steel window',[3.19,z],yaw,2.55,1.52,0,{floor:windowFloor+2.25});
   }
   opening('Pereira south wing · east double doors and high transom',eastDoor,yaw,2.56,3.48,0,
     {door:true,transom:true,floor:eastFloor});
-  const platform=solid(slab,3.96,eastFloor-.18,58.05,1.63,.36,15.88);
+  const [west,east]=eastRamp.x,[low,high]=eastRamp.z,south=eastRamp.end_z,middle=(west+east)/2;
+  const foot=terrain.heightAt(east,south)-.25, lowest=terrain.heightAt(4.4,low)+.118;
+  const platform=solid(slab,middle,(eastFloor+foot)/2,(high+south)/2,east-west,eastFloor-foot,south-high);
   platform.name='Pereira south wing · raised east threshold walk';
   platform.userData.walkSurface=true;
-  for(const z of [58.7,60.96,63.08,65.32]) {
-    solid(post,4.75,eastFloor+.45,z,.055,.90,.055).name='Pereira east landing · metal guard post';
+  const wedge=new THREE.BoxGeometry(east-west,1,high-low), corner=wedge.attributes.position;
+  for(let i=0;i<corner.count;i++) corner.setY(i,corner.getY(i)<0?foot:corner.getZ(i)<0?lowest:eastFloor);
+  wedge.computeVertexNormals();
+  const ramp=new THREE.Mesh(wedge,slab);
+  ramp.name='Pereira south wing · ramp to the east landing';
+  ramp.position.set(middle,0,(low+high)/2);
+  ramp.castShadow=ramp.receiveShadow=true;
+  ramp.userData.walkSurface=true;
+  group.add(ramp);
+  const railX=east-.06, floorAt=(z)=>z<high?lowest+(eastFloor-lowest)*(z-low)/(high-low):eastFloor;
+  for(const z of [low+.1,(low+high)/2,high,(high+south)/2,south-.06]) {
+    solid(post,railX,floorAt(z)+.45,z,.055,.90,.055).name='Pereira east landing · metal guard post';
   }
-  for(const h of [.48,.94]) solid(post,4.75,eastFloor+h,62.00,.047,.048,6.7).name='Pereira east landing · guardrail';
+  for(const h of [.48,.94]) {
+    for(const [from,to] of [[low+.1,high],[high,south-.06]]) {
+      const a=floorAt(from)+h,b=floorAt(to)+h,bar=solid(post,railX,(a+b)/2,(from+to)/2,.047,.048,Math.hypot(to-from,b-a));
+      bar.rotation.x=-Math.atan2(b-a,to-from);
+      bar.name='Pereira east landing · guardrail';
+    }
+    solid(post,(west+.2+railX)/2,eastFloor+h,south-.06,railX-west-.2,.048,.047).name='Pereira east landing · guardrail';
+  }
   const ladderY=52.05-terrain.referenceElevation;
   for(const dz of [-.245,.245]) solid(frame,3.56,(ladderY+eastFloor+.48)/2,53.37+dz,.044,ladderY-eastFloor+.94,.044);
   for(let y=eastFloor+.28;y<ladderY+.72;y+=.29) solid(frame,3.56,y,53.37,.041,.041,.49).name='Pereira east end · fixed ladder rung';

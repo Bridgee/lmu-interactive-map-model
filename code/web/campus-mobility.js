@@ -7,7 +7,7 @@ import { tintRing } from './campus-fields.js?v=lot-g-surface';
 import { campusRoadScope } from './campus-road-scope.js';
 import { clipSegment } from './model.js?v=westchester-access';
 import { groundKind, groundMaterial, mappedGroundKind, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
-import { corridorLayerId, trafficLayerId } from './campus-map-layers.js';
+import { LAYER_CLEARANCE, corridorLayerId, keepAboveGround, trafficLayerId } from './campus-map-layers.js';
 import { drawLanes, laneMiddle } from './campus-lanes.js';
 import { buildElevatedWalks } from './campus-bridge.js?v=walk-junctions';
 
@@ -23,6 +23,11 @@ const signTypes = {
   do_not_enter: { shape: 24, color: 0xa32b38, text: '▬', caption: 'Do Not Enter' },
   stop_line: { shape: 4, color: 0x55504b, text: '—', caption: 'Stop line' },
   priority_review: { shape: 24, color: 0x89521d, text: '?', caption: 'Traffic priority review' },
+  all_way_stop: { shape: 24, color: 0x9b3039, text: 'ALL', caption: 'All-way stop' },
+  side_stop: { shape: 24, color: 0x2f5d46, text: '1st', caption: 'Side road stops' },
+  roundabout_rule: { shape: 24, color: 0x395c64, text: '↺', caption: 'Ring goes first' },
+  right_hand: { shape: 24, color: 0x8a6a1f, text: '→', caption: 'No sign: first to arrive, then the right' },
+  turn_order: { shape: 24, color: 0x8a6a1f, text: '↰', caption: 'No sign: turning traffic waits' },
   traffic_sign: { shape: 4, color: 0x584f48, text: '!', caption: 'Mapped road sign' },
 };
 
@@ -102,16 +107,14 @@ function trafficSymbol(type) {
   return canvas;
 }
 
-export function renderTrafficLegend(list) {
-  for (const kind of ['stop', 'give_way', 'stop_line', 'crossing', 'traffic_signals']) {
-    const type = signTypes[kind];
-    const item = document.createElement('li');
-    const canvas = trafficSymbol(type);
+export function renderSignKeys(root) {
+  for (const slot of root.querySelectorAll('[data-sign]')) {
+    const canvas = trafficSymbol(signTypes[slot.dataset.sign]);
     canvas.setAttribute('aria-hidden', 'true');
-    item.append(canvas, type.caption);
-    list.append(item);
+    slot.replaceChildren(canvas);
   }
 }
+
 
 export function makeControls(records, terrain, layerId = trafficLayerId) {
   const group = new THREE.Group();
@@ -133,7 +136,7 @@ export function makeControls(records, terrain, layerId = trafficLayerId) {
     pin.userData = { ...item, featureId: item.id, mapLayerId: layerId };
     const [x, z] = item.xz_m;
     pin.position.set(x, terrain.heightAt(x, z) + 0.63, z);
-    if (item.control === 'stop_line') pin.scale.setScalar(.6);
+    if (item.control === 'stop_line' || item.rule) pin.scale.setScalar(.6);
     const yaw = item.modelSigns?.[0]?.heading_degrees ?? item.signal_approach?.yaw_deg;
     if (Number.isFinite(yaw)) {
       // Point the tab toward approaching traffic. Keep lettering north-up.
@@ -151,7 +154,7 @@ export function makeControls(records, terrain, layerId = trafficLayerId) {
     pin.renderOrder = 5;
     group.add(pin);
   }
-  return group;
+  return keepAboveGround(group, LAYER_CLEARANCE.sign);
 }
 
 function pavementEdge(positions,a,b,width,terrain,liftAt) {
@@ -211,7 +214,9 @@ function drawCorridors(network, mode, ways, surfaceFor, terrain, lanes) {
       const key = directedEdgeId(mode, way, from, node);
       const reverse = directedEdgeId(mode, way, node, from);
       const segment = segments.get(reverse);
-      if (segment) {
+      // The two directions pass an island on either side: one line each
+      const apart = mode === 'drive' && lanes?.divided?.[key];
+      if (segment && !apart) {
         segment.ids.push(key);
         continue;
       }
@@ -219,7 +224,8 @@ function drawCorridors(network, mode, ways, surfaceFor, terrain, lanes) {
       const surface = surfaceFor(way);
       const start = positions.length / 3;
       const groundLift = surface === terrain ? lift : mode === 'walk' ? .095 : .075;
-      drapedStrip(positions, a, b, width, surface, surface === terrain ? groundLift : () => groundLift, .001, true);
+      const line = apart || [a, b];
+      for (let i = 1; i < line.length; i++) drapedStrip(positions, line[i - 1], line[i], width, surface, surface === terrain ? groundLift : () => groundLift, .001, true);
       segments.set(key, { a, b, surface, metres, way, lift: groundLift, start, count: positions.length / 3 - start, ids: [key] });
     }
   }
@@ -263,6 +269,8 @@ function drawCorridors(network, mode, ways, surfaceFor, terrain, lanes) {
   }));
   layer.userData.mapLayerId = corridorLayerId(mode);
   layer.userData.featureRanges = [...segments.values()].map(({ start, count, ids, lift }) => ({ start, count, ids, lift }));
+  keepAboveGround(layer);
+  keepAboveGround(laneLines?.layer);
   return { layer, lanes: laneLines?.layer ?? null, arrows, arrowBacks, arrowRanges };
 }
 
@@ -487,6 +495,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
   const arrowFaces = stripMesh(flow, null, 'One-way marker fill', arrowInk);
   arrowFaces.userData.featureRanges = arrowRanges.map(({ way, id, a, b, start, count }) => ({ way, id, a, b, start, count }));
   arrows.add(arrowOutline, arrowFaces);
+  keepAboveGround(arrows);
   const controls = data.traffic_controls.flatMap(control => {
     const signs = observedSigns.filter(r => r.osm_control_id === control.id);
     if (!signs.length) return [{...control,modelSigns:[]}];
@@ -508,6 +517,21 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
   const highlight = new THREE.Group();
   group.add(highlight);
 
+  // Points of a route, with the driven line where the directions pass an island on either side
+  function drivenLine(route, mode) {
+    const points = [route.points[0]], along = [];
+    for (let i = 1; i < route.points.length; i++) {
+      const { way, from, node } = route.edges[i - 1];
+      const line = mode === 'drive' ? data.lanes?.divided?.[directedEdgeId('drive', way, from, node)] : null;
+      for (const point of line ?? [route.points[i]]) {
+        if (Math.hypot(point[0] - points.at(-1)[0], point[1] - points.at(-1)[1]) < .05) continue;
+        points.push(point);
+        along.push(way);
+      }
+    }
+    return { points, ways: along };
+  }
+
   function showRoute(route, mode) {
     for (const item of [...highlight.children]) {
       highlight.remove(item);
@@ -517,8 +541,8 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
     if (!route) return;
     const positions = [];
     const chevrons = [];
-    const points = route.points;
-    const surfaces = route.edges.map(({ way }) => surfaceFor(way));
+    const { points, ways: routeWays } = drivenLine(route, mode);
+    const surfaces = routeWays.map(surfaceFor);
     for (let i = 1; i < points.length; i++) {
       const surface = surfaces[i - 1];
       const groundStrokeLift = mode === 'drive' ? 0.395 : 0.46;
@@ -534,6 +558,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
       end.position.set(point[0], surface.heightAt(...point) + (surface.width ? 0.14 : 0.8), point[1]);
       highlight.add(end);
     }
+    keepAboveGround(highlight);
   }
   function routePositions(route) {
     return route.points.map((point, index) => {

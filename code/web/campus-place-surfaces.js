@@ -1,6 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { tintRing } from './campus-fields.js';
 import { drapedStrip } from './campus-terrain.js';
+import { keepAboveGround } from './campus-map-layers.js';
 
 const fill = new THREE.MeshBasicMaterial({
   color: 0xa34c6a, opacity: .17, transparent: true, depthWrite: false, side: THREE.DoubleSide,
@@ -8,6 +9,7 @@ const fill = new THREE.MeshBasicMaterial({
 const edge = new THREE.MeshBasicMaterial({
   color: 0x7f2f52, opacity: .96, transparent: true, depthWrite: false, side: THREE.DoubleSide,
 });
+keepAboveGround(new THREE.Group().add(new THREE.Mesh(undefined, [fill, edge])));
 const levelGround = { heightAt: () => 0, referenceElevation: 0 };
 
 function ringArea(ring) {

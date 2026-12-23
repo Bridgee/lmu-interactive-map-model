@@ -488,15 +488,6 @@ export function buildSouthHousingGround(data, terrain, layout) {
     }
     const paving = strip(group,walk,curb,'Hannon and Tenderich · south approach slabs');
     setGroundUV(paving.geometry);
-    const marks=[];
-    for (const [start,end,z] of apron.stall_rows) {
-      const n=Math.floor((end-start)/2.75);
-      for (let i=0;i<=n;i++) {
-        const x=THREE.MathUtils.lerp(start,end,i/n);
-        drapedStrip(marks,[x,z],[x-.21,z+3.93],.092,terrain,.232);
-      }
-    }
-    strip(group,marks,paint,'Lot A northern edge · apartment-side parking stripes');
     addTrees(group,apron.trees_xz_m.map(([x,z,height,radius])=>({
       xz_m:[x,z],ground_m:terrain.heightAt(x,z),height_m:height,radius_m:radius,form:'broadleaf',
     })),mat(0x778652));

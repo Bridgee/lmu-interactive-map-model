@@ -175,7 +175,19 @@ function spectatorSteps(group,add,terrain,layout) {
     quad(walls,[back,terrain.heightAt(back,z)+.035,z],[head,foot(z)+rise,z],
       [back,terrain.heightAt(back,z),z],[head,terrain.heightAt(head,z),z]);
   }
-  for(const [name,buf,finish] of [['spectator treads',tops,concrete],
+  // Two lawns between the ring round the planter and the terrace, on the slope of the landing
+  const lawns=[];
+  if(layout.plaza){
+    const {centre_xz_m:[cx,cz],ring_radius_m:ring,west_x_m:left,east_x_m:right,lawns_z_m:spans}=layout.plaza;
+    const at=(x,z)=>[x,Math.max(terrain.heightAt(x,z)+.05,x<back?-Infinity:THREE.MathUtils.lerp(terrain.heightAt(back,z)+.035,foot(z)+rise,(x-back)/(head-back))+.03),z];
+    const start=z=>Math.abs(z-cz)<ring ? Math.max(left,cx+Math.sqrt(ring**2-(z-cz)**2)) : left;
+    for(const [from,to] of spans)for(let j=0,n=Math.ceil((to-from)/.3);j<n;j++){
+      const s=from+(to-from)*j/n,t=from+(to-from)*(j+1)/n,p=start(s),q=start(t);
+      if(p>=right||q>=right)continue;
+      for(let k=0;k<4;k++)quad(lawns,at(p+(right-p)*k/4,s),at(q+(right-q)*k/4,t),at(p+(right-p)*(k+1)/4,s),at(q+(right-q)*(k+1)/4,t));
+    }
+  }
+  for(const [name,buf,finish] of [['plaza lawns',lawns,groundMaterial('grass',0x84a258)],['spectator treads',tops,concrete],
     ['riser faces',walls,faces],['west landing',landing,groundMaterial('concrete',0xd6c2ab)]]){
     const g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.Float32BufferAttribute(buf,3));

@@ -137,6 +137,7 @@ function soccerField(group, terrain, spec) {
 }
 
 function diamondField(group, terrain, spec) {
+  if (spec.track_xz_m) group.add(tintRing(spec.track_xz_m, [], terrain, 0.17, pathDirt, `${spec.label} warning track`));
   group.add(tintRing(spec.grass_xz_m, [], terrain, 0.21, turf, `${spec.label} playing surface`));
   group.add(tintRing(spec.clay_xz_m, spec.infield_grass_xz_m ? [spec.infield_grass_xz_m] : [],
     terrain, 0.25, infield, `${spec.label} infield clay`));
@@ -349,7 +350,8 @@ function fieldWall(group, terrain, wall) {
 }
 
 function floodlights(group, terrain, poles) {
-  for (const { xz_m: [x, z], height_m: height } of poles) {
+  for (const { xz_m: [x, z], height_m: height, array_degrees: turn = 0 } of poles) {
+    const dx = 1.7 * Math.cos(turn * Math.PI / 180), dz = 1.7 * Math.sin(turn * Math.PI / 180);
     const ground = terrain.heightAt(x, z);
     const upright = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.28, height, 9), aluminum);
     upright.name = 'Athletics floodlight mast';
@@ -359,7 +361,7 @@ function floodlights(group, terrain, poles) {
     group.add(upright);
     for (const rise of [-0.24, 0.21]) {
       const y = ground + height + rise;
-      rail(group, 'Floodlight array', dark, [x - 1.5, y, z], [x + 1.5, y, z], 0.32, 0.18);
+      rail(group, 'Floodlight array', dark, [x - dx, y, z - dz], [x + dx, y, z + dz], 0.32, 0.18);
     }
   }
 }

@@ -1,5 +1,5 @@
 import { makeControls } from './campus-mobility.js?v=grade-review';
-import { priorityReviewLayerId } from './campus-map-layers.js?v=transport-review';
+import { areaSwitch, junctionRuleLayerId, signSwitch } from './campus-map-layers.js?v=transport-review';
 import { parkingStructureByArea } from './campus-transport.js?v=parking-gis';
 import { makeWalkAvatar } from './walk-avatar.js?v=grade-review';
 import { campusClock, makeCampusWeather, weatherNames } from './campus-weather.js?v=interaction-audit';
@@ -9,7 +9,7 @@ import { buildCampusAccessScene } from './campus-access-scene.js?v=verges';
 import { prepareCampusAccess } from './campus-access.js?v=whelan-return';
 import { bindMapData } from './map-data.js?v=mobility-evidence';
 import { makeBuildingSelection } from './building-selection.js';
-import { renderTrafficLegend } from './campus-mobility.js?v=levecke-landing';
+import { renderSignKeys } from './campus-mobility.js?v=levecke-landing';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 import { bindCampusExplore } from './campus-explore.js?v=walk-junctions';
@@ -64,10 +64,10 @@ const pilotURL = new URL('../../data/processed/westchester_pilot_scene.json', im
 const captureURL = new URL('../../data/processed/westchester_capture_stations.json?v=digital-twin', import.meta.url);
 const plantingURL = new URL('../../data/processed/westchester_planting.json?v=walk-site-review', import.meta.url);
 const sitesURL = new URL('../../data/processed/westchester_landmark_sites.json?v=ground-cover', import.meta.url);
+const treesURL = new URL('../../data/processed/westchester_trees.json?v=1', import.meta.url);
 const lanesURL = new URL('../../data/processed/westchester_campus_lanes.json?v=1', import.meta.url);
 const sceneryURL = new URL('../../data/processed/westchester_walk_scenery.json?v=bluff-detail', import.meta.url);
 const transportURL = new URL('../../data/processed/westchester_transport.json?v=mobility-evidence', import.meta.url);
-const transportGeoURL = new URL('../../data/processed/westchester_transport.geojson?v=mobility-evidence', import.meta.url);
 const checkpointsURL = new URL('../../data/processed/westchester_field_checkpoints.geojson', import.meta.url);
 async function loadJSON(url) {
   const controller = new AbortController();
@@ -92,7 +92,7 @@ async function optionalJSON(url) {
 const status = el('status');
 const loading = el('loading-phase');
 loading.textContent = 'Loading campus data…';
-const [data, checkpoints, captureRegistry, plantingLayout, terrainSource, terrainPatchSource, siteLayout, roofSource, transportSource, laneSource] = await Promise.all([
+const [data, checkpoints, captureRegistry, plantingLayout, terrainSource, terrainPatchSource, siteLayout, roofSource, transportSource, laneSource, treeSource] = await Promise.all([
   // A partial pilot scene cannot stand in for a campus deep link.
   loadJSON(area === 'pilot' ? pilotURL : campusURL),
   optionalJSON(checkpointsURL),
@@ -104,11 +104,13 @@ const [data, checkpoints, captureRegistry, plantingLayout, terrainSource, terrai
   area === 'campus' ? optionalJSON(residenceRoofsURL) : null,
   area === 'campus' ? optionalJSON(transportURL) : null,
   area === 'campus' ? optionalJSON(lanesURL) : null,
+  area === 'campus' ? optionalJSON(treesURL) : null,
 ]);
 if (data.schema_version !== 1 || data.buildings.length === 0) {
   throw new Error('Unsupported or empty campus scene');
 }
 if (laneSource?.schema_version === 1 && laneSource.origin_wgs84.join(',') === data.origin_wgs84.join(',')) data.lanes = laneSource;
+if (treeSource?.schema_version === 1 && treeSource.origin_wgs84.join(',') === data.origin_wgs84.join(',')) data.surveyedTrees = treeSource.trees;
 
 const map = el('map');
 const viewport = el('viewport');
@@ -1352,24 +1354,14 @@ function styleBuilding(building, selected) {
   }
 }
 
-const priorityReviewToggle = el('priority-review-toggle');
-const priorityReviewPicker = el('priority-review-picker');
-const priorityReviewStatus = el('priority-review-status');
-const priorityReviewDetail = el('priority-review-detail');
-const priorityReviewReasons = {
-  junction_priority_unverified: 'Check the signs or markings that establish right of way.',
-  approach_assignment_unverified: 'Check which approach the control faces.',
-  gate_operation_unverified: 'Check who can pass the gate and when it opens.',
-  signal_timing_unverified: 'Record signal phases and timing.',
+const ruleText = {
+  all_way_stop: 'All-way stop. Every driver stops. The first to stop goes first.',
+  side_stop: 'The side road has a STOP sign. Traffic on the main road goes first.',
+  roundabout: 'Roundabout. Traffic on the ring goes first.',
+  right_hand: 'No sign known. The first to arrive goes first. If two arrive together, the driver on the right goes first.',
+  turn_order: 'No sign known. Turning drivers wait for oncoming traffic.',
 };
-let priorityReviewMarkers;
-let priorityReviewLoad;
-let selectedReview;
-
-function syncPriorityReviews() {
-  if (priorityReviewMarkers) priorityReviewMarkers.visible = priorityReviewToggle.checked
-    && viewMode !== 'walk' && !captureMap?.active;
-}
+let ruleMarkers;
 
 let selectedLayerId;
 
@@ -1409,97 +1401,57 @@ function showLayerDetail(active, id) {
     travelAreas?.highlight(null);
     el('area-picker').value = '';
   }
-  for (const id of ['area-detail', 'parking-stall-detail', 'traffic-detail', 'priority-review-detail']) {
+  for (const id of ['area-detail', 'parking-stall-detail', 'traffic-detail', 'rule-detail']) {
     el(id).hidden = id !== active;
   }
-  if (active !== 'priority-review-detail' && selectedReview) clearPriorityReview();
 }
 
-function showPriorityReview(marker, locate) {
-  const record = marker.userData;
-  selectedReview = marker;
-  priorityReviewPicker.value = record.id;
+function showJunctionRule(record) {
   minimapSelection = record.xz_m;
-  setLayersOpen(true);
-  showLayerDetail('priority-review-detail', record.id);
-  el('priority-review-name').textContent = record.name;
-  const count = record.unresolved_movement_ids.length;
-  const countText = count === 1 ? '1 turning movement needs verification.' : count + ' turning movements need verification.';
-  el('priority-review-info').textContent = [countText, ...record.reasons.map((key) => priorityReviewReasons[key])].join(' ');
-  el('priority-review-id').textContent = record.featureId;
-  const controls = el('priority-review-controls');
-  controls.replaceChildren(...record.known_control_ids.map((id) => {
-    const row = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = areaURL('campus', { view: 'top', traffic: id });
-    link.textContent = 'View mapped control';
-    row.append(link);
-    return row;
-  }));
-  const url = new URL(location.href);
-  url.searchParams.set('review', record.id);
-  window.history.replaceState(null, '', url);
-  if (locate) {
-    if (viewMode === 'walk') setView('top');
-    focusOn(marker.position, 14);
-  }
+  showLayerDetail('rule-detail', record.id);
+  el('rule-name').textContent = record.name;
+  const signed = ['all_way_stop', 'side_stop'].includes(record.rule);
+  el('rule-info').textContent = [ruleText[record.rule],
+    record.crosswalks > 0 && 'Drivers wait for people on the crosswalks.',
+    record.unmarked_walks > 0 && 'People also cross here without paint. Who goes first there is not known.',
+    signed ? 'Based on known signs. Not checked on site.' : 'Based on the general rules of the road. Not checked on site.'].filter(Boolean).join(' ');
+  el('rule-id').textContent = record.id;
   renderSoon();
 }
 
-function clearPriorityReview() {
-  if (minimapSelection === selectedReview?.userData.xz_m) minimapSelection = null;
-  selectedReview = undefined;
-  priorityReviewPicker.value = '';
-  priorityReviewDetail.hidden = true;
-  const url = new URL(location.href);
-  if (url.searchParams.has('review')) {
-    url.searchParams.delete('review');
-    window.history.replaceState(null, '', url);
-  }
+function buildJunctionRules() {
+  const rules = data.lanes?.junctions;
+  if (!mobility || !rules?.length) return;
+  ruleMarkers = makeControls(rules.map((rule) => ({ ...rule, control: rule.rule === 'roundabout' ? 'roundabout_rule' : rule.rule })), terrain, junctionRuleLayerId);
+  ruleMarkers.name = 'Who goes first at junctions';
+  ruleMarkers.visible = false;
+  scene.add(ruleMarkers);
+  el('rule-layer').hidden = false;
 }
 
-async function updatePriorityReviews(initial = null) {
-  if (!priorityReviewToggle.checked) {
-    clearPriorityReview();
-    priorityReviewPicker.hidden = true;
-    priorityReviewStatus.hidden = true;
-    el('priority-review-label').hidden = true;
-    syncMapLayers();
-    return;
+// The switch in the heading of a group stands for all switches below it
+const layerGroups = [...document.querySelectorAll('[data-layer-group]')].map((group) => ({
+  master: group.querySelector('.layer-master'),
+  parts: () => [...group.querySelectorAll(':scope > label:not([hidden]) > input')],
+}));
+function syncLayerMasters() {
+  for (const { master, parts } of layerGroups) {
+    const on = parts().filter((input) => input.checked).length;
+    master.checked = on > 0 && on === parts().length;
+    master.indeterminate = on > 0 && !master.checked;
+    master.disabled = parts().every((input) => input.disabled);
   }
-  priorityReviewStatus.hidden = false;
-  if (!priorityReviewMarkers) {
-    priorityReviewStatus.textContent = 'Loading review locations…';
-    priorityReviewLoad ??= loadJSON(transportGeoURL);
-    try {
-      const source = await priorityReviewLoad;
-      if (!priorityReviewMarkers) {
-        const records = source.features.filter(({ properties }) => properties.map_layer === priorityReviewLayerId)
-          .map(({ id, properties }) => ({ ...properties, id, control: 'priority_review' }))
-          .sort((a, b) => a.name.localeCompare(b.name) || String(a.node).localeCompare(String(b.node)));
-        priorityReviewMarkers = makeControls(records, terrain, priorityReviewLayerId);
-        priorityReviewMarkers.name = 'Traffic priority review points';
-        scene.add(priorityReviewMarkers);
-        priorityReviewPicker.replaceChildren(new Option('Choose a junction', ''), ...records.map(({ id, name, node }) =>
-          new Option(`${name} · ${node}`, id)));
-      }
-    } catch (error) {
-      priorityReviewLoad = undefined;
-      if (priorityReviewToggle.checked) priorityReviewStatus.textContent = 'Could not load review locations. Toggle the layer to try again.';
-      console.warn(error);
-      return;
+}
+for (const { master, parts } of layerGroups) {
+  master.addEventListener('change', () => {
+    const on = master.checked;
+    for (const input of parts()) {
+      if (input.disabled || input.checked === on) continue;
+      input.checked = on;
+      input.dispatchEvent(new Event('change'));
     }
-  }
-  if (!priorityReviewToggle.checked) {
-    syncPriorityReviews();
-    return;
-  }
-  priorityReviewStatus.textContent = `${priorityReviewMarkers.children.length} locations need field verification.`;
-  priorityReviewPicker.hidden = false;
-  el('priority-review-label').hidden = false;
-  const requested = initial && priorityReviewMarkers.children.find(({ userData }) => userData.id === initial);
-  if (requested) showPriorityReview(requested, true);
-  syncMapLayers();
+    syncLayerMasters();
+  });
 }
 
 let pointerStart;
@@ -1537,15 +1489,15 @@ canvas.addEventListener('pointerup', (event) => {
     }
     renderSoon();
   }
-  if (priorityReviewMarkers?.visible) {
-    const [review] = raycaster.intersectObjects(priorityReviewMarkers.children, false);
-    if (review) {
-      selectLayer(review.object.userData.id, () => showPriorityReview(review.object, false));
+  if (!explore?.active && ruleMarkers?.visible) {
+    const [rule] = raycaster.intersectObjects(ruleMarkers.children, false);
+    if (rule) {
+      selectLayer(rule.object.userData.id, () => showJunctionRule(rule.object.userData));
       return;
     }
   }
   if (!explore?.active && mobility?.traffic.visible) {
-    const [sign] = raycaster.intersectObjects(mobility.traffic.children, false);
+    const [sign] = raycaster.intersectObjects(mobility.traffic.children.filter(({ visible }) => visible), false);
     if (sign) {
       selectLayer(sign.object.userData.id, () => showTrafficControl(sign.object.userData));
       return;
@@ -1565,7 +1517,7 @@ canvas.addEventListener('pointerup', (event) => {
     : !captureMap?.active && outdoorSurfaces.hit(raycaster, hit?.distance);
   const outdoor = outdoorId && places.get(outdoorId);
   if (travelAreas && !explore?.active && !captureMap?.active) {
-    const visible = Object.values(travelAreas.layers).filter((layer) => layer.visible).flatMap((layer) => layer.children);
+    const visible = Object.values(travelAreas.layers).filter((layer) => layer.visible).flatMap((layer) => layer.children.filter((mesh) => mesh.visible));
     const [area] = raycaster.intersectObjects(visible, false);
     if (area && (area.distance <= (hit?.distance ?? Infinity) + .04 || !area.object.material.depthTest)) {
       selectLayer(area.object.userData.id, () => showTravelArea(area.object.userData));
@@ -1581,6 +1533,7 @@ function bindButton(id, action) {
   button.addEventListener('click', action);
   button.disabled = false;
 }
+const signSwitches = ['signs-stop', 'signs-crossings', 'signs-signals', 'signs-gates', 'signs-other'];
 function syncMapLayers() {
   const walking = viewMode === 'walk';
   outdoorSurfaces.highlight.visible = !captureMap?.active;
@@ -1594,14 +1547,16 @@ function syncMapLayers() {
     if (mobility.lanes) mobility.lanes.visible = el('lanes').checked;
     mobility.routeOverlay.visible = !walking;
     mobility.arrows.visible = el('traffic-directions').checked;
-    mobility.traffic.visible = el('traffic-signs').checked;
+    for (const pin of mobility.traffic.children) pin.visible = el(signSwitch(pin.userData.control)).checked;
+    mobility.traffic.visible = signSwitches.some((id) => el(id).checked);
   }
   if (guide) guide.visible = !walking && el('paths').checked;
   el('corridor-controls').hidden = walking && !mobility;
   el('paths').disabled = el('roads').disabled = walking && !mobility;
   el('show-map-labels').disabled = walking;
   if (travelAreas) syncTravelAreas();
-  syncPriorityReviews();
+  if (ruleMarkers) ruleMarkers.visible = viewMode !== 'walk' && !captureMap?.active && el('junction-rules').checked;
+  syncLayerMasters();
   renderSoon();
 }
 
@@ -1688,16 +1643,16 @@ function showTravelArea(record) {
 }
 
 function showParkingStall(stall) {
-  const facility = transport?.parking_facilities?.[stall.area_id];
+  const facility = transport?.parking_facilities?.[stall.area_id] ?? (stall.facility_name && { name: stall.facility_name });
   minimapSelection = [0, 1].map((axis) =>
     stall.ring_xz_m.reduce((sum, corner) => sum + corner[axis], 0) / stall.ring_xz_m.length);
   renderSoon();
   showLayerDetail('parking-stall-detail', stall.id);
-  el('parking-stall-title').textContent = facility?.name ?? 'Modeled parking stall';
+  el('parking-stall-title').textContent = facility?.name ?? 'Parking stall';
   el('parking-stall-info').textContent = ({
     modeled_short_stay: 'Modeled short-stay marking.',
     modeled_accessible_marking: 'Modeled accessible marking.',
-  }[stall.use] ?? 'Modeled stall outline.') + ' Check posted parking signs.';
+  }[stall.use] ?? (stall.basis === 'count_estimated_from_curb_length' ? 'Parallel parking. Single stalls are estimated from the curb length.' : 'Stall outline from the painted lines.')) + ' Check posted parking signs.';
   const link = el('stall-approach');
   const target = transport?.area_endpoints?.[stall.area_id];
   const plan = target && planCampusRoute('drive', 'lincoln', target, false);
@@ -1709,6 +1664,7 @@ function showParkingStall(stall) {
   el('parking-stall-gis').textContent = stall.id;
 }
 
+let linkedArea;      // an area without a switch of its own, opened from a link
 function syncTravelAreas() {
   const inMap = !captureMap?.active;
   el('travel-areas').hidden = !inMap;
@@ -1716,10 +1672,14 @@ function syncTravelAreas() {
     parkingStalls.layer.visible = inMap && el('parking-stalls').checked;
     if (!parkingStalls.layer.visible) el('parking-stall-detail').hidden = true;
   }
-  for (const [mode, layer] of Object.entries(travelAreas.layers)) {
-    layer.visible = inMap && el(`area-${mode}`).checked;
+  for (const layer of Object.values(travelAreas.layers)) {
+    layer.visible = inMap;
+    for (const mesh of layer.children) {
+      const part = areaSwitch(mesh.userData, transport?.parking_facilities);
+      mesh.visible = part ? el(part).checked : mesh.userData.id === linkedArea;
+    }
   }
-  const visible = [...travelAreas.meshes.values()].filter((mesh) => mesh.parent.visible);
+  const visible = [...travelAreas.meshes.values()].filter((mesh) => mesh.parent.visible && mesh.visible);
   const current = areaPicker.value;
   el('area-controls').hidden = visible.length === 0;
   areaPicker.replaceChildren(new Option('Choose an area…', ''),
@@ -1748,19 +1708,12 @@ function bindTravelAreas() {
       renderSoon();
     });
   }
-  el('area-walk').checked = initial === 'walk' || initial === 'both' || requested?.userData.mode === 'walk';
-  el('area-drive').checked = initial === 'drive' || initial === 'both' || requested?.userData.mode === 'drive';
-  for (const mode of ['walk', 'drive']) {
-    el(`area-${mode}`).addEventListener('change', () => {
-      const selected = ['walk', 'drive'].filter((mode) => el(`area-${mode}`).checked);
-      const url = new URL(location.href);
-      url.searchParams.delete('area-id');
-      if (selected.length) url.searchParams.set('areas', selected.length === 2 ? 'both' : selected[0]);
-      else url.searchParams.delete('areas');
-      window.history.replaceState(null, '', url);
-      syncMapLayers();
-    });
-  }
+  // Links from before the panel had four switches
+  const linked = requested && areaSwitch(requested.userData, transport?.parking_facilities);
+  if (linked) el(linked).checked = true;
+  else linkedArea = requested?.userData.id;
+  if (['walk', 'both'].includes(initial)) el('area-plazas').checked = el('area-garages').checked = true;
+  if (['drive', 'both'].includes(initial)) el('area-lots').checked = el('area-garages').checked = true;
   areaPicker.addEventListener('change', () => {
     const area = travelAreas.meshes.get(areaPicker.value);
     if (!area) {
@@ -2225,7 +2178,8 @@ function setCaptureActive(enabled) {
   el('map-labels').hidden = !labelsVisible || enabled || viewMode === 'walk';
   updateCaptureURL();
   if (travelAreas) syncTravelAreas();
-  syncPriorityReviews();
+  if (ruleMarkers) ruleMarkers.visible = viewMode !== 'walk' && !captureMap?.active && el('junction-rules').checked;
+  syncLayerMasters();
   renderSoon();
 }
 
@@ -2271,21 +2225,11 @@ if (campus) {
   el('road-label').textContent = 'Mapped driving corridors';
   el('lane-layer').hidden = el('lane-note').hidden = !data.lanes;
   el('traffic-layer-controls').hidden = !mobility;
-  el('traffic-layer-gis').hidden = !mobility;
-  el('traffic-signs').addEventListener('change', syncMapLayers);
+  el('traffic-layer-gis').hidden = el('gis-note').hidden = !mobility;
+  el('direction-layer').hidden = !mobility;
+  buildJunctionRules();
+  for (const id of [...signSwitches, 'junction-rules', 'area-lots', 'area-garages', 'area-plazas']) el(id).addEventListener('change', syncMapLayers);
   el('traffic-directions').addEventListener('change', syncMapLayers);
-  el('priority-review-tools').hidden = !mobility || !transport;
-  if (mobility && transport) {
-    priorityReviewToggle.addEventListener('change', () => updatePriorityReviews());
-    priorityReviewPicker.addEventListener('change', () => {
-      const marker = priorityReviewMarkers?.children.find(({ userData }) => userData.id === priorityReviewPicker.value);
-      if (marker) showPriorityReview(marker, true);
-      else {
-        clearPriorityReview();
-        renderSoon();
-      }
-    });
-  }
   if (travelAreas) bindTravelAreas();
   el('tongva-walk-link').hidden = !sites?.bluff;
   el('shea-walk-link').hidden = !sites?.shea_terrace;
@@ -2484,7 +2428,7 @@ bindButton('map-search', async () => {
   placeQuery.focus();
 });
 bindMapData(el('map-data'));
-if (mobility) renderTrafficLegend(el('traffic-sign-legend'));
+renderSignKeys(el('map-layers'));
 bindButton('show-place-on-map', () => {
   const record = places.get(activeOutdoorPlace?.id ?? activeBuilding?.feature.id);
   if (!record) return;
@@ -2824,30 +2768,39 @@ const selectedTraffic = preview.has('traffic') && mobility?.traffic.children
   .find(({ userData }) => userData.id === preview.get('traffic') || (userData.modelSigns?.length && userData.control_id === preview.get('traffic')));
 if (selectedTraffic && !captureMap?.active && viewMode !== 'walk' && !preview.has('route')) {
   setView(['top', '2d'].includes(preview.get('view')) ? 'top' : 'perspective');
-  el('traffic-signs').checked = true;
+  el(signSwitch(selectedTraffic.userData.control)).checked = true;
   syncMapLayers();
   focusOn(selectedTraffic.position, 16);
   setLayersOpen(true);
   showTrafficControl(selectedTraffic.userData);
 }
-if (mobility && transport && preview.has('review') && !captureMap?.active && viewMode !== 'walk') {
-  priorityReviewToggle.checked = true;
+// Old links name a node of the road network, new ones a junction
+const linkedRule = preview.has('review') && ruleMarkers?.children.find(({ userData: { id, nodes } }) =>
+  id === preview.get('review') || nodes.some((node) => preview.get('review').endsWith(`/${node}`)));
+if (linkedRule && !captureMap?.active && viewMode !== 'walk') {
+  el('junction-rules').checked = true;
+  syncMapLayers();
   setLayersOpen(true);
-  updatePriorityReviews(preview.get('review'));
+  showJunctionRule(linkedRule.userData);
+  focusOn(linkedRule.position, 14);
 }
 const visibleLayerControls = [
-  'paths', 'roads', 'lanes', 'area-walk', 'area-drive', 'parking-stalls', 'traffic-directions', 'traffic-signs',
+  'paths', 'roads', 'lanes', 'traffic-directions', ...signSwitches, 'junction-rules', 'parking-stalls', 'area-lots', 'area-garages', 'area-plazas',
 ];
 if (preview.has('layers')) {
-  const restored = new Set(preview.get('layers').split(','));
+  const former = { 'traffic-signs': signSwitches, 'area-walk': ['area-plazas', 'area-garages'], 'area-drive': ['area-lots', 'area-garages'] };
+  const restored = new Set(preview.get('layers').split(',').flatMap((id) => former[id] ?? [id]));
   for (const id of visibleLayerControls) el(id).checked = restored.has(id);
+  if (linkedRule) el('junction-rules').checked = true;
+  if (selectedTraffic) el(signSwitch(selectedTraffic.userData.control)).checked = true;
   syncMapLayers();
 }
 for (const id of visibleLayerControls) {
   el(id).addEventListener('change', () => {
     const url = new URL(location.href);
     const enabled = visibleLayerControls.filter((key) => el(key).checked);
-    if (enabled.length || url.searchParams.has('areas') || url.searchParams.has('stalls') || url.searchParams.has('traffic')) {
+    url.searchParams.delete('areas');
+    if (enabled.length || url.searchParams.has('stalls') || url.searchParams.has('traffic')) {
       url.searchParams.set('layers', enabled.join(','));
     } else url.searchParams.delete('layers');
     window.history.replaceState(null, '', url);

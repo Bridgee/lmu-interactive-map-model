@@ -172,10 +172,7 @@ export function buildWestHousingBuilding(feature, layout, terrain, base, foundat
 export function buildWestHousingGround(terrain, layout) {
   const group = new THREE.Group();
   group.name = 'Meissner Field · lawn, benches and bike racks';
-  const turf = new THREE.Mesh(face(triangulateElevatedRings([layout.meissner_lawn_xz_m.map(([x, z]) =>
-    [x, terrain.heightAt(x, z) + 0.075, z])])), lawn);
-  turf.receiveShadow = true;
-  group.add(turf);
+  // The lawn itself comes from the ground cover map, whose edge is the measured walk
   for (const [x, z, yaw] of layout.benches) {
     const seat = new THREE.Group();
     seat.position.set(x, terrain.heightAt(x, z) + 0.14, z);

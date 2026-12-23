@@ -67,6 +67,38 @@ export function addLeaveyCenterFacade(group, terrain, base, review) {
   }
 }
 
+// Hughes Terrace front of Leavey Hall: sectional door in green panels under a copper fascia, and bougainvillea on the low wall beside it
+export function buildHughesGarage(terrain, spec) {
+  const group = new THREE.Group();
+  group.name = 'Leavey Hall · Hughes Terrace garage front';
+  const { x_m: x, z_m: [north, south], door_z_m: [from, to], door_height_m: tall, fascia_height_m: fascia } = spec;
+  const ground = terrain.heightAt(x - .3, (north + south) / 2) + .04;
+  const green = finish(0x86a797), copper = finish(0x4f8570, .7), door = finish(0xe6e2d8), seam = finish(0xb9b5aa);
+  const middle = (a, b) => (a + b) / 2;
+  block(group, 'Leavey garage · green facade cladding', green, [x - .05, ground + fascia / 2 - .1, middle(north, south)], [.1, fascia - .2, south - north]);
+  for (let i = 1; i < 4; i++) block(group, 'Leavey garage · facade trim', copper, [x - .11, ground + (tall + fascia) / 2 - .15, north + (south - north) * i / 4], [.02, fascia - tall - .3, .03]);
+  block(group, 'Leavey garage · white sectional door', door, [x - .13, ground + tall / 2, middle(from, to)], [.06, tall, to - from]);
+  for (let i = 1; i < 5; i++) block(group, 'Leavey garage · door stile', seam, [x - .165, ground + tall * i / 5, middle(from, to)], [.012, .025, to - from]);
+  block(group, 'Leavey garage · copper facade fascia', copper, [x - .32, ground + fascia, middle(north, south)], [.65, .42, south - north + .2]);
+  const apron = tintRing(spec.apron_xz_m, [], terrain, .1, groundMaterial('concrete', 0xc3bcae), 'Leavey garage · concrete apron');
+  apron.userData.walkSurface = true;
+  group.add(apron);
+  const [x0, z0, x1, z1] = spec.planter_xz_m, top = spec.planter_top_m - terrain.referenceElevation, count = 46;
+  const flowers = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), finish(0xffffff), count), pose = new THREE.Object3D();
+  for (let i = 0; i < count; i++) {
+    const s = i * .618 % 1, t = i * .755 % 1, size = .24 + .18 * (i * .37 % 1);
+    pose.position.set(THREE.MathUtils.lerp(x0, x1, s), top + size * .5, THREE.MathUtils.lerp(z0, z1, t));
+    pose.scale.set(size, size * .8, size * 1.15);
+    pose.updateMatrix();
+    flowers.setMatrixAt(i, pose.matrix);
+    flowers.setColorAt(i, new THREE.Color(i % 5 < 2 ? 0xc0427f : 0x5c7a3c));
+  }
+  flowers.name = 'Leavey Hall · bougainvillea on the planter wall';
+  flowers.castShadow = flowers.receiveShadow = true;
+  group.add(flowers);
+  return group;
+}
+
 function sweep(group, name, material, a, b, thickness) {
   const u = new THREE.Vector3(...a), v = new THREE.Vector3(...b);
   const length = u.distanceTo(v);
@@ -101,9 +133,41 @@ function railings(group, [a,b], [bottom,top], width, sides = [-1,1]) {
   }
 }
 
+// Rows of dense evergreen shrubs. Each line: start, end, spacing across and height in metres
+export function addHedges(group, terrain, lines, name) {
+  const shrub = new THREE.SphereGeometry(1,10,7);
+  const shrubs = new THREE.InstancedMesh(shrub,finish(0x456335),lines.length*96);
+  shrubs.name = name + ' · layered dense evergreen ground cover';
+  shrubs.receiveShadow = true;
+  const pose = new THREE.Object3D();
+  let count = 0;
+  const bankFinish = groundMaterial('grass',0x48623b);
+  for (const [start,end,spread,tall] of lines) {
+    const width = spread * .71;
+    const [x0,z0] = start, [x1,z1] = end;
+    const bank = [[x0-width,z0],[x0+width,z0],[x1+width,z1],[x1-width,z1],[x0-width,z0]];
+    group.add(tintRing(bank,[],terrain,.14,bankFinish,name + ' · continuous hedge base'));
+    const run = Math.hypot(end[0]-start[0],end[1]-start[1]);
+    const rows = 2, columns = Math.min(48,Math.ceil(run/.64));
+    for (let j=0;j<rows;j++) for (let i=0;i<columns;i++) {
+      const t=(i+.5)/columns;
+      const x=THREE.MathUtils.lerp(start[0],end[0],t)+(j-.5)*spread;
+      const z=THREE.MathUtils.lerp(start[1],end[1],t)+Math.sin(i*4.19+j)*.18;
+      pose.position.set(x,terrain.heightAt(x,z)+tall*.24,z);
+      pose.scale.set(spread*.61,tall*(.46+(i%4)*.036), .47+(i%4)*.039);
+      pose.updateMatrix();
+      shrubs.setMatrixAt(count,pose.matrix);
+      shrubs.setColorAt(count++,new THREE.Color().setScalar(.90+(i%5)*.035));
+    }
+  }
+  shrubs.count = count;
+  group.add(shrubs);
+}
+
 export function buildLeaveyCenterApproaches(terrain, review) {
   const group = new THREE.Group();
   group.name = 'Leavey Center · Collins east stair and planted bank';
+  if (review.hughes_garage) group.add(buildHughesGarage(terrain, review.hughes_garage));
   const spec = review.collins_east;
   if (!spec) return group;
   const { stairs_xz_m:[a,b], width_m:width, landing_elevation_m:ledge } = spec;
@@ -126,33 +190,7 @@ export function buildLeaveyCenterApproaches(terrain, review) {
   pad.userData.walkSurface = true;
   group.add(pad);
 
-  const shrub = new THREE.SphereGeometry(1,10,7);
-  const shrubs = new THREE.InstancedMesh(shrub,finish(0x456335),spec.hedge_lines.length*96);
-  shrubs.name = 'Leavey Hall east · layered dense evergreen ground cover';
-  shrubs.receiveShadow = true;
-  const pose = new THREE.Object3D();
-  let count = 0;
-  const bankFinish = groundMaterial('grass',0x48623b);
-  for (const [start,end,spread,tall] of spec.hedge_lines) {
-    const width = spread * .71;
-    const [x0,z0] = start, [x1,z1] = end;
-    const bank = [[x0-width,z0],[x0+width,z0],[x1+width,z1],[x1-width,z1],[x0-width,z0]];
-    group.add(tintRing(bank,[],terrain,.14,bankFinish,'Leavey Hall east · continuous hedge base'));
-    const run = Math.hypot(end[0]-start[0],end[1]-start[1]);
-    const rows = 2, columns = Math.min(48,Math.ceil(run/.64));
-    for (let j=0;j<rows;j++) for (let i=0;i<columns;i++) {
-      const t=(i+.5)/columns;
-      const x=THREE.MathUtils.lerp(start[0],end[0],t)+(j-.5)*spread;
-      const z=THREE.MathUtils.lerp(start[1],end[1],t)+Math.sin(i*4.19+j)*.18;
-      pose.position.set(x,terrain.heightAt(x,z)+tall*.24,z);
-      pose.scale.set(spread*.61,tall*(.46+(i%4)*.036), .47+(i%4)*.039);
-      pose.updateMatrix();
-      shrubs.setMatrixAt(count,pose.matrix);
-      shrubs.setColorAt(count++,new THREE.Color().setScalar(.90+(i%5)*.035));
-    }
-  }
-  shrubs.count = count;
-  group.add(shrubs);
+  addHedges(group,terrain,spec.hedge_lines,'Leavey Hall east');
   const [signX,signZ]=spec.directory_xz_m;
   const ground = terrain.heightAt(signX,signZ);
   for (const zz of [-.54,.54]) block(group,'Collins Center · directory post',metal,

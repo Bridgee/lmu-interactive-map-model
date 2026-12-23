@@ -1,4 +1,4 @@
-import { travelAreaFeatureId, travelAreaLayerId } from './campus-map-layers.js';
+import { areaSwitch, keepAboveGround, travelAreaFeatureId, travelAreaLayerId } from './campus-map-layers.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { drapedStrip } from './campus-terrain.js?v=walking-finish';
 
@@ -6,6 +6,8 @@ const PALETTES = {
   walk: { fill: 0x2c8278, line: 0x195d55 },
   drive: { fill: 0xb2753d, line: 0x884d27 },
 };
+const GARAGE = { fill: 0x7a5a86, line: 0x553a60 };
+const FAINT = .2;
 
 function fillTriangle(out, a, b, c, divisions, terrain) {
   if (divisions === 0) {
@@ -110,7 +112,7 @@ export function buildMobilityAreas(terrain, landSurfaces, sites, scene, parkingF
   for (const [mode, palette] of Object.entries(PALETTES)) {
     const layer = new THREE.Group();
     const fill = new THREE.MeshBasicMaterial({
-      color: palette.fill, opacity: 0.29, transparent: true, depthWrite: false, colorWrite: false,
+      color: palette.fill, opacity: FAINT, transparent: true, depthWrite: false,
       side: THREE.DoubleSide, forceSinglePass: true,
     });
     const line = new THREE.MeshBasicMaterial({
@@ -145,13 +147,22 @@ export function buildMobilityAreas(terrain, landSurfaces, sites, scene, parkingF
     layers[mode] = layer;
     group.add(layer);
   }
+  // One color per switch of the map panel
+  for (const mesh of meshes.values()) {
+    const color = { 'area-garages': GARAGE, 'area-lots': PALETTES.drive }[areaSwitch(mesh.userData, parkingFacilities)];
+    if (!color) continue;
+    mesh.material.color.set(color.fill);
+    const [edge] = mesh.children;
+    edge.material = edge.material.clone();
+    edge.material.color.set(color.line);
+  }
+  keepAboveGround(group);
   function highlight(record) {
     for (const [id, mesh] of meshes) {
       const selected = id === record?.id;
       const throughStructure = selected && mesh.userData.geometry_basis === 'model_surface';
-      mesh.material.colorWrite = selected;
       mesh.material.depthTest = !throughStructure;
-      mesh.material.opacity = throughStructure ? .44 : .29;
+      mesh.material.opacity = throughStructure ? .5 : selected ? .42 : FAINT;
       mesh.renderOrder = throughStructure ? 4 : 2;
     }
   }

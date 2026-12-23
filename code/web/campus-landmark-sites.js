@@ -21,6 +21,7 @@ import { buildMappedStairs } from './campus-stairs.js?v=walk-junctions';
 import { buildBluffLetters, buildBluffSite, buildXavierEntryGarden } from './campus-bluff-site.js?v=xavier-portal';
 import { buildWestHousingGround } from './campus-west-housing.js?v=mccarthy-entry';
 import { buildEntrySigns } from './campus-entry-signs.js?v=lincoln-asbuilt';
+import { addHedges } from './leavey-center-approaches.js?v=collins-east';
 import { addLoyolaCorridor } from './campus-loyola-corridor.js?v=access-inventory';
 import { buildAcademicGround } from './campus-academic-core.js?v=leavey-south-court';
 import { buildAthleticGround } from './campus-athletics.js?v=pool-deck';
@@ -215,6 +216,7 @@ export function buildLandmarkSites(data, sites, terrain) {
   if (sites.lincoln_entry) group.add(buildLincolnEntry(terrain, sites.lincoln_entry, signs, roadMarkings));
   if (sites.west_housing) group.add(buildWestHousingGround(terrain, sites.west_housing));
   if (sites.academic_core) group.add(buildAcademicGround(terrain, sites.academic_core));
+  if (sites.academic_core?.shuttle_plaza) addHedges(group, terrain, sites.academic_core.shuttle_plaza.hedge_lines, 'Lawton Plaza');
   if (sites.pereira_passage) group.add(buildPereiraPassage(sites.pereira_passage, terrain));
   if (sites.south_housing) group.add(buildSouthHousingGround(data, terrain, sites.south_housing));
   if (sites.east_quad) group.add(buildEastQuadGround(terrain, sites.east_quad, signs, roadMarkings));
