@@ -533,8 +533,8 @@ export function buildXavierEntryGarden(terrain, spec) {
     group.add(tintRing(patch,[],terrain,.113,groundMaterial('soil',0x62503f),'Xavier · mulched entrance border'));
   }
   const leaves = new THREE.MeshStandardMaterial({color:0x5d773f,roughness:.93});
-  const trees = spec.palms.map(([x,z,height]) => ({ xz_m:[x,z], ground_m:terrain.heightAt(x,z)+.06,
-    form:'palm', height_m:height, bark_color:0x918371, trunk_scale:.84 }));
+  const trees = spec.palms.map(([x,z,height,radius]) => ({ xz_m:[x,z], ground_m:terrain.heightAt(x,z)+.06,
+    form:'palm', height_m:height, radius_m:radius, bark_color:0x918371, trunk_scale:.84 }));
   addTrees(group,trees,leaves);
   const ginger = new THREE.MeshStandardMaterial({color:0x5e783d,roughness:.9,side:THREE.DoubleSide});
   const ovate = new THREE.SphereGeometry(1,7,5);

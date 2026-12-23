@@ -181,8 +181,9 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
       strip.userData.walkFinish = true;
       strip.castShadow = false;
     }
-    for (let x = -84.6; x <= -72.8; x += 1.14) {
-      const stripe = add('Ignatian crosswalk stripe · approximate', 'roadPaint', [0.58, 0.009, 2.3], [x, 0.037, -43.1]);
+    // OSM way/816965811 and the light band in the May 2022 NAIP photo, in line with the walks on both sides
+    for (let x = -82.2; x <= -74.4; x += 1.1) {
+      const stripe = add('Ignatian crosswalk stripe · way/816965811', 'roadPaint', [0.58, 0.009, 2.8], [x, 0.037, -46.82]);
       if (terrain) drapeDetail(stripe, terrain,.184);
     }
   }

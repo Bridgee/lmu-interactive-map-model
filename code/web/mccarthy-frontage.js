@@ -105,8 +105,8 @@ export function buildMcCarthyCourt(terrain, spec) {
     box(group,'McCarthy court · planter coping',concrete,[x,y+.625,z],[length+.07,.095,width+.08],yaw);
   }
   const foliage = finish(0x586b44);
-  addTrees(group, spec.trees.map(([x,z,height,form]) =>
-    ({xz_m:[x,z],form,height_m:height,ground_m:terrain.heightAt(x,z),trunk_scale:form==='palm'?.98:1.23})),foliage);
+  addTrees(group, spec.trees.map(([x,z,height,form,radius]) =>
+    ({xz_m:[x,z],form,height_m:height,radius_m:radius,ground_m:terrain.heightAt(x,z),trunk_scale:form==='palm'?.98:1.23})),foliage);
   for (const [x,z] of spec.bollards) box(group,'McCarthy court · dark courtyard bollard',bronze,
     [x,terrain.heightAt(x,z)+.62,z],[.081,.85,.081]).userData.walkBlocker = true;
   return group;
