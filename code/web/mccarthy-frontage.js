@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js';
-import { addTrees } from './landscape.js?v=chapel-garden-seats';
+import { addTrees } from './landscape.js?v=quality';
 import { tintRing } from './campus-fields.js?v=burns-aquatics';
 
 const cube = new THREE.BoxGeometry();

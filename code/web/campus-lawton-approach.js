@@ -1,9 +1,9 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 import { drapedStrip } from './campus-terrain.js';
 import { tintRing } from './campus-fields.js?v=lot-g-surface';
 import { mappedStairProfile } from './campus-stairs.js';
-import { surveyedCenterline } from './campus-streetscape.js?v=street-survey-2';
+import { surveyedCenterline } from './campus-streetscape.js?v=b3w';
 
 const finish = (color) => new THREE.MeshStandardMaterial({ color, roughness: .93, side: THREE.DoubleSide });
 const concrete = finish(0xc2bbad);

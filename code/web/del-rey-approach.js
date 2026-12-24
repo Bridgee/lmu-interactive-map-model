@@ -3,7 +3,7 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { tintRing } from './campus-fields.js?v=lot-g-surface';
 import { drapedStrip } from './campus-terrain.js';
 import { buildMappedStairs, mappedStairProfile, walkCornerTriangle } from './campus-stairs.js';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 import { signLettering } from './campus-sign-lettering.js';
 
 const finish = (color) => new THREE.MeshStandardMaterial({ color, roughness: .93, side: THREE.DoubleSide });

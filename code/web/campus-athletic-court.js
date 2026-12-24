@@ -4,7 +4,7 @@ import { tintRing } from './campus-fields.js?v=burns-aquatics';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildMappedStairs } from './campus-stairs.js';
-import { addTrees } from './landscape.js?v=chapel-garden-seats';
+import { addTrees } from './landscape.js?v=quality';
 
 const paint = (color, roughness = .85) => new THREE.MeshStandardMaterial({ color, roughness, side: THREE.DoubleSide });
 const beam = paint(0xd3d0c8);

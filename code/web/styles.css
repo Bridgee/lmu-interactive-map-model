@@ -40,6 +40,25 @@ p, h1, h2, h3, dl { margin: 0; }
   border-bottom: 1px solid var(--line);
 }
 
+/* Picture quality: four buttons in a row, or one menu when the header is narrow */
+.quality { flex: none; font-size: 13px; }
+.quality-row { display: flex; align-items: center; gap: 2px; margin: 0; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+.quality-row legend { float: left; padding: 0 8px 0 9px; color: var(--muted); }
+.quality-row label { position: relative; cursor: pointer; }
+.quality-row input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.quality-row span { display: block; padding: 7px 11px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
+.quality-row label:hover span { background: #f5f2ec; }
+.quality-row input:checked + span { background: #f3e8ec; color: var(--accent); }
+.quality-row input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+.quality-menu { display: none; }
+.quality-menu { position: relative; }
+.quality-menu > span { position: absolute; top: 5px; left: 10px; color: var(--muted); font-size: 10px; line-height: 1; pointer-events: none; }
+.quality-menu select { appearance: none; min-width: 88px; height: 42px; padding: 14px 26px 0 9px; border: 1px solid var(--line); border-radius: 9px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5' fill='none' stroke='%23742942' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center / 12px; color: inherit; font: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; }
+.map:not(.map-expanded) .expanded-only { display: none; }
+@media (max-width: 700px) { .quality-row legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 580px) { .quality-row { display: none; } .quality-menu { display: block; } }
+@media (pointer: coarse) { .quality-row span { padding-block: 11px; } .quality-menu select { height: 46px; padding-top: 16px; } }
+
 .wordmark {
   font: 700 18px Georgia, serif;
   letter-spacing: -.3px;
@@ -210,6 +229,8 @@ aside {
 .swatch.area-drive { background: #b2753d; }
 .swatch.area-garage { background: #7a5a86; }
 .swatch.parking-stall { border: 2px solid #f1b861; background: #6c563c24; box-sizing: border-box; }
+.stall-key .swatch { display: inline-block; vertical-align: -1px; margin-left: 6px; background: var(--stall); }
+.stall-ordinary { --stall: #f1b861; } .stall-accessible { --stall: #3f86e8; } .stall-timed { --stall: #3fa66a; } .stall-blocked { --stall: #8d8a84; } .stall-unknown { --stall: #cdbfae; }
 .swatch.one-way { background: var(--road); color: #fff7de; text-align: center; line-height: 10px; font-size: 12px; }
 .building-detail { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
 .building-detail h3, .layers h3 { font-size: 13px; font-weight: 750; }
@@ -1396,3 +1417,7 @@ main { max-width: 1920px; }
   .map[data-pocket] .minimap-dock .orientation span { display:none; }
   .map[data-pocket] .walk-overlay .walk-player { width: calc(100% - 137px); }
 }
+
+/* The title and the quality menu stay on one line down to the narrowest phones */
+@media (max-width: 400px) { .site-title { font-size: 17px; white-space: nowrap; } .site-header { flex-wrap: nowrap; gap: 8px; } }
+@media (max-width: 350px) { .site-title { gap: 7px; font-size: 14px; } .site-header { padding-inline: 10px; } }

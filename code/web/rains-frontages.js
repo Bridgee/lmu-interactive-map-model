@@ -3,7 +3,7 @@ import { drapedStrip } from './campus-terrain.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { tintRing } from './campus-fields.js?v=rains-crossing-surfaces';
 import { signLettering } from './campus-sign-lettering.js';
-import { addTrees } from './landscape.js?v=chapel-garden-seats';
+import { addTrees } from './landscape.js?v=quality';
 
 const cube = new THREE.BoxGeometry();
 const cylinder = new THREE.CylinderGeometry(1, 1, 1, 12);

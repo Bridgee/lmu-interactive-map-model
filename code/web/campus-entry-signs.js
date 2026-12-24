@@ -2,7 +2,7 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { drapedStrip } from './campus-terrain.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { tintRing } from './campus-fields.js';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { buildReferenceShots, sampleMappedWalk, WALK_SPEED } from './walk.js?v=reference-types';
 
@@ -16,8 +16,6 @@ const wallCore = finish(0xccd1cf, .91);
 const grasses = new THREE.MeshStandardMaterial({color:0x869157,roughness:.98,side:THREE.DoubleSide});
 const grass = finish(0x777950);
 const white = finish(0xe7e0d1);
-const curbRed = finish(0xa25b50);
-const ochre = finish(0xd1a843);
 
 function box(parent, material, x, y, z, width, height, depth) {
   const mesh = new THREE.Mesh(cube, material);
@@ -169,6 +167,7 @@ function lincolnPlanting(terrain,layout) {
 function crossings(terrain, lines, roadMarkings) {
   const stripes = [];
   for (const [[x, z], [u, v]] of lines) {
+    if (terrain.within && !terrain.within((x + u) / 2, (z + v) / 2)) continue;   // off campus
     const distance = Math.hypot(u - x, v - z);
     const dx = (u - x) / distance, dz = (v - z) / distance;
     for (let i = 0.34; i < distance - 0.48; i += 0.86) {
@@ -181,7 +180,7 @@ function crossings(terrain, lines, roadMarkings) {
 
 function walledGate(terrain, layout, signs, roadMarkings) {
   const group = new THREE.Group();
-  group.name = 'Loyola Boulevard at W 80th · entry walls and curb ramps';
+  group.name = 'Loyola Boulevard at W 80th · entry walls';
   for (const { line_xz_m: line, height_m: height } of layout.walls) {
     for (let i = 1; i < line.length; i++) {
       const [a, b] = line[i - 1], [c, d] = line[i];
@@ -207,15 +206,48 @@ function walledGate(terrain, layout, signs, roadMarkings) {
   const median = [];
   if (layout.median_xz_m) drapedStrip(median, layout.median_xz_m[0], layout.median_xz_m[1], 2.34, terrain, 0.143);
   if (layout.median_xz_m) surface(group, grass, median, 'Loyola Boulevard · planted median');
-  const redEdge = [];
-  const tactile = [];
-  for (const { ramp_xz_m: point, red_curb_xz_m: [a, b] } of layout.curb_ramps) {
-    drapedStrip(tactile, [point[0] - 0.6, point[1]], [point[0] + 0.6, point[1]], 0.50, terrain, 0.23);
-    drapedStrip(redEdge, a, b, 0.12, terrain, 0.195);
-  }
-  surface(group, ochre, tactile, 'Loyola Boulevard · warning pads at two curb ramps');
-  surface(roadMarkings, curbRed, redEdge, 'Loyola Boulevard · red painted curb');
+  // The two curb ramps and the red kerb belong to West 80th Street, off campus: kept in the data, not drawn
   crossings(terrain, layout.crossings_xz_m, roadMarkings);
+  return group;
+}
+
+// The private landing pad beside LMU Drive: a tan oval, a white circle and its marking
+function helipad(terrain, { pad_xz_m: [px, pz], pad_radius_m: radius, ends_xzr_m: [a, b], path, heading_degrees: heading }) {
+  const group = new THREE.Group();
+  group.name = 'Lincoln entrance · private landing pad';
+  const turn = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const arc = ([x, z, r], from) => Array.from({ length: 25 }, (_, i) => [x + r * Math.cos(from + i * Math.PI / 24), z + r * Math.sin(from + i * Math.PI / 24)]);
+  const add = (ring, lift, material, name) => { const mesh = tintRing(ring, [], terrain, lift, material, name); setGroundUV(mesh.geometry); mesh.userData.walkFinish = true; group.add(mesh); };
+  add([...arc(a, turn + Math.PI / 2), ...arc(b, turn - Math.PI / 2)], .10, groundMaterial('concrete', 0xcdb798), 'Landing pad · tan apron');
+  const [[x, z], [u, v]] = path.line_xz_m, length = Math.hypot(u - x, v - z), nx = -(v - z) / length * path.width_m / 2, nz = (u - x) / length * path.width_m / 2;
+  add([[x + nx, z + nz], [u + nx, v + nz], [u - nx, v - nz], [x - nx, z - nz]], .09, groundMaterial('concrete', 0xc9b7a2), 'Landing pad · path to LMU Drive');
+  add(Array.from({ length: 48 }, (_, i) => [px + radius * Math.cos(i * Math.PI / 24), pz + radius * Math.sin(i * Math.PI / 24)]), .14, groundMaterial('concrete', 0xf1efe9), 'Landing pad · white circle');
+  const angle = heading * Math.PI / 180, at = ([s, t]) => [px + s * Math.cos(angle) - t * Math.sin(angle), pz + s * Math.sin(angle) + t * Math.cos(angle)];
+  const marks = [], stroke = (p, q, width) => drapedStrip(marks, at(p), at(q), width, terrain, .18, .01, true);
+  for (const [p, q] of [[[-.75, -.6], [-.75, 2]], [[.75, -.6], [.75, 2]], [[-.75, .7], [.75, .7]]]) stroke(p, q, .3);
+  const corners = [[0, -5], [4.1, 3.4], [-4.1, 3.4]];
+  corners.forEach((p, i) => { const q = corners[(i + 1) % 3], mix = (t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; for (let k = 0; k < 4; k++) stroke(mix(k / 4 + .04), mix(k / 4 + .19), .5); });
+  surface(group, new THREE.MeshStandardMaterial({ color: 0x3b3b3a, roughness: .9 }), marks, 'Landing pad · marking');
+  return group;
+}
+
+// Kerb returns, asphalt to the edge of the drawn ground and the planted nose of the median at the two gates
+function roadMouths(terrain, { mouths, lincoln_nose_xz_m: nose }) {
+  const group = new THREE.Group();
+  group.name = 'Campus gates · road mouths';
+  const asphalt = groundMaterial('asphalt', 0x88847a), kerb = [];
+  for (const { id, ring_xz_m: ring, lift_m: lift } of mouths) {
+    const mesh = tintRing(ring, [], terrain, lift, asphalt, `Road mouth · ${id}`);
+    setGroundUV(mesh.geometry);
+    mesh.userData.walkFinish = true;
+    group.add(mesh);
+    for (const side of [ring.slice(1, 10), ring.slice(10, 19)]) for (let i = 1; i < side.length; i++) drapedStrip(kerb, side[i - 1], side[i], .4, terrain, lift + .01, .01, true);
+  }
+  const planted = tintRing(nose, [], terrain, .2, groundMaterial('grass', 0x829555), 'LMU Drive · planted nose of the median');
+  setGroundUV(planted.geometry);
+  group.add(planted);
+  nose.forEach((p, i) => drapedStrip(kerb, p, nose[(i + 1) % nose.length], .2, terrain, .21, .01, true));
+  surface(group, cap, kerb, 'Campus gates · kerb returns');
   return group;
 }
 
@@ -225,6 +257,8 @@ export function buildEntrySigns(terrain, layout, signs, roadMarkings, vegetation
   if (layout.lincoln_north.extra_wall) group.add(ribbedMonument(terrain, layout.lincoln_north.extra_wall, signs));
   if (layout.lincoln_south) group.add(ribbedMonument(terrain,layout.lincoln_south,signs));
   if (layout.lincoln_planting) (vegetation ?? group).add(lincolnPlanting(terrain,layout.lincoln_planting));
+  if (layout.road_mouths) group.add(roadMouths(terrain, layout.road_mouths));
+  if (layout.helipad) group.add(helipad(terrain, layout.helipad));
   group.add(walledGate(terrain, layout.loyola_80th, signs, roadMarkings));
   return group;
 }

@@ -1,6 +1,6 @@
 import { indexParkingPaint, stallBands } from './campus-parking-stalls.js';
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js?v=bridge-walk';
+import { drapedStrip } from './campus-terrain.js?v=ground-extent-2';
 import { buildAthleticCourt } from './campus-athletic-court.js?v=gersten-covered-court';
 import { buildBurnsPool } from './campus-pool.js?v=pool-deck';
 import { buildStadiumPlaza } from './campus-stadium-plaza.js';

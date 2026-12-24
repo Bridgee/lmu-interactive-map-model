@@ -95,8 +95,8 @@ function palmFrondGeometry() {
   return f;
 }
 
-function crownGeometry() {
-  const geometry = new THREE.IcosahedronGeometry(1, 2);
+function crownGeometry(detail = 2) {
+  const geometry = new THREE.IcosahedronGeometry(1, detail);
   const position = geometry.attributes.position;
   for (let i = 0; i < position.count; i++) {
     const x = position.getX(i);
@@ -105,8 +105,19 @@ function crownGeometry() {
     const variation = 1 + 0.065 * Math.sin(x * 13 + z * 8) * Math.cos(y * 11 - z * 4)
       + 0.035 * Math.cos(z * 14 - y * 5);
     position.setXYZ(i, x * variation, y * variation, z * variation);
+    // Few faces look round when they are lit like a ball
+    if (!detail) geometry.attributes.normal.setXYZ(i, x, y, z);
   }
   return geometry;
+}
+
+// The shapes a crown can take, coarse to fine, for render-quality.js
+const crownShapes = [];
+function crownMesh(foliage, count) {
+  for (let detail = 0; detail < 3; detail++) crownShapes[detail] ??= crownGeometry(detail);
+  const mesh = new THREE.InstancedMesh(crownShapes[2], foliage, count);
+  mesh.userData.crownShapes = crownShapes;
+  return mesh;
 }
 
 export function addTrees(group, trees, foliage) {
@@ -117,8 +128,8 @@ export function addTrees(group, trees, foliage) {
   const trunkShape = new THREE.CylinderGeometry(0.09, 0.145, 1, 7);
   const trunk = new THREE.InstancedMesh(trunkShape, trunkMaterial, trees.length);
   const branches = new THREE.InstancedMesh(trunkShape, trunkMaterial, broadleaf.length * 3);
-  const crown = new THREE.InstancedMesh(crownGeometry(), foliage, broadleaf.length * 6);
-  const needles = new THREE.InstancedMesh(crownGeometry(), foliage, conifers.length * 7);
+  const crown = crownMesh(foliage, broadleaf.length * 6);
+  const needles = crownMesh(foliage, conifers.length * 7);
   const frondMaterial = foliage.clone();
   frondMaterial.side = THREE.DoubleSide;
   const fronds = new THREE.InstancedMesh(palmFrondGeometry(), frondMaterial, palms.length * 9);
@@ -210,7 +221,9 @@ export function addTrees(group, trees, foliage) {
 function addSurveyedTrees(records, terrain, foliage) {
   const group = new THREE.Group();
   group.name = 'Lidar trees';
-  const palms = records.filter(([, , , , kind]) => kind === 'p'), broad = records.filter(([, , , , kind]) => kind !== 'p');
+  // Widest broadleaf trees first, so that a lower picture quality can stop after a share of them. The number is the one of the list
+  const numbered = records.map((record, i) => [...record, i]);
+  const palms = numbered.filter(([, , , , kind]) => kind === 'p'), broad = numbered.filter(([, , , , kind]) => kind !== 'p').sort((a, b) => b[3] - a[3] || a[5] - b[5]);
   const bark = new THREE.MeshStandardMaterial({ roughness: .94 }), leaf = new THREE.IcosahedronGeometry(1, 1), spots = leaf.attributes.position;
   for (let i = 0; i < spots.count; i++) {
     const [x, y, z] = [spots.getX(i), spots.getY(i), spots.getZ(i)], v = 1 + .1 * Math.sin(x * 9 + z * 7) * Math.cos(y * 8 - z * 4);
@@ -233,21 +246,26 @@ function addSurveyedTrees(records, terrain, foliage) {
     pose.position.set(x, y, z); pose.scale.set(a, b, c); pose.rotation.set(0, yaw, 0); pose.updateMatrix();
     mesh.setMatrixAt(i, pose.matrix); mesh.setColorAt(i, color);
   };
-  [...broad, ...palms].forEach(([x, z, h, r, kind], i) => {
+  [...palms, ...broad].forEach(([x, z, h, r, kind, number], i) => {
     const tall = h * (kind === 'p' ? .95 : .66), girth = kind === 'p' ? 1.25 : THREE.MathUtils.clamp(.5 + r * .3, .7, 3.2);
-    place(trunks, i, x, terrain.heightAt(x, z) + tall / 2, z, girth, tall, girth, i, tint.setHex(kind === 'p' ? 0x9a8a70 : 0x85735b));
+    place(trunks, i, x, terrain.heightAt(x, z) + tall / 2, z, girth, tall, girth, number, tint.setHex(kind === 'p' ? 0x9a8a70 : 0x85735b));
   });
   let next = 0;
-  broad.forEach(([x, z, h, r], i) => {
+  const until = [0];
+  broad.forEach(([x, z, h, r, , number], i) => {
     // A broad crown sits high on its trunk, a slender one reaches down. Clumps turn round the middle, the last ones higher up
-    const depth = Math.min(h * .72, Math.max(1.5 * r, h * .42)), middle = terrain.heightAt(x, z) + h - depth / 2, tone = .7 + (i * .618 % 1) * .26, n = parts[i] - 1;
-    place(crowns, next++, x, middle + depth * .1, z, r * .62, depth * .4, r * .62, i, tint.setScalar(tone));
+    const depth = Math.min(h * .72, Math.max(1.5 * r, h * .42)), middle = terrain.heightAt(x, z) + h - depth / 2, tone = .7 + (number * .618 % 1) * .26, n = parts[i] - 1;
+    place(crowns, next++, x, middle + depth * .1, z, r * .62, depth * .4, r * .62, number, tint.setScalar(tone));
     for (let k = 0; k < n; k++) {
-      const upper = n > 5 && k >= 5, turn = i * 1.93 + (upper ? .6 + (k - 5) * 2.094 : k * 6.283 / Math.min(n, 5)), out = r * (upper ? .34 : .53), size = n > 3 ? .43 : .52;
+      const upper = n > 5 && k >= 5, turn = number * 1.93 + (upper ? .6 + (k - 5) * 2.094 : k * 6.283 / Math.min(n, 5)), out = r * (upper ? .34 : .53), size = n > 3 ? .43 : .52;
       place(crowns, next++, x + Math.sin(turn) * out, middle + depth * (upper ? .2 : -.1 + .05 * (k % 3)), z + Math.cos(turn) * out,
         r * (size + .05 * (k % 2)), depth * (.27 + .04 * (k % 2)), r * (size + .03 * (k % 3)), turn, tint.setScalar(tone * (.84 + .09 * (k % 4))));
     }
+    until.push(next);
   });
+  crowns.userData.crownShapes = [crownGeometry(0), leaf, leaf];
+  crowns.userData.largestFirst = (share) => until[Math.round(broad.length * share)];
+  trunks.userData.largestFirst = (share) => palms.length + Math.round(broad.length * share);
   palms.forEach(([x, z, h, r], i) => {
     for (let k = 0; k < 8; k++) place(fans, i * 8 + k, x, terrain.heightAt(x, z) + h * .95, z, r * .62, r * (1 + .12 * (k % 3)), r * (1.05 - .1 * (k % 3)), i + k * .785, tint.setScalar(.73 + (k % 3) * .14));
   });
@@ -303,7 +321,7 @@ export function buildLandscape(data, layout) {
 
 function addShrubs(group, shrubs, terrain, foliage) {
   if (!shrubs.length) return;
-  const crowns = new THREE.InstancedMesh(crownGeometry(), foliage, shrubs.length * 3);
+  const crowns = crownMesh(foliage, shrubs.length * 3);
   crowns.name = 'Bridge-bank shrub crowns';
   crowns.castShadow = crowns.receiveShadow = true;
   const pose = new THREE.Object3D();

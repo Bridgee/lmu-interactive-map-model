@@ -2,7 +2,8 @@ import { registerStopLine } from './campus-transport.js';
 import { campusRoadScope } from './campus-road-scope.js';
 import { bindGarageSurface } from './campus-mobility-areas.js';
 import * as THREE from './vendor/three/three.module.min.js';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { garageInterior } from './garage-interior.js?v=b3g';
+import { addTrees } from './landscape.js?v=quality';
 import { drapedStrip } from './campus-terrain.js';
 import { cutSurfaceOpening } from './terrain-grid.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
@@ -18,7 +19,6 @@ deckConcrete.userData.gisFinish = { id: 'ground/concrete/lot-l-deck', kind: 'con
   color_srgb: '#a6a195', textures: {}, uv_basis: null };
 const trim = material(0x5b5d55);
 const dark = material(0x4a4840);
-const garageShade = material(0x333833);
 const tubeCover = material(0xb7b7a7);
 const paving = material(0x8e8b80);
 const hedge = material(0x526746);
@@ -84,6 +84,8 @@ export function drollingerGarageGrade(field, garage, reference) {
         height=THREE.MathUtils.lerp(height,Math.min(height,y),blend*(1-THREE.MathUtils.smoothstep(inside,.2,2.1)));
       }
     }
+    // Behind the vehicle portal the bank ends at the retained wall, no earth stands on the parking level.
+    if (z>-11.2 && z<3.2 && x>-427 && x<-412.35+(z+11.37)*.289) height=Math.min(height,garage.upper_floor_elevation_m-reference-.12);
     const reveal=garage.east_reveal;
     if (reveal) {
       const [w,n,e,s]=reveal.bounds_xz_m;
@@ -248,15 +250,17 @@ function bays(group, ends, intervals, lower, upper, roof) {
     segment('Lot L · solid concrete wall panel',concrete,previous,from,lower-.75,header,.37);
     if (to>from) {
       const span=Math.ceil((to-from)*length/6.5);
-      beam(group,'Lot L · recessed parking bay interior',garageShade,recess(from,4.8),recess(to,4.8),
-        lower+.018,header+.12,.095);
+      for (let i=0;i<span;i++) for (const [level,floor,top] of [[0,lower-.70,lowerHead+.06],[1,upper+.02,header+.06]]) {
+        beam(group,'Lot L · recessed parking bay interior',garageInterior(i*2+level),
+          recess(THREE.MathUtils.lerp(from,to,i/span),level?1.35:.34),recess(THREE.MathUtils.lerp(from,to,(i+1)/span),level?1.35:.34),floor,top,.095);
+      }
       for (let i=1;i<span;i++) {
         const t=THREE.MathUtils.lerp(from,to,i/span);
         segment('Lot L · recessed concrete column',concrete,t-.27/length,t+.27/length,lower-.12,header,.44);
       }
       for (let i=0;i<span;i++) {
         const t = THREE.MathUtils.lerp(from,to,(i+.5)/span);
-        beam(group,'Lot L · linear light below roof',tubeCover,recess(t-1.12/length,1.57),recess(t+1.12/length,1.57),
+        beam(group,'Lot L · linear light below roof',tubeCover,recess(t-1.12/length,.86),recess(t+1.12/length,.86),
           header-.045,header+.015,.078);
       }
       segment('Lot L · upper opening metal rail',trim,from,to,upperSill+.05,upperSill+.102,.046);
@@ -707,8 +711,9 @@ export function buildDrollingerGarage(field, spec, terrain, tintRing) {
   for (const p of garage.interior_columns_xz_m) {
     beam(group,'Lot L · concrete parking column',concrete,[p[0]-.24,p[1]],[p[0]+.24,p[1]],lower-.1,roof-.43,.48);
   }
-  beam(group,'Lot L · shaded interior wall return',dark,[-427.0,2.9],[-408.55,2.9],upper-.12,roof-.43,.20);
-  beam(group,'Recycling Center · recessed loading wall',dark,[-542.9,107.6],[-542.9,126.8],lower-.1,upper-.31,.18);
+  for (const [i,x] of [-427.0,-420.85,-414.7].entries()) beam(group,'Lot L · lit parking level behind the portal',garageInterior(i,i===1),
+    [x,2.9],[x+6.15,2.9],upper-.12,roof-.43,.20);
+  beam(group,'Recycling Center · recessed loading wall',material(0x7a7568),[-542.9,107.6],[-542.9,126.8],lower-.1,upper-.31,.18);
   const [tx,tz]=main.tower_xz_m;
   beam(group,'Lot L · stair tower',concrete,[tx-1.14,tz],[tx+1.14,tz],lower-.40,roof+2.2,2.62);
   beam(group,'Lot L · stair tower opening',dark,[tx-.40,tz-1.32],[tx+.40,tz-1.32],roof-.11,roof+1.10,.053);
@@ -721,7 +726,7 @@ export function buildDrollingerGarage(field, spec, terrain, tintRing) {
       const surfacing=THREE.MathUtils.lerp(.025,finishLift,THREE.MathUtils.smoothstep(Math.hypot(x-endX,z-endZ),.25,5));
       return THREE.MathUtils.lerp(terrain.heightAt(x,z),local(elevation),blend)+surfacing;
     }};
-    pavement(surface,approach.apron_xz_m,approach===main && portal ? groundMaterial('asphalt',0x96918a) : paving,approach.label,0);
+    pavement(surface,approach.apron_xz_m,approach===main && portal ? groundMaterial('asphalt') : paving,approach.label,0);
   }
   for (const ring of main.island_rings_xz_m) {
     pavement(terrain,ring,plants,'Lot L · entrance planting island',.34);

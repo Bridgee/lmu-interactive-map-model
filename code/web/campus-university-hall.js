@@ -1,5 +1,6 @@
 import { bindGarageSurface } from './campus-mobility-areas.js';
 import * as THREE from './vendor/three/three.module.min.js';
+import { garageInterior, garageSoffit } from './garage-interior.js?v=b3g';
 import { signLettering } from './campus-sign-lettering.js';
 import { makeFlag } from './campus-central.js?v=malone-yard';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
@@ -348,9 +349,9 @@ export function buildUniversityArrival(layout, terrain) {
     const yaw = Math.atan2(ux, uz);
     part('Garage portal · overhead concrete header', cube, concrete,
       point(length + 0.30, 0, inside + clear + 0.42), [width + 0.44, 0.88, 0.87]).rotation.y = yaw;
-    part('Garage portal · shadowed interior', cube, dark,
+    part('Garage portal · lit parking level behind', cube, garageInterior(2, true),
       point(end, 0, inside + clear / 2), [width, clear + 0.15, 0.29]).rotation.y = yaw;
-    part('Garage portal · underside of slab', cube, dark,
+    part('Garage portal · underside of slab', cube, garageSoffit,
       point(length + 2.06, 0, inside + clear), [width, 0.12, 4.06]).rotation.y = yaw;
     const groundTop = ramp.surround_elevation_m - terrain.referenceElevation;
     const thickness = Math.max(0.39, groundTop - inside - clear);

@@ -4,7 +4,7 @@ import { tintRing } from './campus-fields.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js';
 import { roadText, stallMark } from './daum-approach.js';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 import { signLettering } from './campus-sign-lettering.js';
 
 const meshColor = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.94, side: THREE.DoubleSide });

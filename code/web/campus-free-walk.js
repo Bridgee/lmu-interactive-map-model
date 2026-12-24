@@ -2,6 +2,9 @@ import * as THREE from './vendor/three/three.module.min.js';
 
 const stepLength = 0.22;
 const stepRise = 0.34;
+const seatRise = 0.66;      // a concrete seat wall can be stepped onto and off, anything else of that height blocks
+const glideReach = 1.1;
+const glide = [[.61,.82],[1.22,.34]];   // turn in radians and share of the step, to pass a post, a trunk or an oblique edge
 // A landing can overlap the first tread at a turn. The next sample may
 // reach the tread below it, but only identified stair treads get this allowance.
 const stairDropAllowance = 0.06;
@@ -125,6 +128,7 @@ export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight
   const outside = spatialIndex([...new Set(obstacles)].map(twoSidedMesh));
   const solidsNear = spatialIndex([...new Set(solids)].map(twoSidedMesh));
   const ray = new THREE.Raycaster();
+  ray.layers.enableAll();
   const down = new THREE.Vector3(0, -1, 0);
   const up = new THREE.Vector3(0, 1, 0);
   const normal = new THREE.Vector3();
@@ -189,7 +193,7 @@ export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight
     for (const { point, object, face } of hits) {
       const upward = normal.copy(face.normal).transformDirection(object.matrixWorld).y;
       if (upward <= .05 || (point.y < feet - tolerance && (!object.userData.walkStair || upward < .55))) continue;
-      if (result === null || point.y > result) result = point.y;
+      if (result === null || point.y > result) { result = point.y; support = object; }
     }
     return result;
   }
@@ -245,14 +249,33 @@ export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight
     return best;
   }
 
-  function leg(point, dx, dz) {
+  let support = null, side = 0;                    // object under the last floor, side on which the walker is passing an obstacle
+  function leg(point, dx, dz, seat = false) {
     const [x, y, z] = point;
     const feet = y - eyeHeight;
-    const landing = floor(x + dx, z + dz, feet, stepRise, stairDropAllowance);
+    const landing = floor(x + dx, z + dz, feet, seat ? seatRise : stepRise, stairDropAllowance);
+    if (seat) {                                   // up onto a seat wall, or down from the one stood on
+      if (landing === null) return null;
+      const onto = support?.userData.walkSeat;
+      if (!onto && (floor(x, z, feet, .05) === null || !support?.userData.walkSeat)) return null;
+    }
     if (landing === null || !permits(x+dx,z+dz,landing)
       || !allowed(x+dx/2,z+dz/2,(feet+landing)/2)
-      || blocks(x,z,Math.min(feet,landing),dx,dz)) return null;
+      || blocks(x,z,seat ? Math.max(feet,landing) : Math.min(feet,landing),dx,dz)) return null;
     return [x + dx, landing + eyeHeight, z + dz];
+  }
+
+  // Round a post, a trunk or a corner: to one side only when the way ahead opens within about a metre. A wall or a rail
+  // stops the walker, who does not slide along it. The side is kept until the way is open, so that nobody swings to and fro.
+  function around(point, dx, dz) {
+    for (const way of side ? [side] : [1, -1]) for (const [turn, share] of glide) {
+      const c = Math.cos(turn) * share, s = Math.sin(turn) * share * way;
+      const u = dx * c - dz * s, v = dx * s + dz * c, first = leg(point, u, v), tries = Math.ceil(glideReach / Math.hypot(u, v));
+      for (let next = first, i = 0; next && i < tries; next = leg(next, u, v), i++) {
+        if (leg(next, dx, dz)) { side = way; return first; }
+      }
+    }
+    return null;
   }
 
   function supportedPosition([x, y, z], tolerance) {
@@ -279,8 +302,9 @@ export function makeFreeWalk({ scene, buildings, bounds, groundHeight, eyeHeight
       const count = Math.max(1, Math.ceil(metres / stepLength));
       const dx = x * metres / count, dz = z * metres / count;
       for (let i = 0; i < count; i++) {
-        const next = leg(point, dx, dz)
-          ?? (dx && dz ? leg(point, dx, 0) ?? leg(point, 0, dz) : null);
+        let next = leg(point, dx, dz) ?? leg(point, dx, dz, true);
+        if (next) side = 0;
+        else next = (dx && dz ? leg(point, dx, 0) ?? leg(point, 0, dz) : null) ?? around(point, dx, dz);
         if (!next) break;
         point = next;
       }

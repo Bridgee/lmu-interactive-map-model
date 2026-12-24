@@ -42,6 +42,7 @@ export function makeWalkAvatar({ scene, eye, figures, cameraClearance, terrain, 
   const camera = eye.clone();
   const group = new THREE.Group();
   group.name = 'Walking mascot';
+  group.userData.moves = true;
   group.visible = false;
   scene.add(group);
   const heading = new THREE.Vector3();

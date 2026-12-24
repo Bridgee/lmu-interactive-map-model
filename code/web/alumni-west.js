@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { tintRing } from './campus-fields.js?v=lot-g-surface';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 import { drapedStrip } from './campus-terrain.js';
 import { signLettering } from './campus-sign-lettering.js';
 

@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { addTrees } from './landscape.js';
+import { addTrees } from './landscape.js?v=quality';
 import { buildGardenGrasses } from './interfaith-garden.js';
 import { drapedStrip } from './campus-terrain.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';

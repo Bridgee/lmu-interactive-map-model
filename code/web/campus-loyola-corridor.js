@@ -1,12 +1,12 @@
 import { registerStopLine } from './campus-transport.js';
 import { indexParkingPaint, stallBands } from './campus-parking-stalls.js';
 import * as THREE from './vendor/three/three.module.min.js';
-import { stopMark } from './campus-streetscape.js?v=loyola-corridor';
+import { stopMark } from './campus-streetscape.js?v=b3w';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js';
 import { roadText } from './daum-approach.js';
 import { tintRing } from './campus-fields.js';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 
 const solid = (color) => new THREE.MeshStandardMaterial({ color, roughness: .96, side: THREE.DoubleSide });
 const white = solid(0xece4d2);

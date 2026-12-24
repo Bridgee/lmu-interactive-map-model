@@ -3,7 +3,7 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { addSandVolleyball, tintRing } from './campus-fields.js?v=daum-approach';
 import { drapedStrip } from './campus-terrain.js';
 import { signLettering } from './campus-sign-lettering.js';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 
 const finish = (color) => new THREE.MeshStandardMaterial({ color, roughness:.93, side:THREE.DoubleSide });
 const paleConcrete = finish(0xcac2b2);

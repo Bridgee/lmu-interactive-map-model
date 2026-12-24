@@ -328,6 +328,7 @@ function surface(group, name, material, positions) {
 }
 
 export function addJesuitCommonsPath(data, layout) {
+  for (const way of data.highways) if (layout?.walk_finish?.ways.includes(way.id)) way.surface = layout.walk_finish.surface;
   const path = layout?.door_path;
   if (!path || data.route_endpoints.walk.some(({ id }) => id === path.end.id)) return;
   const id = 'lmu/jesuit/commons-exterior-entry';
@@ -400,6 +401,7 @@ export function buildJesuitGround(terrain, layout) {
   const brick = groundMaterial('pavers', 0xb9a68b);
   const mulch = groundMaterial('soil', 0x5b4a37);
   const lawn = groundMaterial('grass', 0x718655);
+  const drive = groundMaterial('pavers', 0xb8937d);
   if(layout.rear_lane) rearLane(group,terrain,layout.rear_lane,concrete);
   if(layout.canisius_terrace){
     const terrace=layout.canisius_terrace;
@@ -436,10 +438,19 @@ export function buildJesuitGround(terrain, layout) {
   }
 
   for (const { name, ring_xz_m, finish: type } of layout.surfaces) {
-    const patch = tintRing(ring_xz_m, [], terrain, type === 'paver' ? .215 : .10,
-      { concrete, paver: brick, lawn, mulch }[type], name);
+    const patch = tintRing(ring_xz_m, [], terrain, type === 'paver' || type === 'drive' ? .215 : name.includes('statue') ? .125 : .10,
+      { concrete, paver: brick, drive, lawn, mulch }[type], name);
     setGroundUV(patch.geometry);
     group.add(patch);
+  }
+  if (layout.equipment_yard) {
+    const { walls_xz_m, height_m, unit_xz_m: [x, z], unit_size_m: [w, h, d] } = layout.equipment_yard;
+    for (const [a, b] of walls_xz_m) {
+      const edge = frameAlong(a, b), [u, , v] = edge.at(.5, 0), y = terrain.heightAt(u, v);
+      box(group, 'Jesuit Community · equipment yard wall', stucco, edge.at(.5, y + height_m / 2 - .1), [edge.width + .24, height_m + .2, .24], edge.yaw).userData.walkBlocker = true;
+      box(group, 'Jesuit Community · equipment yard coping', cap, edge.at(.5, y + height_m + .03), [edge.width + .3, .06, .3], edge.yaw);
+    }
+    box(group, 'Jesuit Community · equipment unit', metal, [x, terrain.heightAt(x, z) + h / 2, z], [w, h, d]).userData.walkBlocker = true;
   }
   const seams = [];
   for (const [a, b, width] of layout.walks) {

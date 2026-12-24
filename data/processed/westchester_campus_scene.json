@@ -7121,6 +7121,60 @@
       "name": "Bruce Featherston Life Sciences Building",
       "footprint_xz_m": [
         [
+          -137.4,
+          57.3
+        ],
+        [
+          -137.4,
+          66.6
+        ],
+        [
+          -133.5,
+          66.6
+        ],
+        [
+          -133.5,
+          81.69
+        ],
+        [
+          -92.797,
+          81.638
+        ],
+        [
+          -92.926,
+          -29.084
+        ],
+        [
+          -110.5,
+          -29.051
+        ],
+        [
+          -110.5,
+          6.388
+        ],
+        [
+          -120.5,
+          6.399
+        ],
+        [
+          -120.5,
+          33.841
+        ],
+        [
+          -108,
+          33.83
+        ],
+        [
+          -108,
+          57.3
+        ],
+        [
+          -137.4,
+          57.3
+        ]
+      ],
+      "footprint_source_xz_m": [
+        [
           -137.851,
           60.928
         ],
@@ -7181,6 +7235,7 @@
           60.928
         ]
       ],
+      "footprint_basis": "Ground-floor walls from USGS B23 lidar: west walls x -110.5 and -120.5, courtyard glazing x -108.0 behind the hung screen, south wing z 57.3 with the upper floors behind z 60.9, west end x -133.5. The outer line at x -140.9 was the photovoltaic canopy. The OpenStreetMap outline is kept in footprint_source_xz_m.",
       "height_m": 14.75,
       "height_source": "lidar_roof_and_dem",
       "target": true

@@ -1,11 +1,11 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { regentsFanProfile } from './campus-central.js?v=regents-fan';
 import { mappedStairProfile } from './campus-stairs.js?v=garden-steps';
-import { drapedStrip } from './campus-terrain.js?v=walking-finish';
+import { drapedStrip } from './campus-terrain.js?v=ground-extent-2';
 import { campusNetwork, directedEdgeId, direction, hasModeledStairs, isOutdoorSegment } from './campus-routing.js?v=westchester-access';
 import { tintRing } from './campus-fields.js?v=lot-g-surface';
 import { campusRoadScope } from './campus-road-scope.js';
-import { clipSegment } from './model.js?v=westchester-access';
+import { clipSegment } from './model.js?v=b5m';
 import { groundKind, groundMaterial, mappedGroundKind, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 import { LAYER_CLEARANCE, corridorLayerId, keepAboveGround, trafficLayerId } from './campus-map-layers.js';
 import { drawLanes, laneMiddle } from './campus-lanes.js';
@@ -281,7 +281,9 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
   const pavementSegments = new Map();
   const crossingEnds=new Set(data.highways.filter(way=>way.footway==='crossing').flatMap(way=>[way.osm_node_ids[0],way.osm_node_ids.at(-1)]));
   const scope = data.view_bbox_xz_m;
-  const campus = campusRoadScope(data.campus_boundary);
+  const inCampus = campusRoadScope(data.campus_boundary);
+  // No surface beyond the drawn ground
+  const campus = { ...inCampus, segments: (a, b) => inCampus.segments(a, b).filter(([p, q]) => !terrain.within || terrain.within((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)) };
   const paving = new Map();
   const verge = new Map();
   const positionsFor = (palette, color) => {

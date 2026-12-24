@@ -2,7 +2,7 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { tintRing } from './campus-fields.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 
 const shade = (color) => new THREE.MeshStandardMaterial({color,roughness:.95,side:THREE.DoubleSide});
 const bark = shade(0x736b55);

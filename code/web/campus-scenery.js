@@ -25,10 +25,12 @@ function surfaceHeight(record, x, z) {
   return THREE.MathUtils.lerp(above, below, v - j);
 }
 
-function terrainRing(record, inner, reference, fineHeight, blendWidth) {
+function terrainRing(record, inner, reference, fineHeight, blendWidth, seamStep = 0) {
   const [west, north, east, south] = record.bounds_xz_m;
-  const xs = gridAxis(record.columns, west, east, [inner[0], inner[2]]);
-  const zs = gridAxis(record.rows, north, south, [inner[1], inner[3]]);
+  // Close vertices along the seam, so that no sky shows between this ring and the finer ground inside it
+  const along = (from, to) => (seamStep ? Array.from({ length: Math.ceil((to - from) / seamStep) + 1 }, (_, i) => Math.min(to, from + i * seamStep)) : [from, to]);
+  const xs = gridAxis(record.columns, west, east, along(inner[0], inner[2]));
+  const zs = gridAxis(record.rows, north, south, along(inner[1], inner[3]));
   const positions = new Float32Array(xs.length * zs.length * 3);
   const uv = new Float32Array(xs.length * zs.length * 2);
   const indices = [];
@@ -82,7 +84,7 @@ function boundaryMeasure(ring, x, z) {
 
 function outsideSkin(ground, record, campus) {
   // Reuse the local DEM triangles so the transition cannot intersect the ground mesh.
-  const geometry = ground.surface.geometry.clone();
+  const geometry = (ground.wholeGeometry ?? ground.surface.geometry).clone();
   const position = geometry.attributes.position;
   const texture = new Float32Array(position.count * 2);
   const mask = new Float32Array(position.count);
@@ -90,7 +92,7 @@ function outsideSkin(ground, record, campus) {
     const x = position.getX(i);
     const z = position.getZ(i);
     texture.set(textureCoords(record, x, z), i * 2);
-    mask[i] = THREE.MathUtils.smoothstep(boundaryMeasure(campus, x, z), 8, 70);
+    mask[i] = THREE.MathUtils.smoothstep(boundaryMeasure(campus, x, z), 5, 22);
     position.setY(i, position.getY(i) + 0.045);
   }
   geometry.setAttribute('uv', new THREE.BufferAttribute(texture, 2));
@@ -325,7 +327,7 @@ export async function loadCampusScenery(url, ground, bounds, origin, campus) {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 8;
     const geometry = terrainRing(tile, innerBounds[index], ground.referenceElevation,
-      innerHeights[index], index === 0 ? 240 : 1600);
+      innerHeights[index], index === 0 ? 240 : 1600, index === 0 ? 8 : 0);
     const mesh = new THREE.Mesh(geometry, scenerySurface(texture, uniforms));
     mesh.name = index === 0 ? 'Westchester and Playa Vista vicinity' : 'Los Angeles basin and coastline';
     group.add(mesh);

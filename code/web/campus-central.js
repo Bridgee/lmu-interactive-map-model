@@ -6,7 +6,7 @@ import { buildLionsDenCourtyard } from './lions-den-court.js?v=lions-den';
 import { buildMaloneTerraceRamp } from './malone-terrace-ramp.js';
 import { buildMaloneLairPatio } from './malone-lair-patio.js?v=october-2026';
 import { MALONE_WEST_APRON_LIFT } from './campus-central-buildings.js?v=malone-west-entrance';
-import { stopMark } from './campus-streetscape.js';
+import { stopMark } from './campus-streetscape.js?v=b3w';
 import { drapedStrip } from './campus-terrain.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 

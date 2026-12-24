@@ -1,9 +1,9 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildMappedStairs, mappedStairProfile } from './campus-stairs.js';
+import { mappedStairProfile } from './campus-stairs.js';
 import { drapedStrip } from './campus-terrain.js';
 import { tintRing } from './campus-fields.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 
 const box = new THREE.BoxGeometry(1,1,1);
 const round = new THREE.CylinderGeometry(1,1,1,10);
@@ -37,15 +37,15 @@ export function applyArcOfTimeSurvey(data,layout) {
 
 export function gradeArcOfTimeStair(layout, datum) {
   if (!layout || !Number.isFinite(datum)) return null;
-  const profile=layout.steps.ground_profile_z_elevation_m;
+  const { ground_profile_z_elevation_m:profile, span_x_m:[west,east] }=layout.steps;
   return (x,z,elevation)=>{
-    const offset=Math.abs(x+139.12);
-    if(offset>2.25||z<=profile[0][0]||z>=profile.at(-1)[0]) return elevation;
+    const offset=Math.max(west-x,x-east,0);
+    if(offset>.45||z<=profile[0][0]||z>=profile.at(-1)[0]) return elevation;
     const index=profile.findIndex(([position])=>position>=z);
     const [a,h1]=profile[index-1], [b,h2]=profile[index];
     const localElevation=THREE.MathUtils.lerp(h1,h2,(z-a)/(b-a))-datum;
     const edge=Math.min(z-profile[0][0],profile.at(-1)[0]-z);
-    const weight=(1-THREE.MathUtils.smoothstep(offset,1.52,2.25))*THREE.MathUtils.smoothstep(edge,0,1.4);
+    const weight=(1-THREE.MathUtils.smoothstep(offset,0,.45))*THREE.MathUtils.smoothstep(edge,0,1.4);
     return THREE.MathUtils.lerp(elevation,localElevation,weight);
   };
 }
@@ -55,7 +55,7 @@ function stairGround(terrain,layout) {
   return {heightAt:(x,z)=>survey(x,z,terrain.heightAt(x,z))+pavementLift-.25};
 }
 
-// Count the bottom landing as a surface. Three risers need four elevations.
+// Count the bottom landing as a surface: one more level than there are risers.
 const treadCount = layout => layout.steps.count + 1;
 
 export function arcOfTimeStairs(data,terrain,layout) {
@@ -102,14 +102,34 @@ function shoulder(points,offset) {
   });
 }
 
+// The steps run without a break from the planting bed to the low wall beside the Life Sciences ramp
+function addWideSteps(group,{count,run,rise,elevation,pointAt},layout,terrain) {
+  const [west,east]=layout.steps.span_x_m, middle=(west+east)/2, name='Arc of Time · wide concrete steps';
+  for (let i=0;i<count;i++) {
+    const {z}=pointAt((i+.5)*run);
+    const step=part(group,name,box,surface.concrete,middle,elevation(i)-(rise+.3)/2,z,east-west,rise+.3,run+.02);
+    step.userData.walkSurface=step.userData.walkStair=true;
+  }
+  const foot=pointAt(run*.8).z, head=pointAt(run*(count-.6)).z, low=elevation(0)+.92, high=elevation(count-1)+.92;
+  for (const x of [west+.12,-137.55,east-.12]) {
+    for (const [z,y] of [[foot,low],[head,high]]) part(group,name+' · handrail post',round,surface.steel,x,y-.46,z,.024,.92,.024);
+    const rail=part(group,name+' · handrail',round,surface.steel,x,(low+high)/2,(foot+head)/2,.024,Math.hypot(high-low,head-foot)+.3,.024);
+    rail.rotation.x=Math.sign(head-foot)*Math.atan2(Math.abs(head-foot),high-low);
+  }
+  // Paving between the walk, the wall and the bed, level with the walk
+  for (const [x1,z1,x2,z2] of [[-137.66,-42.3,east,-22.2],[-137.66,-19.85,east,-15.8],[west,-28.2,-140.55,-22.2],[west,-19.85,-140.55,-15.8]])
+    for (let z=z1;z<z2-.01;z+=1.6) {
+      const pad=tintRing([[x1,z],[x1,Math.min(z+1.6,z2)],[x2,Math.min(z+1.6,z2)],[x2,z]],[],terrain,pavementLift-.004,surface.concrete,'Arc of Time · paving beside the walk');
+      setGroundUV(pad.geometry); pad.receiveShadow=true; pad.userData.walkFinish=pad.userData.gradeSupport=true; group.add(pad);
+    }
+}
+
 export function buildArcOfTime(terrain,data,layout) {
   const group=new THREE.Group(), vegetation=new THREE.Group();
-  group.name='Arc of Time · curved path, three-riser link and garden edges';
+  group.name='Arc of Time · curved path, wide steps and garden edges';
   vegetation.name='Arc of Time · trees and gardens beside Seaver';
   const steps = data.highways.find(({id})=>id===layout.steps.way);
-  if (steps) group.add(buildMappedStairs(steps,stairGround(terrain,layout),{
-    label:'Arc of Time · concrete steps at the Foley approach',width_m:layout.steps.width_m,model_treads:treadCount(layout),
-  }));
+  if (steps) addWideSteps(group,mappedStairProfile(steps,stairGround(terrain,layout),treadCount(layout)),layout,terrain);
   for(const entry of layout.lines) {
     if(entry.id===layout.steps.way) continue;
     const way=data.highways.find(({id})=>id===entry.id);

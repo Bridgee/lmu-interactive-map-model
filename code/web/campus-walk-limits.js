@@ -19,7 +19,6 @@ function area(ring, holes = [], topsAt = null) {
 }
 
 const noPedestrianAccess = new Set(['no','private','customers','permit','residents','destination']);
-const footways = new Set(['footway','path','pedestrian','steps','cycleway']);
 
 export function alignOutdoorWalkStops(data, layout) {
   for (const {way:id,node,towards_node:previous,metres} of layout?.end_clearances ?? []) {
@@ -97,7 +96,7 @@ export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
   // Block starts in that strip too, including after a camera or mode change.
   const ridge = sites?.west_perimeter?.fences.find(f=>f.id==='way/817063227');
   if (ridge) {
-    const line=ridge.line_xz_m;
+    const line=ridge.mapped_line_xz_m ?? ridge.line_xz_m;
     add([...line,[-614,line.at(-1)[1]],[-614,line[0][1]]],[],()=>Infinity);
   }
   // A player re-entering Walk mode must not start in the slivers of
@@ -130,11 +129,10 @@ export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
       add(water.ring_uv_m.map(([u,v])=>frame.point(u,v)),[],()=>level+.25);
     }
   }
-  // Use explicit pedestrian access tags. Private vehicular service tags alone do
-  // not establish the extent of a pedestrian restriction on adjacent ground.
+  // Only a way that explicitly forbids people on foot is closed. A walk tagged private stays out of
+  // routes and keeps its tag, but it is no wall: the open lawn on both sides of it can be walked.
   for (const way of data.highways ?? []) {
-    if (!noPedestrianAccess.has(way.foot)
-      && !(footways.has(way.highway) && !way.foot && noPedestrianAccess.has(way.access))) continue;
+    if (!noPedestrianAccess.has(way.foot)) continue;
     const line = way.centerline_xz_m;
     const half = (Number.parseFloat(way.width) || 1.55)/2;
     for (let i = 1; i < line.length; i++) {

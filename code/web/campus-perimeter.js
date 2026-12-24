@@ -2,7 +2,7 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { sheaFrame } from './campus-shea-terrace.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 
 const cube = new THREE.BoxGeometry();
 const finish = color => new THREE.MeshStandardMaterial({color, roughness:.88});
@@ -180,37 +180,18 @@ export function addWestPerimeter(group,terrain,spec,hall,tintRing,edges) {
     mesh.receiveShadow=true;
     group.add(mesh);
   }
-  // Local context only. None of these meshes enters the navigation graph.
-  const [campion]=spec.roads;
-  const circle=campion.line_xz_m[0];
-  const apron=Array.from({length:48},(_,i)=>[circle[0]+spec.turnaround.radius_m*Math.cos(i*Math.PI/24),
-    circle[1]+spec.turnaround.radius_m*Math.sin(i*Math.PI/24)]);
-  group.add(tintRing(apron,[],terrain,.122,groundMaterial('asphalt',0x88847a),'Campion Drive · turning circle'));
-  for(const road of spec.roads) {
-    // One ribbon with a shared mitre at each bend avoids cracks between quads.
-    const line=road.line_xz_m;
-    const normals=line.slice(1).map((p,i)=>[(p[1]-line[i][1])/length(p,line[i]),(line[i][0]-p[0])/length(p,line[i])]);
-    const edge=width=>line.map((p,i)=>{
-      const a=normals[i-1]??normals[0],b=normals[i]??normals.at(-1);
-      const k=width/(1+a[0]*b[0]+a[1]*b[1]);
-      return p.map((x,j)=>x+(a[j]+b[j])*k);
-    });
-    for(const [w,lift,mat] of [[road.width_m+.48,.088,stone],[road.width_m,.108,groundMaterial('asphalt',0x88847a)]]) {
-      group.add(tintRing([...edge(w/2),...edge(-w/2).reverse()],[],terrain,lift,mat,road.label));
-    }
-  }
   const layout=spec.upper_edge;
   const [first,last]=layout.posts_xz_m;
   for(let i=0;i<layout.post_count;i++) {
     const p=mix(first,last,i/(layout.post_count-1));
+    if(terrain.within && !terrain.within(...p)) continue;
     span([p[0]-.105,p[1]],[p[0]+.105,p[1]],h(p)-.06,h(p)+.72,.21,stone,'Altavan · short post');
   }
   const lawn=groundMaterial('grass',0x829555);
-  group.add(tintRing([uv([76,-261]),[-628,216],[-657,311],[-663,356],[-663,391],
-    [-698,414],[-751,434],[-759,447],[-742,480],uv([77,54])],[],terrain,.032,lawn,'Altavan · grass slope'));
-  paint([[-658,318.3],[-662,318.3]],3.6,.098,'concrete',0xc7bdab,'Altavan · verge pad');
-  paint([[-748,437],[-751,433]],5.6,.138,'concrete',0xc7bdab,'Campion · closed fence apron');
+  // The slope ends where the drawn ground ends, a straight line 27 m from the wall.
+  group.add(tintRing([[76,-261],[100.15,-251],[100.15,10],[94,20],[77,54]].map(uv),[],terrain,.032,lawn,'University Hall · east grass slope'));
   function bush(p,i) {
+    if(terrain.within && !terrain.within(...p)) return;
     pose.position.set(p[0],h(p)+.33,p[1]);
     pose.scale.set(.62+.17*Math.sin(i),.51+.09*Math.cos(i),.7);
     pose.rotation.set(0,i*1.32,0);

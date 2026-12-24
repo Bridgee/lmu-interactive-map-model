@@ -6,7 +6,7 @@ import { groundMaterial } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { finishFacilitiesBuilding, finishPereiraAnnex } from './campus-facilities.js?v=pereira-annex-rear';
-import { buildJesuitInfill } from './jesuit-community.js?v=canisius-terrace';
+import { buildJesuitInfill } from './jesuit-community.js?v=levels';
 import { finishSouthHallFrontage } from './campus-eastern-aisle.js?v=east-annex-aisle';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);

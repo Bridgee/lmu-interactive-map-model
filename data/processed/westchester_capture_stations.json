@@ -24837,6 +24837,60 @@
       ]
     },
     {
+      "id": "LSB-CO-FACADE",
+      "kind": "reference",
+      "status": "available",
+      "label": "CO Architects · Life Sciences facades",
+      "xz_m": [
+        -150.0,
+        60.0
+      ],
+      "lonlat": null,
+      "feature_ids": [
+        "way/703233794",
+        "lmu/place/hannon-courtyard"
+      ],
+      "position_basis": "Approximate view point for the west and courtyard faces.",
+      "source_imagery_date": null,
+      "detail": "Project page with photographs, provided by the user on 2026-12-23. Photographs used to read the zinc cladding, curtain wall rows, hung screen, podium planting and west stair. The page text names no facade systems.",
+      "views": [
+        {
+          "heading_degrees": 89,
+          "view_kind": "photo",
+          "url": "https://coarchitects.com/projects/facades/loyola-marymont-university-life-sciences-building/",
+          "link_label": "Open architect photos and site plan",
+          "detail": "Use photo N450 and CO Architects entry court plan for elevation changes and the glass to screen ratio."
+        }
+      ]
+    },
+    {
+      "id": "LSB-GMAPS-2022",
+      "kind": "reference",
+      "status": "available",
+      "label": "Google Maps user photo · Life Sciences south-west corner",
+      "xz_m": [
+        -160.0,
+        92.0
+      ],
+      "lonlat": null,
+      "feature_ids": [
+        "way/703233794",
+        "lmu/place/hannon-courtyard"
+      ],
+      "position_basis": "Approximate camera on Ignatian Circle south-west of the building.",
+      "source_imagery_date": "2022-08",
+      "detail": "User photo of August 2022, reference only and not stored. Shows the photovoltaic canopy on two white columns, west stair, balcony, building name, corner louvre and south curtain wall.",
+      "views": [
+        {
+          "heading_degrees": 60,
+          "view_kind": "photo",
+          "url": "https://www.google.com/maps/@33.96873,-118.41618,19z",
+          "link_label": "Open architect photos and site plan",
+          "detail": "Use photo N450 and CO Architects entry court plan for elevation changes and the glass to screen ratio."
+        }
+      ]
+    },
+    {
       "id": "HC-ORTHO",
       "kind": "reference",
       "status": "available",
@@ -25594,8 +25648,8 @@
       "status": "available",
       "label": "LMU · Spirit Mark on the Bluff, January 2026",
       "xz_m": [
-        -496.24,
-        -128.6
+        -496.6,
+        -134.3
       ],
       "feature_ids": [
         "lmu/place/spirit-mark",
@@ -25607,7 +25661,7 @@
       "detail": "LMU confirms the late-2025 installation between Hannon Library and McCarthy Hall, a height just over 14 feet, and nighttime illumination.",
       "views": [
         {
-          "heading_degrees": 0,
+          "heading_degrees": 315,
           "view_kind": "photo",
           "detail": "Compare the open lion head, crimson mane profile, dark square pavers, recessed lights and grasses.",
           "url": "https://momentum.lmu.edu/wp-content/uploads/2026/01/Spirit-Mark-Still-1-768x748.jpeg",
@@ -25618,10 +25672,10 @@
             "label": "Facing the Spirit Mark from the path",
             "feature_id": "lmu/place/spirit-mark",
             "xz_m": [
-              -496.24,
-              -128.6
+              -496.6,
+              -134.3
             ],
-            "heading_degrees": 0,
+            "heading_degrees": 315,
             "pitch_degrees": 1,
             "horizontal_fov_degrees": 66,
             "eye_height_m": 1.65
@@ -25650,8 +25704,8 @@
         }
       ],
       "lonlat": [
-        -118.41981953,
-        33.97070937
+        -118.419829,
+        33.9707608
       ]
     },
     {
@@ -25661,8 +25715,8 @@
       "priority": "P2",
       "label": "Spirit Mark · overlook and sculpture dimensions",
       "xz_m": [
-        -496.24,
-        -128.6
+        -496.6,
+        -134.3
       ],
       "feature_ids": [
         "lmu/place/spirit-mark",
@@ -25674,7 +25728,7 @@
       "detail": "Survey the sculpture foot positions and orientation, platform boundary, planting bands and recessed fixture placement.",
       "views": [
         {
-          "heading_degrees": 0,
+          "heading_degrees": 315,
           "detail": "Take a centered view with a known scale and record the platform corners."
         },
         {
@@ -25683,8 +25737,8 @@
         }
       ],
       "lonlat": [
-        -118.41981953,
-        33.97070937
+        -118.419829,
+        33.9707608
       ]
     },
     {

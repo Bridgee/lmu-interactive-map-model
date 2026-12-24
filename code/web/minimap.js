@@ -8,7 +8,7 @@ const colors = {
   parking: '#e3dfd7',
 };
 
-export function makeMinimap(canvas, scene, bounds) {
+export function makeMinimap(canvas, scene, bounds, extent = null) {
   const view = canvas.getContext('2d');
   const campus = campusRoadScope(scene.campus_boundary);
   const base = document.createElement('canvas');
@@ -38,7 +38,8 @@ export function makeMinimap(canvas, scene, bounds) {
     const [queryWest, queryNorth, queryEast, querySouth] = scene.view_bbox_xz_m;
     const [queryLeft, queryTop] = project([queryWest, queryNorth]);
     background.beginPath();
-    background.rect(queryLeft, queryTop, (queryEast - queryWest) * scale, (querySouth - queryNorth) * scale);
+    if (extent) trace(background, extent);   // the ground the model draws
+    else background.rect(queryLeft, queryTop, (queryEast - queryWest) * scale, (querySouth - queryNorth) * scale);
     background.clip();
 
     for (const feature of scene.land_surfaces ?? []) {

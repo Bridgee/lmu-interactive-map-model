@@ -193,6 +193,70 @@ export function terrainGrid([west, north, east, south], columns, rows, patches, 
   return { geometry, boundaries, heightAt, drapeTriangle };
 }
 
+// The part of the ground mesh inside a ring, cut exactly along it, and the cut edges for a skirt.
+// A face the ring crosses is split along each edge that reaches it. The pieces inside are kept.
+export function trimGround(source, ring) {
+  const names = Object.keys(source.attributes), sizes = names.map((name) => source.attributes[name].itemSize);
+  const at = names.indexOf('position'), offset = sizes.slice(0, at).reduce((sum, size) => sum + size, 0), width = sizes.reduce((sum, size) => sum + size, 0);
+  const read = (i) => names.flatMap((name, k) => Array.from(source.attributes[name].array.subarray(i * sizes[k], (i + 1) * sizes[k])));
+  const edges = ring.map((a, i) => [a, ring[(i + 1) % ring.length]]);
+  const inside = (x, z) => edges.reduce((odd, [[ax, az], [bx, bz]]) => (az > z) !== (bz > z) && x < ax + (bx - ax) * (z - az) / (bz - az) ? !odd : odd, false);
+  const split = (polygon, [[ax, az], [bx, bz]], sign) => {
+    const side = (p) => sign * crossXZ(bx - ax, bz - az, p[offset] - ax, p[offset + 2] - az);
+    const out = [];
+    polygon.forEach((point, i) => {
+      const previous = polygon.at(i - 1), before = side(previous), after = side(point);
+      if ((before > 0 && after < 0) || (before < 0 && after > 0)) out.push(previous.map((value, k) => value + (point[k] - value) * before / (before - after)));
+      if (after >= 0) out.push(point);
+    });
+    return out;
+  };
+  // Vertices keep their first index, so whole faces go on sharing them.
+  const data = [], index = [], known = new Map(), rim = [], faces = source.index.array, p = source.attributes.position.array;
+  const add = (point) => { data.push(...point); return data.length / width - 1; };
+  const kept = (i) => { if (!known.has(i)) known.set(i, add(read(i))); return known.get(i); };
+  const state = new Int8Array(p.length / 3).fill(-1);
+  const isInside = (i) => (state[i] < 0 ? (state[i] = Number(inside(p[i * 3], p[i * 3 + 2]))) : state[i]);
+  const boxes = edges.map(([a, b]) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])]);
+  for (let i = 0; i < faces.length; i += 3) {
+    const face = [faces[i], faces[i + 1], faces[i + 2]], xs = face.map((k) => p[k * 3]), zs = face.map((k) => p[k * 3 + 2]);
+    const [left, top, right, bottom] = [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)];
+    const near = edges.filter((_, k) => boxes[k][0] <= right && boxes[k][2] >= left && boxes[k][1] <= bottom && boxes[k][3] >= top);
+    if (!near.length) {
+      if (isInside(face[0])) index.push(...face.map(kept));
+      continue;
+    }
+    let pieces = [face.map(read)];
+    for (const edge of near) pieces = pieces.flatMap((piece) => [split(piece, edge, 1), split(piece, edge, -1)]).filter((piece) => piece.length > 2);
+    for (const piece of pieces) {
+      const x = piece.reduce((sum, v) => sum + v[offset], 0) / piece.length, z = piece.reduce((sum, v) => sum + v[offset + 2], 0) / piece.length;
+      let area = 0;
+      piece.forEach((v, k) => { const u = piece.at(k - 1); area += crossXZ(u[offset] - x, u[offset + 2] - z, v[offset] - x, v[offset + 2] - z); });
+      if (Math.abs(area) < 1e-7 || !inside(x, z)) continue;
+      const ids = piece.map(add);
+      for (let k = 2; k < ids.length; k++) index.push(ids[0], ids[k - 1], ids[k]);
+      piece.forEach((v, k) => {
+        const u = piece.at(k - 1), mx = (u[offset] + v[offset]) / 2, mz = (u[offset + 2] + v[offset + 2]) / 2;
+        if (near.some(([[ax, az], [bx, bz]]) => {
+          const dx = bx - ax, dz = bz - az, length = Math.hypot(dx, dz), along = ((mx - ax) * dx + (mz - az) * dz) / length;
+          return along > -.001 && along < length + .001 && [u, v].every((q) => Math.abs(crossXZ(dx, dz, q[offset] - ax, q[offset + 2] - az)) / length < .002);
+        })) rim.push([u.slice(offset, offset + 3), v.slice(offset, offset + 3)]);
+      });
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  let from = 0;
+  names.forEach((name, k) => {
+    const values = new Float32Array(data.length / width * sizes[k]);
+    for (let row = 0, o = 0; row < data.length; row += width) for (let c = 0; c < sizes[k]; c++) values[o++] = data[row + from + c];
+    geometry.setAttribute(name, new THREE.BufferAttribute(values, sizes[k]));
+    from += sizes[k];
+  });
+  geometry.setIndex(index);
+  geometry.computeBoundingSphere();
+  return { geometry, rim };
+}
+
 // Subtract a convex CCW opening in XZ from non-indexed, world-space strips.
 // Each cut emits only the outside piece. The remainder goes to the next edge.
 // Remap vertex spans so GIS picking and finish queries use the same geometry.

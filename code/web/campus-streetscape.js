@@ -2,7 +2,7 @@ import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-e
 import { trafficLayerId } from './campus-map-layers.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { tintRing } from './campus-fields.js?v=lot-g-surface';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 import { drapedStrip } from './campus-terrain.js';
 import { signLettering } from './campus-sign-lettering.js';
 
@@ -163,27 +163,38 @@ function pavement(group, record, line, terrain, materials, crossings) {
   ribbon(surface, point, 0, length, -half, half, deck);
   // Match generic asphalt on the unsurveyed continuation. A circular fillet
   // closes the outside of the bend between two separately surveyed ways.
-  const roadFinish = hilton || record.id === 'burns-lsb' ? groundMaterial('asphalt') : record.road_tone ? grain(finish(Number(record.road_tone)), 222) : materials[record.finish];
+  const plain = record.id === 'burns-lsb' || record.id === 'drollinger-upper-road';
+  const roadFinish = hilton || plain ? groundMaterial('asphalt') : record.road_tone ? grain(finish(Number(record.road_tone)), 222) : materials[record.finish];
   if (record.id === 'hilton-north') {
     const { x, z } = frame(0);
     const rim = Array.from({length:24}, (_,i) => [x + 3.06*Math.cos(i*Math.PI/12),z + 3.06*Math.sin(i*Math.PI/12)]);
     group.add(tintRing(rim, [], terrain, deck, roadFinish, 'Hilton · outside bend'));
   }
   const wearing = areaMesh(group, `${label} · ${record.finish} roadway`, surface, roadFinish);
-  if (record.id === 'burns-lsb') setGroundUV(wearing.geometry);
+  if (plain) setGroundUV(wearing.geometry);
   wearing.userData.walkFinish = true;
 
   const centerGaps = (record.junctions ?? []).map((j) => {
     const mark = line.project(j);
-    return [mark - 4.4, mark + 3.2];
+    return [mark - (j[2] ?? 4.4), mark + (j[3] ?? 3.2)];      // metres left open before and after, where crosswalks lie further out
   });
   for (const row of parking) {
     if (row.centre_paint_from_m) centerGaps.push([0, row.centre_paint_from_m]);
   }
   if (record.bump_xz_m) centerGaps.push([padAt - 1.45, padAt + 1.45]);
+  // Painted lines run through a bend in a curve, the mapped centre line has corners.
+  const curve = !record.paint_curve_m ? point : (m, offset, y) => {
+    const reach = Math.min(record.paint_curve_m, m, length - m);
+    if (reach < .1) return point(m, offset, y);
+    const samples = [-1, -.5, 0, .5, 1].map((k) => frame(m + k * reach));
+    const x = samples.reduce((sum, p) => sum + p.x, 0) / 5, z = samples.reduce((sum, p) => sum + p.z, 0) / 5;
+    const dx = samples[4].x - samples[0].x, dz = samples[4].z - samples[0].z, mag = Math.hypot(dx, dz);
+    const u = x - dz / mag * offset, v = z + dx / mag * offset;
+    return [u, terrain.heightAt(u, v) + y, v];
+  };
   const mid = [];
   for (const [a, b] of intervals(length, centerGaps)) {
-    for (const offset of record.midline) ribbon(mid, point, a, b, offset - .042, offset + .042, deck + .012);
+    for (const offset of record.midline) ribbon(mid, curve, a, b, offset - .042, offset + .042, deck + .012);
   }
   areaMesh(group, `${label} · center paint`, mid, yellow);
   const edgePaint = [];
@@ -195,7 +206,7 @@ function pavement(group, record, line, terrain, materials, crossings) {
         return [mark - cut.length_m/2,mark + cut.length_m/2];
       });
       for (const [a,b] of intervals(length,cuts))
-        ribbon(edgePaint, point, a, b, c - .053, c + .053, deck + .014);
+        ribbon(edgePaint, curve, a, b, c - .053, c + .053, deck + .014);
     }
   }
   areaMesh(group, `${label} · white edge paint`, edgePaint, white);
@@ -519,57 +530,6 @@ function alongBeam(group, name, material, a, b, breadth, depth, cast = true) {
   return mesh;
 }
 
-function scienceFront(group, building, terrain, layout) {
-  const { glazing_span_x_m: [x0, x1], plane_z_m: wall, stair } = layout;
-  const plinth = terrain.heightAt((x0 + x1) / 2, wall + .4) + .24;
-  const columns = Math.max(2, Math.round((x1 - x0) / 1.74));
-  const span = (x1 - x0) / columns;
-  box(group, 'Life Sciences · continuous concrete curtain-wall plinth', concrete,
-    [(x0 + x1) / 2, plinth + .29, wall + .11], [x1 - x0, .58, .20]);
-  for (const [row, localHeight] of layout.glass_rows_m.entries()) {
-    const y = plinth + localHeight;
-    const h = layout.glazing_height_m;
-    for (let i = 0; i < columns; i++) {
-      const x = x0 + (i + .50) * span;
-      const material = (row + i * 7) % 12 < 2 ? darkGlass : glazing;
-      box(group, 'Life Sciences · south curtain-wall panel', material, [x, y, wall + .06], [span - .065, h, .10]);
-      box(group, 'Life Sciences · south vertical mullion', metal, [x - span / 2, y, wall + .16], [.059, h + .56, .11]);
-    }
-    box(group, 'Life Sciences · horizontal curtain-wall frame', metal,
-      [(x0 + x1) / 2, y - h / 2, wall + .14], [x1 - x0, .085, .16]);
-    if (row > 0) {
-      box(group, 'Life Sciences · projecting shade blade', whiteCladding,
-        [(x0 + x1) / 2, y - h / 2 - .03, wall + .54], [x1 - x0, .065, .77]);
-    }
-  }
-  const [a, b] = [stair.start_x_m, stair.end_x_m];
-  const low = terrain.heightAt(a, stair.faces_z_m[0]);
-  for (let f = 0; f < 2; f++) {
-    const left = f ? b : a, right = f ? a : b;
-    const z = stair.faces_z_m[f];
-    const y0 = low + stair.landing_heights_m[f], y1 = low + stair.landing_heights_m[f + 1];
-    const n = Math.round((y1 - y0) / .177);
-    const run = Math.abs(right - left) / n;
-    alongBeam(group, 'Life Sciences · exterior stair stringer', whiteCladding,
-      [left, y0 - .12, z + .54], [right, y1 - .12, z + .54], .28, .17);
-    for (let i = 0; i < n; i++) {
-      const t = (i + .5) / n;
-      const x = THREE.MathUtils.lerp(left, right, t), y = THREE.MathUtils.lerp(y0, y1, t);
-      box(group, 'Life Sciences · exterior stair tread', concrete, [x, y - .07, z], [run + .026, .16, 1.22]);
-      if (i % 4 === 0) box(group, 'Life Sciences · stair guardrail post', metal, [x, y + .48, z + .61], [.043, .98, .043]);
-    }
-    alongBeam(group, 'Life Sciences · stair handrail', metal,
-      [left, y0 + .96, z + .61], [right, y1 + .96, z + .61], .047, .047, false);
-    box(group, 'Life Sciences · switchback stair landing', whiteCladding, [right, y1 - .14, (stair.faces_z_m[0] + stair.faces_z_m[1]) / 2],
-      [1.80, .27, Math.abs(stair.faces_z_m[0] - stair.faces_z_m[1]) + 1.23]);
-  }
-  const canopy = Math.min(building.topY - .55, plinth + 11.9);
-  for (let i = 0; i <= columns; i++) {
-    const x = x0 + (x1 - x0) * i / columns;
-    box(group, 'Life Sciences · south canopy cross member', whiteCladding, [x, canopy, wall + .84], [.09, .15, 1.72]);
-  }
-}
-
 function facadeRun(points, along) {
   let remaining = along;
   for (let i = 1; i < points.length; i++) {
@@ -755,7 +715,6 @@ export function buildStreetFrontages(buildings, terrain, layout) {
     build(frontage, building);
     group.add(frontage);
   }
-  addFrontage(layout.life_sciences_south, (frontage, building) => scienceFront(frontage, building, terrain, layout.life_sciences_south));
   addFrontage(layout.burns_north, (frontage, building) => burnsFront(frontage, building, terrain, layout.burns_north));
   addFrontage(layout.leavey_6_front, (frontage) => leaveyFront(frontage, layout.leavey_6_front, terrain));
   addFrontage(layout.engineering_aisle, (frontage) => designCenter(frontage, terrain, layout.engineering_aisle.entrance));

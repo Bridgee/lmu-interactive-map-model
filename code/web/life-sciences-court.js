@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 import { buildMappedStairs, mappedStairProfile } from './campus-stairs.js';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);
@@ -13,7 +13,6 @@ const soil = groundMaterial('soil', 0x776452);
 const stairLamp = new THREE.MeshStandardMaterial({color:0xb6a587,roughness:.6,emissive:0xffc98c,emissiveIntensity:0});
 stairLamp.userData.nightGlow='evening';
 stairLamp.userData.glowStrength=1.56;
-const beamShadow = new THREE.MeshStandardMaterial({color:0x788080,roughness:.58,metalness:.25});
 
 function part(parent, name, material, [x,y,z], [wide,high,deep]) {
   const object = new THREE.Mesh(cube, material);
@@ -57,13 +56,28 @@ function mainTread(x,court) {
   return THREE.MathUtils.lerp(lowerCourt(mainStart),upperCourt(mainEnd),index/steps);
 }
 
+// Upper paving at the foot of the roof garden stair. Three risers lead down to the lower court on its south side and turn
+// the corner to run on as the main courtyard steps. Levels and riser lines: B23 ground returns.
+const apron = { west:-130, east:-119.6, north:33.55, south:39.42, inner:-121.4, level:46.80, edge:46.66, head:36.65, going:.45, side:-123.267, turn:.467 };
+const apronInside = (x,z) => x>apron.west && x<apron.east && z>apron.north && z<apron.south;
+const apronTop = (x,z) => {                                  // the paving falls gently towards the steps
+  const down=THREE.MathUtils.clamp((z-apron.north)/(apron.head-apron.north),0,1), across=THREE.MathUtils.clamp((apron.inner-x)/(apron.inner-apron.side),0,1);
+  return THREE.MathUtils.lerp(apron.level,apron.edge,down*across);
+};
+const apronStep = (k,x) => THREE.MathUtils.lerp(apron.edge,lowerCourt(x),k/steps);
+export function gardenApronElevation(x,z) {
+  const k = Math.min(steps,Math.max(0,Math.min(Math.floor((z-apron.head)/apron.going),Math.floor((apron.side-x)/apron.turn))+1));
+  return k ? apronStep(k,x) : apronTop(x,z);
+}
+
 export function hannonCourtProfiles(data,terrain,court) {
   if (!court) return [];
   const floor={ heightAt:(x,z)=>terrain.heightAt(x,z)-.218 };
   const ways = ['way/816941931','way/816941933'];
   const profiles=ways.flatMap((way_id)=>{
     const way = data.highways.find(({id})=>id===way_id);
-    return way?[{way_id,profile:mappedStairProfile(way,floor,4)}]:[];
+    return way?[{way_id,profile:way_id==='way/816941933'
+      ? { heightAt:(x,z)=>gardenApronElevation(x,z)-terrain.referenceElevation+.01 } : mappedStairProfile(way,floor,4)}]:[];
   });
   return [...profiles,{way_id:'lmu/hannon-court/entry-stairs',profile:{
     heightAt:(x)=>mainTread(x,court)-terrain.referenceElevation,
@@ -77,11 +91,29 @@ function rail(parent,from,to) {
   bar.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),vector.normalize());
 }
 
+// North steps beside the auditorium and the open passage behind it. The public terrain has no ground returns under the
+// roof and lies up to 1.5 m low there. B23 shows 45.05 m rising to a level 46.80 m walk; the fall to the south is interpolated.
+export const northSteps = { foot:-130, going:1.1, risers:12, low:45.05, high:46.80, north:-39.95, south:-36.82 };
+function passageGround(x,z,height) {
+  const { foot,going,risers,low,high,north,south }=northSteps, head=foot+going*(risers-1);
+  if (z>north+.3 && z<south+.4 && x>foot && x<head) return Math.max(low,THREE.MathUtils.lerp(low,high,(x-foot)/(head-foot))-.2);
+  const edge=z>-36.1 ? -121.8 : head;                     // level ground in front of the lobby doors too
+  if (x<edge || x>-103.1 || z<north+.3 || z>-17) return null;
+  return THREE.MathUtils.lerp(height,THREE.MathUtils.lerp(high,height,THREE.MathUtils.smoothstep(z,-34,-17))-.03,THREE.MathUtils.smoothstep(x,edge,edge+.8));
+}
+
 export function gradeHannonCourt(court,datum) {
   if (!court || !Number.isFinite(datum)) return null;
   const [west,north,east,south] = court.bounds_xz_m;
   const profile = court.grade_x_elevation_m;
   return (x,z,height) => {
+    const passage=passageGround(x,z,height+datum);
+    if (passage!==null) return passage-datum;
+    // The authored slabs and steps stand on this ground, low around the steps so none of it shows between them.
+    if (apronInside(x,z)) return (z>apron.head-1.4 && x<apron.side+1.4 ? lowerCourt(Math.min(x,-123.4))-.03 : apron.edge-.06)-datum;
+    // Low under the last flights of the garden stair, whose landings are at 48.25, 47.78, 47.31 and 46.80 m
+    if (x>apron.west && x<-120.4 && z>22.5 && z<=apron.north) return Math.min(height,THREE.MathUtils.clamp(THREE.MathUtils.mapLinear(z,22.5,31,48,46.55),46.55,48)-datum);
+    if (x>=apron.east && x<east && z>apron.north && z<39.4) return apron.level-.09-datum;
     if (x <= west || x >= east || z <= north || z >= south) return height;
     const i = profile.findIndex(([end])=>end >= x);
     const [start,y1]=profile[i-1], [end,y2]=profile[i];
@@ -147,11 +179,34 @@ export function buildHannonCourt(terrain,court) {
   // Side steps surveyed in the OSM walk graph stay distinct from the wide eastern flight.
   for(const [a,b,width,label] of [
     [[-140.494,45.477],[-138.045,45.421],4.4,'West approach flight'],
-    [[-126.992,38.19],[-126.964,34.906],2.28,'North planting terrace stair'],
   ]) group.add(buildMappedStairs({centerline_xz_m:[a,b],step_count:4,handrail:'yes'},{heightAt:(x,z)=>terrain.heightAt(x,z)-.218},{width_m:width,label}));
 
-  slab(group,'Concrete branch to the north terrace',concrete,[-128.08,38.18,-126.06,44.98],
-    (x,z)=>terrain.heightAt(x,z)+.045);
+  const solid=([w,n,e,f],y,name)=>{
+    part(group,name,footing,[(w+e)/2,y-.45,(n+f)/2],[e-w,.89,f-n]).userData.walkSurface=true;
+    slab(group,name+' · scored paving',concrete,[w,n,e,f],()=>y);
+  };
+  const paved=(name,[w,n,e,f],heightAt)=>{                   // sloping top on a solid footing
+    const low=Math.min(heightAt(w,n),heightAt(e,n),heightAt(w,f),heightAt(e,f))-.02;
+    part(group,name,footing,[(w+e)/2,low-.44,(n+f)/2],[e-w,.88,f-n]).userData.walkSurface=true;
+    slab(group,name+' · scored paving',concrete,[w,n,e,f],heightAt);
+  };
+  const fall=(x,z)=>level(apronTop(x,z));
+  paved('Roof garden forecourt',[apron.west,apron.north,apron.side,apron.head],fall);
+  paved('Roof garden forecourt',[apron.side,apron.north,apron.inner,apron.head],fall);
+  paved('Roof garden forecourt',[apron.side,apron.head,apron.inner,apron.south],fall);
+  paved('Roof garden forecourt',[apron.inner,apron.north,apron.east,apron.south],fall);
+  solid([apron.east,33.9,court.upper_paving_xz_m[2],39.42],level(apron.level)-.012,'Upper court beside the north wing');
+  for (let k=1;k<steps;k++) {
+    const x=apron.side-k*apron.turn, z=apron.head+(k-1)*apron.going, on=(a)=>level(apronStep(k,a));
+    paved('Steps to the roof garden forecourt',[apron.west,z,x+apron.turn,z+apron.going],on);
+    paved('Steps to the roof garden forecourt',[x,z+apron.going,x+apron.turn,apron.south],on);
+  }
+  slab(group,'Lower court at the garden steps',concrete,[apron.west,apron.head+(steps-1)*apron.going,apron.side-(steps-1)*apron.turn,38.88],(x)=>lower(x)+.004);
+  for (const x of [apron.west+.12,-128.15]) {
+    const z1=apron.head-.3, z2=apron.head+(steps-1)*apron.going+.3, y1=level(apronTop(x,z1)), y2=lower(x);
+    rail(group,[x,y1+.9,z1],[x,y2+.9,z2]);
+    for (const [y,z] of [[y1,z1],[y2,z2]]) part(group,'Garden steps handrail post',metal,[x,y+.45,z],[.04,.9,.04]);
+  }
   const [x1,z1,x2,z2] = court.upper_paving_xz_m;
   const holes=court.tree_beds_xz_m.filter(([x,,w])=>x-w/2>x1);
   const outline = [[x1,z1],[x1,z2],[x2,z2],[x2,z1]].map(([x,z])=>new THREE.Vector2(x,z));
@@ -198,108 +253,4 @@ export function buildHannonCourt(terrain,court) {
     xz_m:[x,z],ground_m:x>=end?upper(x):terrain.heightAt(x,z)+.055,height_m:height,radius_m:radius,form:'broadleaf',
   })),foliage);
   return {group,vegetation};
-}
-
-export function buildLifeSciencesCourtGlazing(referenceElevation) {
-  const group = new THREE.Group();
-  group.name = 'Life Sciences · Hannon Courtyard curtain walls';
-  const levels = [46.81,50.22,53.72,57.27,60.82].map((y)=>y-referenceElevation);
-  const finishes = [0x55787b,0x547477,0x74918b,0x416568,0x607b7e].map((color)=>
-    new THREE.MeshStandardMaterial({color,roughness:.36,metalness:.19}));
-  for (const [i,glass] of finishes.entries()) {
-    glass.emissive.setHex(0xd5a77d);
-    glass.emissiveIntensity=0;
-    glass.userData.nightGlow='evening';
-    glass.userData.glowStrength=[.198,.142,.249,.093,.176][i];
-  }
-  const transomLight = new THREE.MeshStandardMaterial({color:0x7d8276,roughness:.61,emissive:0xffd09c,emissiveIntensity:0});
-  transomLight.userData.nightGlow='evening';
-  transomLight.userData.glowStrength=.75;
-  const blind = new THREE.MeshStandardMaterial({color:0x7d9288,roughness:.78});
-  const zinc = new THREE.MeshStandardMaterial({color:0x849a9d,roughness:.53,metalness:.31});
-  const glazing = [
-    {along:'z',wall:-112.818,from:34.08,to:60.75,direction:-1,name:'East atrium'},
-    {along:'x',wall:33.867,from:-124.4,to:-112.82,direction:1,name:'North wing'},
-    {along:'x',wall:60.845,from:-137.81,to:-112.82,direction:-1,name:'South wing'},
-  ];
-  for (const {along,wall,from,to,direction,name} of glazing) {
-    const east = along==='z';
-    const count = Math.round((to-from)/1.38), step = (to-from)/count;
-    const place = (suffix,finish,s,y,span,h,depth,rel=0) => part(group,`${name} · ${suffix}`,finish,
-      east?[wall+direction*rel,y,s]:[s,y,wall+direction*rel],
-      east?[depth,h,span]:[span,h,depth]);
-    for (let i=0;i<count;i++) {
-      const s=from+step*(i+.5);
-      for (let tier=0;tier<levels.length-1;tier++){
-        const low=levels[tier], high=levels[tier+1], height=high-low;
-        const variant = (i*3+tier*7)%finishes.length;
-        place('grey-green glass panel',finishes[variant],s,(low+high)/2,step+.013,height+.018,.11,.057);
-        if (tier!==0 && (i+tier)%4!==0) place('interior blind strip',blind,s,low+.68,step-.08,.74,.027,.12);
-        if ((i*2+tier)%7<2) place('faint light at the studio ceiling',transomLight,s,high-.52,
-          step*.38,.041,.040,.116);
-        place('glazing transom',metal,s,low+1.12,step+.013,.048,.10,.15);
-      }
-      place('vertical curtain-wall mullion',metal,from+step*i,(levels[0]+levels.at(-1))/2,
-        .065,levels.at(-1)-levels[0],.11,.15);
-    }
-    for (const y of levels) place('horizontal curtain-wall rail',metal,(from+to)/2,y,to-from,.112,.13,.15);
-    if(name==='North wing') for (const y of levels.slice(1,-1)) {
-      place('thin external zinc visor',zinc,(from+to)/2,y+.2,to-from-.18,.085,.89,.51);
-      for(let p=from+.39;p<to;p+=1.38) {
-        place('zinc visor projecting mounting arm',beamShadow,p,y+.129,.048,.075,.91,.51);
-      }
-    }
-  }
-  const screenY=(levels[1]+levels.at(-1))/2;
-  const screenTone=new THREE.MeshStandardMaterial({color:0x9aaeb1,roughness:.44,metalness:.36});
-  const blades=new THREE.InstancedMesh(cube,screenTone,117);
-  const pose=new THREE.Object3D();
-  for(let i=0;i<blades.count;i++){
-    pose.position.set(-113.36,screenY,40.17+i*.135);
-    pose.scale.set(.26,levels.at(-1)-levels[1]+.32,.028);
-    pose.updateMatrix();
-    blades.setMatrixAt(i,pose.matrix);
-  }
-  blades.name='Atrium vertical zinc screen blades';
-  blades.receiveShadow=true;
-  group.add(blades);
-  for(const y of [levels[1],levels[2],levels[3],levels.at(-1)]){
-    part(group,'Atrium screen transom',zinc,[-113.23,y,48.02],[.25,.074,16.13]);
-  }
-  for(const z of [40.19,45.56,50.94,55.98]){
-    part(group,'Atrium · vertical screen suspension post',beamShadow,[-113.36,screenY,z],
-      [.287,levels.at(-1)-levels[1]+.35,.079]);
-    part(group,'Atrium · short horizontal frame anchor',beamShadow,[-113.09,levels.at(-1)-.13,z],[.59,.056,.075]);
-  }
-  for(const y of [levels[1]+1.74,levels[2]+1.75,levels[3]+1.76]){
-    part(group,'Atrium · intermediate metal support strip',zinc,[-113.31,y,48.08],[.132,.036,15.99]);
-  }
-  const doorBase=levels[0];
-  for(const z of [47.1,48.01]){
-    part(group,'Glazed courtyard entry door',finishes[3],[-113.03,doorBase+1.2,z],[.065,2.37,.86]);
-    part(group,'Door rail and handle',zinc,[-113.13,doorBase+1.13,z-.24],[.045,.061,.33]);
-    part(group,'Door vertical stile',metal,[-113.08,doorBase+1.2,z-.44],[.08,2.4,.046]);
-  }
-  const batches=new Map();
-  for(const member of group.children) {
-    if(member.geometry!==cube) continue;
-    const key=member.name+'/'+member.material.uuid;
-    if(!batches.has(key)) batches.set(key,[]);
-    batches.get(key).push(member);
-  }
-  for(const parts of batches.values()){
-    if(parts.length<3) continue;
-    const material=parts[0].material;
-    const merged=new THREE.InstancedMesh(cube,material,parts.length);
-    merged.name=parts[0].name;
-    merged.castShadow=parts[0].castShadow && !merged.name.includes('glass');
-    merged.receiveShadow=true;
-    parts.forEach((member,i)=>{
-      member.updateMatrix();
-      merged.setMatrixAt(i,member.matrix);
-    });
-    group.remove(...parts);
-    group.add(merged);
-  }
-  return group;
 }

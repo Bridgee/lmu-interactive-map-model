@@ -14,10 +14,10 @@ import { buildAthleticBuilding } from './campus-athletics.js?v=gersten-service';
 import { buildChapelParts, chapelBaseHeight } from './campus-chapel.js?v=chapel-portico';
 import { chapelShellFootprint } from './chapel-south-frontage.js?v=chapel-portico';
 import { buildLawtonStage, lawtonStageDeckFootprint, lawtonStageRoofGeometry } from './campus-lawton.js?v=lawton-sculpture';
-import { buildHannonFacade, hannonLowerFootprint, hannonRoofProfile } from './campus-hannon.js?v=hannon-reveals';
+import { buildHannonFacade, hannonLowerFootprint, hannonRoofProfile, hannonUpperFootprint } from './campus-hannon.js?v=hannon-entry';
 import { buildLeaveyFacade, buildResidenceShell } from './campus-leavey.js?v=rains-crossing-surfaces';
-import { buildUniversityHallParts } from './campus-university-hall.js?v=plaza-frame';
-import { lifeSciencesGeometry, lifeSciencesGreenRoof } from './life-sciences.js?v=lsb-court-evening';
+import { buildUniversityHallParts } from './campus-university-hall.js?v=b3g';
+import { lifeSciencesGeometry, lifeSciencesGreenRoof } from './life-sciences.js?v=b5m';
 
 const EDGE_THRESHOLD_DEGREES = 24;
 const TARGET_APPEARANCE = {
@@ -151,7 +151,7 @@ function makeBuilding(feature, detailed, terrain, bridgeExitElevation, sites, ro
   const passage = terrain && sites?.pereira_passage?.building_id === feature.id ? sites.pereira_passage : null;
   let geometry = modeled;
   if (hannon) {
-    geometry = extrudeFootprint(footprint, [], libraryRoof.deck - hannonGround).translate(0, hannonGround, 0);
+    geometry = extrudeFootprint(hannonUpperFootprint(footprint, hannon), [], libraryRoof.deck - hannonGround).translate(0, hannonGround, 0);
   } else if (stage) {
     geometry = lawtonStageRoofGeometry(footprint,stage,terrain.referenceElevation,base);
   } else if (athletics) {

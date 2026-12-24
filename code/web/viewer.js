@@ -1,26 +1,27 @@
-import { makeControls } from './campus-mobility.js?v=grade-review';
+import { makeControls } from './campus-mobility.js?v=ground-extent-2';
 import { areaSwitch, junctionRuleLayerId, signSwitch } from './campus-map-layers.js?v=transport-review';
 import { parkingStructureByArea } from './campus-transport.js?v=parking-gis';
 import { makeWalkAvatar } from './walk-avatar.js?v=grade-review';
 import { campusClock, makeCampusWeather, weatherNames } from './campus-weather.js?v=interaction-audit';
 import { makeCampusSky } from './campus-sky.js?v=digital-twin';
 import { chapelIggyExhibit } from './chapel-iggy-exhibit.js?v=archive-14';
-import { buildCampusAccessScene } from './campus-access-scene.js?v=verges';
-import { prepareCampusAccess } from './campus-access.js?v=whelan-return';
+import { buildCampusAccessScene } from './campus-access-scene.js?v=b5m';
+import { prepareCampusAccess } from './campus-access.js?v=b5m';
 import { bindMapData } from './map-data.js?v=mobility-evidence';
 import { makeBuildingSelection } from './building-selection.js';
-import { renderSignKeys } from './campus-mobility.js?v=levecke-landing';
+import { renderSignKeys } from './campus-mobility.js?v=ground-extent-2';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 import { bindCampusExplore } from './campus-explore.js?v=walk-junctions';
 import { EYE_HEIGHT, buildReferenceShots, buildWalkRoute, createWalkPlayer, walkGuide } from './walk.js?v=navigation-focus';
 import { bindPhotoReview } from './photo-review.js';
-import { buildingEndpoint, campusPlaces, makePlaceIndex, officialPlace, placeCategories, placeName, searchPlaces } from './place-search.js?v=parking-gis';
-import { drapedStrip } from './campus-terrain.js?v=walking-finish';
-import { makeMinimap } from './minimap.js?v=navigation-focus';
+import { buildingEndpoint, campusPlaces, makePlaceIndex, officialPlace, placeCategories, placeName, searchPlaces } from './place-search.js?v=b5m';
+import { drapedStrip } from './campus-terrain.js?v=ground-extent-2';
+import { makeMinimap } from './minimap.js?v=ground-extent';
 import { makeCaptureMap } from './capture-map.js?v=walking-finish';
 import { registerWindowLights } from './campus-building-lights.js?v=westchester-access';
-import { makeDaylight, seasons, validDate, weatherPresets, solarClock } from './daylight.js?v=digital-twin';
+import { bindQuality, makeQuality } from './render-quality.js';
+import { makeDaylight, seasons, validDate, weatherPresets, solarClock } from './daylight.js?v=quality';
 import { buildOutdoorPlaceSurfaces } from './campus-place-surfaces.js?v=shea-terrace-detail';
 import { buildHannonArrivalWalk } from './campus-hannon.js?v=library-roofs';
 import { buildAthleticsWalk } from './athletics-walk.js';
@@ -28,14 +29,14 @@ import { buildResidenceWalk } from './residences-walk.js';
 import { buildLincolnWalk } from './campus-lincoln-entry.js?v=levecke-deck';
 import { buildWestHousingWalk } from './campus-west-housing.js?v=mccarthy-entry';
 import { buildAcademicCoreWalk, buildArtsLinkWalk } from './campus-academic-core.js?v=communication-arts-entries';
-import { buildLoyolaGateWalk } from './campus-entry-signs.js?v=levecke-deck';
+import { buildLoyolaGateWalk } from './campus-entry-signs.js?v=ground-extent';
 import { buildSouthHousingWalk } from './campus-south-housing.js?v=westchester-access';
 import { buildSheaWalk } from './campus-shea-terrace.js?v=shea-terrace-detail';
 import { buildEastQuadWalk } from './east-quad-walk.js';
 import { buildNorthQuadWalk } from './north-quad-walk.js';
 import { buildMallWalk } from './central-walk.js';
 import { buildBluffWalk, buildTongvaWalk } from './bluff-walk.js?v=bluff-detail';
-import { loadCampusScenery, SCENERY_CAMERA_FAR } from './campus-scenery.js?v=coastal-light';
+import { loadCampusScenery, SCENERY_CAMERA_FAR } from './campus-scenery.js?v=whole-ground-3';
 import { buildBridgeWalk } from './bridge-walk.js?v=levecke-deck';
 import { buildRoutedWalk } from './campus-routed-walk.js?v=navigation-focus';
 import { campusNetwork, findCampusRoute } from './campus-routing.js?v=mobility-review';
@@ -56,15 +57,15 @@ if (requestedArea === 'engineering') {
   }
   window.history.replaceState(null, '', url);
 }
-const campusURL = new URL('../../data/processed/westchester_campus_scene.json?v=outdoor-approach-links', import.meta.url);
+const campusURL = new URL('../../data/processed/westchester_campus_scene.json?v=b3w', import.meta.url);
 const terrainURL = new URL('../../data/processed/westchester_campus_terrain.json', import.meta.url);
 const terrainPatchesURL = new URL('../../data/processed/westchester_terrain_patches.json?v=west-approach-grades', import.meta.url);
 const residenceRoofsURL = new URL('../../data/processed/westchester_residence_roofs.json?v=1', import.meta.url);
 const pilotURL = new URL('../../data/processed/westchester_pilot_scene.json', import.meta.url);
 const captureURL = new URL('../../data/processed/westchester_capture_stations.json?v=digital-twin', import.meta.url);
 const plantingURL = new URL('../../data/processed/westchester_planting.json?v=walk-site-review', import.meta.url);
-const sitesURL = new URL('../../data/processed/westchester_landmark_sites.json?v=ground-cover', import.meta.url);
-const treesURL = new URL('../../data/processed/westchester_trees.json?v=1', import.meta.url);
+const sitesURL = new URL('../../data/processed/westchester_landmark_sites.json?v=b3w', import.meta.url);
+const treesURL = new URL('../../data/processed/westchester_trees.json?v=7', import.meta.url);
 const lanesURL = new URL('../../data/processed/westchester_campus_lanes.json?v=1', import.meta.url);
 const sceneryURL = new URL('../../data/processed/westchester_walk_scenery.json?v=bluff-detail', import.meta.url);
 const transportURL = new URL('../../data/processed/westchester_transport.json?v=mobility-evidence', import.meta.url);
@@ -143,6 +144,7 @@ const { residenceRoofs, infillBuildings, model, scene, centralStairs, mobility, 
 });
 const buildingFocus = new THREE.Group();
 buildingFocus.name = 'Selected building footprint';
+buildingFocus.userData.moves = true;
 scene.add(buildingFocus);
 const focusGround = terrain ?? { heightAt: () => 0 };
 const buildingSelection = makeBuildingSelection(scene, model.buildings);
@@ -364,6 +366,12 @@ scene.traverse((object) => {
   }
 });
 const daylight = makeDaylight({ scene, renderer, origin: data.origin_wgs84, bounds: model.bounds, glowMaterials, nightMaterials });
+const quality = makeQuality({ scene, renderer, daylight });
+quality.set(bindQuality(preview.get('quality'), (name) => {
+  quality.set(name);
+  resize();
+  renderSoon();
+}));
 const lightHourInput = el('light-hour');
 const lightSeasonInput = el('light-season');
 const lightDateInput = el('light-date');
@@ -496,13 +504,14 @@ controls.minZoom = 0.65;
 controls.maxZoom = campus ? 56 : 12;
 controls.listenToKeyEvents(canvas);
 
-const minimap = makeMinimap(el('minimap'), data, model.bounds);
+const minimap = makeMinimap(el('minimap'), data, model.bounds, sites?.ground_extent?.ring_xz_m);
 const walkHeading = new THREE.Vector3();
 const compassHeading = new THREE.Vector3();
 const places = new Map();
 const outdoorPlaces = campusPlaces(data, sites, transport);
 const garageAreas = parkingStructureByArea(transport);
 const outdoorSurfaces = buildOutdoorPlaceSurfaces(outdoorPlaces, terrain ?? undefined, mobility?.walkHeight);
+outdoorSurfaces.highlight.userData.moves = true;
 scene.add(outdoorSurfaces.highlight);
 const placeIndex = makePlaceIndex(model.buildings.values(), outdoorPlaces);
 const placeQuery = el('place-query');
@@ -863,6 +872,7 @@ function renderSoon() {
     if (avatarDelay !== undefined && !document.hidden) avatarFrameTimer = setTimeout(renderSoon, avatarDelay);
     const renderCamera = walking ? renderedWalkCamera : camera;
     skySystem.frame(renderCamera, time);
+    quality.frame(renderCamera, height);
     renderer.render(scene, renderCamera);
     if (firstFrame && !renderer.getContext().isContextLost()) {
       firstFrame = false;
@@ -1456,6 +1466,7 @@ for (const { master, parts } of layerGroups) {
 
 let pointerStart;
 const raycaster = new THREE.Raycaster();
+raycaster.layers.enableAll();
 canvas.addEventListener('pointerdown', (event) => {
   if (mascotOrbit || (viewMode === 'walk' && !explore?.active)) return;
   const selects = event.button === 0 || (event.button === 2 && viewMode !== 'walk');
@@ -1614,6 +1625,11 @@ function showTravelArea(record) {
     visitor_pay_station_listed: 'LMU lists a visitor pay station here. Follow the posted stall signs.',
     verify_current_access: 'Check the current lot signs for permit eligibility.',
   }[facility?.parking_policy] ?? 'Check posted stall markings and lot signs.';
+  const parking = data.lanes?.parking, alsoHere = parking?.also[parking.places[record.id] ?? parking.places[garage?.id]];
+  if (alsoHere && !policy.hidden) policy.textContent += ' Also here, by LMU: ' + Object.entries(alsoHere).map(([kind, list]) => {
+    const levels = list.map(({ level }) => level).filter(Boolean).join(', ');
+    return kind + (levels ? ` (${levels})` : '') + (kind === 'charging' ? ', up to 4 hours' : '');
+  }).join('; ') + '. Numbers are not published.';
   // The restriction concerns one floor, even when selecting a garage portal.
   const reserved = { 'lot-d': 'P3', 'lot-l': 'the lower parking floor', 'lot-u': 'P1' }[garage?.id];
   const manual = el('area-reservation');
@@ -1649,10 +1665,13 @@ function showParkingStall(stall) {
   renderSoon();
   showLayerDetail('parking-stall-detail', stall.id);
   el('parking-stall-title').textContent = facility?.name ?? 'Parking stall';
-  el('parking-stall-info').textContent = ({
-    modeled_short_stay: 'Modeled short-stay marking.',
-    modeled_accessible_marking: 'Modeled accessible marking.',
-  }[stall.use] ?? (stall.basis === 'count_estimated_from_curb_length' ? 'Parallel parking. Single stalls are estimated from the curb length.' : 'Stall outline from the painted lines.')) + ' Check posted parking signs.';
+  const kind = data.lanes?.parking?.kinds?.[stall.kind];
+  el('parking-stall-info').textContent = [
+    stall.kind === 'unknown' ? 'Kind of space not known.' : stall.kind === 'ordinary' ? 'Ordinary space. No symbol seen from above.' : kind && `${kind.meaning}.`,
+    stall.kind !== 'unknown' && kind?.condition && `${kind.condition}.`,
+    kind?.minutes && `Up to ${kind.minutes / 60} hours.`,
+    stall.basis === 'count_estimated_from_curb_length' && 'Parallel parking. Single stalls are estimated from the curb length.',
+    'Check posted parking signs.'].filter(Boolean).join(' ');
   const link = el('stall-approach');
   const target = transport?.area_endpoints?.[stall.area_id];
   const plan = target && planCampusRoute('drive', 'lincoln', target, false);
@@ -1670,6 +1689,7 @@ function syncTravelAreas() {
   el('travel-areas').hidden = !inMap;
   if (parkingStalls) {
     parkingStalls.layer.visible = inMap && el('parking-stalls').checked;
+    el('stall-key').hidden = !parkingStalls.layer.visible;
     if (!parkingStalls.layer.visible) el('parking-stall-detail').hidden = true;
   }
   for (const layer of Object.values(travelAreas.layers)) {
@@ -2105,6 +2125,7 @@ function syncWeather() {
 function applySceneryVisibility() {
   const relevant = Boolean(terrain) && viewMode === 'walk';
   const enabled = relevant && sceneryToggle.checked;
+  terrain?.showSurroundings(relevant);
   el('scenery-control').hidden = !relevant;
   if (scenery) scenery.group.visible = enabled;
   const far = scenery?.group.visible ? SCENERY_CAMERA_FAR : 300;
@@ -2711,7 +2732,7 @@ const landmarks = {
   'chapel-mascots': { xz: iggyRecord?.center_xz_m, direction: [0, 9, 32], nearby: true, zoom: 33, focusHeight: 2.1 },
   'chapel-detail': { xz: [-203, -312], direction: [35, 137, 289], zoom: 11.0, place: 'way/420830503' },
   'bird-nest': { xz: [-78,-396], direction: [80, 146, 210], zoom: 13, place: 'way/420831404' },
-  'spirit-mark': { xz:spiritMark?.center_xz_m, direction:[10,58,118], zoom:21, focusHeight:2.15, place:'lmu/place/spirit-mark' },
+  'spirit-mark': { xz:spiritMark?.center_xz_m, direction:[90,58,76], zoom:21, focusHeight:2.15, place:'lmu/place/spirit-mark' },
   'slow-time-garden': { xz: sites?.public_art?.slow_time_garden?.center_xz_m, direction: [30, 100, 175], zoom: 33, focusHeight: 1.1, place: 'lmu/place/slow-time-garden' },
   'berlin-wall': { xz: sites?.public_art?.berlin_wall?.center_xz_m, direction: [-170, 260, -120], zoom: 52, focusHeight: 1.45, place: 'lmu/place/berlin-wall' },
   'bodhi-tree': { xz: sites?.public_art?.bodhi_tree?.center_xz_m, direction: [114, 110, 148], zoom: 56, focusHeight: 1.2, place: 'lmu/place/bodhi-tree' },

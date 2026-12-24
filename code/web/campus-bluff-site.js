@@ -3,8 +3,8 @@ import { drapedStrip } from './campus-terrain.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { buildXavierRearFacade } from './xavier-rear.js';
-import { addArrupeRoofDetails } from './jesuit-community.js?v=xavier-portal';
-import { addTrees } from './landscape.js?v=chapel-garden-seats';
+import { addArrupeRoofDetails } from './jesuit-community.js?v=levels';
+import { addTrees } from './landscape.js?v=quality';
 import { tintRing } from './campus-fields.js?v=burns-aquatics';
 
 const radians = THREE.MathUtils.degToRad;

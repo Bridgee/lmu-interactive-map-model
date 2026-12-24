@@ -3,7 +3,7 @@ import { signLettering } from './campus-sign-lettering.js';
 import { tintRing } from './campus-fields.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { buildGardenGrasses } from './interfaith-garden.js?v=levecke-deck';
-import { addTrees } from './landscape.js?v=street-survey-2';
+import { addTrees } from './landscape.js?v=quality';
 
 export function applyLeVeckeProfiles(data, layout) {
   if (!layout?.profiles || !data.elevated_ways) return;

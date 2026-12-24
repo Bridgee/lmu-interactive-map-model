@@ -2869,7 +2869,8 @@
       "AF-HANNON-EARTH",
       "AF-B23",
       "WHH-ROOF-AIR",
-      "WHH-ROOF-LMU"
+      "WHH-ROOF-LMU",
+      "H-AECOM"
     ],
     "curved_vertex_range": [
       8,
@@ -2887,16 +2888,8 @@
     "roof_light_rise_m": 0.58,
     "column_xz_m": [
       [
-        -425.94,
-        -110.91
-      ],
-      [
-        -423.14,
-        -113.93
-      ],
-      [
-        -421.08,
-        -116.59
+        -432.0,
+        -108.5
       ]
     ],
     "skylight": {
@@ -2925,25 +2918,34 @@
       ],
       "ground_outline_xz_m": [
         [
-          -445.1,
-          -104.45
+          -444.7,
+          -105.6
         ],
         [
-          -445.1,
-          -110.43
+          -444.7,
+          -115.0
         ],
         [
-          -427.0,
-          -110.43
+          -431.4,
+          -115.0
+        ],
+        [
+          -431.4,
+          -112.1
+        ],
+        [
+          -424.7,
+          -112.1
         ]
-      ]
+      ],
+      "status": "Fitted 2026-12-23 from two street panoramas of October 2011 by crossing sight lines, about 0.5 m: stone wall on the west side, glazed doors at the back, white wall and side door on the north side."
     },
     "entry_door": {
       "xz_m": [
-        -440.15,
-        -110.43
+        -441.4,
+        -115.0
       ],
-      "width_m": 3.75,
+      "width_m": 4.6,
       "status": "visitor_floor_plan_relative_location"
     },
     "arrival_extension": {
@@ -2980,6 +2982,47 @@
       "skylight_top_elevation_m": 60.02,
       "median_perimeter_ground_m": 45.32,
       "status": "Square wing matches the mapped northeast footprint. The glass stair corner, deep concrete window bays, and solid fascia are from Street View; B23 places the main deck on the same level as the curved wing."
+    },
+    "ground_inset_m": 0.7,
+    "canopy_vertices": [
+      31,
+      34
+    ],
+    "side_door": {
+      "xz_m": [
+        -426.2,
+        -112.1
+      ],
+      "width_m": 1.7
+    },
+    "entry_paving": {
+      "footprint_xz_m": [
+        [
+          -444.7,
+          -101.4
+        ],
+        [
+          -425.0,
+          -101.6
+        ],
+        [
+          -425.0,
+          -112.1
+        ],
+        [
+          -431.4,
+          -112.1
+        ],
+        [
+          -431.4,
+          -115.0
+        ],
+        [
+          -444.7,
+          -115.0
+        ]
+      ],
+      "status": "Dark grey stone slabs under the overhang, edges read in the same panoramas, about 0.7 m"
     }
   },
   "lawton": {
@@ -22304,6 +22347,28 @@
             279.721
           ],
           [
+            -671.931,
+            294.558
+          ]
+        ],
+        "mapped_line_xz_m": [
+          [
+            -631.346,
+            194.059
+          ],
+          [
+            -639.758,
+            221.279
+          ],
+          [
+            -653.79,
+            254.942
+          ],
+          [
+            -666.407,
+            279.721
+          ],
+          [
             -675.179,
             303.281
           ],
@@ -22429,148 +22494,6 @@
         ]
       }
     ],
-    "roads": [
-      {
-        "id": "way/1401224465",
-        "kind": "context",
-        "line_xz_m": [
-          [
-            -746.789,
-            443.691
-          ],
-          [
-            -739.451,
-            457.135
-          ],
-          [
-            -726.7,
-            496.713
-          ],
-          [
-            -718.717,
-            517.6
-          ],
-          [
-            -706.777,
-            543.402
-          ],
-          [
-            -701.843,
-            552.387
-          ]
-        ],
-        "label": "Campion Drive",
-        "width_m": 8.2
-      },
-      {
-        "id": "way/13466289",
-        "kind": "context",
-        "line_xz_m": [
-          [
-            -618.057,
-            209.289
-          ],
-          [
-            -623.732,
-            217.575
-          ],
-          [
-            -652.509,
-            312.522
-          ],
-          [
-            -658.187,
-            356.979
-          ],
-          [
-            -657.811,
-            393.905
-          ],
-          [
-            -652.896,
-            431.585
-          ],
-          [
-            -643.056,
-            469.255
-          ],
-          [
-            -631.745,
-            493.06
-          ],
-          [
-            -627.291,
-            501.889
-          ]
-        ],
-        "label": "Altavan Avenue",
-        "width_m": 8.4
-      },
-      {
-        "id": "way/13311173",
-        "label": "West 78th Street",
-        "kind": "context",
-        "line_xz_m": [
-          [
-            -405.969,
-            140.618
-          ],
-          [
-            -409.786,
-            138.399
-          ],
-          [
-            -415.073,
-            137.345
-          ],
-          [
-            -431.449,
-            137.955
-          ],
-          [
-            -440.331,
-            138.598
-          ],
-          [
-            -452.087,
-            140.006
-          ],
-          [
-            -462.927,
-            142.113
-          ]
-        ],
-        "width_m": 8.2
-      },
-      {
-        "id": "way/13413814",
-        "label": "Fordham Road",
-        "kind": "context",
-        "line_xz_m": [
-          [
-            -405.969,
-            140.618
-          ],
-          [
-            -403.825,
-            143.668
-          ],
-          [
-            -402.67,
-            147.107
-          ],
-          [
-            -401.971,
-            226.139
-          ]
-        ],
-        "width_m": 8.2
-      }
-    ],
-    "turnaround": {
-      "id": "node/122751396",
-      "radius_m": 9.6
-    },
     "upper_edge": {
       "basis": "Approximate landscaping in University Hall Shea frame. Do not use as a public footway or surveyed boundary.",
       "posts_xz_m": [
@@ -22640,7 +22563,8 @@
         36.08,
         40.94
       ]
-    }
+    },
+    "context_note": "Campion Drive, Altavan Avenue, West 78th Street and Fordham Road are off campus and are not drawn (user decision 2026-12-23)."
   },
   "shea_terrace": {
     "building_id": "way/364867684",
@@ -33591,6 +33515,251 @@
         ]
       ],
       "status": "North palms and planting beds from as-built LMU views; physical palm dimensions and individual clumps visually fitted."
+    },
+    "helipad": {
+      "pad_xz_m": [
+        -951.5,
+        375.8
+      ],
+      "pad_radius_m": 8.3,
+      "ends_xzr_m": [
+        [
+          -951.5,
+          375.3,
+          10
+        ],
+        [
+          -930.2,
+          359.6,
+          9.2
+        ]
+      ],
+      "path": {
+        "line_xz_m": [
+          [
+            -938,
+            375.6
+          ],
+          [
+            -931,
+            380.4
+          ]
+        ],
+        "width_m": 3.6
+      },
+      "heading_degrees": 5,
+      "basis": "Shape and position from NAIP 2022 at 0.6 m. Marking (H in a dashed triangle, PVT) seen in a satellite picture, not traced. Private pad, no use or permission is implied."
+    },
+    "road_mouths": {
+      "mouths": [
+        {
+          "id": "loyola-80th",
+          "lift_m": 0.21,
+          "ring_xz_m": [
+            [
+              -220.6,
+              394.6
+            ],
+            [
+              -220.6,
+              395.4
+            ],
+            [
+              -220.67,
+              396.52
+            ],
+            [
+              -220.9,
+              397.5
+            ],
+            [
+              -221.28,
+              398.32
+            ],
+            [
+              -221.8,
+              399.0
+            ],
+            [
+              -222.47,
+              399.52
+            ],
+            [
+              -223.3,
+              399.9
+            ],
+            [
+              -224.28,
+              400.12
+            ],
+            [
+              -225.4,
+              400.2
+            ],
+            [
+              -193.4,
+              400.2
+            ],
+            [
+              -194.53,
+              400.12
+            ],
+            [
+              -195.5,
+              399.9
+            ],
+            [
+              -196.32,
+              399.52
+            ],
+            [
+              -197.0,
+              399.0
+            ],
+            [
+              -197.53,
+              398.32
+            ],
+            [
+              -197.9,
+              397.5
+            ],
+            [
+              -198.12,
+              396.52
+            ],
+            [
+              -198.2,
+              395.4
+            ],
+            [
+              -198.2,
+              394.6
+            ]
+          ]
+        },
+        {
+          "id": "lincoln",
+          "lift_m": 0.18,
+          "ring_xz_m": [
+            [
+              -953.9,
+              424.0
+            ],
+            [
+              -954.3,
+              424.9
+            ],
+            [
+              -954.9,
+              426.13
+            ],
+            [
+              -955.56,
+              427.15
+            ],
+            [
+              -956.28,
+              427.98
+            ],
+            [
+              -957.06,
+              428.61
+            ],
+            [
+              -957.89,
+              429.04
+            ],
+            [
+              -958.77,
+              429.27
+            ],
+            [
+              -959.72,
+              429.31
+            ],
+            [
+              -960.72,
+              429.14
+            ],
+            [
+              -928.97,
+              436.99
+            ],
+            [
+              -930.46,
+              436.5
+            ],
+            [
+              -931.73,
+              435.92
+            ],
+            [
+              -932.78,
+              435.25
+            ],
+            [
+              -933.59,
+              434.5
+            ],
+            [
+              -934.18,
+              433.65
+            ],
+            [
+              -934.55,
+              432.72
+            ],
+            [
+              -934.69,
+              431.71
+            ],
+            [
+              -934.6,
+              430.6
+            ],
+            [
+              -936.5,
+              429.5
+            ],
+            [
+              -943,
+              429.6
+            ]
+          ]
+        }
+      ],
+      "lincoln_nose_xz_m": [
+        [
+          -941.7,
+          423.7
+        ],
+        [
+          -940.7,
+          423.7
+        ],
+        [
+          -941.2,
+          425.6
+        ],
+        [
+          -941.35,
+          428.2
+        ],
+        [
+          -942,
+          428.9
+        ],
+        [
+          -943,
+          428.9
+        ],
+        [
+          -943.9,
+          428.2
+        ]
+      ],
+      "basis": "Where the two entrance roads meet the street: kerb returns and the planted nose of the median, NAIP 2022 at 0.6 m, about 0.5 m. The asphalt ends in a straight cut at the edge of the drawn ground."
     }
   },
   "academic_core": {
@@ -38952,8 +39121,8 @@
       "bounds_xz_m": [
         -141.9,
         37.6,
-        -112.82,
-        58.26
+        -107.9,
+        57.4
       ],
       "footprint_xz_m": [
         [
@@ -38969,19 +39138,27 @@
           36.82
         ],
         [
-          -112.81,
+          -120.5,
           36.82
         ],
         [
-          -112.81,
-          59.1
+          -120.5,
+          33.85
         ],
         [
-          -137.7,
-          59.1
+          -108.0,
+          33.85
         ],
         [
-          -137.7,
+          -108.0,
+          57.3
+        ],
+        [
+          -137.4,
+          57.3
+        ],
+        [
+          -137.4,
           55.97
         ],
         [
@@ -39007,23 +39184,23 @@
           45.99
         ],
         [
-          -123.06,
+          -124.2,
           46.24
         ],
         [
-          -121.38,
+          -122.8,
           46.68
         ],
         [
-          -112.82,
-          46.75
+          -107.9,
+          46.8
         ]
       ],
       "upper_paving_xz_m": [
-        -121.38,
+        -122.8,
         39.4,
-        -112.82,
-        58.16
+        -108.0,
+        57.3
       ],
       "tree_beds_xz_m": [
         [
@@ -39045,8 +39222,8 @@
           1.72
         ],
         [
-          -129.0,
-          57.42,
+          -129,
+          56.5,
           8.65,
           1.24
         ]
@@ -39108,19 +39285,19 @@
         ],
         [
           -132.17,
-          57.36,
+          56.45,
           5.2,
           1.7
         ],
         [
           -129.01,
-          57.36,
+          56.45,
           5.37,
           1.81
         ],
         [
           -125.65,
-          57.36,
+          56.45,
           5.04,
           1.78
         ]
@@ -39128,23 +39305,18 @@
       "benches_xz_m": [
         [
           -130.78,
-          56.71,
+          55.0,
           7.2
-        ],
-        [
-          -118.17,
-          57.55,
-          5.35
         ]
       ],
       "branch_node": 7629999400,
       "walk_tail_xz_m": [
         [
-          -121.38,
+          -122.8,
           45.28
         ],
         [
-          -114.19,
+          -109.1,
           47.35
         ]
       ],
@@ -39153,7 +39325,7 @@
         "label": "Life Sciences · Hannon Courtyard atrium"
       },
       "source_url": "https://cse.lmu.edu/50/",
-      "status": "CO Architects and LMU stop 6 layout with Esri and OSM. Main stair band adjusted 2026-12-12 from local USGS B23 sections across the plaza. Three risers, railings, beds, benches and trees remain modeled estimates. No door access verified."
+      "status": "CO Architects and LMU stop 6 layout with Esri and OSM. Main stair band adjusted 2026-12-12 from local USGS B23 sections across the plaza. Three risers, railings, beds, benches and trees remain modeled estimates. No door access verified. Courtyard glazing, hung screen and south wing podium moved to the B23 lidar lines on 2026-12-23. Main steps moved 1.3 m west onto the riser lines in the same returns."
     },
     "arc_of_time": {
       "id": "lmu/place/arc-of-time",
@@ -39313,7 +39485,12 @@
       ],
       "steps": {
         "way": "way/1077819733",
-        "count": 3,
+        "count": 4,
+        "span_x_m": [
+          -142.0,
+          -134.82
+        ],
+        "basis": "Full width from the planting bed to the low wall and 0.58 m of rise read from USGS B23 returns on 2026-12-23; the number of risers is inferred from the rise.",
         "width_m": 2.93,
         "ground_profile_z_elevation_m": [
           [
@@ -39322,15 +39499,15 @@
           ],
           [
             -22.219,
-            45.1
+            45.09
           ],
           [
             -19.823,
-            45.55
+            45.67
           ],
           [
             -16.95,
-            45.6
+            45.66
           ]
         ]
       },
@@ -42227,46 +42404,236 @@
           "JC-N2",
           "JC-N3"
         ],
-        "status": "Continuous May 2024 street views and the Morley exterior confirm the plaster arch and curved window bay. B23 supports the 47.91 m main deck and 49.53 m high part. Arch and bay metre dimensions are approximations; exact anchor and door level await JC-F1.",
+        "status": "Seven roof levels in bands across the building, read 2026-12-23 from the B23 lidar in slices of 0.5 m along its axis (each level agrees within 0.05 m, band edges within 0.3 m). Continuous May 2024 street views and the Morley exterior confirm the plaster arch and curved window bay. Arch and bay dimensions are approximations; exact anchor and door level await JC-F1.",
         "median_perimeter_ground_m": 43.65,
         "observed_levels": [
           {
-            "elevation_m": 47.91,
-            "return_count": 86
+            "elevation_m": 47.24
           },
           {
-            "elevation_m": 49.53,
-            "return_count": 64
+            "elevation_m": 47.85
+          },
+          {
+            "elevation_m": 47.89
+          },
+          {
+            "elevation_m": 51.29
+          },
+          {
+            "elevation_m": 50.28
+          },
+          {
+            "elevation_m": 49.11
+          },
+          {
+            "elevation_m": 48.22
           }
         ],
-        "roof_elevation_m": 47.91,
+        "roof_elevation_m": 47.24,
         "name": "Ignatian Commons",
         "jesuit": {
           "roof_parts": [
             {
               "ring_xz_m": [
                 [
-                  -342.009,
-                  -223.195
+                  -360.791,
+                  -212.533
                 ],
                 [
-                  -343.92,
-                  -224.52
+                  -355.246,
+                  -209.161
                 ],
                 [
-                  -347.02,
-                  -219.88
+                  -357.686,
+                  -205.157
                 ],
                 [
-                  -344.923,
-                  -218.408
+                  -348.047,
+                  -199.3
                 ],
                 [
-                  -342.009,
-                  -223.195
+                  -345.238,
+                  -203.909
+                ],
+                [
+                  -360.415,
+                  -213.151
+                ],
+                [
+                  -360.791,
+                  -212.533
                 ]
               ],
-              "roof_elevation_m": 49.53
+              "roof_elevation_m": 47.85
+            },
+            {
+              "ring_xz_m": [
+                [
+                  -355.838,
+                  -220.666
+                ],
+                [
+                  -346.872,
+                  -215.207
+                ],
+                [
+                  -344.376,
+                  -219.307
+                ],
+                [
+                  -353.341,
+                  -224.766
+                ],
+                [
+                  -355.838,
+                  -220.666
+                ]
+              ],
+              "roof_elevation_m": 47.89
+            },
+            {
+              "ring_xz_m": [
+                [
+                  -351.955,
+                  -224.845
+                ],
+                [
+                  -352.935,
+                  -225.433
+                ],
+                [
+                  -353.341,
+                  -224.766
+                ],
+                [
+                  -344.376,
+                  -219.307
+                ],
+                [
+                  -342.972,
+                  -221.613
+                ],
+                [
+                  -350.96,
+                  -226.477
+                ],
+                [
+                  -351.955,
+                  -224.845
+                ]
+              ],
+              "roof_elevation_m": 51.29
+            },
+            {
+              "ring_xz_m": [
+                [
+                  -350.96,
+                  -226.477
+                ],
+                [
+                  -342.972,
+                  -221.613
+                ],
+                [
+                  -341.724,
+                  -223.663
+                ],
+                [
+                  -349.71,
+                  -228.526
+                ],
+                [
+                  -350.96,
+                  -226.477
+                ]
+              ],
+              "roof_elevation_m": 50.28
+            },
+            {
+              "ring_xz_m": [
+                [
+                  -351.53,
+                  -231.279
+                ],
+                [
+                  -348.979,
+                  -229.726
+                ],
+                [
+                  -349.71,
+                  -228.526
+                ],
+                [
+                  -341.724,
+                  -223.663
+                ],
+                [
+                  -340.653,
+                  -225.422
+                ],
+                [
+                  -340.015,
+                  -225.122
+                ],
+                [
+                  -339.433,
+                  -225.266
+                ],
+                [
+                  -338.845,
+                  -225.54
+                ],
+                [
+                  -350.651,
+                  -232.729
+                ],
+                [
+                  -351.53,
+                  -231.279
+                ]
+              ],
+              "roof_elevation_m": 49.11
+            },
+            {
+              "ring_xz_m": [
+                [
+                  -348.194,
+                  -236.78
+                ],
+                [
+                  -350.651,
+                  -232.729
+                ],
+                [
+                  -338.845,
+                  -225.54
+                ],
+                [
+                  -338.694,
+                  -225.61
+                ],
+                [
+                  -338.352,
+                  -226.442
+                ],
+                [
+                  -338.444,
+                  -227.418
+                ],
+                [
+                  -339.036,
+                  -227.862
+                ],
+                [
+                  -337.418,
+                  -230.757
+                ],
+                [
+                  -348.194,
+                  -236.78
+                ]
+              ],
+              "roof_elevation_m": 48.22
             }
           ],
           "front_face_xz_m": [
@@ -42794,7 +43161,7 @@
     },
     "lot_g": {
       "stall_begin_z_m": -181.5,
-      "stall_end_z_m": -116.5,
+      "stall_end_z_m": -132.6,
       "stall_spacing_m": 2.71,
       "near_stalls_x_m": 60.35,
       "wheel_stops_x_m": 64.45,
@@ -44048,7 +44415,9 @@
           ],
           [
             -430.175,
-            -35.582
+            -35.582,
+            13.4,
+            13.4
           ]
         ],
         "curb_breaks": [
@@ -44100,7 +44469,9 @@
           }
         ],
         "road_tone": "0x908b82",
-        "road_tone_basis": "Grey in the satellite view of 2026-12-21, close to the other campus roads. The beige strip beside it is the sidewalk."
+        "road_tone_basis": "Grey in the satellite view of 2026-12-21, close to the other campus roads. The beige strip beside it is the sidewalk.",
+        "paint_curve_m": 3.2,
+        "junction_basis": "Third and fourth value: metres of centre line left out before and after, up to the stop lines outside the two crosswalks at the Drollinger garage drive (satellite view 2026)."
       },
       {
         "id": "rains-court-drive-apron",
@@ -44184,32 +44555,10 @@
         "SV-20",
         "RP-E1",
         "RP-E2",
-        "RP-E3"
+        "RP-E3",
+        "LSB-CO-FACADE",
+        "LSB-GMAPS-2022"
       ],
-      "glazing_span_x_m": [
-        -130.65,
-        -93.36
-      ],
-      "plane_z_m": 81.75,
-      "glass_rows_m": [
-        2.25,
-        5.84,
-        9.43
-      ],
-      "glazing_height_m": 2.9,
-      "stair": {
-        "start_x_m": -139.4,
-        "end_x_m": -128.1,
-        "faces_z_m": [
-          83.56,
-          82.17
-        ],
-        "landing_heights_m": [
-          0.33,
-          3.91,
-          7.48
-        ]
-      },
       "plant_boxes_xz_m": [
         [
           -140.3,
@@ -44266,7 +44615,7 @@
           85.75
         ]
       ],
-      "status": "Permanent glazing, stair arrangement and bed pattern visible. Bay widths, elevations and plant spacing a close visual fit rather than surveyed measurements."
+      "status": "Planting beds in front of the south glazing. The glazing, west stair, balcony and photovoltaic canopy are in code/web/life-sciences-south.js, placed from B23 lidar."
     },
     "burns_north": {
       "id": "way/1377085429",
@@ -65920,15 +66269,23 @@
               -209.39
             ],
             [
-              -323.6,
-              -196.4
+              -323.2,
+              -199.8
             ],
             [
-              -334.04,
-              -194.63
+              -331,
+              -199.2
             ],
             [
-              -340.57,
+              -334.8,
+              -198.7
+            ],
+            [
+              -338.2,
+              -197.7
+            ],
+            [
+              -341,
               -201.0
             ],
             [
@@ -65976,32 +66333,28 @@
           ]
         },
         {
-          "name": "Canisius House · courtyard pavers",
-          "finish": "paver",
+          "name": "Canisius House · brick service drive",
+          "finish": "drive",
           "ring_xz_m": [
             [
-              -405.75,
-              -204.07
+              -407.7,
+              -203.9
             ],
             [
-              -396.8,
-              -204.08
+              -398.2,
+              -203.9
             ],
             [
-              -396.51,
-              -199.19
+              -398.2,
+              -188.0
             ],
             [
-              -399.24,
-              -194.4
+              -398.63,
+              -188.1
             ],
             [
-              -404.35,
-              -193.76
-            ],
-            [
-              -406.3,
-              -196.3
+              -406.96,
+              -192.73
             ]
           ]
         },
@@ -66098,6 +66451,246 @@
             [
               -386.21,
               -246.52
+            ]
+          ]
+        },
+        {
+          "name": "Ignatian Commons · curved brick walk on the south side",
+          "finish": "drive",
+          "ring_xz_m": [
+            [
+              -342.17,
+              -193.23
+            ],
+            [
+              -341.44,
+              -193.75
+            ],
+            [
+              -340.72,
+              -194.25
+            ],
+            [
+              -339.99,
+              -194.7
+            ],
+            [
+              -339.21,
+              -195.14
+            ],
+            [
+              -338.44,
+              -195.58
+            ],
+            [
+              -337.73,
+              -195.95
+            ],
+            [
+              -336.95,
+              -196.18
+            ],
+            [
+              -336.08,
+              -196.44
+            ],
+            [
+              -335.23,
+              -196.69
+            ],
+            [
+              -334.42,
+              -196.89
+            ],
+            [
+              -330.92,
+              -197.35
+            ],
+            [
+              -330.04,
+              -197.42
+            ],
+            [
+              -329.14,
+              -197.49
+            ],
+            [
+              -328.24,
+              -197.55
+            ],
+            [
+              -327.34,
+              -197.62
+            ],
+            [
+              -326.44,
+              -197.69
+            ],
+            [
+              -325.54,
+              -197.75
+            ],
+            [
+              -324.64,
+              -197.82
+            ],
+            [
+              -322.84,
+              -197.95
+            ],
+            [
+              -322.96,
+              -199.65
+            ],
+            [
+              -324.76,
+              -199.51
+            ],
+            [
+              -325.66,
+              -199.45
+            ],
+            [
+              -326.56,
+              -199.38
+            ],
+            [
+              -327.46,
+              -199.31
+            ],
+            [
+              -328.36,
+              -199.25
+            ],
+            [
+              -329.26,
+              -199.18
+            ],
+            [
+              -330.16,
+              -199.11
+            ],
+            [
+              -331.07,
+              -199.05
+            ],
+            [
+              -331.11,
+              -199.04
+            ],
+            [
+              -334.69,
+              -198.57
+            ],
+            [
+              -334.79,
+              -198.55
+            ],
+            [
+              -335.66,
+              -198.33
+            ],
+            [
+              -335.7,
+              -198.32
+            ],
+            [
+              -336.56,
+              -198.07
+            ],
+            [
+              -337.43,
+              -197.81
+            ],
+            [
+              -338.29,
+              -197.56
+            ],
+            [
+              -338.37,
+              -197.53
+            ],
+            [
+              -338.45,
+              -197.5
+            ],
+            [
+              -339.24,
+              -197.08
+            ],
+            [
+              -339.27,
+              -197.07
+            ],
+            [
+              -340.06,
+              -196.62
+            ],
+            [
+              -340.84,
+              -196.17
+            ],
+            [
+              -340.86,
+              -196.16
+            ],
+            [
+              -341.63,
+              -195.69
+            ],
+            [
+              -341.68,
+              -195.66
+            ],
+            [
+              -342.42,
+              -195.14
+            ],
+            [
+              -343.15,
+              -194.62
+            ],
+            [
+              -343.89,
+              -194.09
+            ],
+            [
+              -342.91,
+              -192.71
+            ]
+          ]
+        },
+        {
+          "name": "Ignatius Loyola · planted bed at the statue",
+          "finish": "mulch",
+          "ring_xz_m": [
+            [
+              -326.7,
+              -209.6
+            ],
+            [
+              -327.3,
+              -207.5
+            ],
+            [
+              -326.8,
+              -205
+            ],
+            [
+              -325.3,
+              -203.2
+            ],
+            [
+              -323.4,
+              -202.2
+            ],
+            [
+              -322.9,
+              -204
+            ],
+            [
+              -322.6,
+              -208.6
             ]
           ]
         }
@@ -66299,6 +66892,92 @@
             16
           ]
         ]
+      },
+      "walk_finish": {
+        "ways": [
+          "way/1077827104",
+          "way/1077827105",
+          "way/1077827109",
+          "way/1077827110",
+          "way/1077827108"
+        ],
+        "surface": "brick",
+        "basis": "Pink brick in the satellite picture, colour only"
+      },
+      "equipment_yard": {
+        "walls_xz_m": [
+          [
+            [
+              -333.2,
+              -186.2
+            ],
+            [
+              -333.2,
+              -196.3
+            ]
+          ],
+          [
+            [
+              -333.2,
+              -196.3
+            ],
+            [
+              -326.6,
+              -196.3
+            ]
+          ],
+          [
+            [
+              -326.6,
+              -196.3
+            ],
+            [
+              -326.6,
+              -190.6
+            ]
+          ],
+          [
+            [
+              -326.6,
+              -190.6
+            ],
+            [
+              -325.1,
+              -190.6
+            ]
+          ],
+          [
+            [
+              -325.1,
+              -190.6
+            ],
+            [
+              -325.1,
+              -186.2
+            ]
+          ],
+          [
+            [
+              -325.1,
+              -186.2
+            ],
+            [
+              -333.2,
+              -186.2
+            ]
+          ]
+        ],
+        "height_m": 1.85,
+        "unit_xz_m": [
+          -329.6,
+          -193.2
+        ],
+        "unit_size_m": [
+          2.8,
+          1.7,
+          2.0
+        ],
+        "status": "Walled yard with a unit inside, purpose unknown. Outline and height from the B23 lidar, about 0.3 m, drawn closed because no gate is visible."
       }
     }
   },
@@ -68342,9 +69021,10 @@
         "Conformity Gate"
       ],
       "center_xz_m": [
-        -496.24,
-        -136.1
+        -501.9,
+        -139.6
       ],
+      "heading_degrees": 315,
       "sculpture_size_m": [
         4.36,
         4.37,
@@ -68352,20 +69032,20 @@
       ],
       "footprint_xz_m": [
         [
-          -499.84,
-          -136.95
+          -504.23,
+          -138.47
         ],
         [
-          -492.64,
-          -136.95
+          -500.77,
+          -141.93
         ],
         [
-          -492.64,
-          -130.35
+          -496.1,
+          -137.27
         ],
         [
-          -499.84,
-          -130.35
+          -499.57,
+          -133.8
         ]
       ],
       "surface_lift_m": 0.23,
@@ -68383,7 +69063,7 @@
         "shot": "SM-FRONT",
         "label": "View the Spirit Mark from the Bluff path"
       },
-      "status": "Installed in late 2025 according to LMU. Height set slightly above 14 feet; horizontal position, alignment, panel depth and plaza footprint are fitted from the photograph, surrounding mapped path and B23 grade. Confirm these dimensions at SM-F1."
+      "status": "Installed in late 2025 according to LMU. Position and heading follow the short terrace that runs out north-west from the bluff path, read in the NAIP picture of 2022 and checked against satellite imagery, about 0.5 m and 3 degrees. Height is a little over 14 feet; terrace width and depth come from the January 2026 photograph. Confirm at SM-F1."
     },
     "iggy": {
       "id": "lmu/place/iggy-statue",
@@ -77423,24 +78103,6 @@
             -70.25,
             71.1,
             0.131
-          ]
-        ]
-      },
-      {
-        "id": "lmu-drive/stop-1",
-        "name": "LMU Drive · painted stop lines",
-        "color": "white",
-        "width_m": 0.35,
-        "path_xz_lift_m": [
-          [
-            -949.45,
-            427.55,
-            0.137
-          ],
-          [
-            -945.3,
-            428.5,
-            0.137
           ]
         ]
       },
@@ -95301,13 +95963,13 @@
         "name": "Drollinger garage drive · painted STOP letters",
         "at": [
           -439.7,
-          -22.8
+          -22.7
         ],
         "width_m": 2.6,
         "depth_m": 1.7,
         "heading_xz": [
-          0.839,
-          -0.545
+          0.707,
+          -0.707
         ],
         "lift_m": 0.221
       },
@@ -95317,14 +95979,14 @@
         "text": "STOP",
         "name": "Drollinger garage drive · painted STOP letters",
         "at": [
-          -416.6,
-          -46.1
+          -418.6,
+          -46.6
         ],
         "width_m": 2.6,
         "depth_m": 1.7,
         "heading_xz": [
-          -0.99,
-          0.139
+          -0.883,
+          0.469
         ],
         "lift_m": 0.221
       },
@@ -95340,10 +96002,10 @@
         "width_m": 2.6,
         "depth_m": 1.7,
         "heading_xz": [
-          -0.616,
-          -0.788
+          -0.515,
+          -0.857
         ],
-        "lift_m": 0.119
+        "lift_m": 0.121
       },
       {
         "id": "lot-a/word-1",
@@ -97516,5 +98178,603 @@
         "way": "way/817064724"
       }
     }
+  },
+  "ground_extent": {
+    "ring_xz_m": [
+      [
+        -926.53,
+        437.6
+      ],
+      [
+        -988.87,
+        422.19
+      ],
+      [
+        -989.85,
+        421.83
+      ],
+      [
+        -990.77,
+        421.17
+      ],
+      [
+        -991.65,
+        419.94
+      ],
+      [
+        -992.01,
+        418.18
+      ],
+      [
+        -992.01,
+        381.74
+      ],
+      [
+        -991.65,
+        379.99
+      ],
+      [
+        -991.03,
+        379.03
+      ],
+      [
+        -990.26,
+        378.33
+      ],
+      [
+        -866.27,
+        289.48
+      ],
+      [
+        -864.29,
+        287.64
+      ],
+      [
+        -863.26,
+        286.12
+      ],
+      [
+        -842.92,
+        250.14
+      ],
+      [
+        -790.71,
+        144.39
+      ],
+      [
+        -753.04,
+        40.4
+      ],
+      [
+        -741.62,
+        -28.87
+      ],
+      [
+        -730.83,
+        -60.71
+      ],
+      [
+        -713.14,
+        -98.56
+      ],
+      [
+        -712.57,
+        -99.57
+      ],
+      [
+        -711.84,
+        -100.38
+      ],
+      [
+        -688.69,
+        -117.7
+      ],
+      [
+        -687.27,
+        -118.51
+      ],
+      [
+        -631.16,
+        -135.02
+      ],
+      [
+        -598.05,
+        -143.57
+      ],
+      [
+        -576.86,
+        -149.83
+      ],
+      [
+        -575.08,
+        -150.6
+      ],
+      [
+        -551.3,
+        -163.37
+      ],
+      [
+        -549.86,
+        -164.45
+      ],
+      [
+        -529.2,
+        -182.8
+      ],
+      [
+        -504.86,
+        -209.83
+      ],
+      [
+        -478.0,
+        -232.64
+      ],
+      [
+        -455.05,
+        -257.87
+      ],
+      [
+        -453.82,
+        -259.66
+      ],
+      [
+        -427.95,
+        -306.07
+      ],
+      [
+        -416.85,
+        -327.24
+      ],
+      [
+        -415.69,
+        -328.82
+      ],
+      [
+        -401.39,
+        -338.31
+      ],
+      [
+        -376.15,
+        -345.71
+      ],
+      [
+        -351.71,
+        -355.48
+      ],
+      [
+        -295.0,
+        -386.94
+      ],
+      [
+        -293.49,
+        -387.36
+      ],
+      [
+        -254.65,
+        -393.89
+      ],
+      [
+        -252.12,
+        -394.62
+      ],
+      [
+        -190.38,
+        -420.5
+      ],
+      [
+        -157.03,
+        -440.19
+      ],
+      [
+        -155.72,
+        -440.8
+      ],
+      [
+        -69.32,
+        -454.27
+      ],
+      [
+        -67.54,
+        -454.26
+      ],
+      [
+        -62.01,
+        -453.39
+      ],
+      [
+        -58.43,
+        -452.28
+      ],
+      [
+        4.96,
+        -443.02
+      ],
+      [
+        62.11,
+        -433.99
+      ],
+      [
+        64.84,
+        -433.27
+      ],
+      [
+        66.14,
+        -432.71
+      ],
+      [
+        68.53,
+        -431.21
+      ],
+      [
+        70.58,
+        -429.25
+      ],
+      [
+        72.18,
+        -426.93
+      ],
+      [
+        72.81,
+        -425.66
+      ],
+      [
+        73.65,
+        -422.96
+      ],
+      [
+        73.93,
+        -420.14
+      ],
+      [
+        73.8,
+        -406.68
+      ],
+      [
+        73.04,
+        -404.98
+      ],
+      [
+        71.0,
+        -402.91
+      ],
+      [
+        69.67,
+        -400.9
+      ],
+      [
+        68.95,
+        -398.98
+      ],
+      [
+        68.67,
+        -396.51
+      ],
+      [
+        73.33,
+        -342.09
+      ],
+      [
+        76.91,
+        394.86
+      ],
+      [
+        76.83,
+        396.01
+      ],
+      [
+        76.53,
+        397.03
+      ],
+      [
+        75.35,
+        398.65
+      ],
+      [
+        73.93,
+        399.48
+      ],
+      [
+        72.05,
+        399.77
+      ],
+      [
+        -29.51,
+        400.46
+      ],
+      [
+        -31.0,
+        400.61
+      ],
+      [
+        -32.44,
+        401.04
+      ],
+      [
+        -33.77,
+        401.73
+      ],
+      [
+        -35.97,
+        403.47
+      ],
+      [
+        -37.02,
+        403.89
+      ],
+      [
+        -38.06,
+        404.01
+      ],
+      [
+        -86.2,
+        404.0
+      ],
+      [
+        -87.87,
+        403.59
+      ],
+      [
+        -91.0,
+        401.55
+      ],
+      [
+        -93.38,
+        400.94
+      ],
+      [
+        -117.6,
+        401.06
+      ],
+      [
+        -120.52,
+        400.34
+      ],
+      [
+        -121.96,
+        400.21
+      ],
+      [
+        -297.67,
+        400.21
+      ],
+      [
+        -299.13,
+        400.34
+      ],
+      [
+        -301.92,
+        401.27
+      ],
+      [
+        -302.94,
+        401.38
+      ],
+      [
+        -389.34,
+        401.08
+      ],
+      [
+        -390.75,
+        400.94
+      ],
+      [
+        -391.9,
+        400.48
+      ],
+      [
+        -396.85,
+        396.6
+      ],
+      [
+        -397.65,
+        395.18
+      ],
+      [
+        -397.91,
+        393.44
+      ],
+      [
+        -398.09,
+        147.23
+      ],
+      [
+        -399.15,
+        141.02
+      ],
+      [
+        -399.78,
+        139.23
+      ],
+      [
+        -400.75,
+        137.6
+      ],
+      [
+        -402.02,
+        136.2
+      ],
+      [
+        -404.25,
+        134.7
+      ],
+      [
+        -406.18,
+        134.02
+      ],
+      [
+        -408.85,
+        133.77
+      ],
+      [
+        -412.06,
+        134.07
+      ],
+      [
+        -444.92,
+        135.44
+      ],
+      [
+        -453.2,
+        136.79
+      ],
+      [
+        -466.79,
+        140.01
+      ],
+      [
+        -487.27,
+        145.66
+      ],
+      [
+        -508.46,
+        155.6
+      ],
+      [
+        -527.06,
+        166.49
+      ],
+      [
+        -548.41,
+        180.22
+      ],
+      [
+        -566.82,
+        190.39
+      ],
+      [
+        -587.37,
+        197.75
+      ],
+      [
+        -613.01,
+        203.2
+      ],
+      [
+        -616.72,
+        204.21
+      ],
+      [
+        -618.53,
+        204.9
+      ],
+      [
+        -621.98,
+        206.61
+      ],
+      [
+        -625.19,
+        208.75
+      ],
+      [
+        -628.09,
+        211.28
+      ],
+      [
+        -629.42,
+        212.68
+      ],
+      [
+        -631.78,
+        215.72
+      ],
+      [
+        -633.74,
+        219.04
+      ],
+      [
+        -743.93,
+        436.98
+      ],
+      [
+        -744.71,
+        438.08
+      ],
+      [
+        -746.69,
+        439.88
+      ],
+      [
+        -748.13,
+        442.07
+      ],
+      [
+        -748.79,
+        443.95
+      ],
+      [
+        -749.08,
+        446.68
+      ],
+      [
+        -749.4,
+        447.78
+      ],
+      [
+        -758.06,
+        464.9
+      ],
+      [
+        -759.04,
+        466.06
+      ],
+      [
+        -816.33,
+        513.74
+      ],
+      [
+        -817.44,
+        514.21
+      ],
+      [
+        -818.64,
+        514.32
+      ],
+      [
+        -819.82,
+        514.07
+      ],
+      [
+        -820.86,
+        513.48
+      ],
+      [
+        -840.22,
+        493.22
+      ],
+      [
+        -867.87,
+        471.05
+      ],
+      [
+        -891.87,
+        456.68
+      ],
+      [
+        -905.47,
+        449.62
+      ],
+      [
+        -919.69,
+        443.65
+      ],
+      [
+        -920.62,
+        442.87
+      ],
+      [
+        -922.14,
+        440.46
+      ],
+      [
+        -923.18,
+        439.35
+      ],
+      [
+        -925.09,
+        438.11
+      ]
+    ],
+    "decided_on": "2026-12-23",
+    "basis": "What the ground is drawn for: the OSM campus outline way/22965722 plus 4.5 m, notches and spikes rounded, with the whole Lincoln monument circle and straight ends at the two gates. Left out: the corner north-east of Lot M, the strip west of x -992 beside Lincoln Boulevard and the open slopes south of Shea Terrace and east of University Hall, cut in a straight line 27 m from its east wall (user decisions 2026-12-23), and West 80th Street. A drawing limit, no property line. Heights beyond it stay in the terrain file."
   }
 }

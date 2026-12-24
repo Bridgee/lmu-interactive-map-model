@@ -10,9 +10,34 @@ const roofGlass = new THREE.MeshStandardMaterial({ color: 0x697985, roughness: 0
 const roofFrame = new THREE.MeshStandardMaterial({ color: 0xa6a9a4, roughness: 0.84 });
 const boxGeometry = new THREE.BoxGeometry(1, 1, 1);
 
+const concrete = new THREE.MeshStandardMaterial({ color: 0xd0d0c8, roughness: 0.90 });
+const stone = new THREE.MeshStandardMaterial({ color: 0xd9cdb6, roughness: 0.92 });
+const joint = new THREE.MeshStandardMaterial({ color: 0xa79a84, roughness: 0.95 });
+const frame = new THREE.MeshStandardMaterial({ color: 0x4b4a48, roughness: 0.6, metalness: 0.25 });
+const soffit = new THREE.MeshStandardMaterial({ color: 0xf0eee8, roughness: 0.9, emissive: 0xf0eee8, emissiveIntensity: 0.16, side: THREE.DoubleSide });
+
+// The ground floor stands back under the upper floors, and the entry is a deep recess
 export function hannonLowerFootprint(ring, settings) {
   const { replace_vertex_range: [first, last], ground_outline_xz_m: recess } = settings.entry_recess;
-  return [...ring.slice(0, first), ...recess, ...ring.slice(last + 1)];
+  const [cx, cz] = settings.round_center_xz_m, [from, to] = settings.curved_vertex_range;
+  const inset = ring.map(([x, z], i) => {
+    if (i < from || i > to) return [x, z];
+    const f = 1 - settings.ground_inset_m / Math.hypot(x - cx, z - cz);
+    return [cx + (x - cx) * f, cz + (z - cz) * f];
+  });
+  return [...inset.slice(0, first), ...recess, ...inset.slice(last + 1)];
+}
+
+// The mapped outline includes a canopy one storey high. The floors above it follow the circle
+export function hannonUpperFootprint(ring, settings) {
+  const [cx, cz] = settings.round_center_xz_m, [first, last] = settings.canopy_vertices;
+  const polar = (i) => [Math.atan2(ring[i][1] - cz, ring[i][0] - cx), Math.hypot(ring[i][0] - cx, ring[i][1] - cz)];
+  const [a, r] = polar(first), [b, s] = polar(last + 1);
+  return ring.map((point, i) => {
+    if (i <= first || i > last) return point;
+    const f = (i - first) / (last + 1 - first), angle = a + (b - a) * f, radius = r + (s - r) * f;
+    return [cx + Math.cos(angle) * radius, cz + Math.sin(angle) * radius];
+  });
 }
 
 export function hannonRoofProfile(settings, terrain, base, fallbackHeight) {
@@ -25,7 +50,7 @@ export function hannonRoofProfile(settings, terrain, base, fallbackHeight) {
 export function buildHannonFacade(feature, settings, groundHeight, terrain, base, roof) {
   const group = new THREE.Group();
   group.name = 'Hannon Library · curved and square wing façades';
-  const outline = feature.footprint_xz_m;
+  const outline = hannonUpperFootprint(feature.footprint_xz_m, settings);
   const [centerX, centerZ] = settings.round_center_xz_m;
   const [first, last] = settings.curved_vertex_range;
   const { top, deck } = roof;
@@ -54,21 +79,29 @@ export function buildHannonFacade(feature, settings, groundHeight, terrain, base
     const bayZ = z + 0.06 * nz;
     for (const y of [groundHeight + 1.85, groundHeight + 6.03]) {
       box(glass, bayX, y, bayZ, width - 0.035, 3.14, 0.09, yaw);
-      box(mullion, bayX + nx * 0.05, y, bayZ + nz * 0.05, 0.078, 3.14, 0.09, yaw);
+      const shaded = i >= settings.shade_vertex_range[0] && i < settings.shade_vertex_range[1];
+      const along = (f) => [bayX + f * (bx - ax), bayZ + f * (bz - az)];
+      for (const f of [-1/3, 0, 1/3]) {
+        const [u, w] = along(f);
+        box(mullion, u + nx * 0.05, y, w + nz * 0.05, 0.065, 3.14, 0.09, yaw);
+      }
       box(wall, bayX + nx * 0.14, y + 2.0, bayZ + nz * 0.14, width + 0.02, 0.82, 0.29, yaw);
-      for (const rail of [-1.29, 1.30]) {
+      for (const rail of shaded ? [-1.29, 1.30] : [-1.29, -0.95, 0.72, 1.01, 1.30]) {
         box(mullion, bayX + nx * 0.14, y + rail, bayZ + nz * 0.14, width, 0.071, 0.17, yaw);
       }
-      if (i >= settings.shade_vertex_range[0] && i < settings.shade_vertex_range[1]) {
-        box(shade, bayX - 0.31 * (bx - ax) + nx * 0.39, y, bayZ - 0.31 * (bz - az) + nz * 0.39,
-          0.14, 3.05, 0.78, yaw);
+      if (shaded) for (const f of [-0.25, 0.25]) {
+        const [u, w] = along(f);
+        box(shade, u + nx * 0.39, y, w + nz * 0.39, 0.11, 3.05, 0.78, yaw);
+      }
+      if (i === settings.shade_vertex_range[0] || i === settings.shade_vertex_range[1] || (!shaded && (i - first) % 4 === 0)) {
+        const [u, w] = along(-0.5);
+        box(wall, u + nx * 0.22, y, w + nz * 0.22, 0.36, 3.2, 0.5, yaw);
       }
     }
   }
 
   const wing = settings.square_wing;
   if (wing) {
-    const concrete = new THREE.MeshStandardMaterial({ color: 0xd0d0c8, roughness: 0.90 });
     const reveal = new THREE.MeshStandardMaterial({ color: 0x8f928e, roughness: 0.78, side:THREE.DoubleSide });
     const revealVertices=[];
     const addRevealQuad=(point,a,b,c,d)=>revealVertices.push(...point(...a),...point(...b),...point(...c),...point(...a),...point(...c),...point(...d));
@@ -148,10 +181,44 @@ export function buildHannonFacade(feature, settings, groundHeight, terrain, base
   }
 
   const { xz_m: [doorX, doorZ], width_m: width } = settings.entry_door;
-  box(glass, doorX, 1.46, doorZ + 0.075, width, 2.9, 0.20);
-  for (const offset of [-0.45, 0, 0.45]) {
-    box(mullion, doorX + width * offset, 1.46, doorZ + 0.095, 0.08, 2.90, 0.30);
+  const lower = hannonLowerFootprint(feature.footprint_xz_m, settings);
+  const recess = settings.entry_recess.ground_outline_xz_m;
+  const gradeAt = (x, z) => terrain ? terrain.heightAt(x, z) - base : 0;
+  // A glazed front between two points of the ground floor, dark frames about every 1.3 m
+  function storefront(a, b, material = glass, spacing = 1.3) {
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / length, dz = (b[1] - a[1]) / length;
+    const yaw = -Math.atan2(dz, dx), nx = -dz, nz = dx, count = Math.max(1, Math.round(length / spacing));
+    const low = Math.min(gradeAt(a[0] + nx, a[1] + nz), gradeAt(b[0] + nx, b[1] + nz)) - 0.05, high = groundHeight - 0.34;
+    const at = (material, metres, y, w, h, d, out) => box(material, a[0] + dx * metres + nx * out, y, a[1] + dz * metres + nz * out, w, h, d, yaw);
+    at(material, length / 2, (low + high) / 2, length, high - low, 0.06, 0.05);
+    for (let k = 0; k <= count; k++) at(frame, k * length / count, (low + high) / 2, 0.075, high - low, 0.14, 0.08);
+    for (const y of [low + 0.16, high - 0.04]) at(frame, length / 2, y, length, 0.08, 0.13, 0.08);
   }
+  const facing = (a, b) => (a[0] - centerX) * -(b[1] - a[1]) + (a[1] - centerZ) * (b[0] - a[0]) > 0 ? [a, b] : [b, a];
+  const { replace_vertex_range: [open, close] } = settings.entry_recess;
+  for (let i = first; i < open - 1; i++) storefront(...facing(lower[i], lower[i + 1]));
+  for (let i = open + recess.length; i < lower.length - 1; i++) storefront(...facing(lower[i], lower[i + 1]));
+  storefront([doorX - width / 2, doorZ], [doorX + width / 2, doorZ], glass, width / 4);
+  const { xz_m: [sideX, sideZ], width_m: sideWidth } = settings.side_door;
+  storefront([sideX - sideWidth / 2, sideZ], [sideX + sideWidth / 2, sideZ], glass, sideWidth / 2);
+  // Pale stone on the west side of the recess, laid in level courses, with its end facing the lawn
+  const [front, back] = recess, wallLow = gradeAt(front[0] + 1, front[1]) - 0.1, wallTall = groundHeight - wallLow;
+  box(stone, front[0] - 0.55, wallLow + wallTall / 2, (front[1] + back[1]) / 2, 1.3, wallTall, front[1] - back[1] + 0.3);
+  for (let y = wallLow + 0.6; y < groundHeight - 0.2; y += 0.6) box(joint, front[0] - 0.55, y, (front[1] + back[1]) / 2, 1.31, 0.014, front[1] - back[1] + 0.31);
+  // The flat canopy over the west half of the entry
+  const [near, far] = settings.canopy_vertices.map((i) => feature.footprint_xz_m[i]);
+  const edge = feature.footprint_xz_m[settings.canopy_vertices[0] + 1][1];
+  const canopy = new THREE.Mesh(boxGeometry, wall);
+  canopy.name = 'Hannon Library · flat entry canopy';
+  canopy.position.set((near[0] + far[0]) / 2, groundHeight - 0.02, (edge + near[1] - 3) / 2);
+  canopy.scale.set(Math.abs(far[0] - near[0]), 0.46, edge - near[1] + 3);
+  canopy.castShadow = canopy.receiveShadow = true;
+  group.add(canopy);
+  const under = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(outline.map(([x, z]) => new THREE.Vector2(x, z)))).rotateX(Math.PI / 2), soffit);
+  under.name = 'Hannon Library · underside of the overhang';
+  under.position.y = groundHeight - 0.012;
+  group.add(under);
+  if (terrain && settings.entry_paving) group.add(entryPaving(settings.entry_paving.footprint_xz_m, terrain, base));
   const column = new THREE.CylinderGeometry(0.32, 0.34, groundHeight, 14);
   for (const [px, pz] of settings.column_xz_m) {
     const mesh = new THREE.Mesh(column, wall);
@@ -190,6 +257,33 @@ export function buildHannonFacade(feature, settings, groundHeight, terrain, base
     group.add(mesh);
   }
   return group;
+}
+
+// Dark stone slabs under the overhang, draped on the ground, with fine joints
+function entryPaving(ring, terrain, base) {
+  const surface = new THREE.Group(), slabs = [[], []], rows = 1.2, columns = 0.9;
+  surface.name = 'Hannon Library · dark stone paving at the entry';
+  const [west, east] = [Math.min(...ring.map(([x]) => x)), Math.max(...ring.map(([x]) => x))];
+  const [north, south] = [Math.min(...ring.map(([, z]) => z)), Math.max(...ring.map(([, z]) => z))];
+  const back = (x) => x < ring[3][0] ? north : ring[2][1];
+  for (let x = west, i = 0; x < east - 0.01; x += rows, i++) {
+    const right = Math.min(x + rows, east);
+    for (let z = south, j = 0; z > back((x + right) / 2) + 0.01; z -= columns, j++) {
+      const top = Math.max(z - columns, back((x + right) / 2)), y = (u, v) => terrain.heightAt(u, v) - base + 0.165;
+      const [a, b, c, d] = [[x + .006, z - .006], [right - .006, z - .006], [right - .006, top + .006], [x + .006, top + .006]];
+      for (const [u, v] of [a, b, c, a, c, d]) slabs[(i * 7 + j * 3) % 5 > 2 ? 1 : 0].push(u, y(u, v), v);
+    }
+  }
+  [0x6d6c69, 0x757470].forEach((color, k) => {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(slabs[k], 3));
+    geometry.computeVertexNormals();
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color, roughness: 0.93 }));
+    mesh.name = 'Dark stone slabs';
+    mesh.receiveShadow = true;
+    surface.add(mesh);
+  });
+  return surface;
 }
 
 export function buildHannonArrivalWalk(mappedRoute, terrain, stations, settings, walkHeight) {

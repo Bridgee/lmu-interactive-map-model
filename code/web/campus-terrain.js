@@ -1,10 +1,10 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { terrainGrid } from './terrain-grid.js?v=walking-finish';
+import { terrainGrid, trimGround } from './terrain-grid.js?v=ground-extent';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=walk-site-review';
 
 const colors = {
-  bluff_scrub: new THREE.Color(0xa6aa86),
-  bluff_dense_scrub: new THREE.Color(0x81935b),
+  bluff_scrub: new THREE.Color(0x879d60),
+  bluff_dense_scrub: new THREE.Color(0x879d60),
   grass: new THREE.Color(0x96ae76),
   bluff_lawn: new THREE.Color(0x84a258),
   mulch: new THREE.Color(0x96826b),
@@ -23,7 +23,7 @@ const kerbWidth = .45;
 function coverGround(material) {
   if (typeof Image === 'undefined') return;
   const uniforms = { coverMap: { value: null }, coverReady: { value: 0 } };
-  new THREE.TextureLoader().load(new URL('../../assets/web/ground-cover.png?v=9', import.meta.url).href, (texture) => {
+  new THREE.TextureLoader().load(new URL('../../assets/web/ground-cover.png?v=14', import.meta.url).href, (texture) => {
     texture.flipY = false;
     texture.generateMipmaps = false;
     texture.minFilter = THREE.LinearFilter;
@@ -43,7 +43,7 @@ function coverGround(material) {
       float fromRoad = cell.b * 3. - 1., soft = max(fwidth(fromRoad), .02), turf = max(fwidth(cell.r), .04);
       float outside = smoothstep(-.5, .5, fromRoad / soft), pastKerb = smoothstep(-.5, .5, (fromRoad - ${kerbWidth.toFixed(2)}) / soft);
       vec3 coverTone = mix(mix(mix(${tone(cover.warm)}, ${tone(cover.hard)}, smoothstep(.40, .46, cell.g)), ${tone(cover.lawn)}, smoothstep(.5 - turf, .5 + turf, cell.r)), ${tone(cover.asphalt)}, step(.75, cell.g));
-      vec3 beside = mix(vColor.rgb, coverTone, coverAt.z * step(.25, cell.g));
+      vec3 beside = mix(vColor.rgb, coverTone, coverAt.z * step(.33, cell.g));
       beside = mix(${tone(cover.kerb)}, beside, max(pastKerb, step(.75, cell.g)));
       diffuseColor.rgb *= mix(vColor.rgb, mix(${tone(cover.asphalt)}, beside, outside), coverReady);`);
   };
@@ -76,7 +76,7 @@ function rasterSampler(bounds, dataset, scale) {
   };
 }
 
-export function campusTerrain(record, bounds, land, gradeTerrain, patches = [], roadDetail = null) {
+export function campusTerrain(record, bounds, land, gradeTerrain, patches = [], roadDetail = null, extent = null) {
   const [west, north, east, south] = bounds;
   const [sourceWest, sourceNorth, sourceEast, sourceSouth] = record.pixel_center_bounds_xz_m;
   const columns = Math.round(record.columns * (east - west) / (sourceEast - sourceWest));
@@ -87,8 +87,7 @@ export function campusTerrain(record, bounds, land, gradeTerrain, patches = [], 
   }));
   const pale = new THREE.Color(0xe9e8e1);
   const slope = new THREE.Color(0xd2cdbd);
-  const scrubSlope = new THREE.Color(0x989574);
-  const denseScrubSlope = new THREE.Color(0x7b8052);
+  const greenSlope = new THREE.Color(0x7c9356);
   const color = new THREE.Color();
   const gardenLawn = new THREE.Color(0x819c5e);
   const dryGrass = new THREE.Color(0xaeaa78);
@@ -123,9 +122,9 @@ export function campusTerrain(record, bounds, land, gradeTerrain, patches = [], 
       rasterHeight(x, z + 3) - rasterHeight(x, z - 3)) / 6;
     const ground = areas.find(({ ring, bounds: [left, top, right, bottom] }) =>
       x >= left && x <= right && z >= top && z <= bottom && contains([x, z], ring));
-    const denseScrub = ground?.surface === 'bluff_dense_scrub';
-    const isScrub = denseScrub || ground?.surface === 'bluff_scrub';
-    const slopeTint = denseScrub ? denseScrubSlope : isScrub ? scrubSlope : slope;
+    // The bluff is one even green, on both sides of the campus line (decided 2026-12-23)
+    const planted = ['bluff_scrub', 'bluff_dense_scrub', 'bluff_lawn', 'grass'].includes(ground?.surface);
+    const slopeTint = planted ? greenSlope : slope;
     color.copy(ground?.mown ? gardenLawn : ground ? colors[ground.surface] : pale);
     color.lerp(slopeTint, THREE.MathUtils.smoothstep(gradient, 0.12, 0.85) * 0.60);
     if (ground?.surface === 'grass' || ground?.surface === 'bluff_lawn') {
@@ -137,26 +136,31 @@ export function campusTerrain(record, bounds, land, gradeTerrain, patches = [], 
       const stripe = Math.cos((x + z * 0.05) * Math.PI / 5.8);
       color.multiplyScalar(1 + 0.055 * stripe);
     }
-    if (isScrub || ground?.surface === 'mulch') {
+    if (ground?.surface === 'mulch') {
       const mottling = 0.045 * Math.sin(x * 0.45 + z * 0.32) + 0.04 * Math.cos(x * 0.72 - z * 0.21);
       color.multiplyScalar(1 + mottling);
     }
     color.toArray(palette, i * 3);
-    open[i] = isScrub || ground?.surface === 'water' || x < coverBounds[0] || x > coverBounds[2] || z < coverBounds[1] || z > coverBounds[3] ? 0 : 1;
+    open[i] = ground?.surface === 'water' || x < coverBounds[0] || x > coverBounds[2] || z < coverBounds[1] || z > coverBounds[3] ? 0 : 1;
   }
   geometry.setAttribute('color', new THREE.BufferAttribute(palette, 3));
   geometry.setAttribute('coverOpen', new THREE.BufferAttribute(open, 1));
   geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
   setGroundUV(geometry);
-  const surface = new THREE.Mesh(geometry, groundMaterial('terrain'));
+  // From above only the campus ground is drawn. Heights, drapes and walking keep the whole grid.
+  const trimmed = extent && trimGround(geometry, extent);
+  const surface = new THREE.Mesh(trimmed?.geometry ?? geometry, groundMaterial('terrain'));
   coverGround(surface.material);
   surface.receiveShadow = true;
   surface.name = 'USGS 3DEP terrain';
 
   const skirt = [];
-  const base = minimum - 4;
-  for (const boundary of boundaries) {
+  const base = (trimmed ? trimmed.rim.reduce((low, [a]) => Math.min(low, a[1]), Infinity) : minimum) - 4;
+  for (const [[x, y, z], [u, w, v]] of trimmed?.rim ?? []) {
+    skirt.push(x, y, z, u, w, v, x, base, z, u, w, v, u, base, v, x, base, z);
+  }
+  for (const boundary of trimmed ? [] : boundaries) {
     for (let i = 1; i < boundary.length; i++) {
       const [a, b] = [boundary[i - 1], boundary[i]];
       const [x, z] = [position.getX(a), position.getZ(a)];
@@ -171,7 +175,15 @@ export function campusTerrain(record, bounds, land, gradeTerrain, patches = [], 
   skirtGeometry.computeVertexNormals();
   const group = new THREE.Group();
   group.add(surface, new THREE.Mesh(skirtGeometry, new THREE.MeshStandardMaterial({ color: 0xd4d1c5, side: THREE.DoubleSide })));
-  return { group, surface, heightAt, drapeTriangle, minY: base, maxY: maximum, referenceElevation: record.reference_elevation_m };
+  // On foot the ground runs on to the horizon and carries the distant scenery. Seen from above it ends at the campus.
+  const rim = group.children[1];
+  const showSurroundings = (on) => {
+    if (!trimmed) return;
+    surface.geometry = on ? geometry : trimmed.geometry;
+    rim.visible = !on;
+  };
+  const within = extent ? (x, z) => contains([x, z], [...extent, extent[0]]) : () => true;
+  return { group, surface, wholeGeometry: geometry, showSurroundings, within, heightAt, drapeTriangle, minY: base, maxY: maximum, referenceElevation: record.reference_elevation_m };
 }
 
 export function drapedStrip(positions, from, to, width, terrain, lift, minimumLength = .01, followTerrainFaces = width >= .9, endWidth = width) {

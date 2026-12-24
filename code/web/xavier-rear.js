@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial } from './campus-ground-material.js';
 import { tintRing } from './campus-fields.js';
-import { addTrees } from './landscape.js';
+import { addTrees } from './landscape.js?v=quality';
 
 const material=(color,roughness=.90)=>new THREE.MeshStandardMaterial({color,roughness});
 const plaster=material(0xe3dfd3);

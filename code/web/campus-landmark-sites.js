@@ -1,9 +1,9 @@
 import { trafficLayerId } from './campus-map-layers.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { buildFoleyFrontageTrees } from './foley-annex.js?v=foley-annex';
-import { buildArcOfTime } from './campus-arc-of-time.js?v=arc-of-time';
-import { buildHannonCourt } from './life-sciences-court.js?v=lsb-court-evening';
-import { buildUniversityArrival } from './campus-university-hall.js?v=gis-exhibit';
+import { buildArcOfTime } from './campus-arc-of-time.js?v=b5m';
+import { buildHannonCourt } from './life-sciences-court.js?v=b5m';
+import { buildUniversityArrival } from './campus-university-hall.js?v=b3g';
 import { buildLincolnEntry } from './campus-lincoln-entry.js?v=lincoln-asbuilt';
 import { buildPereiraPassage } from './campus-pereira-passage.js?v=pereira-entries';
 import { buildSouthHousingGround } from './campus-south-housing.js?v=westchester-access';
@@ -20,7 +20,7 @@ import { buildCentralGround } from './campus-central.js?v=grade-review';
 import { buildMappedStairs } from './campus-stairs.js?v=walk-junctions';
 import { buildBluffLetters, buildBluffSite, buildXavierEntryGarden } from './campus-bluff-site.js?v=xavier-portal';
 import { buildWestHousingGround } from './campus-west-housing.js?v=mccarthy-entry';
-import { buildEntrySigns } from './campus-entry-signs.js?v=lincoln-asbuilt';
+import { buildEntrySigns } from './campus-entry-signs.js?v=ground-extent';
 import { addHedges } from './leavey-center-approaches.js?v=collins-east';
 import { addLoyolaCorridor } from './campus-loyola-corridor.js?v=access-inventory';
 import { buildAcademicGround } from './campus-academic-core.js?v=leavey-south-court';
@@ -37,11 +37,11 @@ import { addWhelanEntranceGround } from './whelan-frontage.js';
 import { buildRobertsNorthLink } from './st-roberts-north-link.js?v=walk-junctions';
 import { buildSunkenGardenStairs } from './sunken-garden-steps.js?v=stair-margins';
 import { buildLeaveyCourtyard, buildLeaveyPlazaGround } from './campus-leavey.js?v=rains-crossing-surfaces';
-import { buildStreetscape } from './campus-streetscape.js?v=grade-review';
+import { buildStreetscape } from './campus-streetscape.js?v=b3w';
 import { buildRoadMarkings } from './campus-road-markings.js';
 import { drapedStrip } from './campus-terrain.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
-import { buildJesuitGround } from './jesuit-community.js?v=canisius-terrace';
+import { buildJesuitGround } from './jesuit-community.js?v=levels';
 import { buildFacilitiesGround } from './campus-facilities.js?v=pereira-annex-rear';
 import { buildGardenGrasses, buildInterfaithGarden, buildPeaceGardenApproach } from './interfaith-garden.js?v=measured-approach';
 import { buildNativeMeadows } from './campus-native-meadows.js?v=native-meadows';
@@ -49,12 +49,12 @@ import { buildEastHallNorthCourt } from './east-hall-exterior.js?v=walk-site-rev
 import { buildEastAnnexAisle } from './campus-eastern-aisle.js?v=chain-link-finish';
 import { buildLeVeckePlanting } from './campus-bridge.js?v=levecke-deck';
 import { buildPublicArt } from './campus-public-art.js?v=bove-garden-views';
-import { buildSpiritMark } from './campus-spirit-mark.js?v=1';
+import { buildSpiritMark } from './campus-spirit-mark.js?v=2';
 import { buildChildrensCenterGround } from './childrens-center.js';
 import { buildCampusLighting } from './campus-lighting.js?v=westchester-access';
 import { buildChapelFrontEntry, buildChapelWestRamp, chapelFrontApronProfile } from './campus-chapel.js?v=chapel-portico';
 
-import { addWestPerimeter } from './campus-perimeter.js';
+import { addWestPerimeter } from './campus-perimeter.js?v=b3r';
 
 export function buildLandmarkSites(data, sites, terrain) {
   const group = new THREE.Group();

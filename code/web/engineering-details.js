@@ -1,10 +1,10 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { lifeSciencesTerrace, TERRACE_REFERENCE_HEIGHT } from './life-sciences.js?v=lsb-court-evening';
-import { buildLifeSciencesAccess } from './life-sciences-access.js?v=gis-exhibit';
-import { buildLifeSciencesPrefunction } from './life-sciences-prefunction.js?v=lsb-court-evening';
-import { buildLifeSciencesCourtGlazing } from './life-sciences-court.js?v=lsb-court-evening';
-import { clipSegment } from './model.js?v=bridge-walk';
-import { drapeDetail, drapedStrip } from './campus-terrain.js?v=bridge-walk';
+import { buildLifeSciencesNorth } from './life-sciences-north.js?v=b5m';
+import { buildLifeSciencesAccess } from './life-sciences-access.js?v=b5m';
+import { buildLifeSciencesPrefunction } from './life-sciences-prefunction.js?v=b5m';
+import { buildLifeSciencesSouth } from './life-sciences-south.js?v=b5m';
+import { clipSegment } from './model.js?v=b5m';
+import { drapeDetail, drapedStrip } from './campus-terrain.js?v=ground-extent-2';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildEngineeringFrontages } from './engineering-frontages.js';
@@ -40,36 +40,10 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
   const lifeSciences = buildings.get('way/703233794');
   if (lifeSciences) {
     const start = group.children.length;
-    // SV-02 (towards west): bands of glazing with pale perforated screens along Ignatian Circle.
-    for (const y of [1.85, 5.05, 8.25]) {
-      for (let i = 0; i < 17; i++) {
-        const z = -7 + i * 5.15;
-        const shift = y < 4 ? 0.85 : y < 7 ? -0.75 : 0;
-        add('LSB east glazing', 'glass', [0.08, 2.68, 1.76], [-92.76, y, z + shift]);
-        add('LSB east screen', 'screen', [0.095, 2.56, 1.06], [-92.71, y, z + shift - 1.49]);
-        add('LSB east sash', 'sash', [0.10, 0.05, 1.80], [-92.70, y - 0.47, z + shift]);
-      }
-    }
-    const terrace = lifeSciencesTerrace(lifeSciences.feature.height_m, terrain, lifeSciences.mesh.position.y);
-    for (const [x, start, count] of (hannonCourt ? [] : [[-112.82, 37, 5]])) {
-      for (let i = 0; i < count; i++) {
-        const z = start + i * 4.05;
-        for (const y of [1.65, 5.05, 8.45]) {
-          add('LSB courtyard glazing', 'glass', [0.085, 2.70, 3.68], [x, y, z]);
-          add('LSB courtyard frame', 'sash', [0.11, 0.045, 3.73], [x - 0.02, y - 0.42, z]);
-        }
-      }
-    }
-    const scale = lifeSciences.feature.height_m / TERRACE_REFERENCE_HEIGHT;
-    for (const item of group.children.slice(start)) {
-      item.position.y = item.position.y * scale + lifeSciences.mesh.position.y;
-      item.scale.y *= scale;
-    }
-    terrace.position.y = lifeSciences.mesh.position.y;
-    group.add(terrace);
+    if (terrain) group.add(buildLifeSciencesNorth(terrain));
     if (terrain) group.add(buildLifeSciencesAccess(terrain),
       buildLifeSciencesPrefunction(terrain,lifeSciences.mesh.position.y,lifeSciences.feature.height_m));
-    if (terrain && hannonCourt) group.add(buildLifeSciencesCourtGlazing(terrain.referenceElevation));
+    if (terrain) group.add(buildLifeSciencesSouth(terrain));
     for (const part of group.children.slice(start)) part.userData.buildingOwnerId = lifeSciences.feature.id;
   }
 

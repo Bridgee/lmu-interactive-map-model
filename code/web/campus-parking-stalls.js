@@ -19,17 +19,23 @@ export function indexParkingPaint(mesh, areaId, sources, stalls, layoutId = area
   }));
 }
 
-export function buildParkingStallLayer(scene, terrain, painted = []) {
-  const points = [];
+export const stallColors = { ordinary: '#f1b861', accessible: '#3f86e8', timed: '#3fa66a', blocked: '#8d8a84', unknown: '#cdbfae' };
+
+export function buildParkingStallLayer(scene, terrain, painted = [], parking) {
+  const points = [], colors = [], color = new THREE.Color();
+  const kindOf = new Map(Object.entries(parking?.kinds ?? {}).flatMap(([kind, { stalls }]) => stalls.map((id) => [id, kind])));
   const pickPoints = [];
   const records = [];
   const add = (stalls) => {
     for (const stall of stalls) {
       const { ring_xz_m: ring } = stall;
       for (const [i, a] of ring.entries()) drapedStrip(points, a, ring[(i + 1) % ring.length], .14, terrain, .39);
+      const kind = kindOf.get(stall.id) ?? 'ordinary';
+      color.set(stallColors[kind] ?? stallColors.unknown);
+      while (colors.length < points.length) colors.push(color.r, color.g, color.b);
       const corners = ring.map(([x, z]) => [x, terrain.heightAt(x, z) + .39, z]);
       pickPoints.push(...corners[0], ...corners[1], ...corners[2], ...corners[0], ...corners[2], ...corners[3]);
-      records.push({ ...stall, map_layer: parkingStallLayerId });
+      records.push({ ...stall, kind, map_layer: parkingStallLayerId });
     }
   };
   scene.traverse((mesh) => add(mesh.userData.parkingStalls ?? []));
@@ -37,7 +43,8 @@ export function buildParkingStallLayer(scene, terrain, painted = []) {
   add(painted.map(({ facility, name, ...stall }) => ({ ...stall, facility_name: name, area_id: facility, use: 'unspecified' })));
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
-  const material = new THREE.MeshBasicMaterial({ color: 0xf1b861, side: THREE.DoubleSide });
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  const material = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
   const layer = new THREE.Mesh(geometry, material);
   layer.name = 'Indexed parking stall outlines';
   layer.visible = false;

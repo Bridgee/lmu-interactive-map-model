@@ -182,5 +182,17 @@ export function makeDaylight({ scene, renderer, origin, bounds, glowMaterials, n
     renderer.shadowMap.needsUpdate = true;
   }
 
-  return { update, focusShadows };
+  // Side of the shadow map in pixels, 0 draws no shadows
+  function setShadows(side) {
+    sun.castShadow = side > 0;
+    if (side && sun.shadow.mapSize.x !== side) {
+      sun.shadow.map?.dispose();
+      sun.shadow.map = null;
+      sun.shadow.mapSize.set(side, side);
+    }
+    lastWindow = null;
+    renderer.shadowMap.needsUpdate = true;
+  }
+
+  return { update, focusShadows, setShadows };
 }
