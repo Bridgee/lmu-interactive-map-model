@@ -1489,6 +1489,7 @@ canvas.addEventListener('pointerup', (event) => {
     1 - ((event.clientY - rect.top) / rect.height) * 2,
   );
   raycaster.setFromCamera(pointer, explore?.active ? renderedWalkCamera : camera);
+  if (garageView && garageView.pick(raycaster)) return;
   function selectLayer(id, show) {
     if (selectedLayerId === id && el('map-layers').querySelector('.building-detail:not([hidden])')) {
       showLayerDetail();
@@ -1585,6 +1586,17 @@ canvas.addEventListener('webglcontextlost', () => {
   el('reload-map').hidden = false;
   status.hidden = false;
 });
+
+// Garage floors lifted out of the ground. A trial, offered on this computer only until it is approved for the public map.
+// The published package leaves out its files and the attribute that names them
+let garageView = null;
+const garageModule = el('garage-open').dataset.garageModule;
+if (campus && garageModule && ['localhost', '127.0.0.1'].includes(location.hostname)) import(garageModule).then(({ bindGarageView }) => { garageView = bindGarageView({
+  scene, camera, controls, map, renderSoon,
+  load: () => loadJSON(new URL('../../data/processed/westchester_garage_levels.json', import.meta.url)),
+  targets: () => model.pickingMeshes,
+  overhead: () => { if (viewMode !== 'perspective') setView('perspective'); },
+}); });
 
 function showTravelArea(record) {
   showLayerDetail('area-detail', record.id);

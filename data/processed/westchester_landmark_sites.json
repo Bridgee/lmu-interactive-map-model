@@ -25853,15 +25853,15 @@
           ],
           [
             -328.45,
-            91.32
+            95.3
           ],
           [
-            -342.26,
-            91.61
+            -341.5,
+            94.8
           ],
           [
             -349.28,
-            91.84
+            92.4
           ]
         ]
       },
@@ -25874,31 +25874,43 @@
         [
           [
             -354,
-            81.35
+            78.6
           ],
           [
-            -337.12,
-            80.14
+            -336.7,
+            78.6
           ],
           [
-            -329.15,
-            87.56
+            -336.7,
+            82.3
           ],
           [
-            -327.63,
-            93.02
+            -330,
+            82.3
           ],
           [
-            -333.1,
-            99.55
+            -330,
+            83.6
           ],
           [
-            -347.61,
-            102.28
+            -332.9,
+            86
           ],
           [
-            -353.96,
-            102.91
+            -332.9,
+            104.49
+          ],
+          [
+            -345.03,
+            105.01
+          ],
+          [
+            -351.88,
+            101.46
+          ],
+          [
+            -354,
+            102.39
           ]
         ],
         [
@@ -25950,6 +25962,36 @@
             -354.25,
             105.78
           ]
+        ],
+        [
+          [
+            -326.3,
+            61.6
+          ],
+          [
+            -324.3,
+            61.6
+          ],
+          [
+            -324.3,
+            80.4
+          ],
+          [
+            -331.5,
+            84.84
+          ],
+          [
+            -331.5,
+            82.4
+          ],
+          [
+            -330,
+            82.3
+          ],
+          [
+            -326.3,
+            79.4
+          ]
         ]
       ],
       "lawn_xz_m": [
@@ -25997,6 +26039,22 @@
         ],
         [
           [
+            -332.9,
+            86
+          ],
+          [
+            -331.5,
+            84.84
+          ],
+          [
+            -331.5,
+            79.5
+          ],
+          [
+            -336.5,
+            79.5
+          ],
+          [
             -336.0,
             75.49
           ],
@@ -26005,114 +26063,108 @@
             76.2
           ],
           [
-            -321.3,
-            82.53
+            -322.54,
+            81
           ],
           [
-            -318.02,
-            90.43
+            -322.58,
+            85.5
           ],
           [
-            -318.71,
-            94.18
+            -322.5,
+            87.2
           ],
           [
-            -322.74,
-            94.96
+            -322.16,
+            88.5
           ],
           [
-            -327.11,
-            91.03
+            -320.4,
+            93
           ],
           [
-            -329.61,
-            86.54
+            -319.74,
+            94.5
           ],
           [
-            -336.37,
-            81.14
+            -318.6,
+            96
+          ],
+          [
+            -315.7,
+            99.2
+          ],
+          [
+            -322.21,
+            100.13
+          ],
+          [
+            -331.26,
+            104.42
+          ],
+          [
+            -332.9,
+            104.49
           ]
         ]
       ],
       "planters_xz_m": [
         [
           [
-            -337.17,
-            94.16
+            -344.3,
+            85.6
           ],
           [
-            -330.42,
-            93.88
+            -339.9,
+            85.6
           ],
           [
-            -330.08,
-            95.64
+            -339.9,
+            93.2
           ],
           [
-            -330.73,
-            98.0
-          ],
-          [
-            -337.78,
-            98.79
-          ],
-          [
-            -338.63,
-            97.1
+            -344.3,
+            93.2
           ]
         ],
         [
           [
-            -331.1,
-            83.63
+            -336.7,
+            79.6
           ],
           [
-            -322.87,
-            83.98
+            -330,
+            79.6
           ],
           [
-            -320.7,
-            88.38
+            -330,
+            82.3
           ],
           [
-            -321.3,
-            93.97
+            -336.7,
+            82.3
+          ]
+        ],
+        [
+          [
+            -353.1,
+            79.6
           ],
           [
-            -325.41,
-            94.18
+            -350.7,
+            79.6
           ],
           [
-            -330.56,
-            89.31
+            -350.7,
+            84.8
+          ],
+          [
+            -353.1,
+            84.8
           ]
         ]
       ],
       "trees_xz_m": [
-        [
-          -336.65,
-          83.66,
-          8.83,
-          3.77
-        ],
-        [
-          -326.63,
-          87.96,
-          8.16,
-          4.17
-        ],
-        [
-          -322.91,
-          91.06,
-          7.42,
-          3.3
-        ],
-        [
-          -341.0,
-          99.98,
-          9.14,
-          3.88
-        ],
         [
           -346.9,
           105.7,
@@ -26134,23 +26186,39 @@
       ],
       "patio_shades_xz_m": [
         [
-          -350.46,
-          92.91
+          -353.0,
+          91.0
         ],
         [
-          -347.16,
-          93.69
+          -350.1,
+          90.8
         ],
         [
-          -345.13,
-          95.44
+          -347.1,
+          89.8
         ],
         [
-          -349.12,
-          98.56
+          -349,
+          94
+        ],
+        [
+          -346.5,
+          95.2
+        ],
+        [
+          -347.5,
+          98.1
+        ],
+        [
+          -350.7,
+          95.9
+        ],
+        [
+          -350.7,
+          99.2
         ]
       ],
-      "status": "Registered NAIP wraps the main apron. The public connector follows the sidewalk seen from the 2025 road and terminates outside the building. Widths, planting shape and shade positions are estimated from visible evidence.",
+      "status": "Plaza edge, three raised beds and shades follow the NAIP photo of May 2022 and the USGS lidar, corrected on 2026-12-25. A low seat wall stands differently in the two and is left out as movable. The path to the street crosses the lawn as before, no paving is seen there. The west walk of Ignatian Circle to the crosswalk at z 61 is drawn from the same photo, trees hide about 8 m of it. Terminates outside the building.",
       "curb_status": "Red curb is visible in the September 2025 court view. Curve follows the offset of the mapped road. Exact ends and paint breaks need field review.",
       "storefront_status": "LMU housing photograph and September 2025 court view show bronze-dark ground glazing, pale framing and multiple door groups. Door bay centers are estimated against the photo perspective. Access on the exterior patio only."
     },

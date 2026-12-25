@@ -395,11 +395,15 @@ function raisedPlanter(group, points, terrain, color, border, height) {
   for (let i=0;i<points.length;i++) {
     const a=points[i], b=points[(i+1)%points.length];
     const dx=b[0]-a[0], dz=b[1]-a[1];
-    const body=block(group,border,(a[0]+b[0])/2,(terrain.heightAt(...a)+terrain.heightAt(...b))/2+height*.43,
-      (a[1]+b[1])/2,Math.hypot(dx,dz)+.03,height,.30);
-    body.name='McKay Quad · continuous concrete planter rim';
-    body.rotation.y=-Math.atan2(dz,dx);
-    drapedStrip(rims,a,b,.32,terrain,height+.035);
+    const n=Math.ceil(Math.hypot(dx,dz)/1.2);
+    for (let k=0;k<n;k++) {      // short pieces, so that rim, coping and soil follow the same slope
+      const p=[a[0]+dx*k/n,a[1]+dz*k/n], r=[a[0]+dx*(k+1)/n,a[1]+dz*(k+1)/n];
+      const body=block(group,border,(p[0]+r[0])/2,(terrain.heightAt(...p)+terrain.heightAt(...r))/2+height*.43,
+        (p[1]+r[1])/2,Math.hypot(dx,dz)/n+.03,height,.30);
+      body.name='McKay Quad · continuous concrete planter rim';
+      body.rotation.y=-Math.atan2(dz,dx);
+    }
+    drapedStrip(rims,a,b,.32,terrain,height+.045,.01,true);
   }
   strip(group,rims,border,'McKay Quad · planter coping');
 }
