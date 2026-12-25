@@ -1423,7 +1423,7 @@ main { max-width: 1920px; }
 @media (max-width: 350px) { .site-title { gap: 7px; font-size: 14px; } .site-header { padding-inline: 10px; } }
 
 /* Garage floors lifted out of the ground */
-.garage-open { margin-top: 8px; font-size: var(--ui-text); }
+.garage-open { margin: 8px 0 12px; font-size: var(--ui-text); }
 .garage-choices, .garage-floors { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 .garage-choices button, .garage-floors button {
   min-height: 32px; padding: 4px 10px; font-size: var(--ui-text); border: 1px solid var(--line); border-radius: 6px; background: #fff;
