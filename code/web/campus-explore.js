@@ -1,5 +1,5 @@
 import { bindWalkPace, EYE_HEIGHT, WALK_FOV } from './walk.js?v=mascot-orbit';
-import { findCampusRoute } from './campus-routing.js?v=mobility-review';
+import { findCampusRoute } from './campus-routing.js?v=b7a';
 
 export const EXPLORE_EYE_HEIGHT = EYE_HEIGHT;
 export const EXPLORE_SPEED = 1.55;

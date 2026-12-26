@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=b6a';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b7a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 
 const box = new THREE.BoxGeometry();
@@ -84,7 +84,9 @@ export function buildStadiumPlaza(terrain, layout) {
   const grass = groundMaterial('grass', 0x768b50);
   pavement(group, 'Gersten south · asphalt service apron', asphalt, layout.service_apron_xz_m, terrain, .202);
   bands(group, 'Gersten south · separate north sidewalk and turnaround paths', concrete,
-    layout.edge_walks.map((points, i) => ({ points, width: i === 0 ? 1.72 : 1.87, height: .223 })), terrain);
+    layout.edge_walks.map((points, i) => ({ points, width: layout.edge_walk_width_m[i], height: .223 })), terrain);
+  pavement(group, 'Gersten south · asphalt cart path', asphalt, layout.cart_path_xz_m, terrain, .204);
+  for (const ring of layout.concrete_xz_m) pavement(group, 'Gersten south · concrete yard edge', concrete, ring, terrain, .214);
   bands(group, 'Gersten south · transverse concrete threshold', concrete,
     [{points:[[-106.57,242.04],[-106.5,248.16]], width:.38, height:.222}], terrain);
   for (const ring of layout.lawns) {
@@ -94,6 +96,9 @@ export function buildStadiumPlaza(terrain, layout) {
     layout.lawns.map(points => ({ points, width: .16, height: .181 })), terrain);
   for (const line of layout.wall_lines) retainingWall(group, line, terrain);
   for (const point of layout.drain_centers_xz_m) drain(group, terrain, point);
-  pavement(group, 'Page Stadium · Pride Park paver entrance', brick, layout.pride_apron_xz_m, terrain, .218);
+  pavement(group, 'Page Stadium · Pride Park round brick plaza', brick, layout.pride_apron_xz_m, terrain, .218);
+  pavement(group, 'Page Stadium · Pride Park pale centre', concrete, layout.pride_court_xz_m, terrain, .226);
+  bands(group, 'Page Stadium · Pride Park brick walks', brick,
+    layout.pride_walks.map((points, i) => ({ points, width: layout.pride_walk_width_m[i], height: .22 })), terrain);
   return group;
 }

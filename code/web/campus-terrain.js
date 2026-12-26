@@ -218,6 +218,22 @@ export function drapedStrip(positions, from, to, width, terrain, lift, minimumLe
   }
 }
 
+// A path of several strips. The open wedge on the outside of every bend is closed.
+export function drapedPath(positions, points, width, terrain, lift) {
+  for (let i = 1; i < points.length; i++) drapedStrip(positions, points[i - 1], points[i], width, terrain, lift);
+  for (let i = 1; i < points.length - 1; i++) {
+    const [p, q, r] = points.slice(i - 1, i + 2);
+    const a = [q[0] - p[0], q[1] - p[1]], b = [r[0] - q[0], r[1] - q[1]];
+    const m = Math.hypot(...a), n = Math.hypot(...b), turn = a[0] * b[1] - a[1] * b[0];
+    if (!m || !n || Math.abs(turn) < 1e-4 * m * n) continue;
+    const side = Math.sign(turn) * width / 2;
+    const corners = [q, [q[0] + a[1] * side / m, q[1] - a[0] * side / m], [q[0] + b[1] * side / n, q[1] - b[0] * side / n]];
+    const [, u, v] = corners;
+    if ((u[1] - q[1]) * (v[0] - q[0]) < (u[0] - q[0]) * (v[1] - q[1])) corners.reverse();      // face up
+    for (const [x, z] of corners) positions.push(x, terrain.heightAt(x, z) + lift, z);
+  }
+}
+
 // Reuse the position and width of a flat detail box on the sloped campus surface.
 export function drapeDetail(mesh, terrain, offset = 0.17) {
   const { x: width, y: thickness, z: depth } = mesh.scale;

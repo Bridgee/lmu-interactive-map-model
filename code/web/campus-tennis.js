@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { signLettering } from './campus-sign-lettering.js';
@@ -206,14 +206,15 @@ function spectatorSteps(group,add,terrain,layout) {
 function perimeter(group, add, groundHeight, layout) {
   const [west,north,east,south] = layout.bounds_xz_m;
   const [gateNorth,gateSouth] = layout.east_gate_z_m;
+  const [shelterWest,shelterEast] = layout.shelter_x_m;   // the walls of the shelter close the fence line here
   const edge = [
-    [[west,north],[east,north]], [[east,north],[east,gateNorth]],
+    [[west,north],[shelterWest,north]], [[shelterEast,north],[east,north]], [[east,north],[east,gateNorth]],
     [[east,gateNorth],[east,gateSouth]], [[east,gateSouth],[east,south]],
     [[east,south],[west,south]], [[west,south],[west,westTerrace.south]],
     [[west,westTerrace.north],[west,north]],
   ];
   for (const [i,[[x0,z0],[x1,z1]]] of edge.entries()) {
-    const gate = i === 2, count = Math.ceil(Math.hypot(x1-x0,z1-z0)/(gate ? 1.8 : 3.75));
+    const gate = i === 3, count = Math.ceil(Math.hypot(x1-x0,z1-z0)/(gate ? 1.8 : 3.75));
     const point = (t, offset) => {
       const x=THREE.MathUtils.lerp(x0,x1,t), z=THREE.MathUtils.lerp(z0,z1,t);
       return [x,groundHeight(x,z)+offset,z];

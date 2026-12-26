@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { buildMappedStairs } from './campus-stairs.js';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { groundMaterial } from './campus-ground-material.js';
 import { signLettering } from './campus-sign-lettering.js';
 

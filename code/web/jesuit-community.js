@@ -1,10 +1,10 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
-import { buildGardenGrasses } from './interfaith-garden.js?v=b6a';
+import { buildGardenGrasses } from './interfaith-garden.js?v=b7a';
 
 const unit = new THREE.BoxGeometry(1, 1, 1);
 const finish = (color, roughness = .91) => new THREE.MeshStandardMaterial({ color, roughness });

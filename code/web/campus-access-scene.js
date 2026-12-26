@@ -1,38 +1,39 @@
 import { registerWalkFixtures } from './campus-walk-fixtures.js';
 import { addVergeGrades } from './campus-verges.js';
-import { buildParkingStallLayer } from './campus-parking-stalls.js?v=b6a';
-import { keepAboveGround } from './campus-map-layers.js?v=b6a';
+import { buildParkingStallLayer } from './campus-parking-stalls.js?v=b7a';
+import { keepAboveGround } from './campus-map-layers.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { physicalTrafficSigns } from './campus-transport.js?v=access-inventory';
 import { makeFreeWalk } from './campus-free-walk.js?v=b5m';
-import { campusWalkLimits } from './campus-walk-limits.js?v=b6a';
+import { campusWalkLimits } from './campus-walk-limits.js?v=b7a';
 import { campusRoadScope } from './campus-road-scope.js';
-import { maskMaloneServiceGround } from './malone-service-frontage.js?v=b6a';
-import { buildModel } from './model.js?v=b6a';
-import { lifeSciencesRecess, lifeSciencesVehicleOnly, lifeSciencesWalkProfiles, maskLifeSciencesRecesses } from './life-sciences-access.js?v=b6a';
-import { arcOfTimeStairs } from './campus-arc-of-time.js?v=b6a';
-import { hannonCourtProfiles } from './life-sciences-court.js?v=b6a';
-import { buildSiteDetails, doolanEastPlatformProfile } from './site-details.js?v=b6a';
+import { maskMaloneServiceGround } from './malone-service-frontage.js?v=b7a';
+import { buildModel } from './model.js?v=b7a';
+import { lifeSciencesRecess, lifeSciencesVehicleOnly, lifeSciencesWalkProfiles, maskLifeSciencesRecesses } from './life-sciences-access.js?v=b7a';
+import { arcOfTimeStairs } from './campus-arc-of-time.js?v=b7a';
+import { hannonCourtProfiles } from './life-sciences-court.js?v=b7a';
+import { buildSiteDetails, doolanEastPlatformProfile } from './site-details.js?v=b7a';
 import { EYE_HEIGHT } from './walk.js?v=campus-explorer';
-import { buildCampusTrees, buildLandscape } from './landscape.js?v=b6a';
-import { buildEngineeringDetails } from './engineering-details.js?v=b6a';
-import { buildWestchesterTerrain } from './westchester-terrain.js?v=b6a';
-import { cutDrollingerStairOpening, drollingerCoreRecess, drollingerStairRecess, maskDrollingerStairGround } from './drollinger-parking.js?v=b6a';
-import { buildMobilityAreas } from './campus-mobility-areas.js?v=b6a';
-import { buildCampusMobility, makeControls } from './campus-mobility.js?v=b6a';
-import { maskUniversityGarageOpenings } from './campus-university-hall.js?v=b6a';
-import { buildUniversityFlagpoleStairs, maskUniversityFlagpoleGround } from './campus-university-terrace.js?v=b6a';
-import { maskSheaTerrace } from './campus-shea-terrace.js?v=b6a';
-import { buildLandmarkSites } from './campus-landmark-sites.js?v=b6a';
-import { spiritMarkWalkProfile } from './campus-spirit-mark.js?v=b6a';
-import { leaveyEastStairProfiles } from './leavey-east-stairs.js?v=b6a';
-import { eastWingRecess } from './leavey-east-stairs.js?v=b6a';
-import { sunkenGardenTerrainCut } from './sunken-garden-steps.js?v=b6a';
-import { buildStreetFrontages } from './campus-streetscape.js?v=b6a';
-import { lawtonStairProfile } from './campus-lawton-approach.js?v=b6a';
-import { delReyGarageCuts, maskDelReyGarageGround, delReyWalkProfiles, maskDelReyStairGround } from './del-rey-approach.js?v=b6a';
+import { buildCampusTrees, buildLandscape } from './landscape.js?v=b7a';
+import { buildEngineeringDetails } from './engineering-details.js?v=b7a';
+import { buildWestchesterTerrain } from './westchester-terrain.js?v=b7a';
+import { cutDrollingerStairOpening, drollingerCoreRecess, drollingerStairRecess, maskDrollingerStairGround } from './drollinger-parking.js?v=b7a';
+import { buildMobilityAreas } from './campus-mobility-areas.js?v=b7a';
+import { buildCampusMobility, makeControls } from './campus-mobility.js?v=b7a';
+import { maskUniversityGarageOpenings } from './campus-university-hall.js?v=b7a';
+import { buildUniversityFlagpoleStairs, maskUniversityFlagpoleGround } from './campus-university-terrace.js?v=b7a';
+import { maskSheaTerrace } from './campus-shea-terrace.js?v=b7a';
+import { buildLandmarkSites } from './campus-landmark-sites.js?v=b7a';
+import { spiritMarkWalkProfile } from './campus-spirit-mark.js?v=b7a';
+import { leaveyEastStairProfiles } from './leavey-east-stairs.js?v=b7a';
+import { eastWingRecess } from './leavey-east-stairs.js?v=b7a';
+import { sunkenGardenTerrainCut } from './sunken-garden-steps.js?v=b7a';
+import { buildStreetFrontages } from './campus-streetscape.js?v=b7a';
+import { lawtonStairProfile } from './campus-lawton-approach.js?v=b7a';
+import { delReyGarageCuts, maskDelReyGarageGround, delReyWalkProfiles, maskDelReyStairGround } from './del-rey-approach.js?v=b7a';
 
-const upperFinishes = new Set(['Curb returns at mapped crossings', 'Junction · contiguous asphalt apron',
+// 'Curb returns at mapped crossings' stay out: the roadway above them must hide them at every angle.
+const upperFinishes = new Set(['Junction · contiguous asphalt apron',
   'LMU Drive · full-width asphalt at University Hall', 'Hughes Terrace · asphalt to the field gate',
   'Loyola Circle · north asphalt to the flagpole court', 'Pereira Annex · charcoal asphalt parking apron',
   'Gersten forecourt · concrete approach to Tennis Center', 'Whelan Lane · Lot W entrance · asphalt parking lane',
@@ -91,6 +92,11 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
   // Whole pavement areas where a strip per mapped line left gaps, stubs and overlaps
   data.ground_patches = sites?.streetscape?.ground_patches?.patches;
   data.pavement_hidden = sites?.streetscape?.ground_patches?.hidden_walk_segments;
+  // The delivery drive of University Hall goes on under the lawn at the level of its portal
+  const covered = terrain && sites?.lincoln_entry?.service_ramp;
+  if (covered?.covered_way_id) pavementProfiles.set(covered.covered_way_id, {
+    authoredSurface: true, heightAt: () => covered.portal_floor_elevation_m - terrain.referenceElevation,
+  });
   const mobility = terrain ? buildCampusMobility(data, terrain, sites?.walkways, leaveyApproach,
     [...(sites?.leavey?.landscape?.stairways ?? []), ...leaveyEastStairProfiles(sites?.leavey?.landscape?.east_stair_walk,terrain), ...centralStairs, ...doolanWalk, ...(sites?.academic_core?.stairs ?? []),
       ...(peaceGarden?.approach_detail ? [] : peaceGarden?.stairs ?? []), ...delReyWalkProfiles(delRey, terrain), ...hannonCourtProfiles(data,terrain,hannonCourt),

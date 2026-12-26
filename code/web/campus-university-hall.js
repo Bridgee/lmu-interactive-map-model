@@ -1,8 +1,8 @@
-import { bindGarageSurface } from './campus-mobility-areas.js?v=b6a';
+import { bindGarageSurface } from './campus-mobility-areas.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { garageInterior, garageSoffit } from './garage-interior.js?v=b3g';
 import { signLettering } from './campus-sign-lettering.js';
-import { makeFlag } from './campus-central.js?v=b6a';
+import { makeFlag } from './campus-central.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 
 // A schematic roof and exterior, sized and aligned to the OSM rectangle.

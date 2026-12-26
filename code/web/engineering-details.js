@@ -1,13 +1,13 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildLifeSciencesNorth } from './life-sciences-north.js?v=b6a';
-import { buildLifeSciencesAccess } from './life-sciences-access.js?v=b6a';
-import { buildLifeSciencesPrefunction } from './life-sciences-prefunction.js?v=b6a';
-import { buildLifeSciencesSouth } from './life-sciences-south.js?v=b6a';
-import { clipSegment } from './model.js?v=b6a';
-import { drapeDetail, drapedStrip } from './campus-terrain.js?v=b6a';
+import { buildLifeSciencesNorth } from './life-sciences-north.js?v=b7a';
+import { buildLifeSciencesAccess } from './life-sciences-access.js?v=b7a';
+import { buildLifeSciencesPrefunction } from './life-sciences-prefunction.js?v=b7a';
+import { buildLifeSciencesSouth } from './life-sciences-south.js?v=b7a';
+import { clipSegment } from './model.js?v=b7a';
+import { drapeDetail, drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { signLettering } from './campus-sign-lettering.js';
-import { buildEngineeringFrontages } from './engineering-frontages.js?v=b6a';
+import { buildEngineeringFrontages } from './engineering-frontages.js?v=b7a';
 
 const boxGeometry = new THREE.BoxGeometry(1, 1, 1);
 
@@ -116,16 +116,22 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
     const outer = z => lerp(3.15,6.65,smoothstep(z,-50.448,-46.832)) + 1.35*smoothstep(z,-46.832,-27) - 3.625*smoothstep(z,43,71.32);
     const east = z => lerp(3.15,5.45,smoothstep(z,-50.448,-45.2)) - 1.075*smoothstep(z,46,71.32);
     const west = z => east(z) + 2.4*smoothstep(z,-24.5,-20.5)*(1-smoothstep(z,21,25));
+    // The kerb turns into the Facilities drive at the north-east corner (lidar 2023). South of it the drive mouth is roadway
+    const eastEdge = (x,z) => {
+      const along = THREE.MathUtils.clamp((z-60)/6.8,0,1), turned = 1-(1-along*along)**.65;
+      return lerp(east(z),-71.9-x,turned);
+    };
     const strips = new Map();
     for (let i = 1; i < way.length; i++) {
       const segment = clipSegment(way[i - 1], way[i], [-93, -50.448, -61, 71.322]);
       if (!segment) continue;
       const [x1, z1, x2, z2] = segment;
-      const pieces = Math.max(1, Math.ceil(Math.hypot(x2 - x1, z2 - z1) / 1.2));
+      const pieces = Math.max(1, Math.ceil(Math.hypot(x2 - x1, z2 - z1) / (z2 > 60 ? .4 : 1.2)));
       const [wide1, wide2] = [outer(z1), outer(z2)];
       const at = t => {
         const x = lerp(x1,x2,t), z = lerp(z1,z2,t), rim = lerp(wide1,wide2,t);
-        return { x, z, l: -west(z), r: east(z), lo: -rim-2.225, ro: rim+2.38 };
+        const ro = rim+2.38, r = Math.min(ro,Math.max(east(z),eastEdge(x,z)));
+        return { x, z, l: -west(z), r, lo: -rim-2.225, ro, open: r > ro-.05 };
       };
       for (let k = 0; k < pieces; k++) {
         const p = at(k/pieces), q = at((k+1)/pieces);
@@ -140,9 +146,9 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
         };
         addStrip('Ignatian asphalt surface', 'asphalt', s => s.l, s => s.r, 0.034);
         addStrip('Life Sciences sidewalk', 'sidewalk', s => s.lo, s => s.l+.025, 0.039);
+        if (p.open && q.open) continue;
         addStrip('Pereira sidewalk', 'sidewalk', s => s.r-.02, s => s.ro, 0.039);
-        // Leave the Facilities drive mouth open on the east side.
-        if (Math.max(p.z,q.z) < 70) addStrip('Ignatian painted curb', 'curb', s => s.r-.01, s => s.r+.13, 0.045);
+        addStrip('Ignatian painted curb', 'curb', s => s.r-.01, s => s.r+.13, 0.045);
       }
     }
     for (const [label, { material, positions }] of strips) {

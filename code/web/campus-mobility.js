@@ -1,15 +1,15 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { regentsFanProfile } from './campus-central.js?v=b6a';
+import { regentsFanProfile } from './campus-central.js?v=b7a';
 import { mappedStairProfile } from './campus-stairs.js?v=garden-steps';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { campusNetwork, directedEdgeId, direction, hasModeledStairs, isOutdoorSegment } from './campus-routing.js?v=westchester-access';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { campusNetwork, directedEdgeId, direction, hasModeledStairs, isOutdoorSegment } from './campus-routing.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { campusRoadScope } from './campus-road-scope.js';
-import { clipSegment } from './model.js?v=b6a';
+import { clipSegment } from './model.js?v=b7a';
 import { groundKind, groundMaterial, mappedGroundKind, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
-import { LAYER_CLEARANCE, corridorLayerId, keepAboveGround, trafficLayerId } from './campus-map-layers.js?v=b6a';
-import { drawLanes, laneMiddle } from './campus-lanes.js?v=b6a';
-import { buildElevatedWalks } from './campus-bridge.js?v=b6a';
+import { LAYER_CLEARANCE, corridorLayerId, keepAboveGround, trafficLayerId } from './campus-map-layers.js?v=b7a';
+import { drawLanes, laneMiddle } from './campus-lanes.js?v=b7a';
+import { buildElevatedWalks } from './campus-bridge.js?v=b7a';
 
 const signTypes = {
   stop: { shape: 8, color: 0x9b3039, text: 'STOP', caption: 'Stop' },

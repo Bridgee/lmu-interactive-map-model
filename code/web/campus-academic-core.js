@@ -1,17 +1,17 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { addPlantFront } from './hilton-passage.js?v=b6a';
-import { buildCommunicationArtsEntries, buildCommunicationArtsGround } from './communication-arts-entries.js?v=b6a';
-import { buildLeaveySouthCourtFacade, buildLeaveySouthCourtGround } from './leavey-south-court.js?v=b6a';
+import { addPlantFront } from './hilton-passage.js?v=b7a';
+import { buildCommunicationArtsEntries, buildCommunicationArtsGround } from './communication-arts-entries.js?v=b7a';
+import { buildLeaveySouthCourtFacade, buildLeaveySouthCourtGround } from './leavey-south-court.js?v=b7a';
 import { finishLeaveyChapel } from './leavey-chapel-frontage.js?v=leavey-chapel';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { buildVonDerAheRoof } from './von-der-ahe-roof.js?v=library-roofs';
-import { finishFoleyAnnex } from './foley-annex.js?v=b6a';
-import { finishNorthHallTheatre } from './campus-native-meadows.js?v=b6a';
-import { finishEastAnnexBuilding } from './campus-eastern-aisle.js?v=b6a';
-import { addLeaveyCenterFacade, buildLeaveyCenterApproaches } from './leavey-center-approaches.js?v=b6a';
-import { finishBurnsCourtyard, finishHoganFrontage, buildDunningLevels } from './burns-fine-arts-court.js?v=b6a';
+import { finishFoleyAnnex } from './foley-annex.js?v=b7a';
+import { finishNorthHallTheatre } from './campus-native-meadows.js?v=b7a';
+import { finishEastAnnexBuilding } from './campus-eastern-aisle.js?v=b7a';
+import { addLeaveyCenterFacade, buildLeaveyCenterApproaches } from './leavey-center-approaches.js?v=b7a';
+import { finishBurnsCourtyard, finishHoganFrontage, buildDunningLevels } from './burns-fine-arts-court.js?v=b7a';
 import { buildMappedStairs } from './campus-stairs.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { buildReferenceShots, sampleMappedWalk, WALK_SPEED } from './walk.js?v=reference-types';
@@ -347,26 +347,26 @@ function setEntry(parent, layout, terrain, local, base) {
   if (layout.plant_front) addPlantFront(parent, layout.plant_front, terrain, base);
   const gradeAt = (x, z) => terrain.heightAt(x, z) - base + 0.13;
   if (layout.kind === 'seaver') {
-    const x = -183.3, z = 22.45, eave = local(48.05);
+    const x = -179.9, z = 22.75, eave = local(48.05);
     const grade = gradeAt(x, z);
     const beamHeight = 0.46;
     box(parent, concrete, x, eave - beamHeight / 2, z, 6.2, beamHeight, 14.65);
-    for (const zz of [15.65, 20.27, 24.78, 29.27]) {
-      const y = gradeAt(-185.58, zz);
-      box(parent, concrete, -185.52, (y + eave - beamHeight) / 2, zz, 0.42, eave - beamHeight - y, 0.43);
+    for (const zz of [15.95, 20.57, 25.08, 29.57]) {
+      const y = gradeAt(-182.18, zz);
+      box(parent, concrete, -182.12, (y + eave - beamHeight) / 2, zz, 0.42, eave - beamHeight - y, 0.43);
     }
-    box(parent, glass, -179.82, grade + 1.38, z, 0.22, 2.75, 3.72).name = 'Seaver west glazed entrance doors';
+    box(parent, glass, -176.42, grade + 1.38, z, 0.22, 2.75, 3.72).name = 'Seaver west glazed entrance doors';
     for (const offset of [-1.76, -0.69, 0.69, 1.76]) {
-      box(parent, frame, -179.98, grade + 1.38, z + offset, 0.20, 2.76, 0.051);
+      box(parent, frame, -176.58, grade + 1.38, z + offset, 0.20, 2.76, 0.051);
     }
-    referenceSign(parent, 'FRANK R. SEAVER SCIENCE HALL', -186.423, eave - 0.23, z, 270, 7.8, 0.24, { color: '#4b473f' });
+    referenceSign(parent, 'FRANK R. SEAVER SCIENCE HALL', -183.023, eave - 0.23, z, 270, 7.8, 0.24, { color: '#4b473f' });
 
     const floor = local(44.75), linkTop = local(54.02);
-    const xz = [-167.23, -17.33];
+    const xz = [-163.83, -17.03];
     box(parent, concrete, xz[0], floor + 3.02, xz[1], 3.86, 0.34, 12.23);
     for (const side of [-1, 1]) {
       const face = xz[0] + side * 1.94;
-      for (const zz of [-20.87, -17.31, -13.83]) {
+      for (const zz of [-20.57, -17.01, -13.53]) {
         box(parent, glass, face, floor + 1.37, zz, 0.115, 2.77, 3.37);
         box(parent, glass, face, (floor + 3.41 + linkTop) / 2, zz, 0.11, linkTop - floor - 3.55, 3.38);
         box(parent, concrete, face, (floor + linkTop) / 2, zz - 1.73, 0.24, linkTop - floor, 0.19);
@@ -380,7 +380,7 @@ function setEntry(parent, layout, terrain, local, base) {
       }
     }
   } else if (layout.kind === 'von') {
-    const x = -226.36, z = -71.6;
+    const x = -228.96, z = -71.5;
     const grade = gradeAt(x, z);
     box(parent, concrete, x + 0.30, grade + 3.48, z, 1.0, 0.38, 8.48);
     box(parent, glass, x + 0.39, grade + 1.36, z, 0.10, 2.64, 6.2).name = 'Von der Ahe · Alumni Mall entrance doors';
@@ -394,7 +394,7 @@ function setEntry(parent, layout, terrain, local, base) {
       { color: '#655f53' });
     if (layout.exterior_entries) buildCommunicationArtsEntries(parent, layout.exterior_entries, terrain, base);
   } else if (layout.kind === 'north-hall') {
-    const wall = 45.97, middle = -85.05, north = -93.48;
+    const wall = 48.17, middle = -84.65, north = -93.08;
     const floor = gradeAt(wall + 1.7, north), flightRun = middle - north;
     const rise = 3.62, metal = material(0x43494a, 0.71);
     const stepCount = 12;

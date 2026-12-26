@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { addOutdoorBleachers, tintRing } from './campus-fields.js?v=b6a';
+import { addOutdoorBleachers, tintRing } from './campus-fields.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
 import { campusRoadScope } from './campus-road-scope.js';
 

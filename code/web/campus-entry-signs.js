@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
-import { tintRing } from './campus-fields.js?v=b6a';
-import { addTrees } from './landscape.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b7a';
+import { addTrees } from './landscape.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { buildReferenceShots, sampleMappedWalk, WALK_SPEED } from './walk.js?v=reference-types';
 

@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { addTrees } from './landscape.js?v=b6a';
+import { addTrees } from './landscape.js?v=b7a';
 
 // Roof garden of the Life Sciences Building. Plan read against the 2026 satellite view, heights from USGS B23 lidar
 // (NAVD88 metres), rails and planting from the published photographs. Doors, tables and rails on the north edge are estimated.

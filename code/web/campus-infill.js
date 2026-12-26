@@ -1,14 +1,16 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b6a';
+import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { groundMaterial } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
-import { finishFacilitiesBuilding, finishPereiraAnnex } from './campus-facilities.js?v=b6a';
-import { buildHiltonPassage } from './hilton-passage.js?v=b6a';
-import { buildJesuitInfill } from './jesuit-community.js?v=b6a';
-import { finishSouthHallFrontage } from './campus-eastern-aisle.js?v=b6a';
+import { finishFacilitiesBuilding, finishPereiraAnnex } from './campus-facilities.js?v=b7a';
+import { buildHiltonPassage } from './hilton-passage.js?v=b7a';
+import { buildJesuitInfill } from './jesuit-community.js?v=b7a';
+import { finishSouthHallFrontage } from './campus-eastern-aisle.js?v=b7a';
+import { buildDaumHall } from './daum-hall.js?v=b7a';
+import { roadText } from './daum-approach.js?v=b7a';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);
 const paint = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.91 });
@@ -44,95 +46,6 @@ function polygonMesh(group, points, material, name) {
   mesh.castShadow = mesh.receiveShadow = true;
   group.add(mesh);
   return mesh;
-}
-
-function hipRoof(group, record, roof, elevation, lowered) {
-  const [x0, z0, x1, z1] = record.bounds_xz_m;
-  const middle = (x0 + x1) / 2;
-  const eave = elevation(record.eave_m ?? lowered.eaves_m);
-  const apex = elevation(record.ridge_m ?? lowered.peak_m);
-  const [first, last] = record.ridge_z_range_m;
-  const a = [x0, eave, z0], b = [x1, eave, z0], c = [x1, eave, z1], d = [x0, eave, z1];
-  const e = [middle, apex, first], f = [middle, apex, last];
-  polygonMesh(group, [a, e, b, b, e, f, b, f, c, c, f, d, d, f, e, d, e, a], roof, 'Daum Hall · tiled roof planes');
-  return apex;
-}
-
-function fitDaum(group, profile, elevation, roof, ground, north) {
-  for (const part of profile.hips) hipRoof(group, part, roof, elevation, profile);
-  const eaves = elevation(profile.eaves_m);
-  for (const [x, start, end] of [[47.77, -184.5, -139.75]]) {
-    for (let z = start + 1.15; z < end - 0.4; z += 2.95) {
-      if (z < -152.7 && z > -159.0) continue;
-      const center = eaves - 1.22;
-      box(group, 'Daum Hall · dark divided window', glass, x + 0.04, center, z, 0.12, 1.19, 1.43);
-      box(group, 'Daum Hall · window sash', sash, x + 0.109, center, z, 0.022, 1.19, 0.045);
-      box(group, 'Daum Hall · horizontal mullion', sash, x + 0.109, center + 0.105, z, 0.025, 0.04, 1.43);
-      const sill = ground(x, z) + 0.95;
-      if (sill + 0.94 < center - 0.54) {
-        const lower = z < -161.7 ? 50.46 : x;
-        box(group, 'Daum Hall · lower pane', glass, lower + 0.035, sill + 0.43, z, 0.11, 0.86, 1.26);
-        box(group, 'Daum Hall · lower sash', sash, lower + 0.10, sill + 0.43, z, 0.025, 0.86, 0.045);
-      }
-    }
-    box(group, 'Daum Hall · cream eave', plaster, x + 0.04, eaves - 0.095, (start + end) / 2,
-      0.29, 0.19, end - start + 0.45);
-  }
-  const entry = elevation(45.39);
-  const [front, top] = [49.86, eaves - 0.08];
-  box(group, 'Daum Hall · open loggia roof', plaster, front, top, -155.9, 4.0, 0.19, 6.4);
-  box(group, 'Daum Hall · loggia sill', plaster, front, entry, -155.9, 4.0, 0.19, 6.3);
-  box(group, 'Daum Hall · loggia low wall', plaster, front + 1.91, entry + 0.49, -155.9, 0.19, 0.91, 6.3);
-  for (const z of [-158.85, -155.88, -152.95]) {
-    box(group, 'Daum Hall · covered exterior landing pier', plaster, front + 1.78, (entry + top) / 2, z,
-      0.38, top - entry, 0.41);
-  }
-  if (north) fitDaumNorth(group, north, elevation, ground, eaves);
-  return Math.max(elevation(profile.peak_m), top);
-}
-
-function fitDaumNorth(group, spec, elevation, ground, eaves) {
-  const { wall_z_m:z, upper_window_x_m:upper, lower_window_x_m:lower } = spec;
-  for (const [positions,high] of [[upper,true],[lower,false]]) {
-    for (const x of positions) {
-      const y = high ? eaves - 1.23 : ground(x,z) + 1.51;
-      box(group, 'Daum north · divided window', glass, x,y,z-.06,1.38,1.26,.1);
-      for (const dx of [-.69,0,.69]) box(group,'Daum north · window mullion',sash,x+dx,y,z-.121,.045,1.28,.049);
-      box(group,'Daum north · window crossbar',sash,x,y+.08,z-.123,1.42,.046,.043);
-      box(group,'Daum north · pale sill',plaster,x,y-.65,z-.14,1.53,.083,.27);
-    }
-  }
-  const [west,east]=spec.canopy_x_m;
-  const front=z-spec.projection_m;
-  const landing=elevation(spec.landing_elevation_m), height=landing+2.36;
-  box(group,'Daum north · low projecting canopy',plaster,(west+east)/2,height,(z+front)/2,east-west,.25,z-front+.12);
-  box(group,'Daum north · concrete landing',concrete,(west+east)/2,landing-.095,(z+front)/2,east-west,.19,z-front+.18);
-  const wallEnd = east - 1.76;
-  box(group, 'Daum north · low plaster arcade wall', plaster,
-    (west + wallEnd) / 2, landing + .43, front + .16, wallEnd - west, .86, .24);
-  for (let x = west + .22; x < east - 1.1; x += 1.64) {
-    box(group, 'Daum north · window-like arcade opening pier', plaster,
-      x, (height + landing + .86) / 2, front + .15, .24, height - landing - .86, .24);
-  }
-  const door = east - .80;
-  box(group, 'Daum north · recessed glazed entrance door', glass, door, landing + 1.05, z - .077, 1.15, 2.10, .095);
-  for (const side of [-1, 1]) {
-    box(group, 'Daum north · painted door jamb', sash, door + side * .59, landing + 1.06, z - .147, .066, 2.12, .071);
-  }
-  for (const y of [landing + .095, landing + 1.77, landing + 2.13]) {
-    box(group, 'Daum north · door cross rail', sash, door, y, z - .15, 1.21, .045, .061);
-  }
-  box(group, 'Daum north · door pull', sash, door + .38, landing + 1.04, z - .192, .034, .21, .053);
-  const threshold = box(group, 'Daum north · concrete entrance threshold', concrete,
-    door, landing - .03, z - .26, 1.40, .060, .54);
-  threshold.userData.walkSurface = true;
-  for (const x of [36.37, 44.96, 47.66]) {
-    const y = ground(x, z - .12);
-    box(group, 'Daum north · pale vertical downpipe', plaster, x, (y + height) / 2,
-      z - .14, .077, height - y, .086);
-  }
-  box(group, 'Daum north · gutter over lower windows', plaster,
-    (east + 49.9) / 2, height, z - .17, 49.9 - east, .115, .24);
 }
 
 function slopedRoof(group, footprint, top, slope, roof) {
@@ -371,8 +284,8 @@ export function buildCampusInfill(feature, review, terrain, base, foundation, ex
     walls = extrude(ring, holes, wallHeight + foundation).translate(0, -foundation, 0);
     finishGatehouse(group,ring,top,roof);
   } else if (review.kind === 'daum') {
-    wallHeight = y(review.roof_profile.eaves_m) - 0.085;
-    top = fitDaum(group, review.roof_profile, y, roof, ground, review.north_front);
+    wallHeight = y(review.hall.eaves_m) - 0.1;
+    top = buildDaumHall(group, review, y, ground, roof);
     walls = mergeBuildingSolids(review.wall_parts.map(({ ring_xz_m, top_elevation_m }) =>
       extrude(ring_xz_m, [], y(top_elevation_m) + foundation).translate(0, -foundation, 0)));
   } else if (review.kind === 'workshop' && review.roof_profile) {
@@ -447,13 +360,6 @@ export function buildLotGDetails(terrain, layout, footprint) {
   const striping = polygonMesh(group, white, stripes, 'Lot G · white compact stalls and stop bar');
   indexParkingPaint(striping, 'way/1377087181', layout.source_ids, stallBands(dividers, 'row-1'), 'lot-g');
   polygonMesh(group, red, brickRed, 'Lot G · painted fire curb');
-  const [rx, rz] = layout.retain_xz_m;
-  const length = layout.retain_length_m;
-  for (let z = rz; z < rz + length; z += 1.8) {
-    const measured = Math.min(1.8, rz + length - z);
-    box(group, 'Daum Hall · exterior stair retaining edge', concrete,
-      rx, terrain.heightAt(rx, z) + 0.42, z + measured / 2, 0.15, 0.81, measured);
-  }
   if (typeof document !== 'undefined') {
     const x = (layout.near_stalls_x_m + layout.curb_x_m) / 2;
     const name = signLettering(['STOP'], 2.1, 0.67, { color: '#e6e2d4' });
@@ -462,6 +368,7 @@ export function buildLotGDetails(terrain, layout, footprint) {
     name.position.set(x, terrain.heightAt(x, at) + 0.266, at);
     name.name = 'Lot G · STOP pavement letters';
     group.add(name);
+    if (layout.curb_text_xz_m) roadText(group, terrain, 'NO PARKING  FIRE LANE', ...layout.curb_text_xz_m, Math.PI / 2, 7.5, .32);
   }
   return group;
 }

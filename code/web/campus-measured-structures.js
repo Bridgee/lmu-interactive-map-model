@@ -1,7 +1,7 @@
 // Plain structures measured in the 2023 lidar: rows of seats, dugouts, training halls and yard sheds. The shapes come from the records
 // "measured_structures" in westchester_landmark_sites.json: rings in campus metres, heights in metres above the ground datum of each record.
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 
 const colors = {

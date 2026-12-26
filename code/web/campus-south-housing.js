@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids, triangulateElevatedRings } from './building-geometry.js?v=roof-hole-coverage';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { tintRing } from './campus-fields.js?v=b6a';
-import { addTrees } from './landscape.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b7a';
+import { addTrees } from './landscape.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { buildReferenceShots, sampleMappedWalk, WALK_SPEED } from './walk.js?v=reference-types';
@@ -348,7 +348,7 @@ export function buildSouthHousingBuilding(feature, layout, terrain, base, founda
     doors.receiveShadow = true;
     group.add(doors);
   }
-  if (mckay && typeof document !== 'undefined') namedPlate(group, 'McKay Hall', -311.3, ground + 5.6, 110.60, Math.PI);
+  if (mckay && typeof document !== 'undefined') namedPlate(group, 'McKay Hall', -314.5, ground + 5.6, 112.30, Math.PI);
   if (tenderich && layout.entrance) tenderichEntrance(group,terrain,base,layout.entrance);
   if (theLoft && layout.entrance) loftEntrance(group,terrain,base,layout.entrance);
   if (layout.gable_sign && typeof document !== 'undefined') {

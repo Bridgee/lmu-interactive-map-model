@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial,setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { buildChapelSouthFrontage, chapelArchScreen } from './chapel-south-frontage.js?v=chapel-portico';
 
 // Proportions from the chapel street views and Earth oblique view.

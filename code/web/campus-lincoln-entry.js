@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { buildReferenceShots, sampleMappedWalk, WALK_SPEED } from './walk.js?v=reference-types';
 
@@ -240,6 +240,17 @@ function directionalSign(group, x, y, z, angle) {
   group.add(panel);
 }
 
+// Lawn beside the ramp and over the portal, evenly rising along the drive. Metres along from the start of the ramp
+const lawnBeside = ({ lawn_start_m: start, lawn_rise: rise, lawn_top_m: top }, along) => Math.min(top, start + rise * along);
+// The terrain mesh is about 1.3 m wide here, so the ground stays low past the walls and strips of lawn close the gap
+const LOW = 1.9, STRIP = 3.8;
+
+export function lincolnRampDetail(ramp) {
+  const xs = [ramp.from_xz_m[0], ramp.to_xz_m[0]], zs = [ramp.from_xz_m[1], ramp.to_xz_m[1]], edge = ramp.width_m / 2 + 6;
+  const [west, north, east, south] = [Math.min(...xs) - edge, Math.min(...zs) - edge, Math.max(...xs) + edge, Math.max(...zs) + edge];
+  return (left, top, right, bottom) => left < east && right > west && top < south && bottom > north ? 2 : 0;
+}
+
 export function gradeLincolnServiceRamp(ramp, referenceElevation) {
   const { from_xz_m: [a, b], to_xz_m: [c, d], width_m: width } = ramp;
   const length = Math.hypot(c - a, d - b);
@@ -248,9 +259,14 @@ export function gradeLincolnServiceRamp(ramp, referenceElevation) {
     const east = x - a, south = z - b;
     const along = east * ux + south * uz;
     const cross = Math.abs(east * uz - south * ux);
-    const blend = (1 - THREE.MathUtils.smoothstep(cross, width / 2 + 0.46, width / 2 + 2.7))
-      * THREE.MathUtils.smoothstep(along, -2.0, 1.4) * (1 - THREE.MathUtils.smoothstep(along, length + 2.1, length + 6.4));
-    if (!blend) return ground;
+    if (along < -2 || along > length + 14 || cross > width / 2 + 9) return ground;
+    const inside = cross < width / 2 + LOW && along < length + LOW;
+    if (!inside) {
+      const side = THREE.MathUtils.smoothstep(along, -2, 1.4) * (1 - THREE.MathUtils.smoothstep(along, length + 8, length + 14))
+        * (1 - THREE.MathUtils.smoothstep(cross, width / 2 + 5, width / 2 + 9));
+      return THREE.MathUtils.lerp(ground, lawnBeside(ramp, along) - referenceElevation, side);
+    }
+    const blend = THREE.MathUtils.smoothstep(along, -2.0, 1.4);
     const t = THREE.MathUtils.clamp(along / length, 0, 1);
     const floor = THREE.MathUtils.lerp(ramp.approach_elevation_m, ramp.portal_floor_elevation_m, t) - referenceElevation;
     return THREE.MathUtils.lerp(ground, floor, blend);
@@ -271,38 +287,59 @@ export function buildLincolnEntry(terrain, layout, signs, roadMarkings) {
   const paving = [];
   drapedStrip(paving, [x, z], [u, v], width, terrain, 0.21);
   drawSurface(group, paving, slab, 'Service driveway concrete surface');
-  const grade = terrain.heightAt(u, v);
+  // Walls stand from the ramp to the lawn beside it. The portal is a gap in the end wall
+  const along = [dx / length, dz / length];
+  const floorAt = (t) => terrain.heightAt(x + dx * t, z + dz * t);
+  const grade = floorAt(.98);
+  const lawnAt = (metres) => lawnBeside(layout.service_ramp, metres) - terrain.referenceElevation;
+  const lawn = (t) => lawnAt(t * length);
+  const crest = lawnAt(length) + .16;
+  const turf = [], spot = (m, across) => [x + along[0] * m + normalX * across, lawnAt(m) + .05, z + along[1] * m + normalZ * across];
+  const strip = (from, to, near, far) => {
+    for (let m = from; m < to - .01; m += 1.5) {
+      const end = Math.min(to, m + 1.5), [a, b, c, d] = [spot(m, near), spot(end, near), spot(end, far), spot(m, far)];
+      turf.push(...a, ...b, ...c, ...a, ...c, ...d);
+    }
+  };
+  strip(0, length, width / 2 + .2, width / 2 + STRIP);
+  strip(0, length, -width / 2 - STRIP, -width / 2 - .2);
+  strip(length + .1, length + STRIP, -width / 2 - STRIP, width / 2 + STRIP);
+  const green = groundMaterial('grass', 0x879d60);
+  const cover = drawSurface(group, turf, green, 'Service ramp · lawn beside the walls and over the portal');
+  setGroundUV(cover.geometry);
+  cover.userData.walkSurface = true;
   const opening = new THREE.Group();
   opening.position.set(u, grade, v);
   opening.rotation.y = Math.atan2(dx, dz);
-  addBox(opening, portal, 0, 0.04 + clear / 2, 0, width * 0.87, clear - 0.03, 0.18);
-  addBox(opening, gray, 0, clear + 0.38, 0.11, width + 0.70, 0.74, 0.77);
-  addBox(opening, slab, -width * 0.47, clear / 2, 0.035, 0.51, clear + 0.13, 0.88);
-  addBox(opening, slab, width * 0.47, clear / 2, 0.035, 0.51, clear + 0.13, 0.88);
+  const jamb = .75, high = crest - grade;
+  addBox(opening, portal, 0, clear / 2, .12, width - 2 * jamb, clear, .1);
+  addBox(opening, slab, 0, (clear + high) / 2, .12, width + .6, high - clear, .34);
+  for (const side of [-1, 1]) addBox(opening, slab, side * (width / 2 - jamb / 2 + .15), clear / 2, .12, jamb + .3, clear, .34);
+  addBox(opening, rail, 0, high + .98, .12, width + .6, .045, .045);
+  addBox(opening, rail, 0, high + .5, .12, width + .6, .03, .03);
+  for (let i = 0; i <= 6; i++) addBox(opening, rail, (i / 6 - .5) * (width + .6), high + .49, .12, .05, .98, .05);
+  opening.name = 'Service ramp · portal wall under the lawn';
   group.add(opening);
 
+  const steps = 14;
   for (const side of [-1, 1]) {
-    const inset = side * (width / 2 + 0.12);
+    const inset = side * (width / 2 + .15);
     let earlier;
-    for (let i = 0; i <= 12; i++) {
-      const t = i / 12;
-      const px = x + dx * t + normalX * inset;
-      const pz = z + dz * t + normalZ * inset;
-      const y = terrain.heightAt(px, pz);
-      const wall = 0.24 + t * 1.54;
-      const high = y + wall + 0.52;
-      addBox(group, rail, px, high - 0.25, pz, 0.058, 0.54, 0.058);
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps, px = x + dx * t + normalX * inset, pz = z + dz * t + normalZ * inset;
+      const foot = floorAt(Math.min(t, .98)) - .1, top = Math.max(foot + .5, lawn(t) + .16);
+      addBox(group, rail, px, top + .49, pz, .05, .98, .05);
       if (earlier) {
-        const [a, b, base, top] = earlier;
-        const wallPiece = addBox(group, slab, (a + px) / 2, (base + y) / 2 + wall * 0.48, (b + pz) / 2,
-          length / 12 + 0.03, wall, 0.28);
-        wallPiece.rotation.y = -Math.atan2(dz, dx);
-        const grip = addBox(group, rail, (a + px) / 2, (top + high) / 2, (b + pz) / 2,
-          Math.hypot(length / 12, high - top), 0.042, 0.043);
-        grip.rotation.y = wallPiece.rotation.y;
-        grip.rotateZ(Math.atan2(high - top, length / 12));
+        const [a, b, base, crown] = earlier, mx = (a + px) / 2, mz = (b + pz) / 2, low = Math.min(base, foot), upper = (crown + top) / 2;
+        const turn = -Math.atan2(dz, dx), piece = addBox(group, slab, mx, (low + upper) / 2, mz, length / steps + .03, upper - low, .3);
+        piece.rotation.y = turn;
+        for (const h of [.5, .98]) {
+          const bar = addBox(group, rail, mx, upper + h, mz, Math.hypot(length / steps, top - crown), .042, .042);
+          bar.rotation.y = turn;
+          bar.rotateZ(Math.atan2(top - crown, length / steps));
+        }
       }
-      earlier = [px, pz, y, high];
+      earlier = [px, pz, foot, top];
     }
   }
   const entries = [-885.8, 383.35];

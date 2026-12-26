@@ -1,30 +1,30 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { campusTerrain } from './campus-terrain.js?v=b6a';
-import { gradeDrollingerDeck } from './campus-fields.js?v=b6a';
-import { gradeDelReyTerrace } from './del-rey-approach.js?v=b6a';
-import { recordedWalkProfiles } from './recorded-walks.js?v=b6a';
-import { drollingerFieldAccess, drollingerGarageGrade, drollingerPortalPavement } from './drollinger-parking.js?v=b6a';
-import { buildLeaveyApproach } from './campus-bridge.js?v=b6a';
-import { gradeLincolnServiceRamp } from './campus-lincoln-entry.js?v=b6a';
-import { universityGarageGrade, universityGarageProfiles } from './campus-university-hall.js?v=b6a';
-import { universityFlagpoleTerrace } from './campus-university-terrace.js?v=b6a';
-import { pereiraAnnexWalkProfile } from './campus-facilities.js?v=b6a';
-import { peaceGardenTerrainControls, peaceGardenWalkSurfaces } from './interfaith-garden.js?v=b6a';
-import { leaveyEastStairGroundControls } from './leavey-east-stairs.js?v=b6a';
-import { whelanEntryPavement } from './whelan-frontage.js?v=b6a';
-import { robertsNorthPavement, robertsNorthTerrainControls } from './st-roberts-north-link.js?v=b6a';
-import { sunkenGardenTerrainControls, sunkenGardenWalkProfiles } from './sunken-garden-steps.js?v=b6a';
+import { campusTerrain } from './campus-terrain.js?v=b7a';
+import { gradeDrollingerDeck } from './campus-fields.js?v=b7a';
+import { gradeDelReyTerrace } from './del-rey-approach.js?v=b7a';
+import { recordedWalkProfiles } from './recorded-walks.js?v=b7a';
+import { drollingerFieldAccess, drollingerGarageGrade, drollingerPortalPavement } from './drollinger-parking.js?v=b7a';
+import { buildLeaveyApproach } from './campus-bridge.js?v=b7a';
+import { gradeLincolnServiceRamp, lincolnRampDetail } from './campus-lincoln-entry.js?v=b7a';
+import { universityGarageGrade, universityGarageProfiles } from './campus-university-hall.js?v=b7a';
+import { universityFlagpoleTerrace } from './campus-university-terrace.js?v=b7a';
+import { pereiraAnnexWalkProfile } from './campus-facilities.js?v=b7a';
+import { peaceGardenTerrainControls, peaceGardenWalkSurfaces } from './interfaith-garden.js?v=b7a';
+import { leaveyEastStairGroundControls } from './leavey-east-stairs.js?v=b7a';
+import { whelanEntryPavement } from './whelan-frontage.js?v=b7a';
+import { robertsNorthPavement, robertsNorthTerrainControls } from './st-roberts-north-link.js?v=b7a';
+import { sunkenGardenTerrainControls, sunkenGardenWalkProfiles } from './sunken-garden-steps.js?v=b7a';
 import { gradeBoveTerrace } from './bove-terrace.js';
-import { gradeWestReturns } from './campus-perimeter.js?v=b6a';
-import { gradeSheaTerrace } from './campus-shea-terrace.js?v=b6a';
-import { gradeEastAnnexAisle } from './campus-eastern-aisle.js?v=b6a';
-import { gradeHannonCourt } from './life-sciences-court.js?v=b6a';
-import { gradeRainsRoadside } from './rains-frontages.js?v=b6a';
-import { gradeArcOfTimeStair } from './campus-arc-of-time.js?v=b6a';
-import { chapelFrontProfiles, chapelWestRampProfile } from './campus-chapel.js?v=b6a';
-import { FOUNDERS_COURT_LIFT } from './founders-quad.js?v=b6a';
-import { maloneTerraceRampProfile } from './malone-terrace-ramp.js?v=b6a';
-import { MALONE_WEST_APRON_LIFT } from './campus-central-buildings.js?v=b6a';
+import { gradeWestReturns } from './campus-perimeter.js?v=b7a';
+import { gradeSheaTerrace } from './campus-shea-terrace.js?v=b7a';
+import { gradeEastAnnexAisle } from './campus-eastern-aisle.js?v=b7a';
+import { gradeHannonCourt } from './life-sciences-court.js?v=b7a';
+import { gradeRainsRoadside } from './rains-frontages.js?v=b7a';
+import { gradeArcOfTimeStair } from './campus-arc-of-time.js?v=b7a';
+import { chapelFrontProfiles, chapelWestRampProfile } from './campus-chapel.js?v=b7a';
+import { FOUNDERS_COURT_LIFT } from './founders-quad.js?v=b7a';
+import { maloneTerraceRampProfile } from './malone-terrace-ramp.js?v=b7a';
+import { MALONE_WEST_APRON_LIFT } from './campus-central-buildings.js?v=b7a';
 import { roadGrades } from './road-grades.js';
 
 function gradeSurveyedPaths(surveys, datum) {
@@ -81,6 +81,7 @@ export function buildWestchesterTerrain(data, terrainSource, terrainPatchSource,
     ...(sites?.leavey?.landscape?.surveyed_pavement ?? []),
     ...(sites?.streetscape?.rains_junction?.surveyed_pavement ?? []),
     ...(sites?.streetscape?.surveyed_pavement ?? []),
+    ...(sites?.infill?.buildings?.['way/420831181']?.east?.ground_controls ?? []),
     ...(sites?.west_housing?.rains_court?.surveyed_pavement ?? []),
   ], terrainSource.reference_elevation_m);
   const lincolnGrade = sites?.lincoln_entry ? gradeLincolnServiceRamp(sites.lincoln_entry.service_ramp, terrainSource.reference_elevation_m) : null;
@@ -119,6 +120,8 @@ export function buildWestchesterTerrain(data, terrainSource, terrainPatchSource,
     const courtGrade = hannonCourtGrade?.(x,z,gardenGrade) ?? gardenGrade;
     return arcStairGrade?.(x,z,courtGrade) ?? courtGrade;
   };
+  const rampDetail = lincolnGrade && lincolnRampDetail(sites.lincoln_entry.service_ramp);
+  const groundDetail = (...box) => Math.max(roads?.detail(...box) ?? 0, rampDetail?.(...box) ?? 0);
   const terrainPatches = matchingPatches ? terrainPatchSource.patches : [];
   const bluffBankSurfaces = mbongiBank ? [
     { surface:'mulch', footprint_xz_m:mbongiBank.mulch_ring_xz_m },
@@ -126,7 +129,7 @@ export function buildWestchesterTerrain(data, terrainSource, terrainPatchSource,
   ] : [];
   const terrain = campusTerrain(terrainSource, data.view_bbox_xz_m, [...bluffBankSurfaces, ...(drollinger?.garage?.ground_surfaces ?? []), ...(data.land_surfaces ?? []), ...interpretedLawns, ...(sites?.bluff?.ground_surfaces ?? []),
       ...(sites?.entry_signs?.ground_surfaces ?? []), ...(sites?.academic_core?.ground_surfaces ?? [])],
-      gradeTerrain, terrainPatches, roads?.detail, sites?.ground_extent?.ring_xz_m);
+      gradeTerrain, terrainPatches, groundDetail, sites?.ground_extent?.ring_xz_m);
   const pavementProfiles = universityGarageProfiles(sites?.university_arrival, terrain);
   for (const [id, profile] of peaceGardenWalkSurfaces(garden,wayById,terrain)) {
     pavementProfiles.set(id, profile.tread ? {...profile,stairs:true} : profile);

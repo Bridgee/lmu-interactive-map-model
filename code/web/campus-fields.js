@@ -1,9 +1,9 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b6a';
+import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildDrollingerGarage } from './drollinger-parking.js?v=b6a';
+import { buildDrollingerGarage } from './drollinger-parking.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 
 const surface = (color, roughness = 0.92) => new THREE.MeshStandardMaterial({
   color, roughness, side: THREE.DoubleSide,

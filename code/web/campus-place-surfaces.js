@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=b6a';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { keepAboveGround } from './campus-map-layers.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b7a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { keepAboveGround } from './campus-map-layers.js?v=b7a';
 
 const fill = new THREE.MeshBasicMaterial({
   color: 0xa34c6a, opacity: .17, transparent: true, depthWrite: false, side: THREE.DoubleSide,

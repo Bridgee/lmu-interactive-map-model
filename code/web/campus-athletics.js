@@ -1,14 +1,14 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b6a';
+import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { buildAthleticCourt } from './campus-athletic-court.js?v=b6a';
-import { buildBurnsPool } from './campus-pool.js?v=b6a';
-import { buildStadiumPlaza } from './campus-stadium-plaza.js?v=b6a';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { buildAthleticCourt } from './campus-athletic-court.js?v=b7a';
+import { buildBurnsPool } from './campus-pool.js?v=b7a';
+import { buildStadiumPlaza } from './campus-stadium-plaza.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { buildTennisCenter } from './campus-tennis.js?v=b6a';
+import { buildTennisCenter } from './campus-tennis.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
-import { buildGerstenServiceFrontage } from './gersten-service-frontage.js?v=b6a';
+import { buildGerstenServiceFrontage } from './gersten-service-frontage.js?v=b7a';
 
 const material = (color, roughness = 0.88) => new THREE.MeshStandardMaterial({
   color, roughness, side: THREE.DoubleSide,

@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial,setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { tintRing } from './campus-fields.js?v=b6a';
-import { addTrees } from './landscape.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b7a';
+import { addTrees } from './landscape.js?v=b7a';
 
 const finish=(color,roughness=.91)=>new THREE.MeshStandardMaterial({color,roughness});
 const brick=finish(0xb69a78), mortar=finish(0xbfa888);

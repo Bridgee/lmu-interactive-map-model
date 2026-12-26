@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 
 const pavement = groundMaterial('concrete', 0xcfc5b1);

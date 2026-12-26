@@ -52,7 +52,8 @@ export function campusNetwork(data, mode, { avoidSteps = false } = {}) {
   const [west, north, east, south] = data.view_bbox_xz_m;
   const within = ([x, z]) => x >= west && x <= east && z >= north && z <= south;
   for (const way of data.highways) {
-    const { centerline_xz_m: line, osm_node_ids: ids } = way;
+    const keep = (_, i) => !(driving && way.walk_only_nodes?.includes(way.osm_node_ids[i]));
+    const line = way.centerline_xz_m.filter(keep), ids = way.osm_node_ids.filter(keep);
     if (driving ? !way.vehicle_candidate || restricted.has(way.vehicle_access ?? way.access)
       : (!way.pedestrian_candidate && !way.shared_parking_access) || restricted.has(way.foot ?? way.access)) continue;
     if (!driving && way.excluded_from_walk_routing) continue;

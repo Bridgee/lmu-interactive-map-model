@@ -1,9 +1,9 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { addFoundersPavilion } from './founders-pavilion.js?v=west-entry';
-import { buildWhelanFrontage } from './whelan-frontage.js?v=b6a';
-import { addNorthResidenceEntry, addNorthResidenceApproaches } from './north-residence-entries.js?v=b6a';
+import { buildWhelanFrontage } from './whelan-frontage.js?v=b7a';
+import { addNorthResidenceEntry, addNorthResidenceApproaches } from './north-residence-entries.js?v=b7a';
 
 const box = new THREE.BoxGeometry(1, 1, 1);
 const material = (color, roughness = 0.92) => new THREE.MeshStandardMaterial({ color, roughness });
@@ -20,6 +20,26 @@ function component(group, geometry, finish, x, y, z, scale) {
   mesh.castShadow = mesh.receiveShadow = true;
   group.add(mesh);
   return mesh;
+}
+
+// Open steel stair on the end wall: a landing with rails on every floor and one flight between two landings
+function openStair(part, {begin,end,depth_m:depth,floors_m}, length, elevation, ground, metal) {
+  const middle=(begin+end)/2, span=(end-begin)*length, floors=floors_m.map(elevation), foot=ground(middle), top=floors[floors.length-1]+2.6;
+  const name='Del Rey · open steel stair';
+  for (const o of [begin,end]) for (const out of [.12,depth]) part(name,metal,o,(foot+top)/2,out,.12,top-foot,.12);
+  part(name,greyRoof,middle,top+.06,depth/2+.05,span+.3,.12,depth+.3);
+  [foot+.1,...floors].forEach((y,i,all)=>{
+    if (i) {
+      part(name,cream,middle,y-.09,depth/2,span,.18,depth);
+      for (const h of [.35,.7,1.06]) {
+        part(name,metal,middle,y+h,depth,span,.045,.045);
+        for (const o of [begin,end]) part(name,metal,o,y+h,depth/2,.045,.045,depth);
+      }
+    }
+    if (i===all.length-1) return;
+    const rise=all[i+1]-y, run=span*.72, flight=part(name,metal,middle,y+rise/2-.1,depth*.72,Math.hypot(run,rise),.14,depth*.44);
+    flight.rotation.order='YXZ'; flight.rotation.z=(i%2?-1:1)*Math.atan2(rise,run);
+  });
 }
 
 function addDelReyStairTower(group, faces, terrain, base, elevation) {
@@ -55,6 +75,7 @@ function addDelReyStairTower(group, faces, terrain, base, elevation) {
       sill.rotation.x=-.07;
       if(span>1.5) part('Del Rey · vertical glazing mullion',metal,center,(y0+y1)/2,.246,.050,y1-y0,.046);
     }
+    if(face.open_stair) openStair(part,face.open_stair,length,elevation,(o)=>{ const [x,,z]=point(o,0,.9); return terrain.heightAt(x,z)-base; },metal);
     if(face.low_roof) {
       const {elevation_m,projection_m,start,end}=face.low_roof;
       const y=elevation(elevation_m);

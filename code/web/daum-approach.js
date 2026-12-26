@@ -1,9 +1,9 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b6a';
+import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { addSandVolleyball, tintRing } from './campus-fields.js?v=b6a';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { addSandVolleyball, tintRing } from './campus-fields.js?v=b7a';
+import { drapedPath, drapedStrip } from './campus-terrain.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
-import { addTrees } from './landscape.js?v=b6a';
+import { addTrees } from './landscape.js?v=b7a';
 
 const finish = (color) => new THREE.MeshStandardMaterial({ color, roughness:.93, side:THREE.DoubleSide });
 const paleConcrete = finish(0xcac2b2);
@@ -133,7 +133,7 @@ function rosecransPaving(group,terrain,layout,sourceIds) {
 
 function walkway(group,terrain,spec,name) {
   const pavement=[];
-  for(let i=1;i<spec.xz_m.length;i++) drapedStrip(pavement,spec.xz_m[i-1],spec.xz_m[i],spec.width_m,terrain,spec.lift_m);
+  drapedPath(pavement,spec.xz_m,spec.width_m,terrain,spec.lift_m);
   surface(group,name,pavement,paleConcrete);
 }
 

@@ -13,6 +13,7 @@ function joinWay(data, { nodes: [node], points_xz_m: [[x, z]], join }) {
   const i = away.indexOf(Math.min(...away)) + 1;
   way.osm_node_ids.splice(i, 0, node);
   way.centerline_xz_m.splice(i, 0, [x, z]);
+  if (way.vehicle_candidate) (way.walk_only_nodes ??= []).push(node);      // the lane itself goes on without a break
 }
 
 export function addRecordedWalks(data, records) {

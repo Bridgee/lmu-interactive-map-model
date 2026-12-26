@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { addTrees } from './landscape.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { addTrees } from './landscape.js?v=b7a';
 
 const shade = (color) => new THREE.MeshStandardMaterial({color,roughness:.95,side:THREE.DoubleSide});
 const bark = shade(0x736b55);
@@ -295,6 +295,7 @@ export function buildNativeMeadows(terrain,layout) {
   for(const [name,path,width,material,offset] of [
     ['Twin Oaks · concrete along North Hall',twin.walk.points_xz_m,twin.walk.width_m,concrete,SOLID_WALK_LIFT],
     ['Twin Oaks · decomposed granite cart path',twin.dg_walk_xz_m,1.48,decomposed,.157],
+    ['Twin Oaks · concrete before the theatre door',[[31.3,twin.entry.xz_m[1]],twin.entry.xz_m],twin.entry.width_m,concrete,SOLID_WALK_LIFT],
     ['RAX Meadow · narrow concrete approach',rax.west_walk.points_xz_m,rax.west_walk.width_m,concrete,SOLID_WALK_LIFT],
     ['RAX Meadow · hummingbird alley concrete',rax.alley_walk_xz_m,1.48,concrete,.188],
   ]) trace(group,name,path,width,terrain,offset,material);

@@ -1,10 +1,10 @@
 import { registerStopLine } from './campus-transport.js';
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { roadText, stallMark } from './daum-approach.js?v=b6a';
-import { addTrees } from './landscape.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { roadText, stallMark } from './daum-approach.js?v=b7a';
+import { addTrees } from './landscape.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
 
 const meshColor = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.94, side: THREE.DoubleSide });
@@ -14,6 +14,7 @@ const blue = meshColor(0x44668f);
 const metal = meshColor(0x858a83);
 const red = meshColor(0x9b4a43);
 const buffBlock = meshColor(0xb1a486);
+const yardWhite = meshColor(0xd3d0c6);
 const panelGray = meshColor(0x929b96);
 const weatherLine = meshColor(0x8b8268);
 const blackMark = meshColor(0x6e695f);
@@ -293,7 +294,7 @@ function boundary(group,terrain,layout) {
     const a=ring[i-1],b=ring[i];
     const y=terrain.heightAt(...a)+height/2;
     const z=terrain.heightAt(...b)+height/2;
-    beam(group,'North Hall · opaque exterior equipment screen',panelGray,[a[0],y,a[1]],[b[0],z,b[1]],height,.14);
+    beam(group,'North Hall · white wall round the pump yard',yardWhite,[a[0],y,a[1]],[b[0],z,b[1]],height,.14);
   }
 }
 
@@ -410,7 +411,7 @@ export function finishEastAnnexBuilding(group,layout,local,ground,top) {
       part(group,'North Hall · concrete door apron',stone,x+.45,y+.12,z,.95,.23,1.36);
     }
     for (const z of spec.west_windows_z_m) {
-      const west=atFace([[33.538,-103.379],[33.973,-66.964]],z);
+      const west=atFace([[35.738,-102.979],[36.173,-66.564]],z);
       sideWindow(group,'North Hall · visible west windows',west,top-2.05,z,1.09,.77,false);
     }
     for (const z of spec.light_z_m) lampAt(group,'North Hall',at(z),top-.67,z);

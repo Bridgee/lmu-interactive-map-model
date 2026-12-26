@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { addTrees } from './landscape.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { addTrees } from './landscape.js?v=b7a';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);
 const finish = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -253,7 +253,7 @@ export function buildFitzpatrickCourts(terrain, layout, umbrellas) {
   };
   walkPaving('open west court concrete panels',[-251,z],[-243,z],10.25,.206);
   walkPaving('covered through walk concrete panels',[-243.02,z],[-225.88,z],5.25,.206);
-  walkPaving('east courtyard square concrete paving',[-225.89,-19.95],[-217.0,-19.95],16.75,.187);
+  walkPaving('east courtyard square concrete paving',[-227.9,-17.6],[-217.0,-17.6],21.4,.187);
   walkPaving('Alumni Mall landing concrete',[-217.15,z],[-211.93,z],8.55,.195);
 
   const rampZ = -16.66, rampWidth = 1.42;
@@ -288,7 +288,7 @@ export function buildFitzpatrickCourts(terrain, layout, umbrellas) {
       rail(group,steel,[x,y(h-.88),q],[x,y(h),q],.034,.035).userData.walkBlocker = true;
     }
   }
-  for (const [x,q] of [[-243.7,z-2.25],[-243.7,z+2.25],[-225.4,z-2.23],[-225.4,z+2.23],
+  for (const [x,q] of [[-243.7,z-2.25],[-243.7,z+2.25],[-226.7,z-2.23],[-226.7,z+2.23],
     [-214.8,-29.3],[-216.7,-30.2],[-218.6,-30.2],[-220.5,-30.2]]) {
     const floor = terrain.heightAt(x,q)+.18;
     const post = cylinder(bollard,dark,x,floor+.49,q);

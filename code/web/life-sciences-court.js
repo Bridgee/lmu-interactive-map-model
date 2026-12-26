@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
-import { addTrees } from './landscape.js?v=b6a';
+import { addTrees } from './landscape.js?v=b7a';
 import { buildMappedStairs, mappedStairProfile } from './campus-stairs.js';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);

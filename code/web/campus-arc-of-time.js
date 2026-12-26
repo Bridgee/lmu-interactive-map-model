@@ -1,9 +1,9 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mappedStairProfile } from './campus-stairs.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
-import { tintRing } from './campus-fields.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
-import { addTrees } from './landscape.js?v=b6a';
+import { addTrees } from './landscape.js?v=b7a';
 
 const box = new THREE.BoxGeometry(1,1,1);
 const round = new THREE.CylinderGeometry(1,1,1,10);

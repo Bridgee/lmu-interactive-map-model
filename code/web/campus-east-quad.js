@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);
 const material = (color, roughness = 0.91) => new THREE.MeshStandardMaterial({ color, roughness });
@@ -315,7 +315,7 @@ function addDohenyTower(group, terrain, base, tower, highest, y) {
   lid.castShadow = true;
   pavilion.add(lid);
   addDohenyBelvedereFace(pavilion, x - w / 2 + .19, z, d, walls, eaves);
-  const entranceX = -5.48;
+  const entranceX = -2.98;
   const entranceGround = terrain.heightAt(entranceX, z) - base;
   addBox(pavilion, frame, entranceX, entranceGround + 1.49, z, 0.12, 2.69, 1.92);
   addBox(pavilion, window, entranceX - 0.062, entranceGround + 1.54, z, 0.075, 2.41, 1.69).name = 'Doheny Hall · west entrance doors';

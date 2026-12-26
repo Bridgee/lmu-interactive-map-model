@@ -1,4 +1,4 @@
-import { sheaPlace } from './campus-shea-terrace.js?v=b6a';
+import { sheaPlace } from './campus-shea-terrace.js?v=b7a';
 const PLACE_DETAILS = {
   'way/420831421': {
     name: 'Xavier Hall',

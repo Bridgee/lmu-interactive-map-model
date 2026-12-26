@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { drapedPath } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { signLettering } from './campus-sign-lettering.js';
 
@@ -153,7 +153,7 @@ export function addNorthResidenceApproaches(group, terrain, buildings) {
     const walk = entry?.walk;
     if (!walk) continue;
     const positions = [];
-    for (let i = 1; i < walk.length; i++) drapedStrip(positions, walk[i-1], walk[i], 1.65, terrain, .105);
+    drapedPath(positions, walk, 1.65, terrain, .105);
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
     geometry.computeVertexNormals();

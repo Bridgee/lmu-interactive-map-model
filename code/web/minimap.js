@@ -1,5 +1,5 @@
 import { campusRoadScope } from './campus-road-scope.js';
-import { isOutdoorSegment } from './campus-routing.js';
+import { isOutdoorSegment } from './campus-routing.js?v=b7a';
 
 const colors = {
   grass: '#dce5ca',

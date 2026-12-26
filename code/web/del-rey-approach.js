@@ -1,9 +1,10 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b6a';
+import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=b6a';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { groundMaterial } from './campus-ground-material.js';
+import { tintRing } from './campus-fields.js?v=b7a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { buildMappedStairs, mappedStairProfile, walkCornerTriangle } from './campus-stairs.js';
-import { addTrees } from './landscape.js?v=b6a';
+import { addTrees } from './landscape.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
 
 const finish = (color) => new THREE.MeshStandardMaterial({ color, roughness: .93, side: THREE.DoubleSide });
@@ -255,7 +256,8 @@ function walls(group,terrain,layout) {
     let last=0;
     for (const [from,to] of gaps) { parts.push([last,from]); last=to; }
     parts.push([last,1]);
-    const crown=(x,z)=>Number.isFinite(top) ? top : modelBase(x,z)+2.575;
+    const step=layout.low_wall?.wall===n ? layout.low_wall : null, drop=step ? step.from_m/run : 2;
+    const crown=(x,z)=>step && along([x,z])>drop-1e-6 ? step.top_m-terrain.referenceElevation : Number.isFinite(top) ? top : modelBase(x,z)+2.575;
     for (const [from,to] of parts) {
       const count=Math.max(1,Math.ceil((to-from)*run/3.25));
       const at=(i,h)=>{
@@ -268,10 +270,10 @@ function walls(group,terrain,layout) {
       }
     }
     for (const [from,to,head] of gaps) {
-      const [p,q]=[pointAt(a,b,from),pointAt(a,b,to)], middle=(head+top)/2;
-      beam(group,'Del Rey · garage wall above an opening',stucco,[p[0],middle,p[1]],[q[0],middle,q[1]],top-head,.42);
+      const [p,q]=[pointAt(a,b,from),pointAt(a,b,to)], over=crown(...pointAt(a,b,(from+to)/2)), middle=(head+over)/2;
+      beam(group,'Del Rey · garage wall above an opening',stucco,[p[0],middle,p[1]],[q[0],middle,q[1]],over-head,.42);
     }
-    const rails=Math.ceil(run/3.25), rail=(i)=>{ const [x,z]=pointAt(a,b,i/rails); return [x,crown(x,z)+.195,z]; };
+    const rails=Math.ceil(run*Math.min(1,drop)/3.25), rail=(i)=>{ const [x,z]=pointAt(a,b,Math.min(1,drop-1e-3)*i/rails); return [x,crown(x,z)+.195,z]; };
     for(let i=0;i<rails;i++){
       beam(group,'Del Rey · low platform rail',metal,rail(i),rail(i+1),.047,.037);
       const [x,y,z]=rail(i);
@@ -281,6 +283,7 @@ function walls(group,terrain,layout) {
   if (layout.terrace_grade) terraceEdge(group,terrain,layout);
   if (portal) garagePortal(group,terrain,portal);
   if (door) garageDoor(group,terrain,door);
+  if (layout.gate_steps) gateSteps(group,terrain,layout.gate_steps);
   for(const { ends_xz_m:[a,b] } of layout.vents){
     const at=([x,z],h)=>[x,modelBase(x,z)+h,z];
     beam(group,'Del Rey · low garage vent recess',grille,at(a,.46),at(b,.46),.57,.062);
@@ -390,8 +393,28 @@ function garageDoor(group,terrain,spec) {
     step.userData.walkSurface=step.userData.walkStair=true;
   }
   const [c,d]=spec.ends_xz_m, inward=[-uz,ux], depth=.12;
-  const y=(lower+at(spec.floor_m+2.1))/2;
-  beam(group,'Del Rey garage · doorway for people',grille,[c[0]+inward[0]*depth,y,c[1]+inward[1]*depth],[d[0]+inward[0]*depth,y,d[1]+inward[1]*depth],2.1,.08).userData.walkBlocker=true;
+  const tall=spec.clear_m ?? 2.1, y=lower+tall/2;
+  beam(group,'Del Rey garage · doorway for people',grille,[c[0]+inward[0]*depth,y,c[1]+inward[1]*depth],[d[0]+inward[0]*depth,y,d[1]+inward[1]*depth],tall,.08).userData.walkBlocker=true;
+}
+
+/** The line with a point every half metre, so that a slab follows the ground. */
+const finely=(line)=>line.flatMap((b,i)=>{
+  if (!i) return [b];
+  const a=line[i-1], n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.5));
+  return Array.from({length:n},(_,k)=>pointAt(a,b,(k+1)/n));
+});
+const strip=(terrain,a,b,width,lift)=>{ const out=[]; drapedStrip(out,a,b,width,terrain,lift); return out; };
+
+/** Steps up beside the east end of the garage wall, with the gate post. */
+function gateSteps(group,terrain,spec) {
+  const [a,b]=[spec.foot_xz_m,spec.top_xz_m], run=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/run, uz=(b[1]-a[1])/run;
+  const from=terrain.heightAt(...a)+.16, rise=(spec.top_m-terrain.referenceElevation-from)/spec.risers, tread=run/spec.risers;
+  for(let i=0;i<spec.risers;i++){
+    const m=tread*(i+.5), y=Math.max(from+rise*(i+1),terrain.heightAt(a[0]+ux*m,a[1]+uz*m)+.12);
+    beam(group,'Del Rey · steps beside the garage wall',paving,[a[0]+ux*(m-tread/2),y-.4,a[1]+uz*(m-tread/2)],[a[0]+ux*(m+tread/2+.03),y-.4,a[1]+uz*(m+tread/2+.03)],.8,spec.width_m).userData.walkSurface=true;
+  }
+  const [x,z]=spec.post_xz_m, y=terrain.heightAt(x,z);
+  box(group,'Del Rey · gate post at the steps',stucco,[x,y+1.05,z],[.42,2.1,.42]).userData.walkBlocker=true;
 }
 
 function sidewalk(group,terrain,layout) {
@@ -422,6 +445,23 @@ function sidewalk(group,terrain,layout) {
   const toe=layout.stair.xz_m[0];
   drapedStrip(slab,layout.sidewalk.xz_m.at(-2),toe,1.5,highSide,()=>0);
   for(const [a,b] of layout.red_curb_xz_m) drapedStrip(curbs,a,b,.163,terrain,.247);
+  const corner=layout.sidewalk_corner, gutter=[];
+  if (corner) {
+    const line=finely(corner.xz_m), half=corner.width_m/2, side=line.map((p,i)=>{
+      const q=line[Math.max(0,i-1)], r=line[Math.min(line.length-1,i+1)], run=Math.hypot(r[0]-q[0],r[1]-q[1]);
+      return [-(r[1]-q[1])/run*half,(r[0]-q[0])/run*half];
+    });
+    const at=(i,k)=>{ const x=line[i][0]+side[i][0]*k, z=line[i][1]+side[i][1]*k; return [x,sidewalkHeight(terrain,x,z),z]; };
+    for(let i=1;i<line.length;i++) slab.push(...at(i-1,1),...at(i-1,-1),...at(i,1),...at(i,1),...at(i-1,-1),...at(i,-1));
+    for(let i=1;i<corner.curb_xz_m.length;i++) curbs.push(...strip(terrain,corner.curb_xz_m[i-1],corner.curb_xz_m[i],.17,.247));
+  }
+  // Smooth asphalt along the kerb. The ground there is a 1 m grid and would show a ragged edge
+  const kerbs=[...layout.red_curb_xz_m.slice(2,4),...(corner?.curb_xz_m ?? []).slice(1).map((q,i)=>[corner.curb_xz_m[i],q])];
+  for(const [a,b] of kerbs){
+    const run=Math.hypot(b[0]-a[0],b[1]-a[1]), out=[(b[1]-a[1])/run*.52,-(b[0]-a[0])/run*.52];
+    drapedStrip(gutter,[a[0]+out[0],a[1]+out[1]],[b[0]+out[0],b[1]+out[1]],.94,terrain,.168);
+  }
+  if (gutter.length) surface(group,'Whelan Lane · asphalt along the kerb',gutter,groundMaterial('asphalt'));
   surface(group,'Whelan Lane · Del Rey sidewalk',slab,paving).userData.walkSurface=true;
   surface(group,'Whelan Lane · sidewalk control joints',joints,joint);
   surface(group,'Whelan Lane · red curb segments',curbs,fireRed);

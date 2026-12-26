@@ -1,15 +1,15 @@
 import { registerStopLine } from './campus-transport.js';
 import { campusRoadScope } from './campus-road-scope.js';
-import { bindGarageSurface } from './campus-mobility-areas.js?v=b6a';
+import { bindGarageSurface } from './campus-mobility-areas.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { garageInterior } from './garage-interior.js?v=b3g';
-import { addTrees } from './landscape.js?v=b6a';
-import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { addTrees } from './landscape.js?v=b7a';
+import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { cutSurfaceOpening } from './terrain-grid.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildMappedStairs } from './campus-stairs.js';
-import { buildGardenGrasses } from './interfaith-garden.js?v=b6a';
+import { buildGardenGrasses } from './interfaith-garden.js?v=b7a';
 
 const material = (color) => new THREE.MeshStandardMaterial({ color, roughness: .92, side: THREE.DoubleSide });
 const concrete = material(0xbab5a8);
