@@ -1,16 +1,17 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildCommunicationArtsEntries, buildCommunicationArtsGround } from './communication-arts-entries.js';
-import { buildLeaveySouthCourtFacade, buildLeaveySouthCourtGround } from './leavey-south-court.js';
+import { addPlantFront } from './hilton-passage.js?v=b6a';
+import { buildCommunicationArtsEntries, buildCommunicationArtsGround } from './communication-arts-entries.js?v=b6a';
+import { buildLeaveySouthCourtFacade, buildLeaveySouthCourtGround } from './leavey-south-court.js?v=b6a';
 import { finishLeaveyChapel } from './leavey-chapel-frontage.js?v=leavey-chapel';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { buildVonDerAheRoof } from './von-der-ahe-roof.js?v=library-roofs';
-import { finishFoleyAnnex } from './foley-annex.js?v=foley-annex';
-import { finishNorthHallTheatre } from './campus-native-meadows.js?v=native-meadows';
-import { finishEastAnnexBuilding } from './campus-eastern-aisle.js?v=east-annex-aisle';
-import { addLeaveyCenterFacade, buildLeaveyCenterApproaches } from './leavey-center-approaches.js?v=collins-east';
-import { finishBurnsCourtyard, finishHoganFrontage, buildDunningLevels } from './burns-fine-arts-court.js?v=dunning-gallery';
+import { finishFoleyAnnex } from './foley-annex.js?v=b6a';
+import { finishNorthHallTheatre } from './campus-native-meadows.js?v=b6a';
+import { finishEastAnnexBuilding } from './campus-eastern-aisle.js?v=b6a';
+import { addLeaveyCenterFacade, buildLeaveyCenterApproaches } from './leavey-center-approaches.js?v=b6a';
+import { finishBurnsCourtyard, finishHoganFrontage, buildDunningLevels } from './burns-fine-arts-court.js?v=b6a';
 import { buildMappedStairs } from './campus-stairs.js';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { signLettering } from './campus-sign-lettering.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { buildReferenceShots, sampleMappedWalk, WALK_SPEED } from './walk.js?v=reference-types';
@@ -235,6 +236,15 @@ function openings(parent, kind, feature, layout, local, terrain, base) {
             survey.north_blind_limits_x_m.some(([a,b]) => xx >= a && xx <= b);
           const southBlind = survey?.south_blind_limits_x_m && nz > .6 && zz > -143 &&
             survey.south_blind_limits_x_m.some(([a,b]) => xx >= a && xx <= b);
+          // Solid side walls of the covered passage and the service front of the plant: no windows
+          const passageWall = Math.abs(nx) > .7 && xx > -347.5 && xx < -335.5;
+          const plantRecess = kind === 'hilton-east' && Math.abs(nz) > .7 && xx > -328.5 && zz > -167 && zz < -148;
+          if (passageWall || plantRecess || kind === 'hilton-east' && nx > .7) {
+            for (let level = passageWall ? .1 : 5.6; level + 1.2 < span; level += 1.25) panel(formworkSeam, position, ground + level, width, .03, .04, .03);
+            if (passageWall) for (const f of [-.33, 0, .33]) panel(cap, position + f * width / length, ground + 6.2 + (span - 6.2) / 2, .75, Math.max(.4, span - 6.4), .5, .1);
+            panel(cap, position, roof - .13, width + .03, .31, .35, .13);
+            continue;
+          }
           if (survey && (westWall || northBlind || southBlind)) {
             const louver = westWall && survey.west_louver_z_m.some((z) => Math.abs(zz - z) < width * .51);
             const height = Math.min(southBlind ? 4.8 : westWall ? 5.9 : 6.3, span - 2.65);
@@ -290,7 +300,13 @@ function openings(parent, kind, feature, layout, local, terrain, base) {
           for (const y of levels) {
             if (y + 1.15 > roof) continue;
             const recessWidth = width * (entry ? 0.78 : 0.64);
-            panel(glass, position, y, recessWidth, entry ? 2.65 : 1.52, 0.09);
+            if (entry && y === levels[0] && Math.abs(xx + 376.1) < 1) {
+              const doors = new THREE.Mesh(new THREE.BoxGeometry(recessWidth, 2.65, 0.09), glass);
+              doors.position.set(x + dx * position + nx * .05, y, z + dz * position + nz * .05);
+              doors.rotation.copy(pose.rotation);
+              doors.name = 'Hilton Center · south entrance doors';
+              parent.add(doors);
+            } else panel(glass, position, y, recessWidth, entry ? 2.65 : 1.52, 0.09);
             panel(frame, position, y, 0.20, entry ? 2.65 : 1.52, 0.21, 0.10);
             for (const side of [-1, 1]) {
               panel(concrete, position + side * recessWidth * 0.52 / length, y, 0.29, 2.04, 0.44, 0.18);
@@ -328,6 +344,7 @@ function openings(parent, kind, feature, layout, local, terrain, base) {
 }
 
 function setEntry(parent, layout, terrain, local, base) {
+  if (layout.plant_front) addPlantFront(parent, layout.plant_front, terrain, base);
   const gradeAt = (x, z) => terrain.heightAt(x, z) - base + 0.13;
   if (layout.kind === 'seaver') {
     const x = -183.3, z = 22.45, eave = local(48.05);

@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial } from './campus-ground-material.js';
-import { tintRing } from './campus-fields.js';
+import { tintRing } from './campus-fields.js?v=b6a';
 
 const mat=(color,roughness=.92)=>new THREE.MeshStandardMaterial({color,roughness});
 const rim=mat(0xbcb9ac,.57), pale=mat(0xd0c6b4), soffit=mat(0xb8af9d);

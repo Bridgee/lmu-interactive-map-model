@@ -2,7 +2,7 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { signLettering } from './campus-sign-lettering.js';
 import { box, round, finish, partsFor } from './life-sciences-parts.js?v=b5m';
-import { northSteps } from './life-sciences-court.js?v=b5m';
+import { northSteps } from './life-sciences-court.js?v=b6a';
 
 // Street side and north end of the Life Sciences Building: level-two terrace, stairs up to the roof garden and down to the
 // passage, glazing, wall panels and the photovoltaic canopy. Positions and heights (NAVD88 metres) are read from USGS B23

@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=lot-g-surface';
-import { drapedStrip } from './campus-terrain.js';
+import { tintRing } from './campus-fields.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 
 const finish = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.96, side: THREE.DoubleSide });
 const concrete = finish(0xc7c4b8);

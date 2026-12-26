@@ -69,8 +69,8 @@
         "county_source": "LARIAC2",
         "city_above_grade_ft": 64,
         "city_roof_above_msl_ft": 139,
-        "model_roof_elevation_m": 42.5,
-        "model_elevation_basis": "Schematic roof level referenced to the approximate City EIR elevation. The relation of the City MSL reference to the USGS NAVD88 model has not been surveyed.",
+        "model_roof_elevation_m": 40.4,
+        "model_elevation_basis": "Roof slab measured in the 2023 lidar (NAVD88, about 0.1 m): slab 40.4 m, parapet 41.45 m. The City MSL figure is kept for comparison.",
         "county_metadata": "https://www.arcgis.com/home/item.html?id=e6a1e375e12a4fe6849d896a26ec028a",
         "city_url": "https://planning.lacity.gov/eir/LoyolaMarymountUniv/DEIR/IV%20A%202%20Shading.pdf#page=2"
       }
@@ -13786,7 +13786,8 @@
       "oneway_foot": null,
       "vehicle_access": null,
       "service": null,
-      "width": null,
+      "width": "2.4",
+      "width_basis": "lidar 2023, median across the path (walk_width), 2026-12-25",
       "lanes": null,
       "bicycle": "yes"
     },
@@ -16541,7 +16542,8 @@
       "oneway_foot": null,
       "vehicle_access": null,
       "service": null,
-      "width": null,
+      "width": "2.4",
+      "width_basis": "lidar 2023, median across the path (walk_width), 2026-12-25",
       "lanes": null,
       "bicycle": "yes"
     },
@@ -16662,7 +16664,8 @@
       "oneway_foot": null,
       "vehicle_access": null,
       "service": null,
-      "width": null,
+      "width": "2.4",
+      "width_basis": "lidar 2023, median across the path (walk_width), 2026-12-25",
       "lanes": null,
       "bicycle": null
     },
@@ -19422,13 +19425,7 @@
       "service": null,
       "width": null,
       "lanes": null,
-      "bicycle": "designated",
-      "indoor_segments": [
-        [
-          9882075711,
-          9882075712
-        ]
-      ]
+      "bicycle": "designated"
     },
     {
       "id": "way/816965819",

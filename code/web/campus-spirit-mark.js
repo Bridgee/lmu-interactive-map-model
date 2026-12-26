@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 
 // One side of the installed outline, read clockwise from the January 2026 LMU photograph.
 const mane = [

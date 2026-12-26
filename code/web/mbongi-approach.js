@@ -1,8 +1,8 @@
 import { registerStopLine } from './campus-transport.js';
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=lot-g-surface';
-import { drapedStrip } from './campus-terrain.js';
-import { buildGardenGrasses } from './interfaith-garden.js';
+import { tintRing } from './campus-fields.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { buildGardenGrasses } from './interfaith-garden.js?v=b6a';
 
 const concrete = new THREE.MeshStandardMaterial({ color: 0xcec3ae, roughness: .94, side: THREE.DoubleSide });
 const brick = new THREE.MeshStandardMaterial({ color: 0x98765f, roughness: .96, side: THREE.DoubleSide });

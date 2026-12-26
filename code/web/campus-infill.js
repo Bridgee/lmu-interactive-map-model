@@ -1,13 +1,14 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js';
+import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b6a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { tintRing } from './campus-fields.js?v=lot-g-surface';
+import { tintRing } from './campus-fields.js?v=b6a';
 import { groundMaterial } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { signLettering } from './campus-sign-lettering.js';
-import { finishFacilitiesBuilding, finishPereiraAnnex } from './campus-facilities.js?v=pereira-annex-rear';
-import { buildJesuitInfill } from './jesuit-community.js?v=levels';
-import { finishSouthHallFrontage } from './campus-eastern-aisle.js?v=east-annex-aisle';
+import { finishFacilitiesBuilding, finishPereiraAnnex } from './campus-facilities.js?v=b6a';
+import { buildHiltonPassage } from './hilton-passage.js?v=b6a';
+import { buildJesuitInfill } from './jesuit-community.js?v=b6a';
+import { finishSouthHallFrontage } from './campus-eastern-aisle.js?v=b6a';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);
 const paint = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.91 });
@@ -132,25 +133,6 @@ function fitDaumNorth(group, spec, elevation, ground, eaves) {
   }
   box(group, 'Daum north · gutter over lower windows', plaster,
     (east + 49.9) / 2, height, z - .17, 49.9 - east, .115, .24);
-}
-
-function fitCentralPlant(group, top, ground, roof) {
-  const floor = ground(-336.3, -156);
-  const upper = Math.min(floor + 6.15, top - 0.25);
-  const columns = [-171.3, -164.0, -156.7, -149.4, -142.1];
-  for (let i = 0; i < columns.length; i++) {
-    const z = columns[i];
-    box(group, 'Central Plant · concrete pilaster', concrete, -336.11, (floor + upper) / 2, z,
-      0.63, upper - floor + 0.51, 0.62);
-    if (i === columns.length - 1) continue;
-    const bay = (z + columns[i + 1]) / 2;
-    box(group, 'Central Plant · service roll-up door', rollup, -336.23, floor + 1.94, bay, 0.21, 3.88, 4.08);
-    for (let y = floor + 0.28; y < floor + 3.8; y += 0.26) {
-      box(group, 'Central Plant · metal door seams', sash, -336.106, y, bay, 0.026, 0.019, 4.0);
-    }
-    box(group, 'Central Plant · concrete door header', concrete, -336.12, floor + 4.08, bay, 0.45, 0.44, 5.0);
-  }
-  box(group, 'Central Plant · lower service façade coping', roof, -336.32, upper, -156.7, 0.75, 0.25, 31.0);
 }
 
 function slopedRoof(group, footprint, top, slope, roof) {
@@ -343,6 +325,22 @@ function finishGatehouse(group, ring, top, roof) {
   group.add(frame);
 }
 
+// A hipped hall that rises from the middle of a lower roof, with a raised bay on one side
+function upperRoof(group, { bounds_xz_m: [a, b, c, d], eaves_m, peak_m, hip_m: hip, bay }, y, from, roof) {
+  const low = y(eaves_m), high = y(peak_m), m = (b + d) / 2, o = .25;
+  box(group, 'Workshop · upper wall', concrete, (a + c) / 2, (from + low) / 2, m, c - a, low - from, d - b);
+  if (bay) box(group, 'Workshop · raised bay', roof, (bay.bounds_xz_m[0] + bay.bounds_xz_m[2]) / 2, (from + y(bay.top_m)) / 2, (bay.bounds_xz_m[1] + bay.bounds_xz_m[3]) / 2,
+    bay.bounds_xz_m[2] - bay.bounds_xz_m[0], y(bay.top_m) - from, bay.bounds_xz_m[3] - bay.bounds_xz_m[1]);
+  const A = [a - o, low, b - o], B = [c + o, low, b - o], C = [c + o, low, d + o], E = [a - o, low, d + o], P = [a + hip, high, m], Q = [c - hip, high, m];
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute([A, P, Q, A, Q, B, B, Q, C, C, Q, P, C, P, E, E, P, A].flat(), 3));
+  geometry.computeVertexNormals();
+  const mesh = new THREE.Mesh(geometry, roof);
+  mesh.name = 'Workshop · hipped roof';
+  mesh.castShadow = mesh.receiveShadow = true;
+  group.add(mesh);
+}
+
 export function buildCampusInfill(feature, review, terrain, base, foundation, extrude) {
   if (review.jesuit) return buildJesuitInfill(feature, review, terrain, base, foundation, extrude);
   const group = new THREE.Group();
@@ -392,14 +390,13 @@ export function buildCampusInfill(feature, review, terrain, base, foundation, ex
         z + 0.035, length, 0.14, 0.11);
       band.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
     }
-  } else if (review.kind === 'plant') {
-    wallHeight = y(57.55);
-    top = y(Math.max(...review.observed_levels.map(({ elevation_m }) => elevation_m), 61.15));
-    box(group, 'Central Plant · upper roof adjoining Hilton', roof,
-      -343.46, (wallHeight + top) / 2, -157.4, 4.7, top - wallHeight, 32.75);
-    fitCentralPlant(group, top, ground, roof);
+  } else if (review.kind === 'passage') {
+    top = y(review.passage.crown_m);
+    wallHeight = y(review.passage.spring_m);
+    walls = buildHiltonPassage(group, review.passage, terrain, base, extrude);
   }
   if (review.kind === 'pereira-annex') finishPereiraAnnex(group, top, ground, review);
+  if (review.upper_roof) upperRoof(group, review.upper_roof, y, wallHeight, roof);
   if (review.exterior_facades) finishFacilitiesBuilding(group, review.exterior_facades, ground, top);
   if (review.east_seam_front) finishSouthHallFrontage(group, review.east_seam_front, y, ground, top);
   if (!walls) {

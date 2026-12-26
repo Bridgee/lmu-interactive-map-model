@@ -1,11 +1,11 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildFoleyExterior } from './foley-exterior.js?v=foley-paving';
+import { buildFoleyExterior } from './foley-exterior.js?v=b6a';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildFitzpatrickScreen } from './fitzpatrick-screen.js?v=covered-arts-link';
-import { dressFitzpatrickCore, dressFitzpatrickGallery } from './fitzpatrick-frontages.js?v=covered-arts-link';
-import { finishEastHall } from './east-hall-exterior.js?v=walk-site-review';
-import { drapedStrip } from './campus-terrain.js';
+import { dressFitzpatrickCore, dressFitzpatrickGallery } from './fitzpatrick-frontages.js?v=b6a';
+import { finishEastHall } from './east-hall-exterior.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 
 const box = new THREE.BoxGeometry(1, 1, 1);

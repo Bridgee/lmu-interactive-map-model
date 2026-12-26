@@ -1,8 +1,8 @@
-import { bindGarageSurface } from './campus-mobility-areas.js';
+import { bindGarageSurface } from './campus-mobility-areas.js?v=b6a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { garageInterior, garageSoffit } from './garage-interior.js?v=b3g';
 import { signLettering } from './campus-sign-lettering.js';
-import { makeFlag } from './campus-central.js?v=malone-yard';
+import { makeFlag } from './campus-central.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 
 // A schematic roof and exterior, sized and aligned to the OSM rectangle.
@@ -36,48 +36,50 @@ export function buildUniversityHallParts(footprint, height, bridgeExitHeight, sh
   }
 
   const long = length - 0.9;
-  for (const edge of [0.42, width - 0.42]) box('Long roof parapet', stone, edge, height + 0.32, length / 2, 0.52, 0.64, long);
-  for (const edge of [0.42, length - 0.42]) box('End roof parapet', stone, width / 2, height + 0.32, edge, width - 0.9, 0.64, 0.52);
-
-  const divisions = [0.055, 0.205, 0.327, 0.448, 0.568, 0.688, 0.815, 0.948];
-  const panelRows = [];
-  function bank(start, end, left, right, surface, roofRise) {
-    const rowLength = (end - start) * length;
-    const span = (right - left) * width;
-    const count = Math.max(3, Math.round(span / 3.4));
-    const spacing = span / count;
-    for (let row = 0; row < count; row++) {
-      panelRows.push({ surface, x: left * width + (row + 0.5) * spacing,
-        y: height + roofRise, z: (start + end) * length / 2, w: spacing * 0.9, d: rowLength });
+  // Roof levels, bank ends and the ridges of the raised panels are measured in the 2023 lidar
+  const rim = 1.05;
+  for (const edge of [0.30, width - 0.30]) box('Long roof parapet', stone, edge, height + rim / 2, length / 2, 0.60, rim, long);
+  for (const edge of [0.30, length - 0.30]) box('End roof parapet', stone, width / 2, height + rim / 2, edge, width - 0.9, rim, 0.60);
+  box('Raised roof slab', stone, width * .635, height + .4, (65 + length - .6) / 2, 33.4, .8, length - 65.6);
+  const banks = [[19, 65], [67, 94], [104, 131], [133, 160], [170, 197], [199, 226], [236, 260.5]];
+  const strips = [];
+  const ridge = 5.2, low = 1.1, high = 2.35, tilt = Math.atan2(high - low, ridge / 2), plank = Math.hypot(high - low, ridge / 2);
+  for (const [index, [from, to]] of banks.entries()) {
+    const start = index ? 30.6 : 4.4, rows = index ? 6 : 11;
+    for (let row = 0; row < rows; row++) for (const side of [-1, 1]) {
+      strips.push({ surface: panels, x: start + (row + .5) * ridge + side * ridge / 4, y: height + (low + high) / 2,
+        z: (from + to) / 2, w: plank - .14, d: to - from, turn: -side * tilt });
+    }
+    if (!index) continue;
+    // Panels lying flat on both sides of the raised ones
+    for (const [left, right, n] of [[2.6, 27.4, 7], [64.6, 70.2, 2]]) for (let k = 0; k < n; k++) {
+      const w = (right - left) / n;
+      strips.push({ surface: paleModules, x: left + (k + .5) * w, y: height + .18, z: (from + to) / 2, w: w * .9, d: to - from - 1.2, turn: 0 });
     }
   }
-  for (let index = 1; index < divisions.length; index++) {
-    const start = divisions[index - 1] + 0.008;
-    const end = divisions[index] - 0.007;
-    bank(start, end, 0.50, 0.88, panels, 0.47);
-    bank(start, end, 0.054, 0.467, index === 1 ? panels : paleModules, 0.18);
-    bank(start, end, 0.899, 0.953, paleModules, 0.18);
-    if (index < divisions.length - 1) {
-      box('Roof cross bay', stone, width * 0.688, height + 0.08, divisions[index] * length, width * 0.40, 0.16, 1.1);
-    }
+  for (const [from, to] of [[94, 104], [160, 170], [226, 236]]) for (let k = 0; k < 6; k++) {
+    box('Roof skylight', darkGlass, 30.6 + (k + .5) * ridge, height + 1.35, (from + to) / 2, 1.5, 1.1, 1.5);
   }
   const pose = new THREE.Object3D();
-  for (const surface of [panels, paleModules, rails]) {
-    const rows = surface === rails ? panelRows.filter((row) => row.surface === panels) : panelRows.filter((row) => row.surface === surface);
+  for (const surface of [panels, paleModules]) {
+    const rows = strips.filter((row) => row.surface === surface);
     const mesh = new THREE.InstancedMesh(geometry, surface, rows.length);
-    mesh.name = surface === rails ? 'PV mounting edges' : 'Grouped rooftop solar strips';
-    rows.forEach(({ x, y, z, w, d }, index) => {
-      pose.position.set(x + (surface === rails ? w * 0.42 : 0), y + (surface === rails ? 0.085 : 0), z);
-      pose.scale.set(surface === rails ? 0.09 : w, 0.13, d);
+    mesh.name = 'Grouped rooftop solar strips';
+    rows.forEach(({ x, y, z, w, d, turn }, index) => {
+      pose.position.set(x, y, z);
+      pose.rotation.set(0, 0, turn);
+      pose.scale.set(w, 0.1, d);
       pose.updateMatrix();
       mesh.setMatrixAt(index, pose.matrix);
     });
-    mesh.receiveShadow = true;
+    mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
   }
 
   // Roadside and south frontage show concrete spandrels between the glazing bands.
-  for (const drop of [2.2, 5.2, 8.2, 11.2]) {
+  // The four storeys stand at the heights of the windows by the main entrance
+  const drops = mainEntry ? [13.35, 9.31, 5.38].map((level) => height - mainEntry.floor - level) : [2.2, 5.2, 8.2, 11.2];
+  for (const drop of drops) {
     const floor = height - drop;
     const stops = mainEntry ? [[3, mainEntry.run - 34.0], [mainEntry.run + 34.0, length - 3]] : [[3, length - 3]];
     for (const [start, end] of stops) {
@@ -100,7 +102,7 @@ export function buildUniversityHallParts(footprint, height, bridgeExitHeight, sh
     box('Atrium horizontal mullion', rails, width * 0.61, floor, length + 0.33, width * 0.29, 0.14, 0.13);
   }
   if (Number.isFinite(sheaFloorHeight)) {
-    for (const drop of [14.1, 17.0]) {
+    for (const drop of mainEntry ? [height - mainEntry.floor - 1.52] : [14.1, 17.0]) {
       box('Shea Terrace glazing band', glass, width * 0.35, height - drop, length + 0.055, width * 0.70 - 1.9, 1.62, 0.20);
     }
     const pierBase = sheaFloorHeight + 0.18;

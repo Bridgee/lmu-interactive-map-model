@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js';
+import { tintRing } from './campus-fields.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { signLettering } from './campus-sign-lettering.js';
 
 // Public-domain half-round Cretan construction by AnonMoos. The semicircular

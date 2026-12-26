@@ -1,9 +1,9 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js';
+import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b6a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=lot-g-surface';
-import { drapedStrip } from './campus-terrain.js';
+import { tintRing } from './campus-fields.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { buildMappedStairs, mappedStairProfile, walkCornerTriangle } from './campus-stairs.js';
-import { addTrees } from './landscape.js?v=quality';
+import { addTrees } from './landscape.js?v=b6a';
 import { signLettering } from './campus-sign-lettering.js';
 
 const finish = (color) => new THREE.MeshStandardMaterial({ color, roughness: .93, side: THREE.DoubleSide });
@@ -20,6 +20,7 @@ const planterSoil = finish(0x97886e);
 const paintedSign = finish(0x882f39);
 const warning = finish(0xe2b54e);
 const block = new THREE.BoxGeometry(1, 1, 1);
+const leafBall = new THREE.IcosahedronGeometry(1, 1);
 
 function pathRecord(row, elevations) {
   return {
@@ -96,6 +97,67 @@ export function maskDelReyStairGround(material, spec) {
       '#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n'+cut);
   };
   material.customProgramCacheKey=()=>key+JSON.stringify([base,top,landing,spec.width_m]);
+}
+
+/** Level ground on both sides of the garage wall. The fall between them lies just behind the wall, under the planted edge. */
+export function gradeDelReyTerrace(layout, reference) {
+  const spec = layout?.terrace_grade;
+  if (!spec) return null;
+  const smooth=THREE.MathUtils.smoothstep, lerp=THREE.MathUtils.lerp;
+  const lines=spec.walls.map((n)=>{ const [a,b]=layout.retaining_walls_xz_m[n], run=Math.hypot(b[0]-a[0],b[1]-a[1]); return { a, run, ux:(b[0]-a[0])/run, uz:(b[1]-a[1])/run }; });
+  const knots=spec.front_xzy_m;
+  const front=(x,z)=>{
+    const { ux, uz }=lines[0], key=([p,q])=>p*ux+q*uz, at=key([x,z]);
+    let i=1;
+    while (i<knots.length-1 && key(knots[i])<at) i++;
+    const [p,q]=[knots[i-1],knots[i]], t=THREE.MathUtils.clamp((at-key(p))/(key(q)-key(p)),0,1);
+    return lerp(p[2],q[2],t)-reference;
+  };
+  // The court stair stands at the start of the wall. The 1 m ground model draws it as a ramp that lies above the treads
+  const { stair }=layout, [foot,top]=stair.xz_m, rise=Math.hypot(top[0]-foot[0],top[1]-foot[1]), sx=(top[0]-foot[0])/rise, sz=(top[1]-foot[1])/rise;
+  const low=front(...foot), high=stair.upper_elevation_m-reference;
+  const underStair=(x,z,ground)=>{
+    const s=(x-foot[0])*sx+(z-foot[1])*sz, across=Math.abs((x-foot[0])*sz-(z-foot[1])*sx);
+    return s>.16 && s<rise && across<stair.width_m/2 ? Math.min(ground,lerp(low,high,s/rise)-.2) : ground;
+  };
+  return (x,z,mapped)=>{
+    const ground=underStair(x,z,mapped);
+    for (const [n,{ a, run, ux, uz }] of lines.entries()) {
+      const s=(x-a[0])*ux+(z-a[1])*uz, d=(x-a[0])*uz-(z-a[1])*ux;
+      if (s<0 && n===0 ? s<-6 || d<-.2 : s<0 || s>run+(n===lines.length-1 ? 3 : 0) || d<-spec.back_m[1] || d>spec.front_to_m+1.4) continue;
+      if (d<-spec.back_m[1] || d>spec.front_to_m+1.4) continue;
+      const ends=(n===0 ? smooth(s,-6,-3) : 1)*(n===lines.length-1 ? 1-smooth(s,run,run+3) : 1);
+      const goal=d>-.75 ? front(x,z) : lerp(front(x,z),spec.terrace_m-reference,smooth(-d,.75,1.9));
+      const near=d>0 ? 1-smooth(d,spec.front_to_m,spec.front_to_m+1.4) : 1-smooth(-d,...spec.back_m);
+      return lerp(ground,goal,ends*near);
+    }
+    return ground;
+  };
+}
+
+/** Ground of the map that would stand inside the vehicle entrance or on the steps to the door for people. */
+export function delReyGarageCuts(layout) {
+  const { garage_portal:portal, garage_door:door }=layout ?? {}, cuts=[];
+  if (portal) { const [a,b]=portal.ends_xz_m; cuts.push({ a, b, near:-.05, far:portal.depth_m }); }
+  if (door) { const [,a,,b]=door.walk_xz_m; cuts.push({ a, b, near:-door.width_m/2, far:door.width_m/2 }); }
+  return cuts;
+}
+
+export function maskDelReyGarageGround(material, layout) {
+  const cuts=delReyGarageCuts(layout);
+  if (!cuts.length) return;
+  const n=(v)=>v.toFixed(4), body=cuts.map(({ a, b, near, far })=>{
+    const run=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/run, uz=(b[1]-a[1])/run;
+    return `{ vec2 q=delReyGarage-vec2(${n(a[0])},${n(a[1])}); float s=dot(q,vec2(${n(ux)},${n(uz)})), d=dot(q,vec2(${n(-uz)},${n(ux)}));
+      if (s>0.0 && s<${n(run)} && d>${n(near)} && d<${n(far)}) discard; }`;
+  }).join('\n');
+  const key=material.customProgramCacheKey.bind(material), prepare=material.onBeforeCompile.bind(material);
+  material.onBeforeCompile=(shader,renderer)=>{
+    prepare(shader,renderer);
+    shader.vertexShader='varying vec2 delReyGarage;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ndelReyGarage = position.xz;');
+    shader.fragmentShader='varying vec2 delReyGarage;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+body);
+  };
+  material.customProgramCacheKey=()=>key()+body;
 }
 
 function box(group,label,material,position,dimensions) {
@@ -183,23 +245,153 @@ function crossing(group,terrain,spec) {
 function walls(group,terrain,layout) {
   const modelBase=(x,z)=>terrain.heightAt(x+2.2,z-2.1)+.14;
   const ledges=layout.retaining_walls_xz_m;
-  for (const [a,b] of ledges) {
-    const count=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3.25);
-    const at=(i,h)=>{
-      const [x,z]=pointAt(a,b,i/count);
-      return [x,modelBase(x,z)+h,z];
-    };
-    for(let i=0;i<count;i++){
-      beam(group,'Del Rey · garage terrace retaining wall',stucco,at(i,1.27),at(i+1,1.27),2.61,.42);
-      beam(group,'Del Rey · low platform rail',metal,at(i,2.77),at(i+1,2.77),.047,.037);
-      box(group,'Del Rey · rail post',metal,at(i,2.70),[.035,.26,.041]);
+  const portal=layout.garage_portal, door=layout.garage_door;
+  for (const [n,[a,b]] of ledges.entries()) {
+    const run=Math.hypot(b[0]-a[0],b[1]-a[1]), top=layout.wall_top_m?.[n]-terrain.referenceElevation;
+    const along=(p)=>((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/run/run;
+    // Solid wall between the openings, each with the height above sea level where the wall over it starts
+    const gaps=[portal,door].filter(o=>o?.wall===n).map(o=>[...o.ends_xz_m.map(along),o.floor_m+(o.clear_m ?? 2.1)-terrain.referenceElevation]);
+    const parts=[];
+    let last=0;
+    for (const [from,to] of gaps) { parts.push([last,from]); last=to; }
+    parts.push([last,1]);
+    const crown=(x,z)=>Number.isFinite(top) ? top : modelBase(x,z)+2.575;
+    for (const [from,to] of parts) {
+      const count=Math.max(1,Math.ceil((to-from)*run/3.25));
+      const at=(i,h)=>{
+        const [x,z]=pointAt(a,b,from+(to-from)*i/count);
+        return [x,h(x,z),z];
+      };
+      for(let i=0;i<count;i++){
+        const [x,,z]=at(i+.5,crown), low=modelBase(x,z)-.55, height=crown(x,z)-low;
+        beam(group,'Del Rey · garage terrace retaining wall',stucco,at(i,(u,v)=>crown(u,v)-height/2),at(i+1,(u,v)=>crown(u,v)-height/2),height,.42);
+      }
+    }
+    for (const [from,to,head] of gaps) {
+      const [p,q]=[pointAt(a,b,from),pointAt(a,b,to)], middle=(head+top)/2;
+      beam(group,'Del Rey · garage wall above an opening',stucco,[p[0],middle,p[1]],[q[0],middle,q[1]],top-head,.42);
+    }
+    const rails=Math.ceil(run/3.25), rail=(i)=>{ const [x,z]=pointAt(a,b,i/rails); return [x,crown(x,z)+.195,z]; };
+    for(let i=0;i<rails;i++){
+      beam(group,'Del Rey · low platform rail',metal,rail(i),rail(i+1),.047,.037);
+      const [x,y,z]=rail(i);
+      box(group,'Del Rey · rail post',metal,[x,y-.07,z],[.035,.26,.041]);
     }
   }
+  if (layout.terrace_grade) terraceEdge(group,terrain,layout);
+  if (portal) garagePortal(group,terrain,portal);
+  if (door) garageDoor(group,terrain,door);
   for(const { ends_xz_m:[a,b] } of layout.vents){
     const at=([x,z],h)=>[x,modelBase(x,z)+h,z];
     beam(group,'Del Rey · low garage vent recess',grille,at(a,.46),at(b,.46),.57,.062);
     for(let i=0;i<6;i++) beam(group,'Del Rey · garage vent louver',metal,at(a,.24+i*.093),at(b,.24+i*.093),.028,.034);
   }
+}
+
+/** Planted edge on top of the garage behind the wall, and the bed with hedges at its foot. */
+function terraceEdge(group,terrain,layout) {
+  const spec=layout.terrace_grade, level=spec.terrace_m-terrain.referenceElevation, portal=layout.garage_portal;
+  for (const n of spec.walls) {
+    const [a,b]=layout.retaining_walls_xz_m[n], run=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/run, uz=(b[1]-a[1])/run;
+    // The bed ends beside the court stair, which stands at an angle to the wall
+    const { xz_m:[foot,top], width_m:wide }=layout.stair, climb=Math.hypot(top[0]-foot[0],top[1]-foot[1]);
+    const beside=([x,z])=>Math.abs((x-foot[0])*(top[1]-foot[1])-(z-foot[1])*(top[0]-foot[0]))/climb>wide/2+.12;
+    const at=(s,d)=>[a[0]+ux*s-uz*d,a[1]+uz*s+ux*d], clear=(s,d)=>{ while (s<4 && Math.hypot(at(s,d)[0]-foot[0],at(s,d)[1]-foot[1])<climb+2 && !beside(at(s,d))) s+=.05; return at(s,d); };
+    const lay=(s0,s1,depth)=>{
+      const mesh=tintRing([clear(s0,0),at(s1,0),at(s1,depth),clear(s0,depth)],[],{ heightAt:()=>level },.03,planterSoil,'Del Rey · planted edge above the garage');
+      mesh.userData.walkSurface=true;
+      group.add(mesh);
+    };
+    if (portal?.wall===n) {
+      const [p,q]=portal.ends_xz_m.map(([x,z])=>(x-a[0])*ux+(z-a[1])*uz);
+      lay(0,p-.2,2.3); lay(p-.2,q+.2,portal.depth_m+.3); lay(q+.2,run,2.3);
+    } else lay(0,run,2.3);
+    if (!beside(at(0,2.3))) {
+      const [p,q]=[clear(0,.1),clear(0,2.3)], mid=level-.95;
+      beam(group,'Del Rey · end wall of the planted edge',stucco,[p[0],mid,p[1]],[q[0],mid,q[1]],2,.12);
+    }
+  }
+  const leaves=[finish(0x4d6638),finish(0x5c7342)];
+  for (const { wall, from_m:from, to_m:to } of layout.wall_beds ?? []) {
+    const [a,b]=layout.retaining_walls_xz_m[wall], run=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/run, uz=(b[1]-a[1])/run;
+    for (let s=from,i=0;s<to-.3;s+=.85,i++) {
+      const x=a[0]+ux*(s+.42)+uz*(.72+.08*Math.sin(i*2.1)), z=a[1]+uz*(s+.42)-ux*(.72+.08*Math.sin(i*2.1)), tall=.82+.14*Math.sin(i*1.7);
+      const bush=new THREE.Mesh(leafBall,leaves[i%2]);
+      bush.name='Whelan Lane · hedge at the garage wall';
+      bush.position.set(x,terrain.heightAt(x,z)+tall*.42,z);
+      bush.scale.set(.62,tall*.62,.55);
+      bush.rotation.y=i;
+      bush.castShadow=true;
+      group.add(bush);
+    }
+  }
+}
+
+/** The vehicle entrance on Whelan Lane: apron, side walls, a dark interior, and the signs that drivers see. */
+function garagePortal(group,terrain,spec) {
+  const [a,b]=spec.ends_xz_m, run=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/run, uz=(b[1]-a[1])/run;
+  const inward=[-uz,ux], floor=spec.floor_m-terrain.referenceElevation, head=floor+spec.clear_m;
+  const at=(s,depth,y)=>[a[0]+ux*s+inward[0]*depth,y,a[1]+uz*s+inward[1]*depth];
+  const quad=(name,material,p,q,r,t)=>surface(group,name,[...p,...q,...r,...p,...r,...t],material);
+  const inside=finish(0x8b877d), deep=finish(0x4a4a46), depth=spec.depth_m;
+  quad('Del Rey garage · drive floor',paving,at(0,0,floor),at(run,0,floor),at(run,depth,floor),at(0,depth,floor));
+  quad('Del Rey garage · deck soffit',deep,at(0,0,head),at(run,0,head),at(run,depth,head),at(0,depth,head));
+  quad('Del Rey garage · side wall',inside,at(0,0,floor),at(0,depth,floor),at(0,depth,head),at(0,0,head));
+  quad('Del Rey garage · side wall',inside,at(run,0,floor),at(run,depth,floor),at(run,depth,head),at(run,0,head));
+  quad('Del Rey garage · parking level beyond the entrance',grille,at(0,depth,floor),at(run,depth,floor),at(run,depth,head),at(0,depth,head));
+  for (const s of [run*.3,run*.7]) beam(group,'Del Rey garage · ceiling light',warning,at(s-.6,depth*.6,head-.05),at(s+.6,depth*.6,head-.05),.04,.12);
+  const stop=beam(group,'Del Rey garage · walking ends at the entrance',grille,at(0,.05,floor+.9),at(run,.05,floor+.9),1.8,.05);
+  stop.visible=false;
+  stop.userData.walkBlocker=true;
+  // The apron crosses the sidewalk down to the gutter
+  const [c,d]=spec.kerb_xz_m, mix=(p,q,t)=>pointAt(p,q,t), rows=8, columns=6, apron=[];
+  const height=(p,t)=>Math.max(terrain.heightAt(...p)+(t<.92 ? .2 : .06),t<.08 ? floor : -Infinity)+(t<.08 ? 0 : .012);
+  const spot=(i,j)=>{ const t=i/rows, p=mix(mix(a,c,t),mix(b,d,t),j/columns); return [p[0],height(p,t),p[1]]; };
+  for (let i=0;i<rows;i++) for (let j=0;j<columns;j++) apron.push(...spot(i,j),...spot(i+1,j),...spot(i,j+1),...spot(i,j+1),...spot(i+1,j),...spot(i+1,j+1));
+  surface(group,'Del Rey garage · driveway apron',apron,paving).userData.walkSurface=true;
+  // Signs face the street
+  const angle=Math.atan2(-inward[0],-inward[1]);
+  const plate=(name,s,y,w,h,lines,back,color)=>{
+    const panel=new THREE.Group();
+    panel.name=name;
+    panel.position.set(...at(s,-.24,y));
+    panel.rotation.y=angle;
+    if (back) box(panel,name+' · board',back,[0,0,0],[w,h,.03]);
+    if (typeof document!=='undefined') { const label=signLettering(lines,w*.9,h*.84,{ color }); label.position.z=.02; panel.add(label); }
+    group.add(panel);
+  };
+  plate("Del Rey garage · clearance 8'2\"",run*.72,head+.17,1.5,.22,["8'-2\" CLEARANCE"],null,'#5d5a50');
+  plate('Del Rey garage · head in parking only',-.45,floor+2.0,.62,.62,['HEAD IN','PARKING','ONLY'],finish(0xe9e7df),'#3c3c38');
+}
+
+/** The way in on foot: a level walk behind a low wall, a few steps down and a dark doorway. */
+function garageDoor(group,terrain,spec) {
+  const at=(v)=>v-terrain.referenceElevation, upper=at(spec.upper_m), lower=at(spec.floor_m), wallTop=at(spec.low_wall_top_m);
+  const line=spec.low_wall_xz_m;
+  for (let i=1;i<line.length;i++) {
+    const y=(wallTop+lower-.2)/2;
+    beam(group,'Del Rey garage · low wall beside the walk',stucco,[line[i-1][0],y,line[i-1][1]],[line[i][0],y,line[i][1]],wallTop-lower+.2,.22).userData.walkBlocker=true;
+  }
+  const [start,edge,toe,end]=spec.walk_xz_m, half=spec.width_m/2, run=Math.hypot(toe[0]-edge[0],toe[1]-edge[1]), ux=(toe[0]-edge[0])/run, uz=(toe[1]-edge[1])/run;
+  const slab=(name,p,q,y)=>{
+    const flat=[];
+    drapedStrip(flat,p,q,spec.width_m,{ heightAt:()=>y },0);
+    surface(group,name,flat,paving).userData.walkSurface=true;
+  };
+  slab('Del Rey garage · walk behind the low wall',start,edge,upper);
+  slab('Del Rey garage · floor at the door',toe,end,lower);
+  const [p,q]=spec.pad_xz_m, pad=[];
+  drapedStrip(pad,[p[0]+ux*.8,p[1]+uz*.8],[q[0]+ux*.8,q[1]+uz*.8],1.6,{ heightAt:(x,z)=>Math.max(upper,terrain.heightAt(x,z)+.2) },.01);
+  surface(group,'Del Rey garage · walk from the sidewalk',pad,paving).userData.walkSurface=true;
+  const rise=(upper-lower)/spec.risers, tread=run/(spec.risers-1);
+  for (let i=0;i<spec.risers-1;i++) {
+    const y=upper-rise*(i+1), m=tread*(i+.5);
+    const step=beam(group,'Del Rey garage · step down to the door',paving,[edge[0]+ux*(m-tread/2-.005),y-.15,edge[1]+uz*(m-tread/2-.005)],[edge[0]+ux*(m+tread/2+.005),y-.15,edge[1]+uz*(m+tread/2+.005)],.3,half*2);
+    step.userData.walkSurface=step.userData.walkStair=true;
+  }
+  const [c,d]=spec.ends_xz_m, inward=[-uz,ux], depth=.12;
+  const y=(lower+at(spec.floor_m+2.1))/2;
+  beam(group,'Del Rey garage · doorway for people',grille,[c[0]+inward[0]*depth,y,c[1]+inward[1]*depth],[d[0]+inward[0]*depth,y,d[1]+inward[1]*depth],2.1,.08).userData.walkBlocker=true;
 }
 
 function sidewalk(group,terrain,layout) {
@@ -255,7 +447,9 @@ function stair(group,terrain,layout) {
     for (let i=0;i<profile.count;i++){
       const top=profile.elevation(i);
       const floor=profile.elevation(0)-.34;
-      const a=edge(i,floor), b=edge(i+1,floor), c=edge(i,top), d=edge(i+1,top);
+      // Where the lawn lies higher than the tread, the side face goes up to it
+      const lip=(j)=>{ const [x,,z]=edge(j,0), [u,,v]=[x+side*nx*.12,0,z+side*nz*.12]; return Math.max(top,Math.min(top+.7,terrain.heightAt(u,v)+.03)); };
+      const a=edge(i,floor), b=edge(i+1,floor), c=edge(i,lip(i)), d=edge(i+1,lip(i+1));
       cheeks.push(...a,...c,...b,...b,...c,...d);
     }
   }
@@ -265,6 +459,9 @@ function stair(group,terrain,layout) {
   const platform=[];
   const upper=profile.elevation(profile.count-1);
   drapedStrip(platform,to,spec.platform_extend_xz_m,spec.width_m,{heightAt:()=>upper},0);
+  // The ground is cut straight on from the stair, the landing turns a little: fill what is left between them
+  const deep=Math.hypot(to[0]-spec.platform_extend_xz_m[0],to[1]-spec.platform_extend_xz_m[1]);
+  drapedStrip(platform,to,to.map((v,i)=>v+(to[i]-from[i])/profile.length*deep),spec.width_m,{heightAt:()=>upper-.015},0);
   surface(group,'Del Rey · upper outdoor landing',platform,paving);
 }
 

@@ -1,23 +1,23 @@
 import { campusRoadScope } from './campus-road-scope.js';
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildCampusInfill } from './campus-infill.js?v=canisius-terrace';
-import { buildPereiraShell } from './campus-pereira-passage.js?v=pereira-entries';
-import { buildWestHousingBuilding } from './campus-west-housing.js?v=mccarthy-entry';
-import { buildXavierHall } from './campus-bluff-site.js?v=xavier-rear';
-import { buildAcademicBuilding } from './campus-academic-core.js?v=leavey-south-court';
+import { buildCampusInfill } from './campus-infill.js?v=b6a';
+import { buildPereiraShell } from './campus-pereira-passage.js?v=b6a';
+import { buildWestHousingBuilding } from './campus-west-housing.js?v=b6a';
+import { buildXavierHall } from './campus-bluff-site.js?v=b6a';
+import { buildAcademicBuilding } from './campus-academic-core.js?v=b6a';
 import { isOutdoorSegment } from './campus-routing.js?v=westchester-access';
-import { buildSouthHousingBuilding } from './campus-south-housing.js?v=westchester-access';
-import { buildEastBuilding } from './campus-east-quad.js?v=palm-facades';
-import { buildNorthBuilding } from './campus-north-quad.js?v=whelan-entry';
-import { buildCentralBuilding } from './campus-central-buildings.js?v=grade-review';
-import { buildAthleticBuilding } from './campus-athletics.js?v=gersten-service';
-import { buildChapelParts, chapelBaseHeight } from './campus-chapel.js?v=chapel-portico';
+import { buildSouthHousingBuilding } from './campus-south-housing.js?v=b6a';
+import { buildEastBuilding } from './campus-east-quad.js?v=b6a';
+import { buildNorthBuilding } from './campus-north-quad.js?v=b6a';
+import { buildCentralBuilding } from './campus-central-buildings.js?v=b6a';
+import { buildAthleticBuilding } from './campus-athletics.js?v=b6a';
+import { buildChapelParts, chapelBaseHeight } from './campus-chapel.js?v=b6a';
 import { chapelShellFootprint } from './chapel-south-frontage.js?v=chapel-portico';
 import { buildLawtonStage, lawtonStageDeckFootprint, lawtonStageRoofGeometry } from './campus-lawton.js?v=lawton-sculpture';
-import { buildHannonFacade, hannonLowerFootprint, hannonRoofProfile, hannonUpperFootprint } from './campus-hannon.js?v=hannon-entry';
-import { buildLeaveyFacade, buildResidenceShell } from './campus-leavey.js?v=rains-crossing-surfaces';
-import { buildUniversityHallParts } from './campus-university-hall.js?v=b3g';
-import { lifeSciencesGeometry, lifeSciencesGreenRoof } from './life-sciences.js?v=b5m';
+import { buildHannonFacade, hannonLowerFootprint, hannonRoofProfile, hannonUpperFootprint } from './campus-hannon.js?v=b6a';
+import { buildLeaveyFacade, buildResidenceShell } from './campus-leavey.js?v=b6a';
+import { buildUniversityHallParts } from './campus-university-hall.js?v=b6a';
+import { lifeSciencesGeometry, lifeSciencesGreenRoof } from './life-sciences.js?v=b6a';
 
 const EDGE_THRESHOLD_DEGREES = 24;
 const TARGET_APPEARANCE = {

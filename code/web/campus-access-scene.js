@@ -1,36 +1,36 @@
 import { registerWalkFixtures } from './campus-walk-fixtures.js';
 import { addVergeGrades } from './campus-verges.js';
-import { buildParkingStallLayer } from './campus-parking-stalls.js?v=stall-kinds';
-import { keepAboveGround } from './campus-map-layers.js';
+import { buildParkingStallLayer } from './campus-parking-stalls.js?v=b6a';
+import { keepAboveGround } from './campus-map-layers.js?v=b6a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { physicalTrafficSigns } from './campus-transport.js?v=access-inventory';
 import { makeFreeWalk } from './campus-free-walk.js?v=b5m';
-import { campusWalkLimits } from './campus-walk-limits.js?v=b3n';
+import { campusWalkLimits } from './campus-walk-limits.js?v=b6a';
 import { campusRoadScope } from './campus-road-scope.js';
-import { maskMaloneServiceGround } from './malone-service-frontage.js?v=chapel-service-planting';
-import { buildModel } from './model.js?v=b5m';
-import { lifeSciencesRecess, lifeSciencesVehicleOnly, lifeSciencesWalkProfiles, maskLifeSciencesRecesses } from './life-sciences-access.js?v=b5m';
-import { arcOfTimeStairs } from './campus-arc-of-time.js?v=b5m';
-import { hannonCourtProfiles } from './life-sciences-court.js?v=b5m';
-import { buildSiteDetails, doolanEastPlatformProfile } from './site-details.js?v=walk-support';
+import { maskMaloneServiceGround } from './malone-service-frontage.js?v=b6a';
+import { buildModel } from './model.js?v=b6a';
+import { lifeSciencesRecess, lifeSciencesVehicleOnly, lifeSciencesWalkProfiles, maskLifeSciencesRecesses } from './life-sciences-access.js?v=b6a';
+import { arcOfTimeStairs } from './campus-arc-of-time.js?v=b6a';
+import { hannonCourtProfiles } from './life-sciences-court.js?v=b6a';
+import { buildSiteDetails, doolanEastPlatformProfile } from './site-details.js?v=b6a';
 import { EYE_HEIGHT } from './walk.js?v=campus-explorer';
-import { buildCampusTrees, buildLandscape } from './landscape.js?v=quality';
-import { buildEngineeringDetails } from './engineering-details.js?v=b5m';
-import { buildWestchesterTerrain } from './westchester-terrain.js?v=b5m';
-import { cutDrollingerStairOpening, drollingerStairRecess, maskDrollingerStairGround } from './drollinger-parking.js?v=b3n';
-import { buildMobilityAreas } from './campus-mobility-areas.js?v=walking-finish';
-import { buildCampusMobility, makeControls } from './campus-mobility.js?v=ground-extent-2';
-import { maskUniversityGarageOpenings } from './campus-university-hall.js?v=b3g';
-import { buildUniversityFlagpoleStairs, maskUniversityFlagpoleGround } from './campus-university-terrace.js?v=walk-junctions';
-import { maskSheaTerrace } from './campus-shea-terrace.js?v=shea-terrace-detail';
-import { buildLandmarkSites } from './campus-landmark-sites.js?v=b5m';
-import { spiritMarkWalkProfile } from './campus-spirit-mark.js?v=2';
-import { leaveyEastStairProfiles } from './leavey-east-stairs.js';
-import { eastWingRecess } from './leavey-east-stairs.js';
-import { sunkenGardenTerrainCut } from './sunken-garden-steps.js?v=stair-margins';
-import { buildStreetFrontages } from './campus-streetscape.js?v=b3w';
-import { lawtonStairProfile } from './campus-lawton-approach.js';
-import { delReyWalkProfiles, maskDelReyStairGround } from './del-rey-approach.js?v=access-inventory';
+import { buildCampusTrees, buildLandscape } from './landscape.js?v=b6a';
+import { buildEngineeringDetails } from './engineering-details.js?v=b6a';
+import { buildWestchesterTerrain } from './westchester-terrain.js?v=b6a';
+import { cutDrollingerStairOpening, drollingerCoreRecess, drollingerStairRecess, maskDrollingerStairGround } from './drollinger-parking.js?v=b6a';
+import { buildMobilityAreas } from './campus-mobility-areas.js?v=b6a';
+import { buildCampusMobility, makeControls } from './campus-mobility.js?v=b6a';
+import { maskUniversityGarageOpenings } from './campus-university-hall.js?v=b6a';
+import { buildUniversityFlagpoleStairs, maskUniversityFlagpoleGround } from './campus-university-terrace.js?v=b6a';
+import { maskSheaTerrace } from './campus-shea-terrace.js?v=b6a';
+import { buildLandmarkSites } from './campus-landmark-sites.js?v=b6a';
+import { spiritMarkWalkProfile } from './campus-spirit-mark.js?v=b6a';
+import { leaveyEastStairProfiles } from './leavey-east-stairs.js?v=b6a';
+import { eastWingRecess } from './leavey-east-stairs.js?v=b6a';
+import { sunkenGardenTerrainCut } from './sunken-garden-steps.js?v=b6a';
+import { buildStreetFrontages } from './campus-streetscape.js?v=b6a';
+import { lawtonStairProfile } from './campus-lawton-approach.js?v=b6a';
+import { delReyGarageCuts, maskDelReyGarageGround, delReyWalkProfiles, maskDelReyStairGround } from './del-rey-approach.js?v=b6a';
 
 const upperFinishes = new Set(['Curb returns at mapped crossings', 'Junction · contiguous asphalt apron',
   'LMU Drive · full-width asphalt at University Hall', 'Hughes Terrace · asphalt to the field gate',
@@ -47,6 +47,13 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
   const { hannonCourt, arcOfTime, malone, lawton, delRey, drollingerStair, peaceGarden, spiritMark } = access;
   const sheaBuilding = data.buildings.find(({ id }) => id === sites?.shea_terrace?.building_id);
   const drollingerStairCut = drollingerStairRecess(drollingerStair);
+  const northStairDown = sites?.athletics?.fields?.drollinger?.garage?.north_stair?.down;
+  const northStairCut = drollingerStairRecess(northStairDown);
+  const drollingerCoreCut = drollingerCoreRecess(sites?.athletics?.fields?.drollinger?.garage?.east_reveal?.stair_core);
+  const delReyCuts = delReyGarageCuts(delRey).map(({ a, b, near, far }) => {
+    const run=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/run, uz=(b[1]-a[1])/run;
+    return (x,z) => { const s=(x-a[0])*ux+(z-a[1])*uz, d=-(x-a[0])*uz+(z-a[1])*ux; return s>0 && s<run && d>near && d<far; };
+  });
   const { terrain, leaveyApproach, pavementProfiles, flagpoleTerrace } = terrainSource
     ? buildWestchesterTerrain(data, terrainSource, terrainPatchSource, sites, plantings)
     : { terrain: null, leaveyApproach: null };
@@ -56,7 +63,8 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
   if (terrain) {
     maskUniversityGarageOpenings(terrain.surface.material, sites?.university_arrival);
     maskDelReyStairGround(terrain.surface.material, delRey?.stair);
-    maskDrollingerStairGround(terrain.surface.material, drollingerStair, sites?.athletics?.fields?.drollinger?.garage?.east_reveal);
+    maskDelReyGarageGround(terrain.surface.material, delRey);
+    maskDrollingerStairGround(terrain.surface.material, drollingerStair, sites?.athletics?.fields?.drollinger?.garage?.east_reveal, northStairDown);
     maskMaloneServiceGround(terrain.surface.material,malone?.service_well);
     maskUniversityFlagpoleGround(terrain.surface.material, flagpoleTerrace);
     maskSheaTerrace(terrain.surface.material, sheaBuilding?.footprint_xz_m, sites?.shea_terrace);
@@ -146,7 +154,7 @@ export function buildCampusAccessScene({ data, sites, plantings, terrainSource, 
   const freeWalk = terrain ? makeFreeWalk({
       joins,
       scene, buildings:model.meshes, bounds:data.view_bbox_xz_m, eyeHeight:EYE_HEIGHT,
-      groundHeight:(x,z)=>poolGround?.includes([x,z]) || sunkenGardenCut?.(x,z) || drollingerStairCut(x,z) || flagpoleTerrace?.recess(x,z) || (sites && lifeSciencesRecess(x,z))
+      groundHeight:(x,z)=>poolGround?.includes([x,z]) || sunkenGardenCut?.(x,z) || drollingerStairCut(x,z) || drollingerCoreCut(x,z) || northStairCut(x,z) || delReyCuts.some(cut=>cut(x,z)) || flagpoleTerrace?.recess(x,z) || (sites && lifeSciencesRecess(x,z))
         ? null : terrain.heightAt(x,z),
       allowed:(x,z,feet)=>allowsFootTravel(x,z,feet) && !(sites && lifeSciencesVehicleOnly(terrain,x,z,feet)),
     }) : null;

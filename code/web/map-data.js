@@ -1,5 +1,5 @@
 const projectRoot = new URL('../../', import.meta.url);
-const catalogURL = new URL('data/processed/westchester_layer_catalog.json?v=mobility-evidence', projectRoot);
+const catalogURL = new URL('data/processed/westchester_layer_catalog.json?v=b6a', projectRoot);
 
 function appendText(parent, tag, value, className) {
   const element = document.createElement(tag);

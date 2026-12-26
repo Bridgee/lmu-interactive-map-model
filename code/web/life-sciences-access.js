@@ -1,7 +1,7 @@
-import { bindGarageSurface } from './campus-mobility-areas.js';
+import { bindGarageSurface } from './campus-mobility-areas.js?v=b6a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { gardenApronElevation } from './life-sciences-court.js?v=b5m';
-import { gardenSoffit, gardenWest } from './life-sciences-garden.js?v=b5m';
+import { gardenApronElevation } from './life-sciences-court.js?v=b6a';
+import { gardenSoffit, gardenWest } from './life-sciences-garden.js?v=b6a';
 import { partsFor, round } from './life-sciences-parts.js?v=b5m';
 import { garageInterior, garageSoffit } from './garage-interior.js?v=b3g';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';

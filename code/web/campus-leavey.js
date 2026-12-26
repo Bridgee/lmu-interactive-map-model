@@ -1,10 +1,10 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { addTrees } from './landscape.js?v=quality';
-import { buildGardenGrasses } from './interfaith-garden.js';
-import { drapedStrip } from './campus-terrain.js';
+import { addTrees } from './landscape.js?v=b6a';
+import { buildGardenGrasses } from './interfaith-garden.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { tintRing } from './campus-fields.js';
+import { tintRing } from './campus-fields.js?v=b6a';
 
 const box = new THREE.BoxGeometry(1, 1, 1);
 
@@ -79,7 +79,7 @@ export function buildLeaveyFacade(feature, settings, model) {
     if (length < 2.6) return;
     const groundAt = (fraction) => model ? model.terrain.heightAt(x + dx * fraction, z + dz * fraction) - model.base : 0;
     const ground = groundAt(0.5);
-    const lowerBand = Math.min(2.65, (height - ground) * 0.40);
+    const lowerBand = settings.light_top_m ? height - ground - settings.light_top_m : Math.min(2.65, (height - ground) * 0.40);
     if (lowerBand > 0.15) {
       place('plinth', 0.5, ground + (lowerBand - 0.45) / 2, length - 0.06, lowerBand + 0.45, 0.13, 0.024);
     }
@@ -131,6 +131,55 @@ export function buildLeaveyFacade(feature, settings, model) {
     group.add(instances);
   }
   if (entry) group.add(buildLeaveyPlazaEntrance(entry, model));
+  if (model && settings.clock_tower) group.add(buildClockTower(settings.clock_tower, model));
+  if (model && settings.pergola) group.add(buildWallPergola(settings.pergola, model));
+  return group;
+}
+
+// Heights from the survey, shape from the street picture. The clock looks onto the plaza
+function buildClockTower(tower, { terrain, base }) {
+  const group = new THREE.Group();
+  group.name = 'Leavey 4 · clock tower';
+  const [x, z] = tower.xz_m, [w, d] = tower.size_m;
+  const foot = terrain.heightAt(x, z) - base - 1, top = tower.top_elevation_m - terrain.referenceElevation - base;
+  group.position.set(x, 0, z);
+  group.rotation.y = THREE.MathUtils.degToRad(tower.normal_degrees);
+  const finish = (color, roughness = .92) => new THREE.MeshStandardMaterial({ color, roughness });
+  const plaster = finish(tower.color), trim = finish(0x8d9ea8), white = finish(0xf2f0e8, .6), dark = finish(0x3f4f5c, .5);
+  function add(geometry, material, name, px, py, pz) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.name = name;
+    mesh.position.set(px, py, pz);
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+    return mesh;
+  }
+  add(new THREE.BoxGeometry(w, top - foot, d), plaster, 'Clock tower · plaster shaft', 0, (top + foot) / 2, 0);
+  add(new THREE.BoxGeometry(w + .7, .28, d + .7), trim, 'Clock tower · curved roof edge', 0, top + .14, 0).rotation.z = .05;
+  const y = top - 1.45, face = d / 2;
+  add(new THREE.CylinderGeometry(.78, .78, .10, 28).rotateX(Math.PI / 2), dark, 'Clock tower · clock rim', 0, y, face + .04);
+  add(new THREE.CylinderGeometry(.70, .70, .10, 28).rotateX(Math.PI / 2), white, 'Clock tower · clock face', 0, y, face + .06);
+  add(new THREE.BoxGeometry(.06, .50, .03), dark, 'Clock tower · minute hand', 0, y + .22, face + .125);
+  add(new THREE.BoxGeometry(.34, .07, .03), dark, 'Clock tower · hour hand', .15, y, face + .125);
+  return group;
+}
+
+function buildWallPergola({ wall_xz_m: [[ax, az], [bx, bz]], depth_m: depth, height_m: height, color }, { terrain, base }) {
+  const group = new THREE.Group();
+  group.name = 'Leavey 4 · blue pergola on the plaza wall';
+  const length = Math.hypot(bx - ax, bz - az), x = (ax + bx) / 2, z = (az + bz) / 2, floor = terrain.heightAt(x, z) - base;
+  group.position.set(x, floor, z);
+  group.rotation.y = -Math.atan2(bz - az, bx - ax);
+  const blue = new THREE.MeshStandardMaterial({ color, roughness: .7 }), pose = new THREE.Object3D(), pieces = [];
+  const piece = (w, h, d, px, py, pz) => { pose.position.set(px, py, pz); pose.scale.set(w, h, d); pose.updateMatrix(); pieces.push(pose.matrix.clone()); };
+  for (let i = 0; i < 4; i++) piece(.34, height + .3, .34, (i / 3 - .5) * (length - .5), height / 2 - .15, depth - .25);
+  piece(length, .20, .14, 0, height + .1, depth - .25);
+  for (let i = 0; i <= length / .5; i++) piece(.09, .14, depth + .2, -length / 2 + i * .5, height + .27, depth / 2);
+  const mesh = new THREE.InstancedMesh(box, blue, pieces.length);
+  pieces.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
+  mesh.name = 'Blue pergola · posts and slats';
+  mesh.castShadow = mesh.receiveShadow = true;
+  group.add(mesh);
   return group;
 }
 

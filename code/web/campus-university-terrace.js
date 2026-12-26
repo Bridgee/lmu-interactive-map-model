@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { buildMappedStairs, mappedStairProfile, walkCornerTriangle } from './campus-stairs.js?v=walk-junctions';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { buildGardenGrasses } from './interfaith-garden.js';
+import { buildGardenGrasses } from './interfaith-garden.js?v=b6a';
 
 const concrete = groundMaterial('concrete',0xbeb7a5);
 const wall = new THREE.MeshStandardMaterial({ color:0xb8ae97, roughness:.93, side:THREE.DoubleSide });

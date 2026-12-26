@@ -1,37 +1,38 @@
-import { makeControls } from './campus-mobility.js?v=ground-extent-2';
-import { areaSwitch, junctionRuleLayerId, signSwitch } from './campus-map-layers.js?v=transport-review';
+import { makeControls } from './campus-mobility.js?v=b6a';
+import { areaSwitch, junctionRuleLayerId, shuttleLayerId, signSwitch } from './campus-map-layers.js?v=b6a';
 import { parkingStructureByArea } from './campus-transport.js?v=parking-gis';
 import { makeWalkAvatar } from './walk-avatar.js?v=grade-review';
 import { campusClock, makeCampusWeather, weatherNames } from './campus-weather.js?v=interaction-audit';
 import { makeCampusSky } from './campus-sky.js?v=digital-twin';
 import { chapelIggyExhibit } from './chapel-iggy-exhibit.js?v=archive-14';
-import { buildCampusAccessScene } from './campus-access-scene.js?v=b5m';
-import { prepareCampusAccess } from './campus-access.js?v=b5m';
+import { buildCampusAccessScene } from './campus-access-scene.js?v=b6a';
+import { prepareCampusAccess } from './campus-access.js?v=b6a';
 import { bindMapData } from './map-data.js?v=mobility-evidence';
 import { makeBuildingSelection } from './building-selection.js';
-import { renderSignKeys } from './campus-mobility.js?v=ground-extent-2';
+import { renderSignKeys } from './campus-mobility.js?v=b6a';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 import { bindCampusExplore } from './campus-explore.js?v=walk-junctions';
 import { EYE_HEIGHT, buildReferenceShots, buildWalkRoute, createWalkPlayer, walkGuide } from './walk.js?v=navigation-focus';
 import { bindPhotoReview } from './photo-review.js';
-import { buildingEndpoint, campusPlaces, makePlaceIndex, officialPlace, placeCategories, placeName, searchPlaces } from './place-search.js?v=b5m';
-import { drapedStrip } from './campus-terrain.js?v=ground-extent-2';
+import { buildingEndpoint, campusPlaces, makePlaceIndex, officialPlace, placeCategories, placeName, searchPlaces } from './place-search.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { makeMinimap } from './minimap.js?v=ground-extent';
 import { makeCaptureMap } from './capture-map.js?v=walking-finish';
 import { registerWindowLights } from './campus-building-lights.js?v=westchester-access';
 import { bindQuality, makeQuality } from './render-quality.js';
+import { setMeasuredSizes } from './landscape.js?v=b6a';
 import { makeDaylight, seasons, validDate, weatherPresets, solarClock } from './daylight.js?v=quality';
-import { buildOutdoorPlaceSurfaces } from './campus-place-surfaces.js?v=shea-terrace-detail';
-import { buildHannonArrivalWalk } from './campus-hannon.js?v=library-roofs';
+import { buildOutdoorPlaceSurfaces } from './campus-place-surfaces.js?v=b6a';
+import { buildHannonArrivalWalk } from './campus-hannon.js?v=b6a';
 import { buildAthleticsWalk } from './athletics-walk.js';
 import { buildResidenceWalk } from './residences-walk.js';
-import { buildLincolnWalk } from './campus-lincoln-entry.js?v=levecke-deck';
-import { buildWestHousingWalk } from './campus-west-housing.js?v=mccarthy-entry';
-import { buildAcademicCoreWalk, buildArtsLinkWalk } from './campus-academic-core.js?v=communication-arts-entries';
-import { buildLoyolaGateWalk } from './campus-entry-signs.js?v=ground-extent';
-import { buildSouthHousingWalk } from './campus-south-housing.js?v=westchester-access';
-import { buildSheaWalk } from './campus-shea-terrace.js?v=shea-terrace-detail';
+import { buildLincolnWalk } from './campus-lincoln-entry.js?v=b6a';
+import { buildWestHousingWalk } from './campus-west-housing.js?v=b6a';
+import { buildAcademicCoreWalk, buildArtsLinkWalk } from './campus-academic-core.js?v=b6a';
+import { buildLoyolaGateWalk } from './campus-entry-signs.js?v=b6a';
+import { buildSouthHousingWalk } from './campus-south-housing.js?v=b6a';
+import { buildSheaWalk } from './campus-shea-terrace.js?v=b6a';
 import { buildEastQuadWalk } from './east-quad-walk.js';
 import { buildNorthQuadWalk } from './north-quad-walk.js';
 import { buildMallWalk } from './central-walk.js';
@@ -58,18 +59,18 @@ if (requestedArea === 'engineering') {
   }
   window.history.replaceState(null, '', url);
 }
-const campusURL = new URL('../../data/processed/westchester_campus_scene.json?v=b3w', import.meta.url);
+const campusURL = new URL('../../data/processed/westchester_campus_scene.json?v=b6a', import.meta.url);
 const terrainURL = new URL('../../data/processed/westchester_campus_terrain.json', import.meta.url);
 const terrainPatchesURL = new URL('../../data/processed/westchester_terrain_patches.json?v=west-approach-grades', import.meta.url);
 const residenceRoofsURL = new URL('../../data/processed/westchester_residence_roofs.json?v=1', import.meta.url);
 const pilotURL = new URL('../../data/processed/westchester_pilot_scene.json', import.meta.url);
 const captureURL = new URL('../../data/processed/westchester_capture_stations.json?v=digital-twin', import.meta.url);
-const plantingURL = new URL('../../data/processed/westchester_planting.json?v=walk-site-review', import.meta.url);
-const sitesURL = new URL('../../data/processed/westchester_landmark_sites.json?v=b3w', import.meta.url);
-const treesURL = new URL('../../data/processed/westchester_trees.json?v=7', import.meta.url);
-const lanesURL = new URL('../../data/processed/westchester_campus_lanes.json?v=1', import.meta.url);
+const plantingURL = new URL('../../data/processed/westchester_planting.json?v=leavey-plaza', import.meta.url);
+const sitesURL = new URL('../../data/processed/westchester_landmark_sites.json?v=b6a', import.meta.url);
+const treesURL = new URL('../../data/processed/westchester_trees.json?v=9', import.meta.url);
+const lanesURL = new URL('../../data/processed/westchester_campus_lanes.json?v=3', import.meta.url);
 const sceneryURL = new URL('../../data/processed/westchester_walk_scenery.json?v=bluff-detail', import.meta.url);
-const transportURL = new URL('../../data/processed/westchester_transport.json?v=mobility-evidence', import.meta.url);
+const transportURL = new URL('../../data/processed/westchester_transport.json?v=door-links', import.meta.url);
 const checkpointsURL = new URL('../../data/processed/westchester_field_checkpoints.geojson', import.meta.url);
 async function loadJSON(url) {
   const controller = new AbortController();
@@ -112,7 +113,10 @@ if (data.schema_version !== 1 || data.buildings.length === 0) {
   throw new Error('Unsupported or empty campus scene');
 }
 if (laneSource?.schema_version === 1 && laneSource.origin_wgs84.join(',') === data.origin_wgs84.join(',')) data.lanes = laneSource;
-if (treeSource?.schema_version === 1 && treeSource.origin_wgs84.join(',') === data.origin_wgs84.join(',')) data.surveyedTrees = treeSource.trees;
+if (treeSource?.schema_version === 1 && treeSource.origin_wgs84.join(',') === data.origin_wgs84.join(',')) {
+  data.surveyedTrees = treeSource.trees;
+  setMeasuredSizes(treeSource.sizes);
+}
 
 const map = el('map');
 const viewport = el('viewport');
@@ -1372,7 +1376,7 @@ const ruleText = {
   right_hand: 'No sign known. The first to arrive goes first. If two arrive together, the driver on the right goes first.',
   turn_order: 'No sign known. Turning drivers wait for oncoming traffic.',
 };
-let ruleMarkers;
+let ruleMarkers, shuttleMarkers;
 
 let selectedLayerId;
 
@@ -1412,7 +1416,7 @@ function showLayerDetail(active, id) {
     travelAreas?.highlight(null);
     el('area-picker').value = '';
   }
-  for (const id of ['area-detail', 'parking-stall-detail', 'traffic-detail', 'rule-detail']) {
+  for (const id of ['area-detail', 'parking-stall-detail', 'traffic-detail', 'rule-detail', 'shuttle-detail']) {
     el(id).hidden = id !== active;
   }
 }
@@ -1428,6 +1432,35 @@ function showJunctionRule(record) {
     signed ? 'Based on known signs. Not checked on site.' : 'Based on the general rules of the road. Not checked on site.'].filter(Boolean).join(' ');
   el('rule-id').textContent = record.id;
   renderSoon();
+}
+
+// Departures of today's timetable first. A service whose last day has passed is left out
+function showShuttleStop(stop) {
+  minimapSelection = stop.xz_m;
+  showLayerDetail('shuttle-detail', stop.id);
+  const { services, stops, source } = data.lanes.shuttle, today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const minutes = (text) => { const [h, m] = text.split(':').map(Number); return h * 60 + m; };
+  const hour = (text) => { const [h, m] = text.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h % 24 < 12 ? 'AM' : 'PM'}`; };
+  el('shuttle-name').textContent = stop.name;
+  const lines = services.filter(({ last_day: last }) => !last || last >= today).map(({ id, name, first_day: first }) => {
+    const calls = stop.calls[id], gaps = calls.slice(1).map((text, i) => minutes(text) - minutes(calls[i])), low = Math.min(...gaps), high = Math.max(...gaps);
+    return `${name}${first > today ? ` (from ${first})` : ''}: ${hour(calls[0])} to ${hour(calls.at(-1))}, every ${low === high ? low : `${low} to ${high}`} minutes.`;
+  });
+  const others = stops.filter(({ id }) => id !== stop.id).map(({ name }) => name.replace(' shuttle stop', ''));
+  el('shuttle-info').textContent = [...lines, `Other stops: ${others.join('; ')}.`, 'Times are approximate. Holidays and breaks are not in this record.'].join('\n');
+  el('shuttle-source').href = source;
+  el('shuttle-id').textContent = stop.id;
+  renderSoon();
+}
+
+function buildShuttleStops() {
+  const stops = data.lanes?.shuttle?.stops.filter(({ xz_m: at }) => at);
+  if (!mobility || !stops?.length) return;
+  shuttleMarkers = makeControls(stops.map((stop) => ({ ...stop, control: 'shuttle_stop' })), terrain, shuttleLayerId);
+  shuttleMarkers.name = 'Shuttle stops';
+  shuttleMarkers.visible = false;
+  scene.add(shuttleMarkers);
+  el('shuttle-layer').hidden = false;
 }
 
 function buildJunctionRules() {
@@ -1509,6 +1542,13 @@ canvas.addEventListener('pointerup', (event) => {
       return;
     }
   }
+  if (!explore?.active && shuttleMarkers?.visible) {
+    const [stop] = raycaster.intersectObjects(shuttleMarkers.children, false);
+    if (stop) {
+      selectLayer(stop.object.userData.id, () => showShuttleStop(stop.object.userData));
+      return;
+    }
+  }
   if (!explore?.active && mobility?.traffic.visible) {
     const [sign] = raycaster.intersectObjects(mobility.traffic.children.filter(({ visible }) => visible), false);
     if (sign) {
@@ -1569,6 +1609,7 @@ function syncMapLayers() {
   el('show-map-labels').disabled = walking;
   if (travelAreas) syncTravelAreas();
   if (ruleMarkers) ruleMarkers.visible = viewMode !== 'walk' && !captureMap?.active && el('junction-rules').checked;
+  if (shuttleMarkers) shuttleMarkers.visible = viewMode !== 'walk' && !captureMap?.active && el('shuttle-stops').checked;
   syncLayerMasters();
   renderSoon();
 }
@@ -2210,6 +2251,7 @@ function setCaptureActive(enabled) {
   updateCaptureURL();
   if (travelAreas) syncTravelAreas();
   if (ruleMarkers) ruleMarkers.visible = viewMode !== 'walk' && !captureMap?.active && el('junction-rules').checked;
+  if (shuttleMarkers) shuttleMarkers.visible = viewMode !== 'walk' && !captureMap?.active && el('shuttle-stops').checked;
   syncLayerMasters();
   renderSoon();
 }
@@ -2259,7 +2301,8 @@ if (campus) {
   el('traffic-layer-gis').hidden = el('gis-note').hidden = !mobility;
   el('direction-layer').hidden = !mobility;
   buildJunctionRules();
-  for (const id of [...signSwitches, 'junction-rules', 'area-lots', 'area-garages', 'area-plazas']) el(id).addEventListener('change', syncMapLayers);
+  buildShuttleStops();
+  for (const id of [...signSwitches, 'junction-rules', 'shuttle-stops', 'area-lots', 'area-garages', 'area-plazas']) el(id).addEventListener('change', syncMapLayers);
   el('traffic-directions').addEventListener('change', syncMapLayers);
   if (travelAreas) bindTravelAreas();
   el('tongva-walk-link').hidden = !sites?.bluff;
@@ -2815,14 +2858,23 @@ if (linkedRule && !captureMap?.active && viewMode !== 'walk') {
   showJunctionRule(linkedRule.userData);
   focusOn(linkedRule.position, 14);
 }
+const linkedStop = preview.has('stop') && shuttleMarkers?.children.find(({ userData: { id } }) => id.endsWith(`/${preview.get('stop')}`));
+if (linkedStop && !captureMap?.active && viewMode !== 'walk') {
+  el('shuttle-stops').checked = true;
+  syncMapLayers();
+  setLayersOpen(true);
+  showShuttleStop(linkedStop.userData);
+  focusOn(linkedStop.position, 14);
+}
 const visibleLayerControls = [
-  'paths', 'roads', 'lanes', 'traffic-directions', ...signSwitches, 'junction-rules', 'parking-stalls', 'area-lots', 'area-garages', 'area-plazas',
+  'paths', 'roads', 'lanes', 'traffic-directions', 'shuttle-stops', ...signSwitches, 'junction-rules', 'parking-stalls', 'area-lots', 'area-garages', 'area-plazas',
 ];
 if (preview.has('layers')) {
   const former = { 'traffic-signs': signSwitches, 'area-walk': ['area-plazas', 'area-garages'], 'area-drive': ['area-lots', 'area-garages'] };
   const restored = new Set(preview.get('layers').split(',').flatMap((id) => former[id] ?? [id]));
   for (const id of visibleLayerControls) el(id).checked = restored.has(id);
   if (linkedRule) el('junction-rules').checked = true;
+  if (linkedStop) el('shuttle-stops').checked = true;
   if (selectedTraffic) el(signSwitch(selectedTraffic.userData.control)).checked = true;
   syncMapLayers();
 }

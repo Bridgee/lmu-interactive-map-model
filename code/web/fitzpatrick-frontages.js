@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
-import { drapedStrip } from './campus-terrain.js';
-import { addTrees } from './landscape.js?v=quality';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { addTrees } from './landscape.js?v=b6a';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);
 const finish = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });

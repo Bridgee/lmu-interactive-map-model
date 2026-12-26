@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=exterior-review';
+import { tintRing } from './campus-fields.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 
 const mappedSurfaces = {
@@ -120,7 +120,17 @@ function crownMesh(foliage, count) {
   return mesh;
 }
 
-export function addTrees(group, trees, foliage) {
+// Trees placed by hand keep their place and form. Height and crown radius come from the lidar where it shows the same tree (campus_trees.py)
+const measured = new Map(), spot = ([x, z]) => `${x.toFixed(1)},${z.toFixed(1)}`;
+export function setMeasuredSizes(records = []) {
+  measured.clear();
+  for (const [x, z, height, radius] of records) measured.set(spot([x, z]), { height_m: height, radius_m: radius });
+}
+
+export function addTrees(group, planted, foliage) {
+  const trees = planted.map((tree) => ({ ...tree, ...measured.get(spot(tree.xz_m)) }));
+  // A wide low tree has a deep crown, not a flat one
+  const deep = ({ height_m: h, radius_m: r }) => THREE.MathUtils.clamp(r / (h * .5), 1, 1.7);
   const broadleaf = trees.filter((tree) => tree.form === 'broadleaf');
   const palms = trees.filter((tree) => tree.form === 'palm');
   const conifers = trees.filter((tree) => tree.form === 'conifer');
@@ -158,22 +168,23 @@ export function addTrees(group, trees, foliage) {
   pose.rotation.set(0,0,0);
   const up = new THREE.Vector3(0, 1, 0);
   const branch = new THREE.Vector3();
-  broadleaf.forEach(({ xz_m: [x, z], height_m: h, radius_m: r, ground_m = 0, bark_color: bark = 0x8d7a5f,
-    trunk_lean_degrees: lean = [0,0] }, index) => {
+  broadleaf.forEach((tree, index) => {
+    let { xz_m: [x, z], height_m: h, radius_m: r, ground_m = 0, bark_color: bark = 0x8d7a5f, trunk_lean_degrees: lean = [0,0] } = tree;
+    const full = measured.has(spot(tree.xz_m)) ? deep(tree) : 1, sink = h * .2 * (full - 1);
     const dxLean = -h * .68 * Math.sin(THREE.MathUtils.degToRad(lean[1]));
     const dzLean = h * .68 * Math.sin(THREE.MathUtils.degToRad(lean[0]));
     x += dxLean;
     z += dzLean;
     const angle = index * 1.93;
-    instance(crown, index * 6, x, ground_m + h * 0.74, z, r * 0.55, h * 0.225, r * 0.59, angle, 0.82);
+    instance(crown, index * 6, x, ground_m + h * 0.74 - sink, z, r * 0.55, h * 0.225 * full, r * 0.59, angle, 0.82);
     for (let lobe = 1; lobe < 6; lobe++) {
       const yaw = angle + (lobe / 5) * Math.PI * 2;
       const spread = r * (0.39 + (lobe % 3) * 0.075);
       const dx = Math.sin(yaw) * spread;
       const dz = Math.cos(yaw) * spread;
-      const y = ground_m + h * (0.69 + (lobe % 4) * 0.05);
+      const y = ground_m + h * (0.69 + (lobe % 4) * 0.05) - sink;
       instance(crown, index * 6 + lobe, x + dx, y, z + dz,
-        r * (0.43 + (lobe % 3) * 0.075), h * (0.15 + (lobe % 2) * 0.048),
+        r * (0.43 + (lobe % 3) * 0.075), h * (0.15 + (lobe % 2) * 0.048) * full,
         r * 0.5, yaw, 0.72 + (lobe % 4) * 0.12);
       if (lobe <= 3) {
         const base = ground_m + h * (0.43 + lobe * 0.025);
@@ -206,6 +217,7 @@ export function addTrees(group, trees, foliage) {
         width, h * (0.12 - i * 0.007), width * 0.82, angle, 0.58 + (i % 4) * 0.081);
     }
   });
+  trunk.userData.planted = planted;
   for (const [mesh, name] of [[trunk, 'Tree trunks'], [branches, 'Tree branches'], [crown, 'Broadleaf crowns'], [fronds, 'Palm crowns'], [needles, 'Conifer crowns']]) {
     if (!mesh.count) continue;
     mesh.name = name;
@@ -217,7 +229,7 @@ export function addTrees(group, trees, foliage) {
   return frondMaterial;
 }
 
-// Trees measured one by one in the lidar: x, z, height, crown radius, kind. Coarser leaves than a hand-placed tree, there are about two thousand
+// Trees measured one by one in the lidar: x, z, height, crown radius, kind (p palm, b broadleaf, c part of a wide crown). Coarser leaves than a hand-placed tree, there are about two thousand
 function addSurveyedTrees(records, terrain, foliage) {
   const group = new THREE.Group();
   group.name = 'Lidar trees';
@@ -229,6 +241,7 @@ function addSurveyedTrees(records, terrain, foliage) {
     const [x, y, z] = [spots.getX(i), spots.getY(i), spots.getZ(i)], v = 1 + .1 * Math.sin(x * 9 + z * 7) * Math.cos(y * 8 - z * 4);
     spots.setXYZ(i, x * v, y * v, z * v);
   }
+  const standing = broad.filter(([, , , , kind]) => kind !== 'c');      // the rest are parts of a wide crown and have no trunk of their own
   const parts = broad.map(([, , , r]) => (r < 2.5 ? 4 : r < 4.5 ? 6 : 9));
   const fronds = foliage.clone();
   fronds.side = THREE.DoubleSide;
@@ -239,22 +252,22 @@ function addSurveyedTrees(records, terrain, foliage) {
     if (count) group.add(mesh);
     return mesh;
   };
-  const trunks = make(new THREE.CylinderGeometry(.09, .15, 1, 5), bark, records.length, 'Tree trunks');
+  const trunks = make(new THREE.CylinderGeometry(.09, .15, 1, 5), bark, palms.length + standing.length, 'Tree trunks');
   const crowns = make(leaf, foliage, parts.reduce((a, b) => a + b, 0), 'Broadleaf crowns'), fans = make(palmFrondGeometry(), fronds, palms.length * 8, 'Palm crowns');
   const pose = new THREE.Object3D(), tint = new THREE.Color();
   const place = (mesh, i, x, y, z, a, b, c, yaw, color) => {
     pose.position.set(x, y, z); pose.scale.set(a, b, c); pose.rotation.set(0, yaw, 0); pose.updateMatrix();
     mesh.setMatrixAt(i, pose.matrix); mesh.setColorAt(i, color);
   };
-  [...palms, ...broad].forEach(([x, z, h, r, kind, number], i) => {
+  [...palms, ...standing].forEach(([x, z, h, r, kind, number], i) => {
     const tall = h * (kind === 'p' ? .95 : .66), girth = kind === 'p' ? 1.25 : THREE.MathUtils.clamp(.5 + r * .3, .7, 3.2);
     place(trunks, i, x, terrain.heightAt(x, z) + tall / 2, z, girth, tall, girth, number, tint.setHex(kind === 'p' ? 0x9a8a70 : 0x85735b));
   });
   let next = 0;
   const until = [0];
-  broad.forEach(([x, z, h, r, , number], i) => {
+  broad.forEach(([x, z, h, r, kind, number], i) => {
     // A broad crown sits high on its trunk, a slender one reaches down. Clumps turn round the middle, the last ones higher up
-    const depth = Math.min(h * .72, Math.max(1.5 * r, h * .42)), middle = terrain.heightAt(x, z) + h - depth / 2, tone = .7 + (number * .618 % 1) * .26, n = parts[i] - 1;
+    const depth = Math.min(h * .72, kind === 'c' ? 1.9 * r : Math.max(1.5 * r, h * .42)), middle = terrain.heightAt(x, z) + h - depth / 2, tone = .7 + (number * .618 % 1) * .26, n = parts[i] - 1;
     place(crowns, next++, x, middle + depth * .1, z, r * .62, depth * .4, r * .62, number, tint.setScalar(tone));
     for (let k = 0; k < n; k++) {
       const upper = n > 5 && k >= 5, turn = number * 1.93 + (upper ? .6 + (k - 5) * 2.094 : k * 6.283 / Math.min(n, 5)), out = r * (upper ? .34 : .53), size = n > 3 ? .43 : .52;
@@ -265,7 +278,7 @@ function addSurveyedTrees(records, terrain, foliage) {
   });
   crowns.userData.crownShapes = [crownGeometry(0), leaf, leaf];
   crowns.userData.largestFirst = (share) => until[Math.round(broad.length * share)];
-  trunks.userData.largestFirst = (share) => palms.length + Math.round(broad.length * share);
+  trunks.userData.largestFirst = (share) => palms.length + broad.slice(0, Math.round(broad.length * share)).filter(([, , , , kind]) => kind !== 'c').length;
   palms.forEach(([x, z, h, r], i) => {
     for (let k = 0; k < 8; k++) place(fans, i * 8 + k, x, terrain.heightAt(x, z) + h * .95, z, r * .62, r * (1 + .12 * (k % 3)), r * (1.05 - .1 * (k % 3)), i + k * .785, tint.setScalar(.73 + (k % 3) * .14));
   });

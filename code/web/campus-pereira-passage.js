@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { signLettering } from './campus-sign-lettering.js';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 
 const courtDoor = [-25.46,-3.042];
 const eastDoor = [3.10,62.28];

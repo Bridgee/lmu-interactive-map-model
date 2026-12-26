@@ -2,8 +2,8 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids, triangulateElevatedRings } from './building-geometry.js?v=roof-hole-coverage';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildReferenceShots, sampleMappedWalk, WALK_SPEED } from './walk.js?v=reference-types';
-import { addMcCarthyLobby, buildMcCarthyCourt, finishMcCarthyArcade } from './mccarthy-frontage.js?v=mccarthy-entry';
-import { buildRainsFacades, buildRainsCourt, buildRainsRoadside } from './rains-frontages.js?v=rains-2025';
+import { addMcCarthyLobby, buildMcCarthyCourt, finishMcCarthyArcade } from './mccarthy-frontage.js?v=b6a';
+import { buildRainsFacades, buildRainsCourt, buildRainsRoadside } from './rains-frontages.js?v=b6a';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);
 const standard = (color, roughness = 0.91) => new THREE.MeshStandardMaterial({ color, roughness });

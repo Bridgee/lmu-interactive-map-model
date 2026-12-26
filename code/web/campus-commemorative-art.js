@@ -2,7 +2,7 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { tintRing } from './campus-fields.js';
+import { tintRing } from './campus-fields.js?v=b6a';
 
 const finish = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
 const bronze = finish(0x59463b, .56, .54);

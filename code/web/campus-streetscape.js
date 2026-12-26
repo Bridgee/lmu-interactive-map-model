@@ -1,9 +1,9 @@
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
-import { trafficLayerId } from './campus-map-layers.js';
+import { trafficLayerId } from './campus-map-layers.js?v=b6a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=lot-g-surface';
-import { addTrees } from './landscape.js?v=quality';
-import { drapedStrip } from './campus-terrain.js';
+import { tintRing } from './campus-fields.js?v=b6a';
+import { addTrees } from './landscape.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { signLettering } from './campus-sign-lettering.js';
 
 const finish = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.94, side: THREE.DoubleSide });

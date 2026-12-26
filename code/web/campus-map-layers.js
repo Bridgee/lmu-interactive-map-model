@@ -1,4 +1,4 @@
-import { parkingStallLayerId } from './campus-parking-stalls.js';
+import { parkingStallLayerId } from './campus-parking-stalls.js?v=b6a';
 export const corridorLayerId = (mode) => `${mode}-corridors`;
 // One line per lane, drawn above the corridors. The lane data is a separate file
 export const laneLayerId = 'drive-lanes';
@@ -6,6 +6,7 @@ export const travelAreaLayerId = (mode) => `${mode}-areas`;
 export const trafficLayerId = 'traffic-controls';
 export const priorityReviewLayerId = 'traffic-priority-review';
 export const junctionRuleLayerId = 'junction-rules';
+export const shuttleLayerId = 'shuttle-stops';
 // Switches of the map panel. A traffic control belongs to one of them, an area too
 export const signSwitch = (control) => ({ stop: 'signs-stop', give_way: 'signs-stop', stop_line: 'signs-stop', crossing: 'signs-crossings',
   traffic_signals: 'signs-signals', gate: 'signs-gates', lift_gate: 'signs-gates', bollard: 'signs-gates' }[control] ?? 'signs-other');

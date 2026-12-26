@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { drapeDetail, drapedStrip } from './campus-terrain.js?v=ground-extent-2';
+import { drapeDetail, drapedStrip } from './campus-terrain.js?v=b6a';
 
 // Simple modeling materials. The imagery is used to recognize features, not as a texture or a survey.
 const materials = Object.fromEntries(Object.entries({

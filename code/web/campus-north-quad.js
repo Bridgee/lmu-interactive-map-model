@@ -1,9 +1,9 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { addFoundersPavilion } from './founders-pavilion.js?v=west-entry';
-import { buildWhelanFrontage } from './whelan-frontage.js';
-import { addNorthResidenceEntry, addNorthResidenceApproaches } from './north-residence-entries.js';
+import { buildWhelanFrontage } from './whelan-frontage.js?v=b6a';
+import { addNorthResidenceEntry, addNorthResidenceApproaches } from './north-residence-entries.js?v=b6a';
 
 const box = new THREE.BoxGeometry(1, 1, 1);
 const material = (color, roughness = 0.92) => new THREE.MeshStandardMaterial({ color, roughness });

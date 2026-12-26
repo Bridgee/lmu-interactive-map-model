@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { buildLifeSciencesGarden } from './life-sciences-garden.js?v=b5m';
+import { buildLifeSciencesGarden } from './life-sciences-garden.js?v=b6a';
 
-import { lifeSciencesStoreys } from './life-sciences-north.js?v=b5m';
+import { lifeSciencesStoreys } from './life-sciences-north.js?v=b6a';
 
 const box = new THREE.BoxGeometry(1, 1, 1);
 

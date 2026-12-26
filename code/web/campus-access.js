@@ -1,45 +1,46 @@
 import { useCampusGateEndpoints } from './campus-road-scope.js';
 import { applyTransportRegister } from './campus-transport.js?v=access-inventory';
-import { alignOutdoorWalkStops } from './campus-walk-limits.js?v=b3n';
-import { addTennisWalk } from './campus-tennis.js?v=tennis-center';
-import { addLifeSciencesAccess } from './life-sciences-access.js?v=b5m';
-import { addPereiraAnnexApproach } from './campus-facilities.js?v=pereira-annex-rear';
-import { addPereiraDoorApproaches } from './campus-pereira-passage.js?v=outdoor-segments';
+import { alignOutdoorWalkStops } from './campus-walk-limits.js?v=b6a';
+import { addTennisWalk } from './campus-tennis.js?v=b6a';
+import { addLifeSciencesAccess } from './life-sciences-access.js?v=b6a';
+import { addPereiraAnnexApproach } from './campus-facilities.js?v=b6a';
+import { addPereiraDoorApproaches } from './campus-pereira-passage.js?v=b6a';
 import { addBerlinWallStop } from './berlin-wall.js';
-import { addRainsEntrance } from './rains-frontages.js?v=rains-2025';
-import { addLionsDenWalk } from './lions-den-court.js?v=lions-den';
-import { applyLairPatioAccess } from './malone-lair-patio.js?v=lair-west-screen';
-import { addFoleyAnnexApproach } from './foley-annex.js?v=foley-annex';
-import { applyArcOfTimeSurvey } from './campus-arc-of-time.js?v=b5m';
-import { addHannonCourtRoutes } from './life-sciences-court.js?v=b5m';
-import { addEastHallNorthWalk } from './east-hall-exterior.js?v=walk-site-review';
-import { addDoolanStairApproaches } from './site-details.js?v=walk-support';
-import { addDrollingerEndpoints, classifyDrollingerStair } from './drollinger-parking.js?v=b3n';
-import { applyLeVeckeProfiles } from './campus-bridge.js?v=levecke-deck';
-import { addCollinsCenterStop } from './leavey-center-approaches.js?v=collins-east';
-import { addGerstenCoveredWalk } from './campus-athletic-court.js?v=gersten-covered-court';
-import { addUniversityForecourtWalk, scopeUniversityGarageRoads } from './campus-university-hall.js?v=b3g';
-import { addUniversityFlagpoleEndpoint } from './campus-university-terrace.js?v=walk-support';
-import { addMcCarthyEntryRoute } from './mccarthy-frontage.js?v=mccarthy-entry';
-import { addFitzpatrickApproach } from './communication-arts-entries.js';
-import { addMcKayQuadWalk } from './campus-south-housing.js?v=westchester-access';
-import { addNativeMeadowRoutes } from './campus-native-meadows.js?v=native-meadows';
-import { addEastAnnexAisleEndpoint } from './campus-eastern-aisle.js?v=east-annex-aisle';
-import { addJesuitCommonsPath } from './jesuit-community.js?v=levels';
-import { addSpiritMarkRoute } from './campus-spirit-mark.js?v=2';
-import { addFitzpatrickPassage } from './fitzpatrick-frontages.js?v=covered-arts-link';
-import { addStRobertsEastApproach, addStRobertsSouthApproach, setMaloneWestEntrance } from './campus-central-buildings.js?v=malone-west-entrance';
-import { addLeaveyEastStairRoute } from './leavey-east-stairs.js';
-import { addSunkenGardenRoutes } from './sunken-garden-steps.js?v=xavier-rear';
-import { addLeaveyPlazaEndpoint } from './campus-leavey.js?v=plaza-doors-and-ground';
-import { addFiatGardenStop, addXavierEntryPath } from './campus-bluff-site.js?v=xavier-rear';
-import { addChapelFrontWalk, addChapelWestEndpoint, applyChapelSurvey } from './campus-chapel.js?v=chapel-portico';
-import { addLawtonRoutes } from './campus-lawton-approach.js';
-import { addDelReyRoutes } from './del-rey-approach.js?v=access-inventory';
-import { addWhelanLotEndpoints } from './whelan-lot.js?v=access-inventory';
-import { addWhelanEntranceRoute } from './whelan-frontage.js';
-import { addMbongiRoutes } from './mbongi-approach.js';
-import { addFoundersRoutes } from './founders-quad.js?v=west-doors';
+import { addRainsEntrance } from './rains-frontages.js?v=b6a';
+import { addLionsDenWalk } from './lions-den-court.js?v=b6a';
+import { applyLairPatioAccess } from './malone-lair-patio.js?v=b6a';
+import { addFoleyAnnexApproach } from './foley-annex.js?v=b6a';
+import { applyArcOfTimeSurvey } from './campus-arc-of-time.js?v=b6a';
+import { addHannonCourtRoutes } from './life-sciences-court.js?v=b6a';
+import { addEastHallNorthWalk } from './east-hall-exterior.js?v=b6a';
+import { addDoolanStairApproaches } from './site-details.js?v=b6a';
+import { addRecordedApproaches, addRecordedWalks } from './recorded-walks.js?v=b6a';
+import { addDrollingerEndpoints, classifyDrollingerStair } from './drollinger-parking.js?v=b6a';
+import { applyLeVeckeProfiles } from './campus-bridge.js?v=b6a';
+import { addCollinsCenterStop } from './leavey-center-approaches.js?v=b6a';
+import { addGerstenCoveredWalk } from './campus-athletic-court.js?v=b6a';
+import { addUniversityForecourtWalk, scopeUniversityGarageRoads } from './campus-university-hall.js?v=b6a';
+import { addUniversityFlagpoleEndpoint } from './campus-university-terrace.js?v=b6a';
+import { addMcCarthyEntryRoute } from './mccarthy-frontage.js?v=b6a';
+import { addFitzpatrickApproach } from './communication-arts-entries.js?v=b6a';
+import { addMcKayQuadWalk } from './campus-south-housing.js?v=b6a';
+import { addNativeMeadowRoutes } from './campus-native-meadows.js?v=b6a';
+import { addEastAnnexAisleEndpoint } from './campus-eastern-aisle.js?v=b6a';
+import { addJesuitCommonsPath } from './jesuit-community.js?v=b6a';
+import { addSpiritMarkRoute } from './campus-spirit-mark.js?v=b6a';
+import { addFitzpatrickPassage } from './fitzpatrick-frontages.js?v=b6a';
+import { addStRobertsEastApproach, addStRobertsSouthApproach, setMaloneWestEntrance } from './campus-central-buildings.js?v=b6a';
+import { addLeaveyEastStairRoute } from './leavey-east-stairs.js?v=b6a';
+import { addSunkenGardenRoutes } from './sunken-garden-steps.js?v=b6a';
+import { addLeaveyPlazaEndpoint } from './campus-leavey.js?v=b6a';
+import { addFiatGardenStop, addXavierEntryPath } from './campus-bluff-site.js?v=b6a';
+import { addChapelFrontWalk, addChapelWestEndpoint, applyChapelSurvey } from './campus-chapel.js?v=b6a';
+import { addLawtonRoutes } from './campus-lawton-approach.js?v=b6a';
+import { addDelReyRoutes } from './del-rey-approach.js?v=b6a';
+import { addWhelanLotEndpoints } from './whelan-lot.js?v=b6a';
+import { addWhelanEntranceRoute } from './whelan-frontage.js?v=b6a';
+import { addMbongiRoutes } from './mbongi-approach.js?v=b6a';
+import { addFoundersRoutes } from './founders-quad.js?v=b6a';
 
 // Mapped sidewalk nodes that a measured kerb reached, set back to the middle of the sidewalk. IDs and the mapped position are kept.
 function alignMappedWalks(data, record) {
@@ -134,7 +135,9 @@ export function prepareCampusAccess(data, sites, transport) {
   addDoolanStairApproaches(data,sites?.engineering_quad?.doolan_access);
   addEastHallNorthWalk(data,sites?.central?.buildings?.['way/420829708']?.north_court);
   const outdoorPassages = [sites?.pereira_passage && { ...sites.pereira_passage, label: 'Pereira Hall · covered passage' },
-    sites?.pereira_passage?.south_passage, fitzpatrick?.through_walk,sites?.forecourt?.entry?.covered_portico].filter(Boolean);
+    sites?.pereira_passage?.south_passage, fitzpatrick?.through_walk,sites?.forecourt?.entry?.covered_portico,
+    ...Object.entries(sites?.infill?.buildings ?? {}).filter(([, { kind }]) => kind === 'passage').map(([building_id, { name: label }]) =>
+      ({ building_id, label, clearance_boundary_xz_m: data.buildings.find(({ id }) => id === building_id).footprint_xz_m }))].filter(Boolean);
   addStRobertsEastApproach(data,sites?.central?.buildings?.['way/420829717']?.east_entry);
   addStRobertsSouthApproach(data,sites?.central?.buildings?.['way/420829717']?.lawn_entry);
   addLeaveyEastStairRoute(data, sites?.leavey?.landscape?.east_stair_walk);
@@ -146,6 +149,8 @@ export function prepareCampusAccess(data, sites, transport) {
   addChapelFrontWalk(data, sites?.forecourt);
   alignOutdoorWalkStops(data, sites?.walk_boundary_adjustments);
   addWhelanEntranceRoute(data,sites?.north_quad?.buildings?.['way/420829721']?.whelan_frontage);
+  addRecordedWalks(data, sites?.recorded_walks);
+  addRecordedApproaches(data, sites?.recorded_approaches);
   if (transport) applyTransportRegister(data, transport, sites);
   return {
     hannonCourt, arcOfTime, foleyFrontage, malone, lawton, palmApproach, palmEast, delRey, founders,

@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js';
+import { tintRing } from './campus-fields.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js';
-import { chainLinkFinish } from './campus-eastern-aisle.js?v=chain-link-finish';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { chainLinkFinish } from './campus-eastern-aisle.js?v=b6a';
 import { signLettering } from './campus-sign-lettering.js';
 
 const shape = new THREE.BoxGeometry();
@@ -278,10 +278,8 @@ function workshopFace(group,spec,ground,top) {
   if (spec.kind==='craft') {
     for (const x of spec.canopy_x_m) {
       const y=ground(x,spec.south_z_m);
-      box(group,'Craft Shops · sheltered workshop bay',panel,[x,y+2.53,spec.south_z_m+1.39],[2.95,.15,2.72]);
+      box(group,'Craft Shops · roof bay over the door',panel,[x,y+2.72,spec.south_z_m-1.55],[3.4,.75,2.7]);
       box(group,'Craft Shops · workshop door',metal,[x,y+1.16,spec.south_z_m+.09],[2.34,2.28,.16]);
-      for (const dx of [-1.35,1.35]) box(group,'Craft Shops · canopy post',metal,
-        [x+dx,y+1.28,spec.south_z_m+2.59],[.093,2.56,.103]);
     }
     for (let x=9.13;x<44.07;x+=.66) box(group,'Craft Shops · north corrugated seams',textureJoints,
       [x,1.27,spec.north_z_m-.045],[.028,2.54,.048]);

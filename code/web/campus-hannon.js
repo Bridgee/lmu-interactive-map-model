@@ -185,12 +185,19 @@ export function buildHannonFacade(feature, settings, groundHeight, terrain, base
   const recess = settings.entry_recess.ground_outline_xz_m;
   const gradeAt = (x, z) => terrain ? terrain.heightAt(x, z) - base : 0;
   // A glazed front between two points of the ground floor, dark frames about every 1.3 m
-  function storefront(a, b, material = glass, spacing = 1.3) {
+  function storefront(a, b, material = glass, spacing = 1.3, name = '') {
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / length, dz = (b[1] - a[1]) / length;
     const yaw = -Math.atan2(dz, dx), nx = -dz, nz = dx, count = Math.max(1, Math.round(length / spacing));
     const low = Math.min(gradeAt(a[0] + nx, a[1] + nz), gradeAt(b[0] + nx, b[1] + nz)) - 0.05, high = groundHeight - 0.34;
     const at = (material, metres, y, w, h, d, out) => box(material, a[0] + dx * metres + nx * out, y, a[1] + dz * metres + nz * out, w, h, d, yaw);
-    at(material, length / 2, (low + high) / 2, length, high - low, 0.06, 0.05);
+    if (name) {
+      const doors = new THREE.Mesh(boxGeometry, material);
+      doors.position.set((a[0] + b[0]) / 2 + nx * 0.05, (low + high) / 2, (a[1] + b[1]) / 2 + nz * 0.05);
+      doors.scale.set(length, high - low, 0.06);
+      doors.rotation.y = yaw;
+      doors.name = name;
+      group.add(doors);
+    } else at(material, length / 2, (low + high) / 2, length, high - low, 0.06, 0.05);
     for (let k = 0; k <= count; k++) at(frame, k * length / count, (low + high) / 2, 0.075, high - low, 0.14, 0.08);
     for (const y of [low + 0.16, high - 0.04]) at(frame, length / 2, y, length, 0.08, 0.13, 0.08);
   }
@@ -198,9 +205,9 @@ export function buildHannonFacade(feature, settings, groundHeight, terrain, base
   const { replace_vertex_range: [open, close] } = settings.entry_recess;
   for (let i = first; i < open - 1; i++) storefront(...facing(lower[i], lower[i + 1]));
   for (let i = open + recess.length; i < lower.length - 1; i++) storefront(...facing(lower[i], lower[i + 1]));
-  storefront([doorX - width / 2, doorZ], [doorX + width / 2, doorZ], glass, width / 4);
+  storefront([doorX - width / 2, doorZ], [doorX + width / 2, doorZ], glass, width / 4, 'Hannon Library · main entrance doors');
   const { xz_m: [sideX, sideZ], width_m: sideWidth } = settings.side_door;
-  storefront([sideX - sideWidth / 2, sideZ], [sideX + sideWidth / 2, sideZ], glass, sideWidth / 2);
+  storefront([sideX - sideWidth / 2, sideZ], [sideX + sideWidth / 2, sideZ], glass, sideWidth / 2, 'Hannon Library · glazed side door');
   // Pale stone on the west side of the recess, laid in level courses, with its end facing the lawn
   const [front, back] = recess, wallLow = gradeAt(front[0] + 1, front[1]) - 0.1, wallTall = groundHeight - wallLow;
   box(stone, front[0] - 0.55, wallLow + wallTall / 2, (front[1] + back[1]) / 2, 1.3, wallTall, front[1] - back[1] + 0.3);

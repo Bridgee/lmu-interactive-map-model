@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=lot-g-surface';
-import { addTrees } from './landscape.js?v=quality';
-import { drapedStrip } from './campus-terrain.js';
+import { tintRing } from './campus-fields.js?v=b6a';
+import { addTrees } from './landscape.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { signLettering } from './campus-sign-lettering.js';
 
 const material = (color, roughness = .92) => new THREE.MeshStandardMaterial({color, roughness, side: THREE.DoubleSide});

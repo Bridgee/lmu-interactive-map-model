@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js';
+import { tintRing } from './campus-fields.js?v=b6a';
 import { setGroundUV,groundMaterial } from './campus-ground-material.js';
-import { buildGardenGrasses } from './interfaith-garden.js?v=gersten-service';
+import { buildGardenGrasses } from './interfaith-garden.js?v=b6a';
 
 const std=(color,roughness=.85,side=THREE.FrontSide)=>new THREE.MeshStandardMaterial({color,roughness,side});
 const light=std(0xd9d7c9);

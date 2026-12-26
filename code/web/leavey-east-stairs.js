@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { tintRing } from './campus-fields.js';
-import { addTrees } from './landscape.js?v=quality';
-import { buildGardenGrasses } from './interfaith-garden.js';
+import { tintRing } from './campus-fields.js?v=b6a';
+import { addTrees } from './landscape.js?v=b6a';
+import { buildGardenGrasses } from './interfaith-garden.js?v=b6a';
 import { buildMappedStairs } from './campus-stairs.js';
 
 function stairsFrame([a,b]) {

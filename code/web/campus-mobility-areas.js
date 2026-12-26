@@ -1,6 +1,6 @@
-import { areaSwitch, keepAboveGround, travelAreaFeatureId, travelAreaLayerId } from './campus-map-layers.js';
+import { areaSwitch, keepAboveGround, travelAreaFeatureId, travelAreaLayerId } from './campus-map-layers.js?v=b6a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js?v=ground-extent-2';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 
 const PALETTES = {
   walk: { fill: 0x2c8278, line: 0x195d55 },

@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 
 export const parkingStallLayerId = 'parking-stalls';
 

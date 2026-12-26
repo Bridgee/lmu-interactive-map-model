@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { tintRing } from './campus-fields.js';
-import { addTrees } from './landscape.js?v=quality';
+import { tintRing } from './campus-fields.js?v=b6a';
+import { addTrees } from './landscape.js?v=b6a';
 
 function lineFrame(path) {
   const distance=[0];

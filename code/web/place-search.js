@@ -1,4 +1,4 @@
-import { sheaPlace } from './campus-shea-terrace.js?v=shea-terrace-detail';
+import { sheaPlace } from './campus-shea-terrace.js?v=b6a';
 const PLACE_DETAILS = {
   'way/420831421': {
     name: 'Xavier Hall',
@@ -50,9 +50,15 @@ const PLACE_DETAILS = {
     officialUrl: 'https://www.lmu.edu/resources/campusmaps/interactivewestchestercampusmap/',
   },
   'way/1077824464': {
-    name: 'Central Plant',
-    summary: 'The concrete service frontage joins the east side of the Hilton complex. The roof tiers follow USGS B23.',
-    aliases: ['Facilities Management Central Plant'],
+    name: 'Hilton Center passage',
+    summary: 'Covered passage between the two parts of the Hilton Center, with a glazed vault, a stair and a bridge at the north end. Opening hours are not known.',
+    aliases: ['Hilton atrium', 'Hilton breezeway'],
+    officialUrl: 'https://www.lmu.edu/resources/campusmaps/interactivewestchestercampusmap/',
+  },
+  'way/1077824463': {
+    name: 'Central Plant · Hilton Center east wing',
+    summary: 'Three service doors on Ignatian Circle lead to the Central Plant, in the east wing of the Hilton Center.',
+    aliases: ['Central Plant', 'Facilities Management Central Plant'],
     officialUrl: 'https://admin.lmu.edu/fmp/howweoperate/',
   },
   'way/420830528': {

@@ -1,13 +1,13 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildLifeSciencesNorth } from './life-sciences-north.js?v=b5m';
-import { buildLifeSciencesAccess } from './life-sciences-access.js?v=b5m';
-import { buildLifeSciencesPrefunction } from './life-sciences-prefunction.js?v=b5m';
-import { buildLifeSciencesSouth } from './life-sciences-south.js?v=b5m';
-import { clipSegment } from './model.js?v=b5m';
-import { drapeDetail, drapedStrip } from './campus-terrain.js?v=ground-extent-2';
+import { buildLifeSciencesNorth } from './life-sciences-north.js?v=b6a';
+import { buildLifeSciencesAccess } from './life-sciences-access.js?v=b6a';
+import { buildLifeSciencesPrefunction } from './life-sciences-prefunction.js?v=b6a';
+import { buildLifeSciencesSouth } from './life-sciences-south.js?v=b6a';
+import { clipSegment } from './model.js?v=b6a';
+import { drapeDetail, drapedStrip } from './campus-terrain.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { signLettering } from './campus-sign-lettering.js';
-import { buildEngineeringFrontages } from './engineering-frontages.js';
+import { buildEngineeringFrontages } from './engineering-frontages.js?v=b6a';
 
 const boxGeometry = new THREE.BoxGeometry(1, 1, 1);
 

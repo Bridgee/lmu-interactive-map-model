@@ -1,14 +1,14 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js';
+import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b6a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js?v=ground-extent-2';
-import { buildAthleticCourt } from './campus-athletic-court.js?v=gersten-covered-court';
-import { buildBurnsPool } from './campus-pool.js?v=pool-deck';
-import { buildStadiumPlaza } from './campus-stadium-plaza.js';
-import { tintRing } from './campus-fields.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { buildAthleticCourt } from './campus-athletic-court.js?v=b6a';
+import { buildBurnsPool } from './campus-pool.js?v=b6a';
+import { buildStadiumPlaza } from './campus-stadium-plaza.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { buildTennisCenter } from './campus-tennis.js?v=tennis-center';
+import { buildTennisCenter } from './campus-tennis.js?v=b6a';
 import { signLettering } from './campus-sign-lettering.js';
-import { buildGerstenServiceFrontage } from './gersten-service-frontage.js?v=gersten-service';
+import { buildGerstenServiceFrontage } from './gersten-service-frontage.js?v=b6a';
 
 const material = (color, roughness = 0.88) => new THREE.MeshStandardMaterial({
   color, roughness, side: THREE.DoubleSide,
@@ -38,7 +38,8 @@ function roofY(z, start, end, crest, rise) {
   return crest - rise * cross ** 2;
 }
 
-function vault(group, { bounds: [x0, z0, x1, z1], peak, rise, axis, finish, name, wallsFrom }) {
+// crestAt: where across the roof its highest line runs, .5 in the middle. falls: how far each side drops. wallsTo: the wall under the high side of an overhanging roof
+function vault(group, { bounds: [x0, z0, x1, z1], peak, rise, axis, finish, name, wallsFrom, crestAt = .5, falls = [rise, rise], wallsTo }) {
   const acrossX = axis === 'z';
   const [low, high] = acrossX ? [x0, x1] : [z0, z1];
   const [first, last] = acrossX ? [z0, z1] : [x0, x1];
@@ -46,22 +47,25 @@ function vault(group, { bounds: [x0, z0, x1, z1], peak, rise, axis, finish, name
   const trim = [];
   const tri = (target, a, b, c, d) => target.push(...a, ...b, ...c, ...c, ...b, ...d);
   const point = (along, across, y) => acrossX ? [across, y, along] : [along, y, across];
-  const eave = peak - rise;
-  const thick = 0.18;
+  const thick = 0.18, wallEnd = wallsTo ?? high;
+  const roofAt = (v) => {
+    const t = (v - low) / (high - low);
+    return peak - (t < crestAt ? falls[0] * ((crestAt - t) / crestAt) ** 2 : falls[1] * ((t - crestAt) / (1 - crestAt)) ** 2);
+  };
   for (let index = 0; index < 12; index++) {
     const a = THREE.MathUtils.lerp(low, high, index / 12);
     const b = THREE.MathUtils.lerp(low, high, (index + 1) / 12);
-    const ca = roofY(a, low, high, peak, rise);
-    const cb = roofY(b, low, high, peak, rise);
+    const ca = roofAt(a);
+    const cb = roofAt(b);
     tri(positions, point(first, a, ca), point(last, a, ca), point(first, b, cb), point(last, b, cb));
     for (const end of [first, last]) {
-      const lowerA = wallsFrom === undefined ? ca - thick : wallsFrom;
-      const lowerB = wallsFrom === undefined ? cb - thick : wallsFrom;
+      const lowerA = wallsFrom === undefined || b > wallEnd + .01 ? ca - thick : wallsFrom;
+      const lowerB = wallsFrom === undefined || b > wallEnd + .01 ? cb - thick : wallsFrom;
       tri(trim, point(end, a, ca), point(end, b, cb), point(end, a, lowerA), point(end, b, lowerB));
     }
   }
-  for (const edge of [low, high]) {
-    const bottom = wallsFrom ?? eave - thick;
+  for (const edge of wallEnd === high ? [low, high] : [low, wallEnd, high]) {
+    const eave = roofAt(edge), bottom = edge > wallEnd ? eave - thick : wallsFrom ?? eave - thick;
     tri(trim, point(first, edge, eave), point(last, edge, eave),
       point(first, edge, bottom), point(last, edge, bottom));
   }
@@ -178,8 +182,8 @@ function gerstenSouthClerestory(group, shell, eave) {
 
 function gerstenParts(group, spec, height) {
   const [x0, z0, x1, z1] = spec.arena_bounds_xz_m;
-  const crest = height;
-  const rise = 0.68;
+  const crest = spec.crest_m ?? height;
+  const rise = spec.rise_m ?? 0.68;
   const shell = spec.shell_height_m;
   addBox(group, 'Taller arena bowl', concrete, [x0, z0, x1, z1], shell - 0.1, crest - rise - shell + 0.1);
   vault(group, { bounds: [x0, z0, x1, z1], peak: crest, rise, axis: 'x', finish: fascia, name: 'Gersten main curved roof' });
@@ -383,11 +387,20 @@ function burnsParts(group, spec) {
   const shell = spec.shell_height_m;
   for (const band of spec.roof_bands) {
     vault(group, { bounds: band.bounds_xz_m, peak: band.crest_m, rise: band.rise_m, axis: 'z',
-      finish: band.finish === 'red' ? redRoof : paleRoof, wallsFrom: shell - 0.05, name: band.label });
+      finish: band.finish === 'red' ? redRoof : paleRoof, wallsFrom: shell - 0.05, name: band.label,
+      crestAt: band.crest_at, falls: band.falls_m, wallsTo: band.wall_x_m });
+  }
+  // Flat roofs between and beside the vaults, each to its height in the lidar
+  for (const { label, ring_xz_m: ring, top_m: top } of spec.flat_roofs ?? []) {
+    const block = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z))),
+      { depth: top - shell + .1, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, shell - .1, 0), [paleRoof, concrete]);
+    block.name = label;
+    block.castShadow = block.receiveShadow = true;
+    group.add(block);
   }
   if (spec.west_entry) burnsWestGlazing(group, spec.west_entry);
   const poolFacing = spec.roof_bands.at(-1);
-  const [, front, east, back] = poolFacing.bounds_xz_m;
+  const [, front, eaves, back] = poolFacing.bounds_xz_m, east = poolFacing.wall_x_m ?? eaves;
   const translucence = material(0xc7cfd0, 0.51);
   for (let panel = 0; panel < 5; panel++) {
     const dz = (back - front - 3.0) / 5;
@@ -446,9 +459,12 @@ function lionsParts(group, spec) {
       }
     }
   }
+  // The wing reaches the outline of the building on its south side
+  const southFace = (x) => THREE.MathUtils.lerp(267.154, 268.031, (x + 150.044) / 27.947);
+  if (spec.east_annex) addBox(group, 'Lions Athletic Center · east annex', concrete, spec.east_annex.bounds_xz_m, spec.shell_height_m - .1, spec.east_annex.top_m - spec.shell_height_m + .1);
   for (const x of spec.classroom_windows_x_m) {
-    addBox(group, 'Sullivan-facing classroom glazing', glazing, [x - 0.73, east[3] - 0.07,
-      x + 0.73, east[3] + 0.18], 4.35, 1.55);
+    addBox(group, 'Sullivan-facing classroom glazing', glazing, [x - 0.73, southFace(x) - 0.07,
+      x + 0.73, southFace(x) + 0.10], 4.35, 1.55);
   }
   const sash = material(0x585955, .54);
   const trim = material(0x744c41, .83);

@@ -1023,6 +1023,7 @@ main { max-width: 1920px; }
 #map-layers .layer-group legend + * { clear: both; }
 #map-layers .layer-group > label { margin-left: 22px; }
 #map-layers .layer-group > .field-note { margin: 4px 0 4px 22px; }
+.shuttle-times { white-space: pre-line; }
 #map-layers #area-controls { margin: 6px 0 0 22px; }
 .sign-key { display: inline-flex; flex: 0 0 16px; }
 .sign-key canvas { width: 16px; height: 16px; }

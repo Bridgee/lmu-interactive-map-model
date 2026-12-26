@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js?v=ground-extent-2';
-import { laneLayerId } from './campus-map-layers.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { laneLayerId } from './campus-map-layers.js?v=b6a';
 
 // One line per lane, a layer of its own above the corridors. A darker line has a
 // sourced lane count, a paler one an assumed count.

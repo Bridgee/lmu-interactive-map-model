@@ -1,28 +1,30 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { campusTerrain } from './campus-terrain.js?v=ground-extent-2';
-import { gradeDrollingerDeck } from './campus-fields.js?v=rains-crossing-surfaces';
-import { drollingerFieldAccess, drollingerGarageGrade, drollingerPortalPavement } from './drollinger-parking.js?v=b3n';
-import { buildLeaveyApproach } from './campus-bridge.js?v=levecke-landing';
-import { gradeLincolnServiceRamp } from './campus-lincoln-entry.js?v=levecke-deck';
-import { universityGarageGrade, universityGarageProfiles } from './campus-university-hall.js?v=b3g';
-import { universityFlagpoleTerrace } from './campus-university-terrace.js?v=walk-junctions';
-import { pereiraAnnexWalkProfile } from './campus-facilities.js?v=pereira-annex-rear';
-import { peaceGardenTerrainControls, peaceGardenWalkSurfaces } from './interfaith-garden.js?v=measured-approach';
-import { leaveyEastStairGroundControls } from './leavey-east-stairs.js';
-import { whelanEntryPavement } from './whelan-frontage.js';
-import { robertsNorthPavement, robertsNorthTerrainControls } from './st-roberts-north-link.js?v=walk-junctions';
-import { sunkenGardenTerrainControls, sunkenGardenWalkProfiles } from './sunken-garden-steps.js?v=sunken-garden-paving';
+import { campusTerrain } from './campus-terrain.js?v=b6a';
+import { gradeDrollingerDeck } from './campus-fields.js?v=b6a';
+import { gradeDelReyTerrace } from './del-rey-approach.js?v=b6a';
+import { recordedWalkProfiles } from './recorded-walks.js?v=b6a';
+import { drollingerFieldAccess, drollingerGarageGrade, drollingerPortalPavement } from './drollinger-parking.js?v=b6a';
+import { buildLeaveyApproach } from './campus-bridge.js?v=b6a';
+import { gradeLincolnServiceRamp } from './campus-lincoln-entry.js?v=b6a';
+import { universityGarageGrade, universityGarageProfiles } from './campus-university-hall.js?v=b6a';
+import { universityFlagpoleTerrace } from './campus-university-terrace.js?v=b6a';
+import { pereiraAnnexWalkProfile } from './campus-facilities.js?v=b6a';
+import { peaceGardenTerrainControls, peaceGardenWalkSurfaces } from './interfaith-garden.js?v=b6a';
+import { leaveyEastStairGroundControls } from './leavey-east-stairs.js?v=b6a';
+import { whelanEntryPavement } from './whelan-frontage.js?v=b6a';
+import { robertsNorthPavement, robertsNorthTerrainControls } from './st-roberts-north-link.js?v=b6a';
+import { sunkenGardenTerrainControls, sunkenGardenWalkProfiles } from './sunken-garden-steps.js?v=b6a';
 import { gradeBoveTerrace } from './bove-terrace.js';
-import { gradeWestReturns } from './campus-perimeter.js?v=b3r';
-import { gradeSheaTerrace } from './campus-shea-terrace.js?v=shea-terrace-detail';
-import { gradeEastAnnexAisle } from './campus-eastern-aisle.js?v=east-annex-aisle';
-import { gradeHannonCourt } from './life-sciences-court.js?v=b5m';
-import { gradeRainsRoadside } from './rains-frontages.js?v=rains-2025';
-import { gradeArcOfTimeStair } from './campus-arc-of-time.js?v=b5m';
-import { chapelFrontProfiles, chapelWestRampProfile } from './campus-chapel.js?v=chapel-portico';
-import { FOUNDERS_COURT_LIFT } from './founders-quad.js?v=west-doors';
-import { maloneTerraceRampProfile } from './malone-terrace-ramp.js';
-import { MALONE_WEST_APRON_LIFT } from './campus-central-buildings.js?v=malone-west-entrance';
+import { gradeWestReturns } from './campus-perimeter.js?v=b6a';
+import { gradeSheaTerrace } from './campus-shea-terrace.js?v=b6a';
+import { gradeEastAnnexAisle } from './campus-eastern-aisle.js?v=b6a';
+import { gradeHannonCourt } from './life-sciences-court.js?v=b6a';
+import { gradeRainsRoadside } from './rains-frontages.js?v=b6a';
+import { gradeArcOfTimeStair } from './campus-arc-of-time.js?v=b6a';
+import { chapelFrontProfiles, chapelWestRampProfile } from './campus-chapel.js?v=b6a';
+import { FOUNDERS_COURT_LIFT } from './founders-quad.js?v=b6a';
+import { maloneTerraceRampProfile } from './malone-terrace-ramp.js?v=b6a';
+import { MALONE_WEST_APRON_LIFT } from './campus-central-buildings.js?v=b6a';
 import { roadGrades } from './road-grades.js';
 
 function gradeSurveyedPaths(surveys, datum) {
@@ -93,6 +95,7 @@ export function buildWestchesterTerrain(data, terrainSource, terrainPatchSource,
   const sheaGrade = gradeSheaTerrace(sheaBuilding?.footprint_xz_m, sites?.shea_terrace, terrainSource?.reference_elevation_m);
   const boveGrade = gradeBoveTerrace(sites?.public_art?.nine_muses?.terrace, terrainSource.reference_elevation_m);
   const eastAisleGrade = gradeEastAnnexAisle(sites?.east_annex_aisle, terrainSource?.reference_elevation_m);
+  const delReyGrade = gradeDelReyTerrace(sites?.north_quad?.del_rey_approach, terrainSource?.reference_elevation_m);
   const hannonCourt = sites?.academic_core?.hannon_court;
   const arcOfTime = sites?.academic_core?.arc_of_time;
   const hannonCourtGrade = gradeHannonCourt(hannonCourt,terrainSource?.reference_elevation_m);
@@ -108,6 +111,7 @@ export function buildWestchesterTerrain(data, terrainSource, terrainPatchSource,
     const rainsGrade = rainsRoadside?.(x,z,westCampus) ?? westCampus;
     const westEntry = lincolnGrade?.(x, z, rainsGrade) ?? rainsGrade;
     const graded = gradeGarage(x,z,gradeDeck(x,z,universityGrade(x,z,westEntry)));
+    if (delReyGrade && x > -30 && x < 40 && z > -350 && z < -280) return delReyGrade(x,z,graded);
     if (eastAisleGrade && x > 51.8 && z > -139 && z < -17.7) return eastAisleGrade(x,z,graded);
     const arrivalGrade = flagpoleTerrace?.grade(x,z,graded) ?? graded;
     const terraceGrade = westReturns(x,z,sheaGrade?.(x,z,arrivalGrade) ?? arrivalGrade);
@@ -158,5 +162,6 @@ export function buildWestchesterTerrain(data, terrainSource, terrainPatchSource,
       width: way.width_m,
     });
   }
+  for (const [id, profile] of recordedWalkProfiles(sites?.recorded_walks, terrain.referenceElevation)) pavementProfiles.set(id, profile);
   return { terrain, leaveyApproach, pavementProfiles, flagpoleTerrace };
 }

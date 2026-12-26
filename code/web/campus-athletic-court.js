@@ -1,10 +1,10 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js';
-import { tintRing } from './campus-fields.js?v=burns-aquatics';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildMappedStairs } from './campus-stairs.js';
-import { addTrees } from './landscape.js?v=quality';
+import { addTrees } from './landscape.js?v=b6a';
 
 const paint = (color, roughness = .85) => new THREE.MeshStandardMaterial({ color, roughness, side: THREE.DoubleSide });
 const beam = paint(0xd3d0c8);

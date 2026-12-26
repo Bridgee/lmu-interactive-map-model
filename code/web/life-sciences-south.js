@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { box, round, finish, partsFor } from './life-sciences-parts.js?v=b5m';
-import { canopyAt, dots } from './life-sciences-north.js?v=b5m';
+import { canopyAt, dots } from './life-sciences-north.js?v=b6a';
 
 // Courtyard, south and west faces of the Life Sciences Building. Wall lines, stair, balcony, canopy and roof enclosure are
 // read from USGS B23 lidar, the look from photographs of 2015 to 2022. Mullion rhythm and panel joints are schematic.

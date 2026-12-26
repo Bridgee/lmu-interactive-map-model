@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);
 const material = (color, roughness = 0.91) => new THREE.MeshStandardMaterial({ color, roughness });
@@ -64,7 +64,8 @@ function within(x, z, ring) {
 }
 
 function addPalmBay(panel, bay) {
-  const { t, length, bayWidth, floor, cap, localGround, rows, flush, end } = bay;
+  const { t, length, bayWidth, floor, cap, localGround, rows, flush, end, tan, door } = bay;
+  const pier = tan ? palmBase : palmPier, spandrel = tan ? palmBase : palmSpandrel;
   if (cap - localGround < 1.5) return;
   const height = cap - floor;
   const firstFloor = floor + height / rows;
@@ -80,7 +81,7 @@ function addPalmBay(panel, bay) {
   const baseCap = cap - .15;
   const minimum = Math.max(floor + .12, localGround - .05, localGround + baseHeight);
   for (const side of [-1, 1]) {
-    panel(palmPier, t + side * (recess + revealSide) / (2 * length),
+    panel(pier, t + side * (recess + revealSide) / (2 * length),
       (minimum + baseCap) / 2, revealSide + .004, baseCap - minimum, .21, revealOffset);
   }
   panel(palmPier, t, cap - .075, bayWidth + .012, .15, .30, revealOffset);
@@ -92,14 +93,18 @@ function addPalmBay(panel, bay) {
     const sill = center - glassHeight / 2;
     if (sill < localGround + .18) continue;
     const head = center + glassHeight / 2;
+    if (door && row === 0) {   // recorded-entrances.js draws the doors on this wall
+      panel(palmBase, t, (localGround + floor + storey) / 2, bayWidth, floor + storey - localGround, .2, .1);
+      continue;
+    }
     const bandTop = row === rows - 1 ? baseCap : floor + (row + 1) * storey;
     const bandFoot = row === 0 ? Math.max(localGround, floor + .085) : floor + row * storey;
-    const bottomFinish = !row && flush ? palmBase : palmPier;
+    const bottomFinish = !row && flush ? palmBase : pier;
     if (sill - bandFoot > .015) {
       panel(bottomFinish, t, (sill + bandFoot) / 2, recess, sill - bandFoot, .135, revealOffset - .026);
     }
     if (bandTop - head > .015) {
-      panel(palmSpandrel, t, (bandTop + head) / 2, recess, bandTop - head, .12, revealOffset - .054);
+      panel(spandrel, t, (bandTop + head) / 2, recess, bandTop - head, .12, revealOffset - .054);
     }
     panel(palmReveal, t, center, recess, glassHeight + .015, .10, .115);
     panel(frame, t, center, glassWidth + .09, glassHeight + .04, .055, .173);
@@ -183,6 +188,8 @@ function addHousingFacade(group, feature, layout, base, terrain, y) {
         addPalmBay(panel, {
           t, length, bayWidth, floor, cap, localGround, rows,
           flush: recessedReturn, end: bayCount === 1,
+          tan: layout.tan_walls?.some((wall) => wall.segment === i - 1 && t * length > (wall.from_m ?? 0) && t * length < (wall.to_m ?? length)),
+          door: layout.door_walls?.some((wall) => wall.segment === i - 1 && (t + .5 / bayCount) * length > wall.from_m + .2 && (t - .5 / bayCount) * length < wall.to_m - .2),
         });
         continue;
       }
@@ -270,7 +277,7 @@ function addPalmNorthStair(group, terrain, base, spec) {
     }
     for (const [z,y] of [[north + spec.landing_depth_m/2,level + rise],[south - spec.landing_depth_m/2,level + 2*rise]]) {
       addBox(stair, frame, center, y - .13, z, east-west, .25, spec.landing_depth_m);
-      addBox(stair, metal, east-.055, y + .45, z, .07, .90, spec.landing_depth_m);
+      addBox(stair, metal, spec.open_side === 'west' ? west+.055 : east-.055, y + .45, z, .07, .90, spec.landing_depth_m);
     }
   }
   const screenFinish = material(0x65676a);
@@ -279,7 +286,7 @@ function addPalmNorthStair(group, terrain, base, spec) {
     addBox(stair, screenFinish, center, height + .50, south - .13, east-west, 1.0, .105);
   }
   const fullRise = spec.storeys * spec.storey_rise_m;
-  for (const z of [north+.07,south-.10]) addBox(stair, frame, east-.06, start + fullRise/2, z, .14, fullRise, .13);
+  for (const z of [north+.07,south-.10]) addBox(stair, frame, spec.open_side === 'west' ? west+.06 : east-.06, start + fullRise/2, z, .14, fullRise, .13);
   group.add(stair);
 }
 
@@ -311,7 +318,7 @@ function addDohenyTower(group, terrain, base, tower, highest, y) {
   const entranceX = -5.48;
   const entranceGround = terrain.heightAt(entranceX, z) - base;
   addBox(pavilion, frame, entranceX, entranceGround + 1.49, z, 0.12, 2.69, 1.92);
-  addBox(pavilion, window, entranceX - 0.062, entranceGround + 1.54, z, 0.075, 2.41, 1.69);
+  addBox(pavilion, window, entranceX - 0.062, entranceGround + 1.54, z, 0.075, 2.41, 1.69).name = 'Doheny Hall · west entrance doors';
   addBox(pavilion, cream, entranceX - 0.103, entranceGround + 1.55, z, 0.035, 2.42, 0.075);
   addBox(pavilion, frame, entranceX - .11, entranceGround + 2.23, z, .043, .065, 1.70);
   addBox(pavilion, cream, entranceX - .18, entranceGround + 3.03, z, .31, .14, 2.15);
@@ -370,7 +377,7 @@ export function buildEastBuilding(feature, layout, terrain, base, foundation, ex
   if (layout.kind !== 'engineering-roof') addHousingFacade(group, feature, layout, base, terrain, y);
   for (const slope of layout.tile_roofs ?? []) addTileRoof(group, slope, y);
   if (layout.tower) addDohenyTower(group, terrain, base, layout.tower, top, y);
-  if (layout.exterior_stair) addPalmNorthStair(group, terrain, base, layout.exterior_stair);
+  for (const stair of [layout.exterior_stair, layout.second_stair]) if (stair) addPalmNorthStair(group, terrain, base, stair);
   const color = layout.kind === 'doheny' ? 0xe9e5da : layout.kind === 'palm' ? 0xe8e2d5 : 0xe5e6e1;
   return { geometry: mergeBuildingSolids(solids), group, top, color };
 }

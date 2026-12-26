@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { signLettering } from './campus-sign-lettering.js';
-import { addTrees } from './landscape.js?v=quality';
+import { addTrees } from './landscape.js?v=b6a';
 
 const cube = new THREE.BoxGeometry(1,1,1);
 const vent = new THREE.CylinderGeometry(1,1,1,14);

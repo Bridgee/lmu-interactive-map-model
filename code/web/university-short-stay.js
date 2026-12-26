@@ -1,7 +1,7 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js';
+import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b6a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { drapedStrip } from './campus-terrain.js';
-import { tintRing } from './campus-fields.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
+import { tintRing } from './campus-fields.js?v=b6a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { signLettering } from './campus-sign-lettering.js';
 

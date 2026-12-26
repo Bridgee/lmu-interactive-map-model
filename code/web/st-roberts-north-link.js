@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { mappedStairProfile,buildMappedStairs,walkCornerTriangle } from './campus-stairs.js?v=walk-junctions';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 
 const warmSlab=groundMaterial('concrete',0xc7baa2);
 const iron=new THREE.MeshStandardMaterial({color:0x666660,roughness:.61,metalness:.22});

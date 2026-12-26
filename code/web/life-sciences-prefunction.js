@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { gardenSoffit } from './life-sciences-garden.js?v=b5m';
+import { gardenSoffit } from './life-sciences-garden.js?v=b6a';
 import { partsFor } from './life-sciences-parts.js?v=b5m';
 
 const box = new THREE.BoxGeometry(1,1,1);

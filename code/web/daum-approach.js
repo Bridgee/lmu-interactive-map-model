@@ -1,9 +1,9 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js';
+import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b6a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { addSandVolleyball, tintRing } from './campus-fields.js?v=daum-approach';
-import { drapedStrip } from './campus-terrain.js';
+import { addSandVolleyball, tintRing } from './campus-fields.js?v=b6a';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { signLettering } from './campus-sign-lettering.js';
-import { addTrees } from './landscape.js?v=quality';
+import { addTrees } from './landscape.js?v=b6a';
 
 const finish = (color) => new THREE.MeshStandardMaterial({ color, roughness:.93, side:THREE.DoubleSide });
 const paleConcrete = finish(0xcac2b2);

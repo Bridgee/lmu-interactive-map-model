@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { drapedStrip } from './campus-terrain.js';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 
 const cube = new THREE.BoxGeometry(1, 1, 1);
 const wall = new THREE.MeshStandardMaterial({ color: 0xe6e1d5, roughness: .89 });

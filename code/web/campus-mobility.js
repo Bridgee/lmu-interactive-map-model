@@ -1,15 +1,15 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { regentsFanProfile } from './campus-central.js?v=regents-fan';
+import { regentsFanProfile } from './campus-central.js?v=b6a';
 import { mappedStairProfile } from './campus-stairs.js?v=garden-steps';
-import { drapedStrip } from './campus-terrain.js?v=ground-extent-2';
+import { drapedStrip } from './campus-terrain.js?v=b6a';
 import { campusNetwork, directedEdgeId, direction, hasModeledStairs, isOutdoorSegment } from './campus-routing.js?v=westchester-access';
-import { tintRing } from './campus-fields.js?v=lot-g-surface';
+import { tintRing } from './campus-fields.js?v=b6a';
 import { campusRoadScope } from './campus-road-scope.js';
-import { clipSegment } from './model.js?v=b5m';
+import { clipSegment } from './model.js?v=b6a';
 import { groundKind, groundMaterial, mappedGroundKind, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
-import { LAYER_CLEARANCE, corridorLayerId, keepAboveGround, trafficLayerId } from './campus-map-layers.js';
-import { drawLanes, laneMiddle } from './campus-lanes.js';
-import { buildElevatedWalks } from './campus-bridge.js?v=walk-junctions';
+import { LAYER_CLEARANCE, corridorLayerId, keepAboveGround, trafficLayerId } from './campus-map-layers.js?v=b6a';
+import { drawLanes, laneMiddle } from './campus-lanes.js?v=b6a';
+import { buildElevatedWalks } from './campus-bridge.js?v=b6a';
 
 const signTypes = {
   stop: { shape: 8, color: 0x9b3039, text: 'STOP', caption: 'Stop' },
@@ -28,6 +28,7 @@ const signTypes = {
   roundabout_rule: { shape: 24, color: 0x395c64, text: '↺', caption: 'Ring goes first' },
   right_hand: { shape: 24, color: 0x8a6a1f, text: '→', caption: 'No sign: first to arrive, then the right' },
   turn_order: { shape: 24, color: 0x8a6a1f, text: '↰', caption: 'No sign: turning traffic waits' },
+  shuttle_stop: { shape: 24, color: 0x96142d, text: 'BUS', caption: 'Shuttle stop' },
   traffic_sign: { shape: 4, color: 0x584f48, text: '!', caption: 'Mapped road sign' },
 };
 
@@ -136,7 +137,7 @@ export function makeControls(records, terrain, layerId = trafficLayerId) {
     pin.userData = { ...item, featureId: item.id, mapLayerId: layerId };
     const [x, z] = item.xz_m;
     pin.position.set(x, terrain.heightAt(x, z) + 0.63, z);
-    if (item.control === 'stop_line' || item.rule) pin.scale.setScalar(.6);
+    if (item.control === 'stop_line' || item.rule || item.calls) pin.scale.setScalar(.6);
     const yaw = item.modelSigns?.[0]?.heading_degrees ?? item.signal_approach?.yaw_deg;
     if (Number.isFinite(yaw)) {
       // Point the tab toward approaching traffic. Keep lettering north-up.

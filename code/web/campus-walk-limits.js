@@ -1,5 +1,5 @@
-import { maloneServiceExclusion } from './malone-service-frontage.js?v=chapel-service-planting';
-import { sheaFrame } from './campus-shea-terrace.js';
+import { maloneServiceExclusion } from './malone-service-frontage.js?v=b6a';
+import { sheaFrame } from './campus-shea-terrace.js?v=b6a';
 import { campusRoadScope } from './campus-road-scope.js';
 
 function inRing(x, z, ring) {
@@ -47,6 +47,7 @@ export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
   const campus = campusRoadScope(data.campus_boundary);
   const blocked = [];
   const thresholds = [];
+  const stairs = [];      // open although they lie in a closed area
   const atGround = (x,z) => terrain.heightAt(x,z)+.65;
   const add = (ring, holes, top = atGround) => {
     if (ring?.length >= 3) blocked.push(area(ring,holes,top));
@@ -62,6 +63,12 @@ export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
   if (drollingerSurface && drollinger?.garage) {
     const maximumGarageHeight = () => drollinger.deck_elevation_m - terrain.referenceElevation - .70;
     add(drollingerSurface.footprint_xz_m, [], maximumGarageHeight);
+    const north = drollinger.garage.north_stair;
+    if (north) for (const [[a,b],width,low,past] of [[[north.centerline_xz_m[0],north.head_xz_m],north.width_m,north.foot_m,0],
+      ...(north.down ? [[north.down.centerline_xz_m,north.down.width_m,north.down.elevation_m,north.down.landing_length_m]] : [])]) {
+      const run = Math.hypot(b[0]-a[0],b[1]-a[1]), ux = (b[0]-a[0])/run, uz = (b[1]-a[1])/run, floor = low-terrain.referenceElevation-.1;
+      stairs.push((x,v,y) => { const s = (x-a[0])*ux+(v-a[1])*uz; return s>0 && s<run+past && Math.abs((v-a[1])*ux-(x-a[0])*uz)<width/2 && y>=floor; });
+    }
     const well = drollinger.garage.east_reveal;
     if (well) {
       const [w,n,e,s] = well.bounds_xz_m;
@@ -71,11 +78,17 @@ export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
         thresholds.push((x,v,y) => x>=west && x<=east && Math.abs(z-v)<=entry.width_m/2
           && y>=well.turf_m-terrain.referenceElevation-.04);
       }
+      const core = well.stair_core;
+      if (core) {
+        // Lift side, stair and the landing under the bridge, down to the upper parking level
+        const [l,,r,b] = core.stair_xz_m, north = core.lift_xz_m[3], low = core.upper_m-terrain.referenceElevation-.1;
+        stairs.push((x,v,y) => x>=l && x<=r+.3 && v>=north && v<=b && y>=low);
+      }
       const bridge = well.mid_entry;
       if (!bridge) add([[w,n],[e,n],[e,s],[w,s]]);
       else {
         const z = bridge.axis_xz_m[0][1], half = bridge.width_m / 2;
-        add([[w,n],[e,n],[e,z-half],[w,z-half]], [], () => Infinity);
+        add([[w,n],...(well.corner_xz_m ?? [[e,n]]),[e,z-half],[w,z-half]], [], () => Infinity);
         add([[w,z+half],[e,z+half],[e,s],[w,s]], [], () => Infinity);
         add([[w,z-half],[e,z-half],[e,z+half],[w,z+half]], [], maximumGarageHeight);
       }
@@ -144,10 +157,10 @@ export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
     }
   }
   return (x,z,y) => {
-    if (!campus.includes([x,z]) || maloneServiceExclusion(malone,x,z) || blocked.some(excludes=>excludes(x,z,y))) return false;
+    if (!campus.includes([x,z]) || maloneServiceExclusion(malone,x,z) || !stairs.some(contains=>contains(x,z,y)) && blocked.some(excludes=>excludes(x,z,y))) return false;
     // The hidden DEM under a stair cannot veto a supported tread. The
     // controller still requires a real mesh in the cut and tests obstacles.
-    if (onStairCut?.(x,z) || thresholds.some(contains => contains(x,z,y))) return true;
+    if (onStairCut?.(x,z) || stairs.some(contains => contains(x,z,y)) || thresholds.some(contains => contains(x,z,y))) return true;
     const surface = terrain.heightAt(x,z);
     if (Math.abs(y-surface)>.28) return true;
     // Natural cliff faces can be continuous in a DEM while having no walkable
