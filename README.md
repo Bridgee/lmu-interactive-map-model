@@ -6,7 +6,7 @@ Explore LMU’s Westchester campus in the browser, in 3D, in 2D or on foot. For 
 
 Latest map release: December 26, 2026.
 
-![The whole campus in the 3D view](assets/web/readme/campus-3d.jpg)
+<img src="https://bridgee.github.io/lmu-interactive-map-model/assets/web/readme/campus.jpg" alt="The whole LMU Westchester campus in the 3D view">
 
 ## What the map offers
 
@@ -22,11 +22,24 @@ Latest map release: December 26, 2026.
 
 ## Pictures
 
-| | |
-|---|---|
-| ![2D view with roads, driving lanes and parking stalls](assets/web/readme/campus-2d-layers.jpg)<br>2D view with roads, lanes and parking stalls | ![Walk mode on a guided walk](assets/web/readme/walk.jpg)<br>Walk mode on a guided walk |
-| ![The Arc of Time between Life Sciences and Seaver Hall](assets/web/readme/arc-of-time.jpg)<br>The Arc of Time beside the Life Sciences Building | ![Floors of the University Hall garage shown apart](assets/web/readme/garage-floors.jpg)<br>University Hall garage, floors shown apart (schematic) |
-| ![Residence halls after sunset](assets/web/readme/evening.jpg)<br>Residence halls after sunset | |
+<img src="https://bridgee.github.io/lmu-interactive-map-model/assets/web/readme/mascots.jpg" alt="Eight versions of the LMU lion mascot in front of Sacred Heart Chapel">
+
+LMU’s lion mascot in eight versions, from 1923 to 2025. The exhibit in front of Sacred Heart Chapel exists only in this map.
+
+<table>
+<tr>
+<td width="50%"><img src="https://bridgee.github.io/lmu-interactive-map-model/assets/web/readme/third-person.jpg" alt="Iggy the Lion walks toward Alumni Mall in third person"><br>Walk mode in third person, with a choice of eight mascots</td>
+<td width="50%"><img src="https://bridgee.github.io/lmu-interactive-map-model/assets/web/readme/sacred-heart-chapel.jpg" alt="Sacred Heart Chapel and its tower"><br>Sacred Heart Chapel</td>
+</tr>
+<tr>
+<td width="50%"><img src="https://bridgee.github.io/lmu-interactive-map-model/assets/web/readme/bluff-letters.jpg" alt="The LMU letters on the Bluff"><br>LMU letters on the Bluff</td>
+<td width="50%"><img src="https://bridgee.github.io/lmu-interactive-map-model/assets/web/readme/life-sciences.jpg" alt="Life Sciences Building"><br>Life Sciences Building</td>
+</tr>
+<tr>
+<td width="50%"><img src="https://bridgee.github.io/lmu-interactive-map-model/assets/web/readme/garage-floors-apart.jpg" alt="The floors of the Life Sciences garage shown apart"><br>Life Sciences garage, floors shown apart (schematic)</td>
+<td width="50%"><img src="https://bridgee.github.io/lmu-interactive-map-model/assets/web/readme/map-layers.jpg" alt="Map layers panel with roads, lanes, signs and parking stalls"><br>Map layers: roads, lanes, stops, crosswalks and parking stalls</td>
+</tr>
+</table>
 
 The pictures are taken from this map. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Other sources are listed under Data and credits.
 
