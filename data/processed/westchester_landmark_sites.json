@@ -48750,9 +48750,6 @@
       }
     },
     "lot_g": {
-      "stall_begin_z_m": -181.5,
-      "stall_end_z_m": -132.6,
-      "stall_spacing_m": 2.71,
       "near_stalls_x_m": 60.35,
       "wheel_stops_x_m": 64.45,
       "curb_x_m": 53.0,
@@ -48773,7 +48770,170 @@
       "curb_text_xz_m": [
         53.35,
         -170.5
-      ]
+      ],
+      "stall_lines_m": [
+        [
+          -205.8,
+          60.6,
+          65.5
+        ],
+        [
+          -203.4,
+          60.56,
+          65.45
+        ],
+        [
+          -201.1,
+          60.53,
+          65.4
+        ],
+        [
+          -198.7,
+          60.5,
+          65.36
+        ],
+        [
+          -196.4,
+          60.46,
+          65.31
+        ],
+        [
+          -194.0,
+          60.43,
+          65.27
+        ],
+        [
+          -191.6,
+          60.4,
+          65.22
+        ],
+        [
+          -189.3,
+          60.36,
+          65.17
+        ],
+        [
+          -186.9,
+          60.33,
+          65.13
+        ],
+        [
+          -184.5,
+          60.3,
+          65.08
+        ],
+        [
+          -182.1,
+          60.26,
+          65.03
+        ],
+        [
+          -179.6,
+          60.23,
+          64.98
+        ],
+        [
+          -177.1,
+          60.19,
+          64.94
+        ],
+        [
+          -174.7,
+          60.16,
+          64.89
+        ],
+        [
+          -172.3,
+          60.12,
+          64.84
+        ],
+        [
+          -169.8,
+          60.09,
+          64.79
+        ],
+        [
+          -167.4,
+          60.05,
+          64.75
+        ],
+        [
+          -165.0,
+          60.02,
+          64.7
+        ],
+        [
+          -162.5,
+          59.99,
+          64.67
+        ],
+        [
+          -160.2,
+          59.95,
+          64.64
+        ],
+        [
+          -158.0,
+          59.93,
+          64.62
+        ],
+        [
+          -155.7,
+          59.9,
+          64.59
+        ],
+        [
+          -153.3,
+          59.87,
+          64.56
+        ],
+        [
+          -151.0,
+          59.84,
+          64.53
+        ],
+        [
+          -148.7,
+          59.81,
+          64.5
+        ],
+        [
+          -146.4,
+          59.78,
+          64.47
+        ],
+        [
+          -144.2,
+          59.75,
+          64.45
+        ],
+        [
+          -141.9,
+          59.72,
+          64.42
+        ],
+        [
+          -139.6,
+          59.7,
+          64.39
+        ],
+        [
+          -137.3,
+          59.67,
+          64.36
+        ],
+        [
+          -135.0,
+          59.64,
+          64.34
+        ],
+        [
+          -132.7,
+          59.61,
+          64.31
+        ]
+      ],
+      "stall_lines_basis": "[z, x at the aisle, x at the wheel stop] of every line. Read on 2026-12-27 from white paint and parked cars in the lidar of 2023: 31 bays, 2.26 to 2.43 m wide, from the bend at Rosecrans Lane on. Before: 18 bays of 2.71 m that ended 24 m short"
     },
     "south_cage_verge": {
       "hedge_xz_m": [
@@ -48913,12 +49073,16 @@
               -209.13
             ],
             [
-              59.53,
-              -204.84
+              58.5,
+              -206.0
             ],
             [
-              61.01,
-              -198.15
+              66.1,
+              -206.0
+            ],
+            [
+              65.9,
+              -192.2
             ],
             [
               56.76,
@@ -48966,14 +49130,15 @@
           {
             "span_x_m": [
               -43.9,
-              21.75
+              24.5
             ],
             "z_m": [
               -197.89,
               -192.36
             ],
             "spacing_m": 2.63,
-            "wheel_stops": true
+            "wheel_stops": true,
+            "read_from_paint_beyond_x_m": 19.4
           },
           {
             "span_x_m": [
@@ -49232,7 +49397,7 @@
         "planting_islands_xz_m": [
           [
             [
-              21.92,
+              24.75,
               -197.4
             ],
             [
@@ -49248,7 +49413,7 @@
               -191.9
             ],
             [
-              24.12,
+              24.75,
               -191.85
             ]
           ],
@@ -49347,11 +49512,11 @@
         ],
         "island_plants_xz_m": [
           [
-            24.65,
-            -196.45
+            26.0,
+            -196.5
           ],
           [
-            26.0,
+            27.0,
             -195.05
           ],
           [
@@ -52119,27 +52284,27 @@
           [
             -397.258,
             9.598,
-            48.73
+            48.85
           ],
           [
             -399.393,
             4.074,
-            48.39
+            48.58
           ],
           [
             -402.562,
             1.411,
-            48.09
+            48.35
           ],
           [
             -404.023,
             -1.495,
-            47.82
+            48.22
           ],
           [
             -401.675,
             -3.924,
-            48.16
+            48.48
           ],
           [
             -389.494,
@@ -52188,7 +52353,44 @@
           "BD-SV25",
           "B23-LPC"
         ],
-        "status": "Modeled an uninterrupted concrete approach through the switchback. Fit at path vertices to native B23, smoothing isolated cells at the tightly spaced pivot. Retains the full 4.29 m profile drop. At the fork, the field connector is visibly below the turf and uses its separate elevated profile; the upper raster cells there are influenced by the field slab."
+        "status": "Modeled an uninterrupted concrete approach through the switchback. Fit at path vertices to native B23, smoothing isolated cells at the tightly spaced pivot. Retains the full 4.29 m profile drop. At the fork, the field connector is visibly below the turf and uses its separate elevated profile; the upper raster cells there are influenced by the field slab. The landing at the turn was set to the lidar points themselves on 2026-12-27: it is nearly level, 48.2 to 48.6 m, where the 1 m raster had dropped to 47.8 m beside the bank."
+      },
+      {
+        "id": "way/1305997890",
+        "width_m": 1.5,
+        "collar_m": 1.0,
+        "shoulder_m": 0.25,
+        "source_ids": [
+          "B23-LPC"
+        ],
+        "status": "East piece only, between nodes 12095658153 and 12095658154. Heights are medians of the lidar ground points along the path (2026-12-27). The 1 m raster rose 0.17 m too high at the east end.",
+        "knots_xzy_m": [
+          [
+            -388.0,
+            105.993,
+            48.84
+          ],
+          [
+            -386.5,
+            106.112,
+            48.86
+          ],
+          [
+            -385.0,
+            106.231,
+            48.94
+          ],
+          [
+            -383.0,
+            106.391,
+            49.01
+          ],
+          [
+            -380.516,
+            106.588,
+            49.06
+          ]
+        ]
       }
     ],
     "rains_junction": {
@@ -75531,26 +75733,26 @@
         "Class of 1964 Lion"
       ],
       "center_xz_m": [
-        -169.5,
-        -131.4
+        -170.08,
+        -131.98
       ],
       "heading_degrees": 258,
       "footprint_xz_m": [
         [
-          -168.987,
-          -132.255
+          -169.567,
+          -132.835
         ],
         [
-          -168.683,
-          -130.827
+          -169.263,
+          -131.407
         ],
         [
-          -170.013,
-          -130.545
+          -170.593,
+          -131.125
         ],
         [
-          -170.317,
-          -131.973
+          -170.897,
+          -132.553
         ]
       ],
       "surface_lift_m": 0.56,
@@ -75563,7 +75765,7 @@
         "PA-I3",
         "LC-MALL"
       ],
-      "status": "Visible in three connected October 2011 views; School photographs specify details and 2026 LionCam confirms a white sculpture at the same lawn. Model orientation and size are visual estimates.",
+      "status": "Position set on 2026-12-27 to the USGS lidar of 2023, 0.8 m from the earlier estimate. The height of 2.1 m agrees. Visible in three connected October 2011 views; School photographs specify details and 2026 LionCam confirms a white sculpture at the same lawn. Model orientation is a visual estimate.",
       "arrival": {
         "walk": "mall",
         "shot": "PA-I3-VIEW",
@@ -75581,7 +75783,7 @@
         -164.608,
         -367.959
       ],
-      "heading_degrees": 15,
+      "heading_degrees": 195,
       "base_lift_m": 0.1,
       "plinth_size_m": [
         4.45,
@@ -75735,7 +75937,7 @@
         "PA-MEMORIAL-PHOTO",
         "PA-ART-NAIP"
       ],
-      "status": "Court and plinth were traced on registered USGS NAIP and checked against the official map. Sculptural forms and dimensions are approximate. Bluff construction imagery is retained as a date reference.",
+      "status": "Court and plinth were traced on registered USGS NAIP and checked against the official map. Sculptural forms and dimensions are approximate. Bluff construction imagery is retained as a date reference. Turned by 180 degrees on 2026-12-27: the raised group stands at the west end in the university photograph, taken with the chapel behind, and the USGS lidar of 2023 is higher there.",
       "figures": [
         [
           -1.58,
@@ -76820,7 +77022,7 @@
         "BD-PLANTING",
         "BD-F1"
       ],
-      "status": "Repositioned using the overlap of two September 2025 street-view sightlines to the planter rim, including the panorama matched to the user’s marked photograph. Coordinates are image-based. Crown and plaque appearance are approximate.",
+      "status": "Repositioned using the overlap of two September 2025 street-view sightlines to the planter rim, including the panorama matched to the user’s marked photograph. Coordinates are image-based. Crown and plaque appearance are approximate. Public satellite imagery shows the pot within 0.7 m of this point, checked on 2026-12-27. Pot height and crown width follow the same street views.",
       "grasses_xzr_m": [
         [
           -377.0,
@@ -77002,26 +77204,26 @@
         "Jesuit Community statue"
       ],
       "center_xz_m": [
-        -328.6,
-        -209.45
+        -324.15,
+        -207.33
       ],
       "heading_degrees": 39,
       "footprint_xz_m": [
         [
-          -329.1,
-          -209.95
+          -324.65,
+          -207.83
         ],
         [
-          -328.1,
-          -209.95
+          -323.65,
+          -207.83
         ],
         [
-          -328.1,
-          -208.95
+          -323.65,
+          -206.83
         ],
         [
-          -329.1,
-          -208.95
+          -324.65,
+          -206.83
         ]
       ],
       "surface_lift_m": 0.105,
@@ -77034,7 +77236,7 @@
         "JC-PILGRIM-DETAIL",
         "JC-PILGRIM-F1"
       ],
-      "status": "Position constrained by the May 2024 street photograph and the monument-side entry walk. Pose, plinth and orientation estimated from campus photography."
+      "status": "Position set on 2026-12-27 to the pedestal in the USGS lidar of 2023, about 4.9 m from the earlier estimate. The May 2024 street view agrees within 0.6 m. Pedestal and figure size follow both. Pose, orientation and planting outline estimated from campus photography."
     },
     "fatima_shrine": {
       "id": "lmu/place/fatima-shrine",
@@ -77087,28 +77289,28 @@
         "44 statue"
       ],
       "center_xz_m": [
-        -143.25,
-        236.35
+        -183.1,
+        247.5
       ],
-      "heading_degrees": 333,
-      "base_lift_m": 0.18,
-      "surface_lift_m": 0.18,
+      "heading_degrees": 270,
+      "base_lift_m": 0.04,
+      "surface_lift_m": 0.04,
       "footprint_xz_m": [
         [
-          -144.25,
-          235.35
+          -184.1,
+          246.3
         ],
         [
-          -142.25,
-          235.35
+          -182.1,
+          246.3
         ],
         [
-          -142.25,
-          237.35
+          -182.1,
+          248.7
         ],
         [
-          -144.25,
-          237.35
+          -184.1,
+          248.7
         ]
       ],
       "link": "https://rotblattamrany.com/project/hank-gathers-statue/",
@@ -77119,7 +77321,7 @@
         "HG-F1"
       ],
       "description": "Omri Amrany’s 2020 bronze outside Lions Athletic Center shows LMU’s number 44 in midair, ball in his right hand and left arm raised.",
-      "status": "Estimated between Gersten Pavilion and the north face of Lions Athletic Center from opening-day photos, registered aerial and building alignment. Exact foundation position and inscription to verify on site."
+      "status": "Set on 2026-12-27 to the base and figure in the USGS lidar of 2023, on the paved court north-west of Lions Athletic Center, about 41 m from the earlier estimate. Public satellite imagery shows the same place. Heading read from two unveiling photographs, about 15 degrees. Height follows the lidar. Base outline is approximate, inscription to verify on site."
     },
     "bluff_letters": {
       "id": "lmu/place/bluff-letters",
@@ -77157,25 +77359,25 @@
         "智慧之座"
       ],
       "center_xz_m": [
-        -57.26,
-        -237.77
+        -57.2,
+        -235.75
       ],
       "footprint_xz_m": [
         [
-          -57.65,
-          -238.12
+          -57.59,
+          -236.1
         ],
         [
-          -56.87,
-          -238.12
+          -56.81,
+          -236.1
         ],
         [
-          -56.87,
-          -237.42
+          -56.81,
+          -235.4
         ],
         [
-          -57.65,
-          -237.42
+          -57.59,
+          -235.4
         ]
       ],
       "heading_degrees": 184,
@@ -77194,7 +77396,7 @@
         "shot": "SW-SEAT-WALK",
         "label": "View the sculpture from the courtyard path"
       },
-      "status": "October 2011 views triangulate the pedestal using bearings from three published cameras. Estimated point has a 0.8 m line residual, with pedestal and sculpture dimensions fit from the same images. Current condition needs a new photograph."
+      "status": "Position set on 2026-12-27 to the pedestal in the USGS lidar of 2023, about 2 m south of the earlier estimate. Bearings from three October 2011 panoramas agree within about half a meter. Height follows the same sources. Current condition needs a new photograph."
     },
     "mother_and_child": {
       "id": "lmu/place/mother-and-child",
@@ -77300,12 +77502,12 @@
         "Fiat sculpture"
       ],
       "center_xz_m": [
-        -229.75,
-        -309.0
+        -237.0,
+        -312.8
       ],
       "lonlat": [
-        -118.4169361,
-        33.9723357
+        -118.4170144,
+        33.97237
       ],
       "heading_degrees": 148,
       "bed_radius_m": [
@@ -77337,7 +77539,7 @@
         ],
         "label": "Sculpture Garden · Fiat lawn edge"
       },
-      "status": "Shape and flowerbed from official photos and August 2026 panorama. Position fit to the 2026 bearing, west chapel lawn and orthophoto path, with an estimated several metres of position uncertainty and rough sculpture proportions."
+      "status": "Shape and flowerbed from official photos and August 2026 panorama. Position set on 2026-12-27 to a 2 m high object on a low mound in the USGS lidar of 2023, on the bearing of the figure in that panorama and about 8 m from the earlier estimate. Only three returns on the figure, so the center is good to about half a meter. Sculpture proportions are rough."
     },
     "nine_muses": {
       "id": "lmu/place/nine-muses",
@@ -78236,101 +78438,201 @@
       "id": "way/299214310",
       "banks": [
         {
-          "z_m": 245.1,
+          "z_m": 245.2,
           "x_m": [
             -341.2,
             -241.7
           ],
-          "count": 37,
-          "offset_m": 1.39,
-          "depth_m": 4.8
+          "north": {
+            "first_x_m": -341.95,
+            "pitch_m": 2.585,
+            "count": 38,
+            "lean_m": 0,
+            "depth_m": 4.9
+          },
+          "south": {
+            "first_x_m": -339.4,
+            "pitch_m": 3.16,
+            "count": 30,
+            "lean_m": 3.13,
+            "depth_m": 4.7
+          }
         },
         {
-          "z_m": 260.35,
+          "z_m": 260.45,
           "x_m": [
             -341.2,
             -241.7
           ],
-          "count": 37,
-          "offset_m": -1.27,
-          "depth_m": 4.8
+          "north": {
+            "first_x_m": -341.68,
+            "pitch_m": 3.137,
+            "count": 31,
+            "lean_m": -3.27,
+            "depth_m": 4.9
+          },
+          "south": {
+            "first_x_m": -338.47,
+            "pitch_m": 3.125,
+            "count": 31,
+            "lean_m": -3.13,
+            "depth_m": 4.7
+          }
         },
         {
-          "z_m": 275.69,
+          "z_m": 275.49,
           "x_m": [
             -341.2,
             -241.7
           ],
-          "count": 37,
-          "offset_m": 1.0,
-          "depth_m": 4.8
+          "north": {
+            "first_x_m": -338.15,
+            "pitch_m": 2.598,
+            "count": 37,
+            "lean_m": 1.58,
+            "depth_m": 4.6
+          },
+          "south": {
+            "first_x_m": -340.75,
+            "pitch_m": 2.598,
+            "count": 38,
+            "lean_m": 1.72,
+            "depth_m": 5.0
+          }
         },
         {
-          "z_m": 291.1,
+          "z_m": 290.65,
           "x_m": [
             -341.2,
             -241.7
           ],
-          "count": 37,
-          "offset_m": -1.24,
-          "depth_m": 4.8
+          "north": {
+            "first_x_m": -340.35,
+            "pitch_m": 2.585,
+            "count": 38,
+            "lean_m": -1.5,
+            "depth_m": 4.35
+          },
+          "south": {
+            "first_x_m": -340.45,
+            "pitch_m": 2.585,
+            "count": 38,
+            "lean_m": -1.8,
+            "depth_m": 5.25
+          }
         },
         {
-          "z_m": 306.34,
+          "z_m": 305.64,
           "x_m": [
             -341.2,
             -241.7
           ],
-          "count": 37,
-          "offset_m": 1.09,
-          "depth_m": 4.8
+          "north": {
+            "first_x_m": -338.75,
+            "pitch_m": 2.598,
+            "count": 37,
+            "lean_m": 1.41,
+            "depth_m": 4.1
+          },
+          "south": {
+            "first_x_m": -341.35,
+            "pitch_m": 2.598,
+            "count": 38,
+            "lean_m": 1.89,
+            "depth_m": 5.5
+          }
         },
         {
-          "z_m": 321.62,
+          "z_m": 321.52,
           "x_m": [
             -341.2,
             -241.7
           ],
-          "count": 37,
-          "offset_m": -1.16,
-          "depth_m": 4.8
+          "north": {
+            "first_x_m": -341.15,
+            "pitch_m": 2.585,
+            "count": 38,
+            "lean_m": -1.62,
+            "depth_m": 4.7
+          },
+          "south": {
+            "first_x_m": -338.57,
+            "pitch_m": 2.585,
+            "count": 37,
+            "lean_m": -1.68,
+            "depth_m": 4.9
+          }
         },
         {
-          "z_m": 337.1,
+          "z_m": 336.5,
           "x_m": [
             -341.2,
             -241.7
           ],
-          "count": 37,
-          "offset_m": 1.08,
-          "depth_m": 4.8
+          "north": {
+            "first_x_m": -338.93,
+            "pitch_m": 2.623,
+            "count": 37,
+            "lean_m": 1.44,
+            "depth_m": 4.2
+          },
+          "south": {
+            "first_x_m": -341.55,
+            "pitch_m": 2.623,
+            "count": 37,
+            "lean_m": 1.86,
+            "depth_m": 5.4
+          }
         },
         {
-          "z_m": 352.4,
+          "z_m": 351.35,
           "x_m": [
             -341.2,
             -241.7
           ],
-          "count": 37,
-          "offset_m": -1.12,
-          "depth_m": 4.8
+          "north": {
+            "first_x_m": -341.15,
+            "pitch_m": 2.585,
+            "count": 38,
+            "lean_m": -1.29,
+            "depth_m": 3.75
+          },
+          "south": {
+            "first_x_m": -338.57,
+            "pitch_m": 2.585,
+            "count": 37,
+            "lean_m": -2.01,
+            "depth_m": 5.85
+          }
         },
         {
-          "z_m": 367.69,
+          "z_m": 366.34,
           "x_m": [
             -341.2,
             -241.7
           ],
-          "count": 37,
-          "offset_m": 0.5,
-          "depth_m": 4.8
+          "north": {
+            "first_x_m": -340.43,
+            "pitch_m": 2.66,
+            "count": 37,
+            "lean_m": 1.19,
+            "depth_m": 3.45
+          },
+          "south": {
+            "first_x_m": -340.53,
+            "pitch_m": 2.44,
+            "count": 40,
+            "lean_m": 0,
+            "depth_m": 6.15
+          }
         }
       ],
       "walk_endpoint": {
         "id": "lot-a-east",
         "label": "Hannon Parking Lot · east sidewalk",
         "node": 7630772424
-      }
+      },
+      "banks_basis": "Spacing, lean, middle line and depth of every row fitted to the white paint and the parked cars in the USGS lidar of 2023 (2026-12-27). Rows 1 south and 2 lean about 34 degrees, the others 19 degrees, the outer rows stand straight."
     },
     "hedges": [
       {
@@ -78960,21 +79262,34 @@
     ],
     "rows": [
       {
-        "end_x": 67.59,
-        "mouth_x": 61.64,
+        "end_x": 65.0,
+        "mouth_x": 59.6,
         "intervals": [
           [
             -132.71,
-            -109.22,
-            10
+            -116.27,
+            7
           ]
         ],
         "compact": true,
         "wheel_stop": true
       },
       {
-        "end_x": 68.35,
-        "mouth_x": 62.27,
+        "end_x": 67.7,
+        "mouth_x": 62.9,
+        "intervals": [
+          [
+            -116.27,
+            -109.22,
+            3
+          ]
+        ],
+        "compact": true,
+        "wheel_stop": true
+      },
+      {
+        "end_x": 68.7,
+        "mouth_x": 63.5,
         "intervals": [
           [
             -106.98,
@@ -79015,8 +79330,8 @@
         "wheel_stop": true
       },
       {
-        "end_x": 49.37,
-        "mouth_x": 55.23,
+        "end_x": 51.3,
+        "mouth_x": 56.9,
         "intervals": [
           [
             -102.86,
@@ -79055,19 +79370,19 @@
       {
         "ring": [
           [
-            63.64,
+            64.0,
             -99.47
           ],
           [
-            68.43,
+            68.7,
             -99.48
           ],
           [
-            68.43,
+            68.7,
             -94.88
           ],
           [
-            63.64,
+            64.0,
             -94.87
           ]
         ],
@@ -79076,19 +79391,19 @@
       {
         "ring": [
           [
-            48.55,
+            50.45,
             -67.23
           ],
           [
-            55.44,
+            57.34,
             -67.1
           ],
           [
-            55.44,
+            57.34,
             -64.95
           ],
           [
-            48.55,
+            50.45,
             -64.98
           ]
         ],
@@ -79132,34 +79447,34 @@
     "accessible": [
       {
         "bounds": [
-          47.78,
+          49.68,
           -69.87,
-          55.4,
+          57.3,
           -67.23
         ],
         "icon": [
-          54.06,
+          55.96,
           -68.55
         ],
         "sign": [
-          48.34,
+          50.24,
           -69.25
         ],
         "heading_degrees": 90
       },
       {
         "bounds": [
-          48.55,
+          50.45,
           -64.95,
-          55.4,
+          57.3,
           -62.05
         ],
         "icon": [
-          54.22,
+          56.12,
           -63.31
         ],
         "sign": [
-          48.63,
+          50.53,
           -63.92
         ],
         "heading_degrees": 90
@@ -79353,7 +79668,7 @@
     "tree_beds": [
       [
         [
-          67.82,
+          65.35,
           -134.3
         ],
         [
@@ -79365,13 +79680,29 @@
           -63.28
         ],
         [
-          67.77,
+          68.75,
           -63.29
+        ],
+        [
+          68.75,
+          -108.9
+        ],
+        [
+          67.8,
+          -109.1
+        ],
+        [
+          67.8,
+          -116.2
+        ],
+        [
+          65.35,
+          -116.4
         ]
       ],
       [
         [
-          67.77,
+          68.75,
           -48.5
         ],
         [
@@ -79383,25 +79714,25 @@
           -36.6
         ],
         [
-          67.49,
+          68.75,
           -36.6
         ]
       ],
       [
         [
-          49.0,
+          50.9,
           -94.42
         ],
         [
-          54.93,
+          56.83,
           -93.68
         ],
         [
-          54.98,
+          56.88,
           -81.6
         ],
         [
-          49.0,
+          50.9,
           -81.25
         ]
       ]
@@ -79506,7 +79837,8 @@
         "broadleaf"
       ]
     ],
-    "status": "Campus-side shared parking route, all three entrances keep their classified outdoor approach. Exact plant ID, wall material and updated accessible markings remain on site checklist. Cars and portable delineators are not modeled."
+    "status": "Campus-side shared parking route, all three entrances keep their classified outdoor approach. Exact plant ID, wall material and updated accessible markings remain on site checklist. Cars and portable delineators are not modeled.",
+    "rows_basis": "Rows set to the parked cars and paint of the USGS lidar of 2023 on 2026-12-27."
   },
   "native_meadows": {
     "source_ids": [
@@ -91999,12 +92331,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            42.11,
+            40.81,
             -377.1,
             0.218
           ],
           [
-            38.643,
+            37.343,
             -373.638,
             0.218
           ]
@@ -92017,12 +92349,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            43.957,
+            42.657,
             -375.25,
             0.218
           ],
           [
-            40.49,
+            39.19,
             -371.788,
             0.218
           ]
@@ -92035,12 +92367,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            45.805,
+            44.505,
             -373.4,
             0.218
           ],
           [
-            42.338,
+            41.038,
             -369.938,
             0.218
           ]
@@ -92053,12 +92385,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            47.653,
+            46.353,
             -371.55,
             0.218
           ],
           [
-            44.185,
+            42.885,
             -368.088,
             0.218
           ]
@@ -92071,12 +92403,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            49.5,
+            48.2,
             -369.7,
             0.218
           ],
           [
-            46.033,
+            44.733,
             -366.238,
             0.218
           ]
@@ -92089,12 +92421,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            27.5,
+            26.2,
             -391.7,
             0.218
           ],
           [
-            24.042,
+            22.742,
             -388.229,
             0.218
           ]
@@ -92107,12 +92439,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            29.307,
+            28.007,
             -389.9,
             0.218
           ],
           [
-            25.848,
+            24.548,
             -386.429,
             0.218
           ]
@@ -92125,12 +92457,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            31.113,
+            29.813,
             -388.1,
             0.218
           ],
           [
-            27.655,
+            26.355,
             -384.629,
             0.218
           ]
@@ -92143,12 +92475,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            32.92,
+            31.62,
             -386.3,
             0.218
           ],
           [
-            29.462,
+            28.162,
             -382.829,
             0.218
           ]
@@ -92161,12 +92493,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            32.92,
+            31.62,
             -386.3,
             0.218
           ],
           [
-            36.367,
+            35.067,
             -389.783,
             0.218
           ]
@@ -92179,12 +92511,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            31.0,
+            29.7,
             -388.2,
             0.218
           ],
           [
-            34.447,
+            33.147,
             -391.683,
             0.218
           ]
@@ -92197,12 +92529,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            13.19,
+            11.89,
             -379.44,
             0.218
           ],
           [
-            16.648,
+            15.348,
             -382.911,
             0.218
           ]
@@ -92215,12 +92547,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            11.192,
+            9.893,
             -381.43,
             0.218
           ],
           [
-            14.651,
+            13.351,
             -384.901,
             0.218
           ]
@@ -92233,12 +92565,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            9.195,
+            7.895,
             -383.42,
             0.218
           ],
           [
-            12.653,
+            11.353,
             -386.891,
             0.218
           ]
@@ -92251,12 +92583,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            7.197,
+            5.898,
             -385.41,
             0.218
           ],
           [
-            10.656,
+            9.356,
             -388.881,
             0.218
           ]
@@ -92269,12 +92601,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            5.2,
+            3.9,
             -387.4,
             0.218
           ],
           [
-            8.658,
+            7.358,
             -390.871,
             0.218
           ]
@@ -92287,12 +92619,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            42.3,
+            41.0,
             -298.9,
             0.218
           ],
           [
-            45.765,
+            44.465,
             -302.365,
             0.218
           ]
@@ -92305,19 +92637,14 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            40.317,
+            39.017,
             -300.883,
             0.218
           ],
           [
-            43.204,
-            -303.771,
-            0.218
-          ],
-          [
-            43.781,
+            42.481,
             -304.348,
-            0.23
+            0.218
           ]
         ]
       },
@@ -92328,12 +92655,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            38.333,
+            37.033,
             -302.867,
             0.218
           ],
           [
-            41.798,
+            40.498,
             -306.331,
             0.218
           ]
@@ -92346,12 +92673,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.35,
+            35.05,
             -304.85,
+            0.23
+          ],
+          [
+            35.627,
+            -305.427,
             0.218
           ],
           [
-            39.815,
+            38.515,
             -308.315,
             0.218
           ]
@@ -92364,12 +92696,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            34.367,
+            33.067,
             -306.833,
             0.218
           ],
           [
-            37.831,
+            36.531,
             -310.298,
             0.218
           ]
@@ -92382,12 +92714,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            32.383,
+            31.083,
             -308.817,
             0.218
           ],
           [
-            35.848,
+            34.548,
             -312.281,
             0.218
           ]
@@ -92400,12 +92732,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            30.4,
+            29.1,
             -310.8,
             0.218
           ],
           [
-            33.865,
+            32.565,
             -314.265,
             0.218
           ]
@@ -92418,12 +92750,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            19.05,
             -264.2,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -264.2,
             0.218
           ]
@@ -92436,12 +92768,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            19.05,
             -267.3,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -267.3,
             0.218
           ]
@@ -93840,12 +94172,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -9.75,
+            -11.05,
             -350.9,
             0.218
           ],
           [
-            -6.285,
+            -7.585,
             -354.365,
             0.218
           ]
@@ -93858,12 +94190,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -11.696,
+            -12.996,
             -352.846,
             0.218
           ],
           [
-            -8.231,
+            -9.531,
             -356.31,
             0.218
           ]
@@ -93876,22 +94208,22 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -13.641,
+            -14.941,
             -354.791,
             0.23
           ],
           [
-            -13.064,
-            -355.369,
+            -13.786,
+            -355.946,
             0.23
           ],
           [
-            -12.486,
-            -355.946,
+            -13.209,
+            -356.524,
             0.218
           ],
           [
-            -10.176,
+            -11.476,
             -358.256,
             0.218
           ]
@@ -93904,22 +94236,22 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -15.587,
+            -16.887,
             -356.737,
             0.23
           ],
           [
-            -15.009,
-            -357.314,
+            -15.732,
+            -357.892,
             0.23
           ],
           [
-            -14.432,
-            -357.892,
+            -15.154,
+            -358.469,
             0.218
           ],
           [
-            -12.122,
+            -13.422,
             -360.201,
             0.218
           ]
@@ -93932,12 +94264,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -17.532,
+            -18.832,
             -358.682,
             0.218
           ],
           [
-            -14.067,
+            -15.367,
             -362.147,
             0.218
           ]
@@ -93950,12 +94282,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -19.478,
+            -20.778,
             -360.628,
             0.218
           ],
           [
-            -16.013,
+            -17.313,
             -364.093,
             0.218
           ]
@@ -93968,12 +94300,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -21.423,
+            -22.723,
             -362.573,
             0.218
           ],
           [
-            -17.959,
+            -19.259,
             -366.038,
             0.218
           ]
@@ -93986,12 +94318,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -23.369,
+            -24.669,
             -364.519,
             0.218
           ],
           [
-            -19.904,
+            -21.204,
             -367.984,
             0.218
           ]
@@ -94004,12 +94336,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -25.314,
+            -26.614,
             -366.464,
             0.218
           ],
           [
-            -21.85,
+            -23.15,
             -369.929,
             0.218
           ]
@@ -94022,12 +94354,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -27.26,
+            -28.56,
             -368.41,
             0.218
           ],
           [
-            -23.795,
+            -25.095,
             -371.875,
             0.218
           ]
@@ -94040,12 +94372,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            29.43,
+            28.13,
             -311.72,
             0.218
           ],
           [
-            32.895,
+            31.595,
             -315.185,
             0.218
           ]
@@ -94058,12 +94390,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            27.471,
+            26.171,
             -313.679,
+            0.23
+          ],
+          [
+            26.749,
+            -314.256,
             0.218
           ],
           [
-            30.936,
+            29.636,
             -317.144,
             0.218
           ]
@@ -94076,12 +94413,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            25.512,
+            24.212,
             -315.638,
+            0.23
+          ],
+          [
+            24.79,
+            -316.215,
             0.218
           ],
           [
-            28.977,
+            27.677,
             -319.103,
             0.218
           ]
@@ -94094,12 +94436,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            23.553,
+            22.253,
             -317.597,
             0.218
           ],
           [
-            27.018,
+            25.718,
             -321.061,
             0.218
           ]
@@ -94112,12 +94454,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            21.594,
+            20.294,
             -319.556,
             0.218
           ],
           [
-            25.059,
+            23.759,
             -323.02,
             0.218
           ]
@@ -94130,12 +94472,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            19.636,
+            18.336,
             -321.514,
             0.218
           ],
           [
-            23.1,
+            21.8,
             -324.979,
             0.218
           ]
@@ -94148,12 +94490,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            17.677,
+            16.377,
             -323.473,
+            0.23
+          ],
+          [
+            16.954,
+            -324.051,
             0.218
           ],
           [
-            21.141,
+            19.841,
             -326.938,
             0.218
           ]
@@ -94166,12 +94513,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            15.718,
+            14.418,
             -325.432,
+            0.23
+          ],
+          [
+            14.995,
+            -326.01,
             0.218
           ],
           [
-            19.183,
+            17.883,
             -328.897,
             0.218
           ]
@@ -94184,12 +94536,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            13.759,
+            12.459,
             -327.391,
             0.218
           ],
           [
-            17.224,
+            15.924,
             -330.856,
             0.218
           ]
@@ -94202,12 +94554,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            11.8,
+            10.5,
             -329.35,
             0.218
           ],
           [
-            15.265,
+            13.965,
             -332.815,
             0.218
           ]
@@ -94220,12 +94572,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            9.841,
+            8.541,
             -331.309,
             0.218
           ],
           [
-            13.306,
+            12.006,
             -334.774,
             0.218
           ]
@@ -94238,12 +94590,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            7.882,
+            6.582,
             -333.268,
             0.218
           ],
           [
-            11.347,
+            10.047,
             -336.733,
             0.218
           ]
@@ -94256,12 +94608,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            5.923,
+            4.623,
             -335.227,
+            0.23
+          ],
+          [
+            5.201,
+            -335.804,
             0.218
           ],
           [
-            9.388,
+            8.088,
             -338.691,
             0.218
           ]
@@ -94274,12 +94631,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            3.964,
+            2.664,
             -337.186,
+            0.23
+          ],
+          [
+            3.242,
+            -337.763,
             0.218
           ],
           [
-            7.429,
+            6.129,
             -340.65,
             0.218
           ]
@@ -94292,12 +94654,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            2.006,
+            0.706,
             -339.144,
             0.218
           ],
           [
-            5.47,
+            4.17,
             -342.609,
             0.218
           ]
@@ -94310,12 +94672,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            0.047,
+            -1.253,
             -341.103,
             0.218
           ],
           [
-            3.511,
+            2.211,
             -344.568,
             0.218
           ]
@@ -94328,12 +94690,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -1.912,
+            -3.212,
             -343.062,
             0.218
           ],
           [
-            1.553,
+            0.253,
             -346.527,
             0.218
           ]
@@ -94346,12 +94708,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -3.871,
+            -5.171,
             -345.021,
+            0.23
+          ],
+          [
+            -4.594,
+            -345.599,
             0.218
           ],
           [
-            -0.406,
+            -1.706,
             -348.486,
             0.218
           ]
@@ -94364,12 +94731,22 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -5.83,
+            -7.13,
             -346.98,
+            0.23
+          ],
+          [
+            -6.553,
+            -347.557,
+            0.23
+          ],
+          [
+            -5.975,
+            -348.135,
             0.218
           ],
           [
-            -2.365,
+            -3.665,
             -350.445,
             0.218
           ]
@@ -94382,12 +94759,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -22.72,
+            -24.02,
             -389.68,
             0.218
           ],
           [
-            -26.185,
+            -27.485,
             -386.215,
             0.218
           ]
@@ -94400,12 +94777,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -20.896,
+            -22.196,
             -387.856,
             0.218
           ],
           [
-            -24.361,
+            -25.661,
             -384.391,
             0.218
           ]
@@ -94418,12 +94795,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -19.072,
+            -20.372,
             -386.032,
             0.218
           ],
           [
-            -22.536,
+            -23.836,
             -382.567,
             0.218
           ]
@@ -94436,12 +94813,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -17.247,
+            -18.547,
             -384.207,
             0.218
           ],
           [
-            -20.712,
+            -22.012,
             -380.743,
             0.218
           ]
@@ -94454,12 +94831,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -15.423,
+            -16.723,
             -382.383,
             0.218
           ],
           [
-            -18.888,
+            -20.188,
             -378.918,
             0.218
           ]
@@ -94472,12 +94849,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -13.599,
+            -14.899,
             -380.559,
             0.218
           ],
           [
-            -17.064,
+            -18.364,
             -377.094,
             0.218
           ]
@@ -94490,12 +94867,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -11.775,
+            -13.075,
             -378.735,
             0.218
           ],
           [
-            -15.24,
+            -16.54,
             -375.27,
             0.218
           ]
@@ -94508,12 +94885,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -9.951,
+            -11.251,
             -376.911,
             0.218
           ],
           [
-            -13.416,
+            -14.716,
             -373.446,
             0.218
           ]
@@ -94526,12 +94903,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -8.127,
+            -9.427,
             -375.087,
             0.218
           ],
           [
-            -11.591,
+            -12.891,
             -371.622,
             0.218
           ]
@@ -94544,12 +94921,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -6.302,
+            -7.602,
             -373.262,
             0.218
           ],
           [
-            -9.767,
+            -11.067,
             -369.798,
             0.218
           ]
@@ -94562,12 +94939,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -4.478,
+            -5.778,
             -371.438,
             0.218
           ],
           [
-            -7.943,
+            -9.243,
             -367.973,
             0.218
           ]
@@ -94580,12 +94957,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -2.654,
+            -3.954,
             -369.614,
             0.218
           ],
           [
-            -6.119,
+            -7.419,
             -366.149,
             0.218
           ]
@@ -94598,12 +94975,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -0.83,
+            -2.13,
             -367.79,
             0.218
           ],
           [
-            -4.295,
+            -5.595,
             -364.325,
             0.218
           ]
@@ -94616,12 +94993,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            0.994,
+            -0.306,
             -365.966,
             0.218
           ],
           [
-            -2.47,
+            -3.77,
             -362.501,
             0.218
           ]
@@ -94634,12 +95011,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            2.819,
+            1.519,
             -364.141,
             0.218
           ],
           [
-            -0.646,
+            -1.946,
             -360.677,
             0.218
           ]
@@ -94652,12 +95029,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            4.643,
+            3.343,
             -362.317,
             0.218
           ],
           [
-            1.178,
+            -0.122,
             -358.852,
             0.218
           ]
@@ -94670,12 +95047,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            6.467,
+            5.167,
             -360.493,
             0.218
           ],
           [
-            3.002,
+            1.702,
             -357.028,
             0.218
           ]
@@ -94688,12 +95065,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            8.291,
+            6.991,
             -358.669,
             0.218
           ],
           [
-            4.826,
+            3.526,
             -355.204,
             0.218
           ]
@@ -94706,12 +95083,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            10.115,
+            8.815,
             -356.845,
             0.218
           ],
           [
-            6.651,
+            5.351,
             -353.38,
             0.218
           ]
@@ -94724,12 +95101,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            11.94,
+            10.64,
             -355.02,
             0.218
           ],
           [
-            8.475,
+            7.175,
             -351.556,
             0.218
           ]
@@ -94742,12 +95119,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            13.764,
+            12.464,
             -353.196,
             0.218
           ],
           [
-            10.299,
+            8.999,
             -349.731,
             0.218
           ]
@@ -94760,12 +95137,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            15.588,
+            14.288,
             -351.372,
             0.218
           ],
           [
-            12.123,
+            10.823,
             -347.907,
             0.218
           ]
@@ -94778,12 +95155,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            17.412,
+            16.112,
             -349.548,
             0.218
           ],
           [
-            13.947,
+            12.647,
             -346.083,
             0.218
           ]
@@ -94796,12 +95173,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            19.236,
+            17.936,
             -347.724,
             0.218
           ],
           [
-            15.771,
+            14.471,
             -344.259,
             0.218
           ]
@@ -94814,12 +95191,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            21.06,
+            19.76,
             -345.9,
             0.218
           ],
           [
-            17.596,
+            16.296,
             -342.435,
             0.218
           ]
@@ -94832,12 +95209,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            22.885,
+            21.585,
             -344.075,
             0.218
           ],
           [
-            19.42,
+            18.12,
             -340.611,
             0.218
           ]
@@ -94850,12 +95227,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            24.709,
+            23.409,
             -342.251,
             0.218
           ],
           [
-            21.244,
+            19.944,
             -338.786,
             0.218
           ]
@@ -94868,12 +95245,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            26.533,
+            25.233,
             -340.427,
             0.218
           ],
           [
-            23.068,
+            21.768,
             -336.962,
             0.218
           ]
@@ -94886,12 +95263,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            28.357,
+            27.057,
             -338.603,
             0.218
           ],
           [
-            24.892,
+            23.592,
             -335.138,
             0.218
           ]
@@ -94904,12 +95281,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            30.181,
+            28.881,
             -336.779,
             0.218
           ],
           [
-            26.717,
+            25.417,
             -333.314,
             0.218
           ]
@@ -94922,12 +95299,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            32.006,
+            30.706,
             -334.954,
             0.218
           ],
           [
-            28.541,
+            27.241,
             -331.49,
             0.218
           ]
@@ -94940,12 +95317,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            33.83,
+            32.53,
             -333.13,
             0.218
           ],
           [
-            30.365,
+            29.065,
             -329.665,
             0.218
           ]
@@ -94958,12 +95335,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            35.654,
+            34.354,
             -331.306,
             0.218
           ],
           [
-            32.189,
+            30.889,
             -327.841,
             0.218
           ]
@@ -94976,12 +95353,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            37.478,
+            36.178,
             -329.482,
             0.218
           ],
           [
-            34.013,
+            32.713,
             -326.017,
             0.218
           ]
@@ -94994,12 +95371,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            39.302,
+            38.002,
             -327.658,
             0.218
           ],
           [
-            35.838,
+            34.538,
             -324.193,
             0.218
           ]
@@ -95012,12 +95389,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            41.127,
+            39.827,
             -325.833,
             0.218
           ],
           [
-            37.662,
+            36.362,
             -322.369,
             0.218
           ]
@@ -95030,12 +95407,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            42.951,
+            41.651,
             -324.009,
             0.218
           ],
           [
-            39.486,
+            38.186,
             -320.544,
             0.218
           ]
@@ -95048,12 +95425,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            44.775,
+            43.475,
             -322.185,
             0.218
           ],
           [
-            41.31,
+            40.01,
             -318.72,
             0.218
           ]
@@ -95066,12 +95443,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            46.599,
+            45.299,
             -320.361,
             0.218
           ],
           [
-            43.134,
+            41.834,
             -316.896,
             0.218
           ]
@@ -95084,12 +95461,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            48.423,
+            47.123,
             -318.537,
             0.218
           ],
           [
-            44.958,
+            43.658,
             -315.072,
             0.218
           ]
@@ -95102,12 +95479,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            50.247,
+            48.947,
             -316.713,
             0.218
           ],
           [
-            46.783,
+            45.483,
             -313.248,
             0.218
           ]
@@ -95120,12 +95497,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            52.072,
+            50.772,
             -314.888,
             0.218
           ],
           [
-            48.607,
+            47.307,
             -311.424,
             0.218
           ]
@@ -95138,12 +95515,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.896,
+            52.596,
             -313.064,
             0.218
           ],
           [
-            50.431,
+            49.131,
             -309.599,
             0.218
           ]
@@ -95156,12 +95533,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            55.72,
+            54.42,
             -311.24,
             0.218
           ],
           [
-            52.255,
+            50.955,
             -307.775,
             0.218
           ]
@@ -95174,12 +95551,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            50.19,
+            48.89,
             -316.77,
             0.218
           ],
           [
-            53.655,
+            52.355,
             -320.235,
             0.218
           ]
@@ -95192,12 +95569,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            48.366,
+            47.066,
             -318.594,
             0.218
           ],
           [
-            51.831,
+            50.531,
             -322.059,
             0.218
           ]
@@ -95210,12 +95587,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            46.542,
+            45.242,
             -320.418,
             0.218
           ],
           [
-            50.006,
+            48.706,
             -323.883,
             0.218
           ]
@@ -95228,12 +95605,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            44.717,
+            43.417,
             -322.243,
             0.218
           ],
           [
-            48.182,
+            46.882,
             -325.707,
             0.218
           ]
@@ -95246,12 +95623,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            42.893,
+            41.593,
             -324.067,
             0.218
           ],
           [
-            46.358,
+            45.058,
             -327.532,
             0.218
           ]
@@ -95264,12 +95641,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            41.069,
+            39.769,
             -325.891,
             0.218
           ],
           [
-            44.534,
+            43.234,
             -329.356,
             0.218
           ]
@@ -95282,12 +95659,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            39.245,
+            37.945,
             -327.715,
             0.218
           ],
           [
-            42.71,
+            41.41,
             -331.18,
             0.218
           ]
@@ -95300,12 +95677,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            37.421,
+            36.121,
             -329.539,
             0.218
           ],
           [
-            40.885,
+            39.585,
             -333.004,
             0.218
           ]
@@ -95318,12 +95695,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            35.596,
+            34.296,
             -331.364,
             0.218
           ],
           [
-            39.061,
+            37.761,
             -334.829,
             0.218
           ]
@@ -95336,12 +95713,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            33.772,
+            32.472,
             -333.188,
             0.218
           ],
           [
-            37.237,
+            35.937,
             -336.653,
             0.218
           ]
@@ -95354,12 +95731,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            31.948,
+            30.648,
             -335.012,
             0.218
           ],
           [
-            35.413,
+            34.113,
             -338.477,
             0.218
           ]
@@ -95372,12 +95749,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            30.124,
+            28.824,
             -336.836,
             0.218
           ],
           [
-            33.589,
+            32.289,
             -340.301,
             0.218
           ]
@@ -95390,12 +95767,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            28.299,
+            26.999,
             -338.661,
             0.218
           ],
           [
-            31.764,
+            30.464,
             -342.125,
             0.218
           ]
@@ -95408,12 +95785,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            26.475,
+            25.175,
             -340.485,
             0.218
           ],
           [
-            29.94,
+            28.64,
             -343.95,
             0.218
           ]
@@ -95426,12 +95803,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            24.651,
+            23.351,
             -342.309,
             0.218
           ],
           [
-            28.116,
+            26.816,
             -345.774,
             0.218
           ]
@@ -95444,12 +95821,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            22.827,
+            21.527,
             -344.133,
             0.218
           ],
           [
-            26.292,
+            24.992,
             -347.598,
             0.218
           ]
@@ -95462,12 +95839,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            21.003,
+            19.703,
             -345.957,
             0.218
           ],
           [
-            24.467,
+            23.167,
             -349.422,
             0.218
           ]
@@ -95480,12 +95857,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            19.178,
+            17.878,
             -347.782,
             0.218
           ],
           [
-            22.643,
+            21.343,
             -351.246,
             0.218
           ]
@@ -95498,12 +95875,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            17.354,
+            16.054,
             -349.606,
             0.218
           ],
           [
-            20.819,
+            19.519,
             -353.071,
             0.218
           ]
@@ -95516,12 +95893,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            15.53,
+            14.23,
             -351.43,
             0.218
           ],
           [
-            18.995,
+            17.695,
             -354.895,
             0.218
           ]
@@ -95534,12 +95911,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            13.706,
+            12.406,
             -353.254,
             0.218
           ],
           [
-            17.171,
+            15.871,
             -356.719,
             0.218
           ]
@@ -95552,12 +95929,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            11.882,
+            10.582,
             -355.078,
             0.218
           ],
           [
-            15.346,
+            14.046,
             -358.543,
             0.218
           ]
@@ -95570,12 +95947,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            10.057,
+            8.757,
             -356.903,
             0.218
           ],
           [
-            13.522,
+            12.222,
             -360.367,
             0.218
           ]
@@ -95588,12 +95965,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            8.233,
+            6.933,
             -358.727,
             0.218
           ],
           [
-            11.698,
+            10.398,
             -362.192,
             0.218
           ]
@@ -95606,12 +95983,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            6.409,
+            5.109,
             -360.551,
             0.218
           ],
           [
-            9.874,
+            8.574,
             -364.016,
             0.218
           ]
@@ -95624,12 +96001,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            4.585,
+            3.285,
             -362.375,
             0.218
           ],
           [
-            8.05,
+            6.75,
             -365.84,
             0.218
           ]
@@ -95642,12 +96019,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            2.761,
+            1.461,
             -364.199,
             0.218
           ],
           [
-            6.225,
+            4.925,
             -367.664,
             0.218
           ]
@@ -95660,12 +96037,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            0.936,
+            -0.364,
             -366.024,
             0.218
           ],
           [
-            4.401,
+            3.101,
             -369.489,
             0.218
           ]
@@ -95678,12 +96055,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -0.888,
+            -2.188,
             -367.848,
             0.218
           ],
           [
-            2.577,
+            1.277,
             -371.313,
             0.218
           ]
@@ -95696,12 +96073,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -2.712,
+            -4.012,
             -369.672,
             0.218
           ],
           [
-            0.753,
+            -0.547,
             -373.137,
             0.218
           ]
@@ -95714,12 +96091,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -4.536,
+            -5.836,
             -371.496,
             0.218
           ],
           [
-            -1.071,
+            -2.371,
             -374.961,
             0.218
           ]
@@ -95732,12 +96109,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -6.361,
+            -7.661,
             -373.321,
             0.218
           ],
           [
-            -2.896,
+            -4.196,
             -376.785,
             0.218
           ]
@@ -95750,12 +96127,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -8.185,
+            -9.485,
             -375.145,
             0.218
           ],
           [
-            -4.72,
+            -6.02,
             -378.61,
             0.218
           ]
@@ -95768,12 +96145,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -10.009,
+            -11.309,
             -376.969,
             0.218
           ],
           [
-            -6.544,
+            -7.844,
             -380.434,
             0.218
           ]
@@ -95786,12 +96163,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -11.833,
+            -13.133,
             -378.793,
             0.218
           ],
           [
-            -8.368,
+            -9.668,
             -382.258,
             0.218
           ]
@@ -95804,12 +96181,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -13.657,
+            -14.957,
             -380.617,
             0.218
           ],
           [
-            -10.193,
+            -11.493,
             -384.082,
             0.218
           ]
@@ -95822,12 +96199,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -15.482,
+            -16.782,
             -382.442,
             0.218
           ],
           [
-            -12.017,
+            -13.317,
             -385.906,
             0.218
           ]
@@ -95840,12 +96217,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -17.306,
+            -18.606,
             -384.266,
             0.218
           ],
           [
-            -13.841,
+            -15.141,
             -387.731,
             0.218
           ]
@@ -95858,12 +96235,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -19.13,
+            -20.43,
             -386.09,
             0.218
           ],
           [
-            -15.665,
+            -16.965,
             -389.555,
             0.218
           ]
@@ -95876,12 +96253,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            2.16,
+            0.86,
             -390.47,
             0.218
           ],
           [
-            -1.305,
+            -2.605,
             -387.005,
             0.218
           ]
@@ -95894,12 +96271,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            3.999,
+            2.699,
             -388.631,
             0.218
           ],
           [
-            0.534,
+            -0.766,
             -385.167,
             0.218
           ]
@@ -95912,12 +96289,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            5.837,
+            4.537,
             -386.793,
             0.218
           ],
           [
-            2.372,
+            1.072,
             -383.328,
             0.218
           ]
@@ -95930,12 +96307,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            7.676,
+            6.376,
             -384.954,
             0.218
           ],
           [
-            4.211,
+            2.911,
             -381.489,
             0.218
           ]
@@ -95948,12 +96325,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            9.514,
+            8.214,
             -383.116,
             0.218
           ],
           [
-            6.049,
+            4.749,
             -379.651,
             0.218
           ]
@@ -95966,12 +96343,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            11.353,
+            10.053,
             -381.277,
             0.218
           ],
           [
-            7.888,
+            6.588,
             -377.812,
             0.218
           ]
@@ -95984,12 +96361,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            13.191,
+            11.891,
             -379.439,
             0.218
           ],
           [
-            9.727,
+            8.427,
             -375.974,
             0.218
           ]
@@ -96002,12 +96379,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            15.03,
+            13.73,
             -377.6,
             0.218
           ],
           [
-            11.565,
+            10.265,
             -374.135,
             0.218
           ]
@@ -96020,12 +96397,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            16.869,
+            15.569,
             -375.761,
             0.218
           ],
           [
-            13.404,
+            12.104,
             -372.297,
             0.218
           ]
@@ -96038,12 +96415,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.707,
+            17.407,
             -373.923,
             0.218
           ],
           [
-            15.242,
+            13.942,
             -370.458,
             0.218
           ]
@@ -96056,12 +96433,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            20.546,
+            19.246,
             -372.084,
             0.218
           ],
           [
-            17.081,
+            15.781,
             -368.619,
             0.218
           ]
@@ -96074,12 +96451,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            22.384,
+            21.084,
             -370.246,
             0.218
           ],
           [
-            18.919,
+            17.619,
             -366.781,
             0.218
           ]
@@ -96092,12 +96469,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            24.223,
+            22.923,
             -368.407,
             0.218
           ],
           [
-            20.758,
+            19.458,
             -364.942,
             0.218
           ]
@@ -96110,12 +96487,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            26.061,
+            24.761,
             -366.569,
             0.218
           ],
           [
-            22.597,
+            21.297,
             -363.104,
             0.218
           ]
@@ -96128,12 +96505,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            27.9,
+            26.6,
             -364.73,
             0.218
           ],
           [
-            24.435,
+            23.135,
             -361.265,
             0.218
           ]
@@ -96146,12 +96523,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            29.739,
+            28.439,
             -362.891,
             0.218
           ],
           [
-            26.274,
+            24.974,
             -359.427,
             0.218
           ]
@@ -96164,12 +96541,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            31.577,
+            30.277,
             -361.053,
             0.218
           ],
           [
-            28.112,
+            26.812,
             -357.588,
             0.218
           ]
@@ -96182,12 +96559,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            33.416,
+            32.116,
             -359.214,
             0.218
           ],
           [
-            29.951,
+            28.651,
             -355.749,
             0.218
           ]
@@ -96200,12 +96577,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            35.254,
+            33.954,
             -357.376,
             0.218
           ],
           [
-            31.789,
+            30.489,
             -353.911,
             0.218
           ]
@@ -96218,12 +96595,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            37.093,
+            35.793,
             -355.537,
             0.218
           ],
           [
-            33.628,
+            32.328,
             -352.072,
             0.218
           ]
@@ -96236,12 +96613,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            38.931,
+            37.631,
             -353.699,
             0.218
           ],
           [
-            35.467,
+            34.167,
             -350.234,
             0.218
           ]
@@ -96254,12 +96631,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            40.77,
+            39.47,
             -351.86,
             0.218
           ],
           [
-            37.305,
+            36.005,
             -348.395,
             0.218
           ]
@@ -96272,12 +96649,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            42.609,
+            41.309,
             -350.021,
             0.218
           ],
           [
-            39.144,
+            37.844,
             -346.557,
             0.218
           ]
@@ -96290,12 +96667,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            44.447,
+            43.147,
             -348.183,
             0.218
           ],
           [
-            40.982,
+            39.682,
             -344.718,
             0.218
           ]
@@ -96308,12 +96685,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            46.286,
+            44.986,
             -346.344,
             0.218
           ],
           [
-            42.821,
+            41.521,
             -342.879,
             0.218
           ]
@@ -96326,12 +96703,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            48.124,
+            46.824,
             -344.506,
             0.218
           ],
           [
-            44.659,
+            43.359,
             -341.041,
             0.218
           ]
@@ -96344,12 +96721,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            49.963,
+            48.663,
             -342.667,
             0.218
           ],
           [
-            46.498,
+            45.198,
             -339.202,
             0.218
           ]
@@ -96362,12 +96739,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            51.801,
+            50.501,
             -340.829,
             0.218
           ],
           [
-            48.337,
+            47.037,
             -337.364,
             0.218
           ]
@@ -96380,12 +96757,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.64,
+            52.34,
             -338.99,
             0.218
           ],
           [
-            50.175,
+            48.875,
             -335.525,
             0.218
           ]
@@ -96398,12 +96775,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            51.65,
+            50.35,
             -340.98,
             0.218
           ],
           [
-            55.115,
+            53.815,
             -344.445,
             0.218
           ]
@@ -96416,12 +96793,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            49.819,
+            48.519,
             -342.811,
             0.218
           ],
           [
-            53.283,
+            51.983,
             -346.276,
             0.218
           ]
@@ -96434,12 +96811,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            47.987,
+            46.687,
             -344.643,
             0.218
           ],
           [
-            51.452,
+            50.152,
             -348.108,
             0.218
           ]
@@ -96452,12 +96829,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            46.156,
+            44.856,
             -346.474,
             0.218
           ],
           [
-            49.621,
+            48.321,
             -349.939,
             0.218
           ]
@@ -96470,12 +96847,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            44.324,
+            43.024,
             -348.306,
             0.218
           ],
           [
-            47.789,
+            46.489,
             -351.771,
             0.218
           ]
@@ -96488,12 +96865,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            42.493,
+            41.193,
             -350.137,
             0.218
           ],
           [
-            45.958,
+            44.658,
             -353.602,
             0.218
           ]
@@ -96506,12 +96883,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            40.661,
+            39.361,
             -351.969,
             0.218
           ],
           [
-            44.126,
+            42.826,
             -355.433,
             0.218
           ]
@@ -96524,12 +96901,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            38.83,
+            37.53,
             -353.8,
             0.218
           ],
           [
-            42.295,
+            40.995,
             -357.265,
             0.218
           ]
@@ -96542,12 +96919,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.999,
+            35.699,
             -355.631,
             0.218
           ],
           [
-            40.463,
+            39.163,
             -359.096,
             0.218
           ]
@@ -96560,12 +96937,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            35.167,
+            33.867,
             -357.463,
             0.218
           ],
           [
-            38.632,
+            37.332,
             -360.928,
             0.218
           ]
@@ -96578,12 +96955,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            33.336,
+            32.036,
             -359.294,
             0.218
           ],
           [
-            36.801,
+            35.501,
             -362.759,
             0.218
           ]
@@ -96596,12 +96973,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            31.504,
+            30.204,
             -361.126,
             0.218
           ],
           [
-            34.969,
+            33.669,
             -364.591,
             0.218
           ]
@@ -96614,12 +96991,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            29.673,
+            28.373,
             -362.957,
             0.218
           ],
           [
-            33.138,
+            31.838,
             -366.422,
             0.218
           ]
@@ -96632,12 +97009,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            27.841,
+            26.541,
             -364.789,
             0.218
           ],
           [
-            31.306,
+            30.006,
             -368.253,
             0.218
           ]
@@ -96650,12 +97027,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            26.01,
+            24.71,
             -366.62,
             0.218
           ],
           [
-            29.475,
+            28.175,
             -370.085,
             0.218
           ]
@@ -96668,12 +97045,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            24.179,
+            22.879,
             -368.451,
             0.218
           ],
           [
-            27.643,
+            26.343,
             -371.916,
             0.218
           ]
@@ -96686,12 +97063,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            22.347,
+            21.047,
             -370.283,
             0.218
           ],
           [
-            25.812,
+            24.512,
             -373.748,
             0.218
           ]
@@ -96704,12 +97081,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            20.516,
+            19.216,
             -372.114,
             0.218
           ],
           [
-            23.981,
+            22.681,
             -375.579,
             0.218
           ]
@@ -96722,12 +97099,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.684,
+            17.384,
             -373.946,
             0.218
           ],
           [
-            22.149,
+            20.849,
             -377.411,
             0.218
           ]
@@ -96740,12 +97117,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            16.853,
+            15.553,
             -375.777,
             0.218
           ],
           [
-            20.318,
+            19.018,
             -379.242,
             0.218
           ]
@@ -96758,12 +97135,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            15.021,
+            13.721,
             -377.609,
             0.218
           ],
           [
-            18.486,
+            17.186,
             -381.073,
             0.218
           ]
@@ -96776,12 +97153,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            13.19,
+            11.89,
             -379.44,
             0.218
           ],
           [
-            16.655,
+            15.355,
             -382.905,
             0.218
           ]
@@ -96794,12 +97171,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            32.92,
+            31.62,
             -386.3,
             0.218
           ],
           [
-            29.453,
+            28.153,
             -382.837,
             0.218
           ]
@@ -96812,12 +97189,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            34.758,
+            33.458,
             -384.46,
             0.218
           ],
           [
-            31.291,
+            29.991,
             -380.997,
             0.218
           ]
@@ -96830,12 +97207,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.596,
+            35.296,
             -382.62,
             0.218
           ],
           [
-            33.129,
+            31.829,
             -379.157,
             0.218
           ]
@@ -96848,12 +97225,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            38.434,
+            37.134,
             -380.78,
             0.218
           ],
           [
-            34.967,
+            33.667,
             -377.317,
             0.218
           ]
@@ -96866,12 +97243,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            40.272,
+            38.972,
             -378.94,
             0.218
           ],
           [
-            36.805,
+            35.505,
             -375.477,
             0.218
           ]
@@ -96884,12 +97261,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            42.11,
+            40.81,
             -377.1,
             0.218
           ],
           [
-            38.643,
+            37.343,
             -373.637,
             0.218
           ]
@@ -96902,12 +97279,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            42.11,
+            40.81,
             -377.1,
             0.218
           ],
           [
-            45.577,
+            44.277,
             -380.563,
             0.218
           ]
@@ -96920,12 +97297,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            40.272,
+            38.972,
             -378.94,
             0.218
           ],
           [
-            43.739,
+            42.439,
             -382.403,
             0.218
           ]
@@ -96938,12 +97315,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            38.434,
+            37.134,
             -380.78,
             0.218
           ],
           [
-            41.901,
+            40.601,
             -384.243,
             0.218
           ]
@@ -96956,12 +97333,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.596,
+            35.296,
             -382.62,
             0.218
           ],
           [
-            40.063,
+            38.763,
             -386.083,
             0.218
           ]
@@ -96974,12 +97351,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            34.758,
+            33.458,
             -384.46,
             0.218
           ],
           [
-            38.225,
+            36.925,
             -387.923,
             0.218
           ]
@@ -96992,12 +97369,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            32.92,
+            31.62,
             -386.3,
             0.218
           ],
           [
-            36.387,
+            35.087,
             -389.763,
             0.218
           ]
@@ -97010,12 +97387,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -275.64,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -275.64,
             0.218
           ]
@@ -97028,12 +97405,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -273.04,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -273.04,
             0.218
           ]
@@ -97046,12 +97423,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -270.44,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -270.44,
             0.218
           ]
@@ -97064,12 +97441,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -267.84,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -267.84,
             0.218
           ]
@@ -97082,12 +97459,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -265.24,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -265.24,
             0.218
           ]
@@ -97100,12 +97477,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -262.64,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -262.64,
             0.218
           ]
@@ -97118,12 +97495,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -260.04,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -260.04,
             0.218
           ]
@@ -97136,12 +97513,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -257.44,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -257.44,
             0.218
           ]
@@ -97154,12 +97531,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -254.84,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -254.84,
             0.218
           ]
@@ -97172,12 +97549,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -252.24,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -252.24,
             0.218
           ]
@@ -97190,12 +97567,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -249.64,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -249.64,
             0.218
           ]
@@ -97208,12 +97585,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -247.04,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -247.04,
             0.218
           ]
@@ -97226,12 +97603,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -244.44,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -244.44,
             0.218
           ]
@@ -97244,12 +97621,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -241.84,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -241.84,
             0.218
           ]
@@ -97262,12 +97639,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -239.24,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -239.24,
             0.218
           ]
@@ -97280,12 +97657,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -236.64,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -236.64,
             0.218
           ]
@@ -97298,12 +97675,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -234.04,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -234.04,
             0.218
           ]
@@ -97316,12 +97693,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -231.44,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -231.44,
             0.218
           ]
@@ -97334,12 +97711,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -228.84,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -228.84,
             0.218
           ]
@@ -97352,12 +97729,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -226.24,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -226.24,
             0.218
           ]
@@ -97370,12 +97747,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -223.64,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -223.64,
             0.218
           ]
@@ -97388,12 +97765,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -221.04,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -221.04,
             0.218
           ]
@@ -97406,12 +97783,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -218.44,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -218.44,
             0.218
           ]
@@ -97424,12 +97801,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -215.84,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -215.84,
             0.218
           ]
@@ -97442,30 +97819,102 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -213.24,
             0.218
           ],
           [
-            31.8,
+            30.5,
             -213.24,
             0.218
           ]
         ]
       },
       {
+        "id": "lot-h/row-9",
+        "name": "Lot H · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            35.5,
+            -210.64,
+            0.218
+          ],
+          [
+            30.5,
+            -210.64,
+            0.218
+          ]
+        ]
+      },
+      {
+        "id": "lot-h/row-9",
+        "name": "Lot H · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            35.5,
+            -208.04,
+            0.244
+          ],
+          [
+            30.5,
+            -208.04,
+            0.244
+          ]
+        ]
+      },
+      {
         "id": "lot-h/row-10",
         "name": "Lot H · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
+            -207.97,
+            0.244
+          ],
+          [
+            40.5,
+            -207.97,
+            0.244
+          ]
+        ]
+      },
+      {
+        "id": "lot-h/row-10",
+        "name": "Lot H · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            35.5,
+            -210.56,
+            0.218
+          ],
+          [
+            40.5,
+            -210.56,
+            0.218
+          ]
+        ]
+      },
+      {
+        "id": "lot-h/row-10",
+        "name": "Lot H · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            35.5,
             -213.15,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -213.15,
             0.218
           ]
@@ -97478,12 +97927,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -215.74,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -215.74,
             0.218
           ]
@@ -97496,12 +97945,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -218.33,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -218.33,
             0.218
           ]
@@ -97514,12 +97963,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -220.92,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -220.92,
             0.218
           ]
@@ -97532,12 +97981,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -223.51,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -223.51,
             0.218
           ]
@@ -97550,12 +97999,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -226.1,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -226.1,
             0.218
           ]
@@ -97568,12 +98017,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -228.69,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -228.69,
             0.218
           ]
@@ -97586,12 +98035,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -231.28,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -231.28,
             0.218
           ]
@@ -97604,12 +98053,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -233.87,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -233.87,
             0.218
           ]
@@ -97622,12 +98071,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -236.46,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -236.46,
             0.218
           ]
@@ -97640,12 +98089,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -239.05,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -239.05,
             0.218
           ]
@@ -97658,12 +98107,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -241.64,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -241.64,
             0.218
           ]
@@ -97676,12 +98125,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -244.23,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -244.23,
             0.218
           ]
@@ -97694,12 +98143,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -246.82,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -246.82,
             0.218
           ]
@@ -97712,12 +98161,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -249.41,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -249.41,
             0.218
           ]
@@ -97730,12 +98179,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -252.0,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -252.0,
             0.218
           ]
@@ -97748,12 +98197,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -254.59,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -254.59,
             0.218
           ]
@@ -97766,12 +98215,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -257.18,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -257.18,
             0.218
           ]
@@ -97784,12 +98233,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -259.77,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -259.77,
             0.218
           ]
@@ -97802,12 +98251,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -262.36,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -262.36,
             0.218
           ]
@@ -97820,12 +98269,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -264.95,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -264.95,
             0.218
           ]
@@ -97838,12 +98287,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -267.54,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -267.54,
             0.218
           ]
@@ -97856,12 +98305,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -270.13,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -270.13,
             0.218
           ]
@@ -97874,12 +98323,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -272.72,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -272.72,
             0.218
           ]
@@ -97892,12 +98341,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -275.31,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -275.31,
             0.218
           ]
@@ -97910,12 +98359,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -277.9,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -277.9,
             0.218
           ]
@@ -97928,12 +98377,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            36.8,
+            35.5,
             -280.49,
             0.218
           ],
           [
-            41.8,
+            40.5,
             -280.49,
             0.218
           ]
@@ -97946,12 +98395,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -293.27,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -293.27,
             0.218
           ]
@@ -97964,12 +98413,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -290.69,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -290.69,
             0.218
           ]
@@ -97982,12 +98431,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -288.11,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -288.11,
             0.218
           ]
@@ -98000,12 +98449,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -285.53,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -285.53,
             0.218
           ]
@@ -98018,12 +98467,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -282.95,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -282.95,
             0.218
           ]
@@ -98036,12 +98485,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -280.37,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -280.37,
             0.218
           ]
@@ -98054,12 +98503,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -277.79,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -277.79,
             0.218
           ]
@@ -98072,12 +98521,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -275.21,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -275.21,
             0.218
           ]
@@ -98090,12 +98539,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -272.63,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -272.63,
             0.218
           ]
@@ -98108,12 +98557,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -270.05,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -270.05,
             0.218
           ]
@@ -98126,12 +98575,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -267.47,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -267.47,
             0.218
           ]
@@ -98144,12 +98593,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -264.89,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -264.89,
             0.218
           ]
@@ -98162,12 +98611,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -262.31,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -262.31,
             0.218
           ]
@@ -98180,12 +98629,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -259.73,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -259.73,
             0.218
           ]
@@ -98198,12 +98647,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -257.15,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -257.15,
             0.218
           ]
@@ -98216,12 +98665,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -254.57,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -254.57,
             0.218
           ]
@@ -98234,12 +98683,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -251.99,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -251.99,
             0.218
           ]
@@ -98252,12 +98701,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -249.41,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -249.41,
             0.218
           ]
@@ -98270,12 +98719,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -246.83,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -246.83,
             0.218
           ]
@@ -98288,12 +98737,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -244.25,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -244.25,
             0.218
           ]
@@ -98306,12 +98755,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -241.67,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -241.67,
             0.218
           ]
@@ -98324,12 +98773,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -239.09,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -239.09,
             0.218
           ]
@@ -98342,12 +98791,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -236.51,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -236.51,
             0.218
           ]
@@ -98360,12 +98809,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -233.93,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -233.93,
             0.218
           ]
@@ -98378,12 +98827,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -231.35,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -231.35,
             0.218
           ]
@@ -98396,12 +98845,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -228.77,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -228.77,
             0.218
           ]
@@ -98414,12 +98863,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -226.19,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -226.19,
             0.218
           ]
@@ -98432,12 +98881,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -223.61,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -223.61,
             0.218
           ]
@@ -98450,12 +98899,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -221.03,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -221.03,
             0.218
           ]
@@ -98468,12 +98917,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -218.45,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -218.45,
             0.218
           ]
@@ -98486,12 +98935,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -215.87,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -215.87,
             0.218
           ]
@@ -98504,14 +98953,60 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -213.29,
             0.218
           ],
           [
-            48.4,
+            47.1,
             -213.29,
             0.218
+          ]
+        ]
+      },
+      {
+        "id": "lot-h/row-11",
+        "name": "Lot H · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            52.1,
+            -210.71,
+            0.218
+          ],
+          [
+            47.1,
+            -210.71,
+            0.218
+          ]
+        ]
+      },
+      {
+        "id": "lot-h/row-11",
+        "name": "Lot H · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            52.1,
+            -208.13,
+            0.254
+          ],
+          [
+            49.6,
+            -208.13,
+            0.254
+          ],
+          [
+            48.767,
+            -208.13,
+            0.244
+          ],
+          [
+            47.1,
+            -208.13,
+            0.244
           ]
         ]
       },
@@ -98522,17 +99017,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -211.44,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -214.645,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -215.286,
             0.218
           ]
@@ -98545,17 +99040,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -214.78,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -217.985,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -218.626,
             0.218
           ]
@@ -98568,17 +99063,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -218.12,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -221.325,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -221.966,
             0.218
           ]
@@ -98591,17 +99086,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -221.46,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -224.665,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -225.306,
             0.218
           ]
@@ -98614,17 +99109,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -224.8,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -228.005,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -228.646,
             0.218
           ]
@@ -98637,17 +99132,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -228.14,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -231.345,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -231.986,
             0.218
           ]
@@ -98660,17 +99155,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -231.48,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -234.685,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -235.326,
             0.218
           ]
@@ -98683,17 +99178,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -234.82,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -238.025,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -238.666,
             0.218
           ]
@@ -98706,17 +99201,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -238.16,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -241.365,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -242.006,
             0.218
           ]
@@ -98729,17 +99224,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -241.5,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -244.705,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -245.346,
             0.218
           ]
@@ -98752,17 +99247,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -244.84,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -248.045,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -248.686,
             0.218
           ]
@@ -98775,17 +99270,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -248.18,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -251.385,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -252.026,
             0.218
           ]
@@ -98798,17 +99293,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -251.52,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -254.725,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -255.366,
             0.218
           ]
@@ -98821,17 +99316,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -254.86,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -258.065,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -258.706,
             0.218
           ]
@@ -98844,17 +99339,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -258.2,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -261.405,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -262.046,
             0.218
           ]
@@ -98867,17 +99362,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -261.54,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -264.745,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -265.386,
             0.218
           ]
@@ -98890,17 +99385,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -264.88,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -268.085,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -268.726,
             0.218
           ]
@@ -98913,17 +99408,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -268.22,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -271.425,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -272.066,
             0.218
           ]
@@ -98936,17 +99431,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -271.56,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -274.765,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -275.406,
             0.218
           ]
@@ -98959,17 +99454,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -274.9,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -278.105,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -278.746,
             0.218
           ]
@@ -98982,17 +99477,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -278.24,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -281.445,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -282.086,
             0.218
           ]
@@ -99005,17 +99500,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -281.58,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -284.785,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -285.426,
             0.218
           ]
@@ -99028,17 +99523,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -284.92,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -288.125,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -288.766,
             0.218
           ]
@@ -99051,17 +99546,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -288.26,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -291.465,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -292.106,
             0.218
           ]
@@ -99074,17 +99569,17 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            53.4,
+            52.1,
             -291.6,
             0.218
           ],
           [
-            57.4,
+            56.1,
             -294.805,
             0.218
           ],
           [
-            58.2,
+            56.9,
             -295.446,
             0.218
           ]
@@ -99097,13 +99592,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            64.3,
-            -290.26,
+            64.8,
+            -289.7,
             0.218
           ],
           [
-            60.3,
-            -293.061,
+            59.948,
+            -292.986,
             0.218
           ]
         ]
@@ -99115,13 +99610,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            64.3,
-            -287.18,
+            64.848,
+            -286.62,
             0.218
           ],
           [
-            60.3,
-            -289.981,
+            59.996,
+            -289.906,
             0.218
           ]
         ]
@@ -99133,13 +99628,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            64.3,
-            -284.1,
+            64.896,
+            -283.54,
             0.218
           ],
           [
-            60.3,
-            -286.901,
+            60.044,
+            -286.826,
             0.218
           ]
         ]
@@ -99151,13 +99646,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            64.3,
-            -281.02,
+            64.944,
+            -280.46,
             0.218
           ],
           [
-            60.3,
-            -283.821,
+            60.092,
+            -283.746,
             0.218
           ]
         ]
@@ -99169,13 +99664,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            64.3,
-            -277.94,
+            64.992,
+            -277.38,
             0.218
           ],
           [
-            60.3,
-            -280.741,
+            60.14,
+            -280.666,
             0.218
           ]
         ]
@@ -99187,13 +99682,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            64.3,
-            -274.86,
+            65.04,
+            -274.3,
             0.218
           ],
           [
-            60.3,
-            -277.661,
+            60.189,
+            -277.586,
             0.218
           ]
         ]
@@ -99205,13 +99700,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.088,
             -271.22,
             0.218
           ],
           [
-            60.3,
-            -274.581,
+            60.237,
+            -274.506,
             0.218
           ]
         ]
@@ -99223,13 +99718,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.137,
             -268.14,
             0.218
           ],
           [
-            60.3,
-            -271.501,
+            60.285,
+            -271.426,
             0.218
           ]
         ]
@@ -99241,13 +99736,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.185,
             -265.06,
             0.218
           ],
           [
-            60.3,
-            -268.421,
+            60.333,
+            -268.346,
             0.218
           ]
         ]
@@ -99259,13 +99754,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.233,
             -261.98,
             0.218
           ],
           [
-            60.3,
-            -265.341,
+            60.381,
+            -265.266,
             0.218
           ]
         ]
@@ -99277,13 +99772,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.281,
             -258.9,
             0.218
           ],
           [
-            60.3,
-            -262.261,
+            60.429,
+            -262.186,
             0.218
           ]
         ]
@@ -99295,13 +99790,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.329,
             -255.82,
             0.218
           ],
           [
-            60.3,
-            -259.181,
+            60.477,
+            -259.106,
             0.218
           ]
         ]
@@ -99313,13 +99808,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.377,
             -252.74,
             0.218
           ],
           [
-            60.3,
-            -256.101,
+            60.525,
+            -256.026,
             0.218
           ]
         ]
@@ -99331,13 +99826,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.425,
             -249.66,
             0.218
           ],
           [
-            60.3,
-            -253.021,
+            60.573,
+            -252.946,
             0.218
           ]
         ]
@@ -99349,13 +99844,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.473,
             -246.58,
             0.218
           ],
           [
-            60.3,
-            -249.941,
+            60.621,
+            -249.866,
             0.218
           ]
         ]
@@ -99367,13 +99862,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.521,
             -243.5,
             0.218
           ],
           [
-            60.3,
-            -246.861,
+            60.669,
+            -246.786,
             0.218
           ]
         ]
@@ -99385,13 +99880,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.569,
             -240.42,
             0.218
           ],
           [
-            60.3,
-            -243.781,
+            60.717,
+            -243.706,
             0.218
           ]
         ]
@@ -99403,13 +99898,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.617,
             -237.34,
             0.218
           ],
           [
-            60.3,
-            -240.701,
+            60.765,
+            -240.626,
             0.218
           ]
         ]
@@ -99421,13 +99916,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.665,
             -234.26,
             0.218
           ],
           [
-            60.3,
-            -237.621,
+            60.814,
+            -237.546,
             0.218
           ]
         ]
@@ -99439,13 +99934,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.713,
             -231.18,
             0.218
           ],
           [
-            60.3,
-            -234.541,
+            60.862,
+            -234.466,
             0.218
           ]
         ]
@@ -99457,13 +99952,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.762,
             -228.1,
             0.218
           ],
           [
-            60.3,
-            -231.461,
+            60.91,
+            -231.386,
             0.218
           ]
         ]
@@ -99475,13 +99970,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.81,
             -225.02,
             0.218
           ],
           [
-            60.3,
-            -228.381,
+            60.958,
+            -228.306,
             0.218
           ]
         ]
@@ -99493,13 +99988,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.858,
             -221.94,
             0.218
           ],
           [
-            60.3,
-            -225.301,
+            61.006,
+            -225.226,
             0.218
           ]
         ]
@@ -99511,13 +100006,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.906,
             -218.86,
             0.218
           ],
           [
-            60.3,
-            -222.221,
+            61.054,
+            -222.146,
             0.218
           ]
         ]
@@ -99529,13 +100024,49 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            65.1,
+            65.954,
             -215.78,
             0.218
           ],
           [
-            60.3,
-            -219.141,
+            61.102,
+            -219.066,
+            0.218
+          ]
+        ]
+      },
+      {
+        "id": "lot-h/row-13",
+        "name": "Lot H · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            66.002,
+            -212.7,
+            0.218
+          ],
+          [
+            61.15,
+            -215.986,
+            0.218
+          ]
+        ]
+      },
+      {
+        "id": "lot-h/row-13",
+        "name": "Lot H · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            66.05,
+            -209.62,
+            0.218
+          ],
+          [
+            61.198,
+            -212.906,
             0.218
           ]
         ]
@@ -99547,12 +100078,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -243.0,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -243.0,
             0.218
           ]
@@ -99565,12 +100096,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -245.8,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -245.8,
             0.218
           ]
@@ -99583,12 +100114,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -246.5,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -246.5,
             0.218
           ]
@@ -99601,12 +100132,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -249.3,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -249.3,
             0.218
           ]
@@ -99619,12 +100150,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            19.05,
             -252.1,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -252.1,
             0.218
           ]
@@ -99637,12 +100168,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            19.05,
             -253.3,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -253.3,
             0.218
           ]
@@ -99655,12 +100186,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            19.05,
             -256.2,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -256.2,
             0.218
           ]
@@ -99673,12 +100204,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            19.05,
             -259.0,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -259.0,
             0.218
           ]
@@ -99691,12 +100222,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            19.05,
             -261.1,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -261.1,
             0.218
           ]
@@ -99709,12 +100240,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            19.05,
             -264.0,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -264.0,
             0.218
           ]
@@ -99727,12 +100258,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.902,
+            18.302,
             -245.8,
             0.218
           ],
           [
-            19.718,
+            19.118,
             -246.5,
             0.218
           ]
@@ -99745,12 +100276,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            19.922,
+            19.322,
             -245.8,
             0.218
           ],
           [
-            20.738,
+            20.138,
             -246.5,
             0.218
           ]
@@ -99763,12 +100294,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            20.942,
+            20.342,
             -245.8,
             0.218
           ],
           [
-            21.758,
+            21.158,
             -246.5,
             0.218
           ]
@@ -99781,12 +100312,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            21.962,
+            21.362,
             -245.8,
             0.218
           ],
           [
-            22.778,
+            22.178,
             -246.5,
             0.218
           ]
@@ -99799,12 +100330,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            22.982,
+            22.382,
             -245.8,
             0.218
           ],
           [
-            23.798,
+            23.198,
             -246.5,
             0.218
           ]
@@ -99817,12 +100348,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.902,
+            18.302,
             -252.1,
             0.218
           ],
           [
-            19.718,
+            19.118,
             -253.3,
             0.218
           ]
@@ -99835,12 +100366,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            19.922,
+            19.322,
             -252.1,
             0.218
           ],
           [
-            20.738,
+            20.138,
             -253.3,
             0.218
           ]
@@ -99853,12 +100384,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            20.942,
+            20.342,
             -252.1,
             0.218
           ],
           [
-            21.758,
+            21.158,
             -253.3,
             0.218
           ]
@@ -99871,12 +100402,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            21.962,
+            21.362,
             -252.1,
             0.218
           ],
           [
-            22.778,
+            22.178,
             -253.3,
             0.218
           ]
@@ -99889,12 +100420,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            22.982,
+            22.382,
             -252.1,
             0.218
           ],
           [
-            23.798,
+            23.198,
             -253.3,
             0.218
           ]
@@ -99907,12 +100438,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.902,
-            -259.0,
+            18.574,
+            -259.7,
             0.218
           ],
           [
-            19.718,
+            19.118,
             -261.1,
             0.218
           ]
@@ -99925,12 +100456,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            19.922,
+            19.322,
             -259.0,
             0.218
           ],
           [
-            20.738,
+            20.138,
             -261.1,
             0.218
           ]
@@ -99943,12 +100474,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            20.942,
+            20.342,
             -259.0,
             0.218
           ],
           [
-            21.758,
+            21.158,
             -261.1,
             0.218
           ]
@@ -99961,12 +100492,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            21.962,
+            21.362,
             -259.0,
             0.218
           ],
           [
-            22.778,
+            22.178,
             -261.1,
             0.218
           ]
@@ -99979,12 +100510,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            22.982,
+            22.382,
             -259.0,
             0.218
           ],
           [
-            23.798,
+            23.198,
             -261.1,
             0.218
           ]
@@ -99997,12 +100528,58 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
+            -210.0,
+            0.244
+          ],
+          [
+            19.9,
+            -210.0,
+            0.244
+          ],
+          [
+            20.75,
+            -210.0,
+            0.218
+          ],
+          [
+            23.3,
+            -210.0,
+            0.218
+          ]
+        ]
+      },
+      {
+        "id": "lot-h/row-15",
+        "name": "Lot H · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            18.2,
+            -212.75,
+            0.218
+          ],
+          [
+            23.3,
+            -212.75,
+            0.218
+          ]
+        ]
+      },
+      {
+        "id": "lot-h/row-15",
+        "name": "Lot H · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            18.2,
             -215.5,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -215.5,
             0.218
           ]
@@ -100015,12 +100592,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -218.25,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -218.25,
             0.218
           ]
@@ -100033,12 +100610,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -221.0,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -221.0,
             0.218
           ]
@@ -100051,12 +100628,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -223.75,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -223.75,
             0.218
           ]
@@ -100069,12 +100646,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -226.5,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -226.5,
             0.218
           ]
@@ -100087,12 +100664,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -229.25,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -229.25,
             0.218
           ]
@@ -100105,12 +100682,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -232.0,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -232.0,
             0.218
           ]
@@ -100123,12 +100700,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -234.75,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -234.75,
             0.218
           ]
@@ -100141,12 +100718,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -237.5,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -237.5,
             0.218
           ]
@@ -100159,12 +100736,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -240.25,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -240.25,
             0.218
           ]
@@ -100177,12 +100754,12 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            18.8,
+            18.2,
             -243.0,
             0.218
           ],
           [
-            23.9,
+            23.3,
             -243.0,
             0.218
           ]
@@ -102048,217 +102625,289 @@
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-1-east",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -373.2,
-            363.9,
+            -369.15,
+            372.0,
             0.191
           ],
           [
-            -373.2,
-            368.3,
+            -363.75,
+            372.0,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-1-east",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -370.773,
-            363.9,
+            -369.15,
+            369.1,
             0.191
           ],
           [
-            -370.773,
-            368.3,
+            -363.75,
+            369.1,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-1-east",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -368.345,
-            363.9,
+            -369.15,
+            366.2,
             0.191
           ],
           [
-            -368.345,
-            368.3,
+            -363.75,
+            366.2,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-1-east",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -365.918,
-            363.9,
+            -369.15,
+            363.3,
             0.191
           ],
           [
-            -365.918,
-            368.3,
+            -363.75,
+            363.3,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-1-west",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -363.491,
-            363.9,
+            -369.15,
+            363.3,
             0.191
           ],
           [
-            -363.491,
-            368.3,
+            -374.55,
+            363.3,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-1-west",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -361.064,
-            363.9,
+            -369.15,
+            366.2,
             0.191
           ],
           [
-            -361.064,
-            368.3,
+            -374.55,
+            366.2,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-1-west",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -358.636,
-            363.9,
+            -369.15,
+            369.1,
             0.191
           ],
           [
-            -358.636,
-            368.3,
+            -374.55,
+            369.1,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-1-west",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -356.209,
-            363.9,
+            -369.15,
+            372.0,
             0.191
           ],
           [
-            -356.209,
-            368.3,
+            -374.55,
+            372.0,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-2-east",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -353.782,
-            363.9,
+            -352.6,
+            372.0,
             0.191
           ],
           [
-            -353.782,
-            368.3,
+            -347.4,
+            372.0,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-2-east",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -351.355,
-            363.9,
+            -352.6,
+            369.1,
             0.191
           ],
           [
-            -351.355,
-            368.3,
+            -347.4,
+            369.1,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-2-east",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -348.927,
-            363.9,
+            -352.6,
+            366.2,
             0.191
           ],
           [
-            -348.927,
-            368.3,
+            -347.4,
+            366.2,
             0.191
           ]
         ]
       },
       {
-        "id": "lot-a-edge/north-4",
-        "name": "Lot A edge · white stall lines",
+        "id": "lot-a-edge/island-2-east",
+        "name": "Lot A · white stall lines",
         "color": "white",
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -346.5,
-            363.9,
+            -352.6,
+            363.3,
             0.191
           ],
           [
-            -346.5,
-            368.3,
+            -347.4,
+            363.3,
+            0.191
+          ]
+        ]
+      },
+      {
+        "id": "lot-a-edge/island-2-west",
+        "name": "Lot A · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -352.6,
+            363.3,
+            0.191
+          ],
+          [
+            -357.8,
+            363.3,
+            0.191
+          ]
+        ]
+      },
+      {
+        "id": "lot-a-edge/island-2-west",
+        "name": "Lot A · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -352.6,
+            366.2,
+            0.191
+          ],
+          [
+            -357.8,
+            366.2,
+            0.191
+          ]
+        ]
+      },
+      {
+        "id": "lot-a-edge/island-2-west",
+        "name": "Lot A · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -352.6,
+            369.1,
+            0.191
+          ],
+          [
+            -357.8,
+            369.1,
+            0.191
+          ]
+        ]
+      },
+      {
+        "id": "lot-a-edge/island-2-west",
+        "name": "Lot A · white stall lines",
+        "color": "white",
+        "width_m": 0.1,
+        "path_xz_lift_m": [
+          [
+            -352.6,
+            372.0,
+            0.191
+          ],
+          [
+            -357.8,
+            372.0,
             0.191
           ]
         ]
@@ -103620,13 +104269,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            248.1,
+            -228.7,
+            248.5,
             0.191
           ],
           [
-            -234.4,
-            248.1,
+            -233.3,
+            248.5,
             0.191
           ]
         ]
@@ -103638,13 +104287,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            250.67,
+            -228.7,
+            251.07,
             0.191
           ],
           [
-            -234.4,
-            250.67,
+            -233.3,
+            251.07,
             0.191
           ]
         ]
@@ -103656,13 +104305,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            253.24,
+            -228.7,
+            253.64,
             0.191
           ],
           [
-            -234.4,
-            253.24,
+            -233.3,
+            253.64,
             0.191
           ]
         ]
@@ -103674,13 +104323,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            255.81,
+            -228.7,
+            256.21,
             0.191
           ],
           [
-            -234.4,
-            255.81,
+            -233.3,
+            256.21,
             0.191
           ]
         ]
@@ -103692,13 +104341,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            258.38,
+            -228.7,
+            258.78,
             0.191
           ],
           [
-            -234.4,
-            258.38,
+            -233.3,
+            258.78,
             0.191
           ]
         ]
@@ -103710,13 +104359,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            260.95,
+            -228.7,
+            261.35,
             0.191
           ],
           [
-            -234.4,
-            260.95,
+            -233.3,
+            261.35,
             0.191
           ]
         ]
@@ -103728,13 +104377,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            263.52,
+            -228.7,
+            263.92,
             0.191
           ],
           [
-            -234.4,
-            263.52,
+            -233.3,
+            263.92,
             0.191
           ]
         ]
@@ -103746,13 +104395,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            266.09,
+            -228.7,
+            266.49,
             0.191
           ],
           [
-            -234.4,
-            266.09,
+            -233.3,
+            266.49,
             0.191
           ]
         ]
@@ -103764,13 +104413,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            268.66,
+            -228.7,
+            269.06,
             0.191
           ],
           [
-            -234.4,
-            268.66,
+            -233.3,
+            269.06,
             0.191
           ]
         ]
@@ -103782,13 +104431,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            271.23,
+            -228.7,
+            271.63,
             0.191
           ],
           [
-            -234.4,
-            271.23,
+            -233.3,
+            271.63,
             0.191
           ]
         ]
@@ -103800,13 +104449,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            273.8,
+            -228.7,
+            274.2,
             0.191
           ],
           [
-            -234.4,
-            273.8,
+            -233.3,
+            274.2,
             0.191
           ]
         ]
@@ -103818,13 +104467,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            276.37,
+            -228.7,
+            276.77,
             0.191
           ],
           [
-            -234.4,
-            276.37,
+            -233.3,
+            276.77,
             0.191
           ]
         ]
@@ -103836,13 +104485,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            278.94,
+            -228.7,
+            279.34,
             0.191
           ],
           [
-            -234.4,
-            278.94,
+            -233.3,
+            279.34,
             0.191
           ]
         ]
@@ -103854,13 +104503,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            281.51,
+            -228.7,
+            281.91,
             0.191
           ],
           [
-            -234.4,
-            281.51,
+            -233.3,
+            281.91,
             0.191
           ]
         ]
@@ -103872,13 +104521,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            284.08,
+            -228.7,
+            284.48,
             0.191
           ],
           [
-            -234.4,
-            284.08,
+            -233.3,
+            284.48,
             0.191
           ]
         ]
@@ -103890,13 +104539,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            286.65,
+            -228.7,
+            287.05,
             0.191
           ],
           [
-            -234.4,
-            286.65,
+            -233.3,
+            287.05,
             0.191
           ]
         ]
@@ -103908,13 +104557,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            289.22,
+            -228.7,
+            289.62,
             0.191
           ],
           [
-            -234.4,
-            289.22,
+            -233.3,
+            289.62,
             0.191
           ]
         ]
@@ -103926,13 +104575,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            291.79,
+            -228.7,
+            292.19,
             0.191
           ],
           [
-            -234.4,
-            291.79,
+            -233.3,
+            292.19,
             0.191
           ]
         ]
@@ -103944,13 +104593,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            294.36,
+            -228.7,
+            294.76,
             0.191
           ],
           [
-            -234.4,
-            294.36,
+            -233.3,
+            294.76,
             0.191
           ]
         ]
@@ -103962,13 +104611,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            296.93,
+            -228.7,
+            297.33,
             0.191
           ],
           [
-            -234.4,
-            296.93,
+            -233.3,
+            297.33,
             0.191
           ]
         ]
@@ -103980,13 +104629,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            299.5,
+            -228.7,
+            299.9,
             0.191
           ],
           [
-            -234.4,
-            299.5,
+            -233.3,
+            299.9,
             0.191
           ]
         ]
@@ -103998,13 +104647,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            302.07,
+            -228.7,
+            302.47,
             0.191
           ],
           [
-            -234.4,
-            302.07,
+            -233.3,
+            302.47,
             0.191
           ]
         ]
@@ -104016,13 +104665,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            304.64,
+            -228.7,
+            305.04,
             0.191
           ],
           [
-            -234.4,
-            304.64,
+            -233.3,
+            305.04,
             0.191
           ]
         ]
@@ -104034,13 +104683,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            307.21,
+            -228.7,
+            307.61,
             0.191
           ],
           [
-            -234.4,
-            307.21,
+            -233.3,
+            307.61,
             0.191
           ]
         ]
@@ -104052,13 +104701,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            309.78,
+            -228.7,
+            310.18,
             0.191
           ],
           [
-            -234.4,
-            309.78,
+            -233.3,
+            310.18,
             0.191
           ]
         ]
@@ -104070,13 +104719,13 @@
         "width_m": 0.1,
         "path_xz_lift_m": [
           [
-            -229.8,
-            312.35,
+            -228.7,
+            312.75,
             0.191
           ],
           [
-            -234.4,
-            312.35,
+            -233.3,
+            312.75,
             0.191
           ]
         ]
@@ -106235,7 +106884,7 @@
         "kind": "access",
         "name": "Lot H · accessible stall signs",
         "at": [
-          22.88,
+          22.28,
           -244.4
         ],
         "width_m": 1.3,
@@ -106251,7 +106900,7 @@
         "kind": "access",
         "name": "Lot H · accessible stall signs",
         "at": [
-          22.88,
+          22.28,
           -247.9
         ],
         "width_m": 1.3,
@@ -106267,7 +106916,7 @@
         "kind": "access",
         "name": "Lot H · accessible stall signs",
         "at": [
-          22.88,
+          22.28,
           -250.7
         ],
         "width_m": 1.3,
@@ -106283,7 +106932,7 @@
         "kind": "access",
         "name": "Lot H · accessible stall signs",
         "at": [
-          22.88,
+          22.28,
           -254.75
         ],
         "width_m": 1.3,
@@ -106299,7 +106948,7 @@
         "kind": "access",
         "name": "Lot H · accessible stall signs",
         "at": [
-          22.88,
+          22.28,
           -257.6
         ],
         "width_m": 1.3,
@@ -106315,7 +106964,7 @@
         "kind": "access",
         "name": "Lot H · accessible stall signs",
         "at": [
-          22.88,
+          22.28,
           -262.55
         ],
         "width_m": 1.3,
@@ -109530,6 +110179,48 @@
         "id": "north-hall-east",
         "label": "North Hall · east service door"
       }
+    },
+    {
+      "id": "lmu/pereira-west/lawn-path",
+      "name": "Pereira Hall · path across the west lawn",
+      "highway": "footway",
+      "surface": "concrete",
+      "width_m": 1.1,
+      "nodes": [
+        7630233487,
+        9882139616
+      ],
+      "points_xz_m": [
+        [
+          -72.234,
+          -21.331
+        ],
+        [
+          -69.9,
+          -19.1
+        ],
+        [
+          -67.2,
+          -16.5
+        ],
+        [
+          -57.6,
+          -5.6
+        ],
+        [
+          -55.5,
+          -4.2
+        ],
+        [
+          -52.66,
+          -4.1
+        ]
+      ],
+      "level": "derived",
+      "source_ids": [
+        "B23-LPC"
+      ],
+      "drawn_by": "map"
     }
   ],
   "recorded_entrances": [

@@ -1,5 +1,4 @@
 import { registerStopLine } from './campus-transport.js';
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { stopMark } from './campus-streetscape.js?v=b8a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
@@ -118,28 +117,29 @@ function pavementMarks(roadMarkings, terrain, layout) {
   }
 }
 
-function parkingStalls(parent, roadMarkings, terrain, parking, lotRing, sourceIds) {
+function parkingStalls(parent, roadMarkings, terrain, parking, lotRing) {
   const asphalt = cover(parent, 'Hannon Parking Lot · continuous asphalt', lotRing, terrain, .175, groundMaterial('asphalt',0x77736e));
   // Shared vertex of Lot A and way/817044123. Keep the support confined
   // to the rendered asphalt, including the cutouts along the north edge.
   const joint = lotRing.find(([x,z]) => Math.hypot(x+283.785,z-228.051)<.01);
   if (joint) asphalt.userData.gradeJoint = { point:joint, inner:2, outer:7 };
   const marks = [];
-  const stalls = [];
-  for (const [bank, { z_m: z, x_m: [west, east], count, offset_m: offset, depth_m: depth }] of parking.banks.entries()) {
+  for (const row of parking.banks) {
+    const { z_m: z, x_m: [west, east] } = row;
     const mid = (x) => [x,z + (x - west) * .003];
     drapedStrip(marks, mid(west), mid(east), .095, terrain, .245);
-    for (const side of [-1, 1]) {
+    // The two sides of a row have their own first line, spacing, lean and depth.
+    for (const [name, side] of [['north', -1], ['south', 1]]) {
+      const { first_x_m: first, pitch_m: pitch, count, lean_m: lean, depth_m: depth } = row[name];
       const dividers = Array.from({ length: count + 1 }, (_, i) => {
-        const [x, middle] = mid(THREE.MathUtils.lerp(west, east, i / count));
-        return [[x, middle], [x + offset * side, middle + depth * side]];
+        const [x, middle] = mid(first + pitch * i);
+        return [[x, middle], [x + lean * side, middle + depth * side]];
       });
       for (const [front, back] of dividers) drapedStrip(marks, front, back, .091, terrain, .245);
-      stalls.push(...stallBands(dividers, `row-${bank + 1}-${side < 0 ? 'north' : 'south'}`));
     }
   }
-  const paint = insertMesh(roadMarkings, 'Hannon Parking Lot · angled stall markings', marks, fadedWhite);
-  indexParkingPaint(paint, parking.id, sourceIds, stalls, 'lot-a');
+  // The bays come from the campus database: group lot-a-field in drawn_stalls.json
+  insertMesh(roadMarkings, 'Hannon Parking Lot · angled stall markings', marks, fadedWhite);
 }
 
 function hedges(parent, terrain, records) {
@@ -179,7 +179,7 @@ export function addLoyolaCorridor(group, roadMarkings, signs, vegetation, terrai
   curbProfile(corridor,terrain,layout.curbs);
   pavementMarks(roadMarkings,terrain,layout);
   const lot = landSurfaces.find(({ id }) => id === layout.parking.id);
-  if (lot) parkingStalls(corridor,roadMarkings,terrain,layout.parking,lot.footprint_xz_m,layout.source_ids);
+  if (lot) parkingStalls(corridor,roadMarkings,terrain,layout.parking,lot.footprint_xz_m);
   const planting = new THREE.Group();
   planting.name = 'Loyola Boulevard · tree and hedge rows';
   hedges(planting,terrain,layout.hedges);

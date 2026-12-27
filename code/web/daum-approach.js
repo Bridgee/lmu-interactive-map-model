@@ -106,7 +106,8 @@ function rosecransPaving(group,terrain,layout,sourceIds) {
     ordinary.push(...stallBands(dividers, `row-${index + 1}`).filter(({ ring_xz_m }) => {
       const [a, , b] = ring_xz_m;
       const [x,z] = [(a[0]+b[0])/2,(a[1]+b[1])/2];
-      return !layout.access_stalls.some(({ bounds_xz_m: [w,n,e,s] }) => x > w && x < e && z > n && z < s);
+      // The bays at the end of the row come from the campus database: group rosecrans-end in drawn_stalls.json
+      return !(x > row.read_from_paint_beyond_x_m) && !layout.access_stalls.some(({ bounds_xz_m: [w,n,e,s] }) => x > w && x < e && z > n && z < s);
     }));
   }
   for(const [a,b] of layout.red_curb_xz_m) drapedStrip(red,a,b,.13,terrain,.246);

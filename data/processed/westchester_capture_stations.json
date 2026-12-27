@@ -672,8 +672,8 @@
       "status": "available",
       "label": "Hank Gathers Statue · HG-OPENING",
       "xz_m": [
-        -143.25,
-        236.35
+        -183.1,
+        247.5
       ],
       "feature_ids": [
         "lmu/place/hank-gathers"
@@ -696,8 +696,8 @@
       "status": "available",
       "label": "Hank Gathers Statue · HG-LMU",
       "xz_m": [
-        -143.25,
-        236.35
+        -183.1,
+        247.5
       ],
       "feature_ids": [
         "lmu/place/hank-gathers"
@@ -720,8 +720,8 @@
       "status": "available",
       "label": "Hank Gathers Statue · HG-SCULPTOR",
       "xz_m": [
-        -143.25,
-        236.35
+        -183.1,
+        247.5
       ],
       "feature_ids": [
         "lmu/place/hank-gathers"
@@ -816,8 +816,8 @@
       "status": "available",
       "label": "LMU · Saint Ignatius sculpture detail",
       "xz_m": [
-        -328.6,
-        -209.45
+        -324.15,
+        -207.33
       ],
       "feature_ids": [
         "lmu/place/ignatius-pilgrim"
@@ -840,8 +840,8 @@
       "status": "available",
       "label": "LMU · Jesuit Community entrance and bronze pilgrim",
       "xz_m": [
-        -328.6,
-        -209.45
+        -324.15,
+        -207.33
       ],
       "feature_ids": [
         "lmu/place/ignatius-pilgrim"
@@ -22003,12 +22003,12 @@
       "status": "available",
       "label": "LMU · Iggy the Lion sculpture photographs",
       "xz_m": [
-        -169.5,
-        -131.4
+        -170.08,
+        -131.98
       ],
       "lonlat": [
-        -118.41628409,
-        33.9707346
+        -118.4162903,
+        33.9707398
       ],
       "feature_ids": [
         "lmu/place/iggy-statue",
@@ -25792,7 +25792,7 @@
       "detail": "Confirm the plinth center, bronze orientation and planting bed dimensions.",
       "views": [
         {
-          "heading_degrees": 270,
+          "heading_degrees": 197,
           "detail": "Confirm the plinth center, bronze orientation and planting bed dimensions."
         }
       ]
@@ -25830,12 +25830,12 @@
       "priority": "P2",
       "label": "Lions Athletic Center · Hank Gathers courtyard",
       "xz_m": [
-        -147.5,
-        234.9
+        -188.0,
+        247.5
       ],
       "lonlat": [
-        -118.41604597,
-        33.96743228
+        -118.4164842,
+        33.9673187
       ],
       "feature_ids": [
         "lmu/place/hank-gathers"
@@ -25844,7 +25844,7 @@
       "detail": "Confirm the plaque face, plinth center and relationship to the present entrance and curb.",
       "views": [
         {
-          "heading_degrees": 109,
+          "heading_degrees": 90,
           "detail": "Confirm the plaque face, plinth center and relationship to the present entrance and curb."
         }
       ]
@@ -26319,12 +26319,12 @@
       "status": "available",
       "label": "LMU Public Art · Fiat Statue",
       "xz_m": [
-        -229.75,
-        -309.0
+        -237.0,
+        -312.8
       ],
       "lonlat": [
-        -118.4169361,
-        33.9723357
+        -118.4170144,
+        33.97237
       ],
       "feature_ids": [
         "lmu/place/fiat-statue"
@@ -26361,11 +26361,11 @@
       "detail": "Confirm coordinates of the center and oval bed, measured height, relief details and plaque side.",
       "views": [
         {
-          "heading_degrees": 270,
+          "heading_degrees": 290,
           "detail": "Face away from the chapel toward the bronze figure and photograph the base and lawn."
         },
         {
-          "heading_degrees": 330,
+          "heading_degrees": 310,
           "detail": "Take a front quarter view including the west garden path."
         }
       ],
@@ -26483,12 +26483,12 @@
       "status": "available",
       "label": "First-person account of the Fiat inscription",
       "xz_m": [
-        -229.75,
-        -309.0
+        -237.0,
+        -312.8
       ],
       "lonlat": [
-        -118.4169361,
-        33.9723357
+        -118.4170144,
+        33.97237
       ],
       "feature_ids": [
         "lmu/place/fiat-statue"

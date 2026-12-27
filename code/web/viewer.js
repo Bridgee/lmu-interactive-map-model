@@ -1,5 +1,6 @@
 import { makeControls } from './campus-mobility.js?v=b9a';
 import { areaSwitch, junctionRuleLayerId, shuttleLayerId, signSwitch } from './campus-map-layers.js?v=b7a';
+import { stallAreaId } from './campus-parking-stalls.js?v=b7a';
 import { parkingStructureByArea } from './campus-transport.js?v=parking-gis';
 import { makeWalkAvatar } from './walk-avatar.js?v=grade-review';
 import { campusClock, makeCampusWeather, weatherNames } from './campus-weather.js?v=interaction-audit';
@@ -1710,7 +1711,8 @@ function showTravelArea(record) {
 }
 
 function showParkingStall(stall) {
-  const facility = transport?.parking_facilities?.[stall.area_id] ?? (stall.facility_name && { name: stall.facility_name });
+  const areaId = stallAreaId(stall, data.lanes?.parking?.places, transport?.area_endpoints);
+  const facility = transport?.parking_facilities?.[areaId] ?? (stall.facility_name && { name: stall.facility_name });
   minimapSelection = [0, 1].map((axis) =>
     stall.ring_xz_m.reduce((sum, corner) => sum + corner[axis], 0) / stall.ring_xz_m.length);
   renderSoon();
@@ -1724,7 +1726,7 @@ function showParkingStall(stall) {
     stall.basis === 'count_estimated_from_curb_length' && 'Parallel parking. Single stalls are estimated from the curb length.',
     'Check posted parking signs.'].filter(Boolean).join(' ');
   const link = el('stall-approach');
-  const target = transport?.area_endpoints?.[stall.area_id];
+  const target = transport?.area_endpoints?.[areaId];
   const plan = target && planCampusRoute('drive', 'lincoln', target, false);
   link.hidden = !plan?.result;
   if (plan?.result) {
@@ -2791,7 +2793,7 @@ const landmarks = {
   'bodhi-tree': { xz: sites?.public_art?.bodhi_tree?.center_xz_m, direction: [114, 110, 148], zoom: 56, focusHeight: 1.2, place: 'lmu/place/bodhi-tree' },
   'ignatius-pilgrim': { xz: sites?.public_art?.ignatius_pilgrim?.center_xz_m, direction: [206, 124, -114], zoom: 53, focusHeight: 1.05, place: 'lmu/place/ignatius-pilgrim' },
   'fatima-shrine': { xz: sites?.public_art?.fatima_shrine?.center_xz_m, direction: [103, 141, 154], zoom: 38, focusHeight: .9, place: 'lmu/place/fatima-shrine' },
-  'hank-gathers': { xz: sites?.public_art?.hank_gathers?.center_xz_m, direction: [-94, 147, -212], zoom: 48, focusHeight: 1.8, place: 'lmu/place/hank-gathers' },
+  'hank-gathers': { xz: sites?.public_art?.hank_gathers?.center_xz_m, direction: [-190, 110, -70], zoom: 42, focusHeight: 2.2, place: 'lmu/place/hank-gathers' },
   'mother-and-child': { xz: sites?.public_art?.mother_and_child?.center_xz_m, direction:[38,66,202],zoom:56,focusHeight:.70,place:'lmu/place/mother-and-child' },
   'nine-muses': { direction:[3.9,1.80,-5.5], zoom:125, focusHeight:1.02, nearby:true,place:'lmu/place/nine-muses' },
   'ut-vitam-habeant': { direction:[-4.8,.38,.1], zoom:170, focusHeight:1.46, nearby:true,place:'lmu/place/ut-vitam-habeant' },

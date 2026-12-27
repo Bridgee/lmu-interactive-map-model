@@ -249,7 +249,7 @@ export function buildFiatStatue(entry, terrain) {
 
 export function buildIgnatiusPilgrim(entry, terrain) {
   const { root, add, plaque } = install(entry, terrain);
-  add('Ignatius · tapered sandstone pedestal', new THREE.CylinderGeometry(.32, .46, .69, 4)
+  add('Ignatius · tapered sandstone pedestal', new THREE.CylinderGeometry(.42, .56, .69, 4)
     .rotateY(Math.PI / 4).translate(0, .28, 0), weatheredStone, true);
   add('Ignatius · dark casting plate', box([0,.628,0],[.49,.045,.44]), bronze);
   plaque(['IGNATIUS LOYOLA', 'THE PILGRIM'], [0,.43,.285], .27, .12, -.12);
@@ -276,6 +276,25 @@ export function buildIgnatiusPilgrim(entry, terrain) {
     round([-.093,1.166,.18],[.039,.044,.029]),
   ];
   add('Ignatius Loyola · forward stride and windblown bronze cloak', mergeBuildingSolids(body), bronze);
+  root.scale.setScalar(1.2);      // the pedestal is .85 m and the whole 2.1 m high
+  // Low hedge around the pedestal, flowers on the side of the walk. Outline from lidar and street view
+  root.updateMatrixWorld(true);
+  const hedge = [], blooms = [];
+  const axis = THREE.MathUtils.degToRad(56);
+  for (let n = 0; n < 150; n++) {
+    const spread = Math.sqrt((n + .5) / 150), turn = n * 2.39996;
+    const along = 4.1 * spread * Math.cos(turn), across = 1.75 * spread * Math.sin(turn);
+    const x = -324.75 + along * Math.cos(axis) - across * Math.sin(axis);
+    const z = -207.25 + along * Math.sin(axis) + across * Math.cos(axis);
+    const near = Math.hypot(x - root.position.x, z - root.position.z);
+    if (near < .75) continue;
+    const front = near < 1.5 && x > root.position.x - .3;
+    const at = root.worldToLocal(new THREE.Vector3(x, terrain.heightAt(x, z) + (front ? .10 : .19), z));
+    (front ? blooms : hedge).push(new THREE.IcosahedronGeometry(1, 1)
+      .scale(front ? .2 : .36, front ? .11 : .24, front ? .2 : .34).rotateY(turn).translate(...at.toArray()));
+  }
+  add('Ignatius · low clipped hedge', mergeBuildingSolids(hedge), finish(0x66774a, .95));
+  add('Ignatius · red bedding flowers', mergeBuildingSolids(blooms), finish(0x9c4a45, .93));
   return root;
 }
 
@@ -333,6 +352,7 @@ export function buildSeatOfWisdom(entry, terrain) {
     round([.113,1.53,.285],[.03,.037,.034]),
   ];
   add('Seat of Wisdom · carved Mary and Christ Child',mergeBuildingSolids([...adult,...child]),stone);
+  root.scale.setScalar(1.32);     // the pedestal is 1.2 m and the whole 2.7 m high
   return root;
 }
 
@@ -354,9 +374,10 @@ function bodhiLeaf() {
 
 export function buildBodhiTree(entry, terrain) {
   const { root, add, plaque } = install(entry, terrain);
-  const rings = [[0,.48], [.045,.51], [.56,.53], [.59,.51], [.59,.465], [.545,.465], [0,.44]];
+  const rings = [[0,.48], [.045,.51], [.83,.53], [.86,.51], [.86,.465], [.815,.465], [0,.44]];
   add('Bodhi tree · cylindrical concrete pot', new THREE.LatheGeometry(rings.map(([y,r]) => new THREE.Vector2(r, y)), 32), planter, true);
-  add('Bodhi tree · recessed soil surface', new THREE.CircleGeometry(.482, 32).rotateX(-Math.PI/2).translate(0,.553,0), soil);
+  add('Bodhi tree · recessed soil surface', new THREE.CircleGeometry(.482, 32).rotateX(-Math.PI/2).translate(0,.823,0), soil);
+  const crown = new THREE.Matrix4().makeScale(1.35, 1.12, 1.35).setPosition(0, .21, 0);      // about 2.1 m wide
   const stem = [0, 1.08, -.015];
   const branches = [];
   const foliage = [];
@@ -366,13 +387,13 @@ export function buildBodhiTree(entry, terrain) {
     return state / 4294967296;
   }
   branches.push(limb([-.023,.54,.035],stem,.046,.029), limb(stem,[.062,1.84,-.093],.026,.013));
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 15; i++) {
     const angle = i * 2.399963;
     const radius = .28 + noise() * .41;
-    const end = [Math.cos(angle) * radius, 1.34 + noise() * .87, Math.sin(angle) * radius];
-    const fork = [end[0] * .63, 1.20 + (end[1] - 1.20) * .58, end[2] * .69];
-    branches.push(limb([.009,1.05 + i * .055,-.021],fork,.013,.007), limb(fork,end,.008,.0025));
-    for (let n = 0; n < 15; n++) {
+    const end = [Math.cos(angle) * radius, 1.02 + noise() * 1.30, Math.sin(angle) * radius];
+    const fork = [end[0] * .63, 1.05 + (end[1] - 1.05) * .58, end[2] * .69];
+    branches.push(limb([.009,.86 + i * .05,-.021],fork,.013,.007), limb(fork,end,.008,.0025));
+    for (let n = 0; n < 34; n++) {
       const t = .12 + noise() * .88;
       const spread = .13 + noise() * .10;
       const phi = angle + noise() * 4.9;
@@ -384,7 +405,7 @@ export function buildBodhiTree(entry, terrain) {
       foliage.push({ point, phi, size: .55 + noise() * .38, lean: -.28 - noise() * 1.2, color: noise() });
     }
   }
-  add('Bodhi tree · trunk and forked branches', mergeBuildingSolids(branches), bark);
+  add('Bodhi tree · trunk and forked branches', mergeBuildingSolids(branches).applyMatrix4(crown), bark);
   const foliageFinish = new THREE.MeshStandardMaterial({ color:0xffffff, roughness:.48, side:THREE.DoubleSide });
   const leaves = new THREE.InstancedMesh(bodhiLeaf(), foliageFinish, foliage.length);
   leaves.name = 'Bodhi tree · heart-shaped leaves with long drip tips';
@@ -393,7 +414,7 @@ export function buildBodhiTree(entry, terrain) {
   const transform = new THREE.Object3D();
   const palette = [0x334c28, 0x426430, 0x507532, 0x728b3b, 0x9ba75a].map((color) => new THREE.Color(color));
   for (const [i,{point,phi,size,lean,color}] of foliage.entries()) {
-    transform.position.set(...point);
+    transform.position.set(...point).applyMatrix4(crown);
     transform.rotation.set(lean, phi, Math.sin(phi) * .41, 'YXZ');
     transform.scale.setScalar(size);
     transform.updateMatrix();
@@ -486,9 +507,15 @@ export function buildHankGathers(entry, terrain) {
   const { root, add, plaque } = install(entry, terrain);
   const base = finish(0x47443f,.74);
   const uniform = finish(0x765446,.52,.46);
-  add('Hank Gathers · dark stone plinth', box([0,.36,0],[1.18,.69,1.12]), base, true);
-  plaque(['HANK GATHERS', '44'], [0,.38,.574], .80, .36);
+  add('Hank Gathers · dark stone plinth', box([0,.15,0],[1.9,.32,1.6]), base, true);
+  plaque(['HANK GATHERS', '44'], [0,.16,.812], .92, .22);
   const support = [];
+  // The rock the figure leaps from: wide at the foot, as high as the ankles
+  for (let i = 0; i < 26; i++) {
+    const t = i / 25, turn = i * 2.39996, wide = .44 - .27 * t;
+    support.push(new THREE.IcosahedronGeometry(1, 1).scale(.27 - .10 * t, .20, .25 - .09 * t).rotateY(turn)
+      .translate(-.10 + .10 * t + wide * Math.cos(turn), .34 + 1.02 * t, -.04 + wide * .8 * Math.sin(turn)));
+  }
   for (let i = 0; i < 16; i++) {
     const t = i / 15;
     support.push(new THREE.IcosahedronGeometry(1, 1).scale(.35 - .19*t,.26 - .09*t,.31 - .16*t)
@@ -541,6 +568,7 @@ export function buildHankGathers(entry, terrain) {
     jerseyNumber.rotation.z = .19;
     root.add(jerseyNumber);
   }
+  root.scale.setScalar(1.2);      // the raised hand is 4.3 m over the court
   return root;
 }
 

@@ -1,4 +1,3 @@
-import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { tintRing } from './campus-fields.js?v=b8a';
@@ -343,22 +342,21 @@ export function buildLotGDetails(terrain, layout, footprint) {
   const group = new THREE.Group();
   group.name = 'Lot G · Daum Hall parking aisle and fire curb';
   if (footprint) group.add(tintRing(footprint, [], terrain, 0.15, asphalt, 'Lot G · continuous asphalt'));
-  const white = [], red = [], dividers = [];
-  for (let z = layout.stall_begin_z_m; z <= layout.stall_end_z_m; z += layout.stall_spacing_m) {
-    for (const line of [z, z + 0.22]) {
-      drapedStrip(white, [layout.near_stalls_x_m, line], [layout.wheel_stops_x_m, line], 0.084, terrain, 0.185);
-    }
-    dividers.push([[layout.near_stalls_x_m, z + .11], [layout.wheel_stops_x_m, z + .11]]);
-    const x = layout.wheel_stops_x_m - 0.22;
-    box(group, 'Lot G · wheel stop', concrete, x, terrain.heightAt(x, z + 1.37) + 0.16, z + 1.37, 0.23, 0.14, 1.64);
+  const white = [], red = [];
+  for (const [z, front, back] of layout.stall_lines_m) {
+    for (const line of [z - 0.11, z + 0.11]) drapedStrip(white, [front, line], [back, line], 0.084, terrain, 0.3);
   }
+  layout.stall_lines_m.slice(1).forEach(([z, , back], i) => {
+    const x = back - 0.22, middle = (z + layout.stall_lines_m[i][0]) / 2;
+    box(group, 'Lot G · wheel stop', concrete, x, terrain.heightAt(x, middle) + 0.16, middle, 0.23, 0.14, 1.64);
+  });
   const z = layout.stop_bar_z_m;
   drapedStrip(white, [layout.curb_x_m + 0.25, z], [layout.near_stalls_x_m - 0.12, z], 0.25, terrain, 0.258);
   for (let z = layout.curb_north_z_m; z < layout.curb_south_z_m; z += 2) {
     drapedStrip(red, [layout.curb_x_m, z], [layout.curb_x_m, Math.min(z + 2, layout.curb_south_z_m)], 0.21, terrain, 0.187);
   }
-  const striping = polygonMesh(group, white, stripes, 'Lot G · white compact stalls and stop bar');
-  indexParkingPaint(striping, 'way/1377087181', layout.source_ids, stallBands(dividers, 'row-1'), 'lot-g');
+  // The bays come from the campus database: group lot-g-row in drawn_stalls.json
+  polygonMesh(group, white, stripes, 'Lot G · white compact stalls and stop bar');
   polygonMesh(group, red, brickRed, 'Lot G · painted fire curb');
   if (typeof document !== 'undefined') {
     const x = (layout.near_stalls_x_m + layout.curb_x_m) / 2;

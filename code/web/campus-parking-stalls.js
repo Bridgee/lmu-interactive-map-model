@@ -19,6 +19,12 @@ export function indexParkingPaint(mesh, areaId, sources, stalls, layoutId = area
   }));
 }
 
+// Spaces from the campus database name their lot, spaces from the paint their map area. Both lead to the area with a route
+export function stallAreaId(stall, places = {}, endpoints = {}) {
+  if (!stall.facility_name) return stall.area_id;
+  return Object.keys(places).find((id) => places[id] === stall.area_id && endpoints[id]) ?? stall.area_id;
+}
+
 export const stallColors = { ordinary: '#f1b861', accessible: '#3f86e8', timed: '#3fa66a', blocked: '#8d8a84', unknown: '#cdbfae' };
 
 export function buildParkingStallLayer(scene, terrain, painted = [], parking) {
