@@ -375,7 +375,7 @@ function burnsAquaticWall(group, spec) {
     lettering.position.set(faceX(z) + .235, bottom - .76, z);
     lettering.rotation.y = Math.PI / 2;
     group.add(lettering);
-    const monogram = signLettering('LMU', 1.45, .50, { color: '#752b46', serif: true });
+    const monogram = signLettering('LMU', 1.45, .62, { block: {} });
     monogram.name = 'Burns pool wall · LMU monogram above the scoreboard';
     monogram.position.set(faceX(z) + .51, bottom + height + .44, z);
     monogram.rotation.y = Math.PI / 2;

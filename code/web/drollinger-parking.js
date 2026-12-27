@@ -144,7 +144,8 @@ function stairFrame(spec) {
 }
 
 // Leave the warning strip and the top of the first tread intact. Keep ground
-// finishes, walk overlay and the physical apron out of the descending flight.
+// finishes and the physical apron out of the descending flight. The walking line
+// follows the steps, so it stays.
 export function cutDrollingerStairOpening(scene, mobility, spec) {
   if (!spec || !mobility) return;
   const { point, end } = stairFrame(spec);
@@ -158,7 +159,6 @@ export function cutDrollingerStairOpening(scene, mobility, spec) {
   }
   scene.traverse(mesh => { if (mesh.userData.curbApron) trim(mesh); });
   for (const mesh of mobility.detailedPaths.children) trim(mesh,mesh.userData.pavementSegments);
-  trim(mobility.paths,mobility.paths.userData.featureRanges);
 }
 
 /** Where the ground of the map is cut away for the stair at Hughes Terrace. */
@@ -254,9 +254,10 @@ function bays(group, ends, intervals, lower, upper, roof, door) {
   const header=roof-.89, upperSill=upper+.92, lowerHead=upper-.50;
   segment('Lot L · continuous concrete roof fascia',concrete,0,1,header,roof+.18,.54);
   // The sill of the upper floor is open where the north stair comes in
-  const runs=door ? [[0,door[0]/length],[door[1]/length,1]] : [[0,1]];
+  const doors=[...(door ?? [])].sort((p,q)=>p[0]-q[0]), runs=[[0,1]];
+  for (const [from,to] of doors) runs.splice(-1,1,[runs.at(-1)[0],from/length],[to/length,1]);
   for (const [from,to] of runs) segment('Lot L · upper deck concrete spandrel',concrete,from,to,lowerHead,upperSill,.44);
-  if (door) segment('Lot L · threshold of the north stair',concrete,door[0]/length,door[1]/length,lowerHead,upper-.02,.44);
+  for (const [from,to] of doors) segment('Lot L · threshold of the street stair',concrete,from/length,to/length,lowerHead,upper-.02,.44);
   segment('Lot L · lower deck sill',deckConcrete,0,1,lower-.72,lower+.58,.38);
   let previous=0;
   for (const [from,to] of [...intervals,[1,1]]) {
@@ -616,7 +617,7 @@ function addFieldAccess(group, field, spec, terrain, tintRing) {
 function addWestStair(group, spec, terrain, tintRing) {
   if (!spec) return;
   const { head, length, point, end } = stairFrame(spec);
-  const top = terrain.heightAt(...head)+.165;
+  const top = spec.head_m ? spec.head_m-terrain.referenceElevation : terrain.heightAt(...head)+.165;
   const bottom = spec.elevation_m-terrain.referenceElevation;
   const stairs = buildMappedStairs({ centerline_xz_m:spec.centerline_xz_m }, {
     heightAt:(x,z) => (Math.hypot(x-head[0],z-head[1]) < 1e-4 ? top : bottom)-.25,
@@ -639,21 +640,21 @@ function addWestStair(group, spec, terrain, tintRing) {
 }
 
 /** Short stair from the LMU Drive sidewalk up to the upper parking level. Walking outdoors ends at its head. */
-function addNorthStair(group, spec, terrain, tintRing) {
+function addNorthStair(group, spec, terrain, tintRing, place='north') {
   if (!spec) return;
   const at=(v)=>v-terrain.referenceElevation, [foot,top]=spec.centerline_xz_m, low=at(spec.foot_m), high=at(spec.elevation_m);
   const length=Math.hypot(top[0]-foot[0],top[1]-foot[1]), dx=(top[0]-foot[0])/length, dz=(top[1]-foot[1])/length, half=spec.width_m/2;
   const point=(m,side)=>[foot[0]+dx*m-dz*side,foot[1]+dz*m+dx*side];
   group.add(buildMappedStairs({ centerline_xz_m:spec.centerline_xz_m }, {
     heightAt:(x,z) => (Math.hypot(x-foot[0],z-foot[1])<1e-4 ? low : high)-.25,
-  }, { label:'Lot L · north stair from LMU Drive', width_m:spec.width_m, model_treads:spec.treads, handrails:true }));
+  }, { label:place==='north' ? 'Lot L · north stair from LMU Drive' : 'Lot L · west stair from Leavey Road', width_m:spec.width_m, model_treads:spec.treads, handrails:true }));
   const end=Math.hypot(spec.head_xz_m[0]-foot[0],spec.head_xz_m[1]-foot[1]);
   const ring=[point(length-.04,-half),point(length-.04,half),point(end,half),point(end,-half)];
-  const landing=tintRing(ring,[],{ heightAt:()=>high },0,deckConcrete,'Lot L · head of the north stair');
+  const landing=tintRing(ring,[],{ heightAt:()=>high },0,deckConcrete,`Lot L · head of the ${place} stair`);
   landing.userData.walkSurface=true;
   bindGarageSurface(landing,{ id:spec.id+'/head', mode:'walk', structure:'Lot L', level:'Upper parking floor, threshold', source_ids:spec.source_ids },ring);
   group.add(landing);
-  beam(group,'Lot L · upper parking level behind the north stair',dark,point(end,-half),point(end,half),high-.05,high+2.35,.06).userData.walkBlocker=true;
+  beam(group,`Lot L · upper parking level behind the ${place} stair`,dark,point(end,-half),point(end,half),high-.05,high+2.35,.06).userData.walkBlocker=true;
   if (spec.down) {
     const down=spec.down, frame=stairFrame(down), start=at(down.head_m), bottom=at(down.elevation_m), w=down.width_m/2, last=down.width_m/2+.06;
     group.add(buildMappedStairs({ centerline_xz_m:down.centerline_xz_m }, {
@@ -673,6 +674,26 @@ function addNorthStair(group, spec, terrain, tintRing) {
     cheek(walkSide,riseFrom,frame.end,low+.03,high+.03);
     cheek(-walkSide,-.05,frame.end,start+.16,at(down.cheek_low_m));
     pieces(group,'Lot L · concrete sides of the north stair down',concrete,cheeks,true);
+  }
+  if (spec.walk_xz_m) {
+    // Level walk over the bank, with solid sides and rails up to the wall
+    const [a,b]=spec.walk_xz_m, away=(m,side)=>point(m-Math.hypot(foot[0]-a[0],foot[1]-a[1]),side), long=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const from=1.6, start=terrain.heightAt(...a)+.165, level=(m)=>THREE.MathUtils.lerp(start,low,THREE.MathUtils.clamp(m/from,0,1));
+    const ring=[away(.2,-half),away(.2,half),away(long,half),away(long,-half)];
+    const slab=tintRing(ring,[],{ heightAt:(x,z)=>level((x-a[0])*dx+(z-a[1])*dz) },0,deckConcrete,`Lot L · level walk to the ${place} stair`);
+    slab.userData.walkSurface=true;
+    group.add(slab);
+    const wallTo=long+length+.1, sides=[], bars=[], stands=[];
+    for (const side of [-half-.07,half+.07]) {
+      sides.push({ a:away(from,side), b:away(wallTo,side), from:[low-2.3,low-2.3], to:[low+.05,low+.05], depth:.14 });
+      for (const h of [.55,1.12]) bars.push({ a:away(from,side), b:away(long,side), from:[low+h-.022,low+h+.022], to:[low+h-.022,low+h+.022], depth:.044 });
+      for (let i=0;i<=3;i++) { const p=away(from+(long-from)*i/3,side); stands.push({ a:[p[0]-.022,p[1]], b:[p[0]+.022,p[1]], from:[low,low+1.13], to:[low,low+1.13], depth:.044 }); }
+      sides.push({ a:away(long,side), b:away(wallTo,side), from:[low,low+1.15], to:[low,high+1.0], depth:.14 });
+    }
+    pieces(group,`Lot L · concrete sides of the ${place} stair`,concrete,sides,true);
+    pieces(group,`Leavey Road · rails of the ${place} garage stair`,trim,bars,true);
+    pieces(group,`Leavey Road · rail posts of the ${place} garage stair`,trim,stands,true);
+    return;
   }
   for (const ring of spec.beds_xz_m ?? []) {
     const bed=tintRing(ring,[],terrain,.035,groundMaterial('soil',0x90765a),'LMU Drive · mulch bed at the north garage stair');
@@ -865,8 +886,9 @@ export function buildDrollingerGarage(field, spec, terrain, tintRing) {
   }
   pavement({ heightAt: () => roof - .47 }, outline, deckConcrete, 'Lot L · Field roof underside', 0);
   for (const [a,b] of garage.retained_walls_xz_m) beam(group,'Lot L · retained concrete wall',concrete,a,b,base,roof+.12,.39);
-  bays(group,garage.street_wall_xz_m,garage.open_bays,lower,upper,roof,garage.north_stair?.wall_m);
+  bays(group,garage.street_wall_xz_m,garage.open_bays,lower,upper,roof,[garage.north_stair?.wall_m,garage.west_up?.wall_m].filter(Boolean));
   addNorthStair(group,garage.north_stair,terrain,tintRing);
+  addNorthStair(group,garage.west_up,terrain,tintRing,'west');
   endWall(group,main.wall_xz_m,main.opening_xz_m,upper+2.52,roof+.28,base);
   const [sl,sr]=service.opening_xz_m;
   endWall(group,service.wall_xz_m,service.opening_xz_m,lower+2.66,upper-.23,base);

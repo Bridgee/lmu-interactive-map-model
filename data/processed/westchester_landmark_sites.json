@@ -7848,7 +7848,7 @@
           "DL-LMU-RECYCLE",
           "DL-LMU-FIELD"
         ],
-        "status": "Parking deck turf at B23 surface elevation. Full pitch footprint and sideline lettering from February 2024 Earth and LMU athletics photographs. Field on the roof of two modeled parking levels. Portal heights inferred from USGS grades, roof reference and the September 2025 exterior views; interiors beyond the visible openings are schematic.",
+        "status": "Parking deck turf at B23 surface elevation. Full pitch footprint and sideline lettering from February 2024 Earth and LMU athletics photographs. Field on the roof of two modeled parking levels. Portal heights inferred from USGS grades, roof reference and the September 2025 exterior views; interiors beyond the visible openings are schematic. Center mark: the LMU athletics letters follow an older university photograph. Public satellite imagery shows a plain dark green circle there, date unknown. To confirm on site.",
         "garage": {
           "source_ids": [
             "RP-W8",
@@ -8994,22 +8994,23 @@
             "way_id": "way/817064704",
             "centerline_xz_m": [
               [
-                -522.663,
-                65.152
+                -520.215,
+                65.718
               ],
               [
-                -519.105,
-                68.879
+                -517.763,
+                68.286
               ]
             ],
-            "width_m": 1.68,
-            "treads": 15,
-            "landing_length_m": 1.22,
+            "width_m": 1.36,
+            "treads": 11,
+            "landing_length_m": 1.1,
             "elevation_m": 40.44,
             "source_ids": [
-              "DL-W5"
+              "DL-W5",
+              "AF-B23"
             ],
-            "status": "September 2025 Street View confirms an exterior stair, concrete areaway walls and handrails. The mapped footway fixes its approach. Step count, width and concealed lower threshold are estimates. Free walking ends at the lower exterior landing; the garage interior is outside the outdoor network.",
+            "status": "Set on 2026-12-27 to the USGS lidar of 2023: beside the walk to the upper level, 1.4 m north-east of the first estimate, from 42.5 m at the sidewalk to 40.3 m at the wall. The street picture of September 2025 shows the concrete sides and handrails. Riser count and the door at the bottom are estimates. Free walking ends at the lower landing.",
             "grasses_xzr_m": [
               [
                 -522.2,
@@ -9065,7 +9066,8 @@
                 0.51,
                 0.62
               ]
-            ]
+            ],
+            "head_m": 42.46
           },
           "street_exposure": {
             "full_width_m": 1.37,
@@ -9613,6 +9615,47 @@
                   42.24
                 ]
               ]
+            ]
+          },
+          "west_up": {
+            "id": "lmu/drollinger-west",
+            "centerline_xz_m": [
+              [
+                -519.687,
+                68.878
+              ],
+              [
+                -518.237,
+                70.397
+              ]
+            ],
+            "head_xz_m": [
+              -517.408,
+              71.265
+            ],
+            "walk_xz_m": [
+              [
+                -523.036,
+                65.37
+              ],
+              [
+                -519.652,
+                68.914
+              ]
+            ],
+            "width_m": 1.5,
+            "treads": 9,
+            "foot_m": 42.5,
+            "elevation_m": 44.32,
+            "source_ids": [
+              "DL-W5",
+              "AF-B23"
+            ],
+            "level": "observed",
+            "basis": "The user pointed out on 2026-12-27 that this entrance may lead up as well as down. The lidar of 2023 shows a level walk at 42.5 m between rails 1.2 m high, from the sidewalk to the wall, and steps from there up. The street picture of September 2025 shows a person on them between two concrete sides. Riser count and the opening in the wall are estimates.",
+            "wall_m": [
+              50.59,
+              52.09
             ]
           }
         }
@@ -36516,7 +36559,7 @@
           ]
         }
       ],
-      "status": "Street-facing walls and curb positions from June 2024. One mapped median booth, B23 roof fit checked 2026-12-12. Glazing based on October 2011 reference. School lettering approximates the historical photo, pending field confirmation of the 2025 replacement. Vehicle entry remains restricted in the route graph.",
+      "status": "Street-facing walls and curb positions from June 2024. One mapped median booth, B23 roof fit checked 2026-12-12. Glazing based on October 2011 reference. School lettering approximates the historical photo, pending field confirmation of the 2025 replacement. Vehicle entry remains restricted in the route graph. The university reports that new signs were installed here in late 2025. No picture of them was found.",
       "crossings_xz_m": [
         [
           [
@@ -77534,8 +77577,8 @@
         "segment_end": 9882139563,
         "node": "lmu/fiat-garden-view",
         "xz_m": [
-          -225.739,
-          -308.7
+          -226.354,
+          -314.028
         ],
         "label": "Sculpture Garden · Fiat lawn edge"
       },
@@ -109416,6 +109459,153 @@
       "endpoint": {
         "id": "del-rey-garage-foot-door",
         "label": "Del Rey garage · way in on foot"
+      }
+    },
+    {
+      "id": "lmu/drollinger-west/walk",
+      "name": "Leavey Road · walk to the west garage stair",
+      "highway": "footway",
+      "surface": "concrete",
+      "width_m": 1.5,
+      "nodes": [
+        7630955381,
+        "lmu/drollinger-west/foot"
+      ],
+      "points_xz_m": [
+        [
+          -522.663,
+          65.152
+        ],
+        [
+          -522.276,
+          66.165
+        ],
+        [
+          -519.687,
+          68.878
+        ]
+      ],
+      "drawn_by": "map",
+      "level": "observed",
+      "source_ids": [
+        "DL-W5",
+        "AF-B23"
+      ],
+      "levels_m": [
+        42.6,
+        42.65,
+        42.5
+      ]
+    },
+    {
+      "id": "lmu/drollinger-west/stair",
+      "name": "Drollinger · west stair to the upper parking level",
+      "highway": "steps",
+      "surface": "concrete",
+      "width_m": 1.5,
+      "step_count": 9,
+      "nodes": [
+        "lmu/drollinger-west/foot",
+        "lmu/drollinger-west/head"
+      ],
+      "points_xz_m": [
+        [
+          -519.687,
+          68.878
+        ],
+        [
+          -518.237,
+          70.397
+        ],
+        [
+          -517.615,
+          71.048
+        ]
+      ],
+      "levels_m": [
+        42.5,
+        44.32,
+        44.32
+      ],
+      "level": "observed",
+      "source_ids": [
+        "DL-W5",
+        "AF-B23"
+      ],
+      "endpoint": {
+        "id": "drollinger-west-stair",
+        "label": "Drollinger · upper parking level, Leavey Road west stair"
+      }
+    },
+    {
+      "id": "lmu/drollinger-west/down-walk",
+      "name": "Leavey Road · walk to the west garage stair down",
+      "highway": "footway",
+      "surface": "concrete",
+      "width_m": 1.36,
+      "nodes": [
+        7630955381,
+        "lmu/drollinger-west/down-head"
+      ],
+      "points_xz_m": [
+        [
+          -522.663,
+          65.152
+        ],
+        [
+          -521.177,
+          65.116
+        ],
+        [
+          -520.215,
+          65.718
+        ]
+      ],
+      "drawn_by": "map",
+      "level": "observed",
+      "source_ids": [
+        "DL-W5",
+        "AF-B23"
+      ]
+    },
+    {
+      "id": "lmu/drollinger-west/down-stair",
+      "name": "Drollinger · west stair to the lower parking level",
+      "highway": "steps",
+      "surface": "concrete",
+      "width_m": 1.36,
+      "step_count": 11,
+      "nodes": [
+        "lmu/drollinger-west/down-head",
+        "lmu/drollinger-west/down-foot"
+      ],
+      "points_xz_m": [
+        [
+          -520.215,
+          65.718
+        ],
+        [
+          -517.763,
+          68.286
+        ],
+        [
+          -517.28,
+          68.792
+        ]
+      ],
+      "levels_m": [
+        42.46,
+        40.44,
+        40.44
+      ],
+      "level": "observed",
+      "source_ids": [
+        "DL-W5",
+        "AF-B23"
+      ],
+      "endpoint": {
+        "id": "drollinger-west-stair-down",
+        "label": "Drollinger · lower parking level, Leavey Road west stair"
       }
     },
     {

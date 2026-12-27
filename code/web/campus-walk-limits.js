@@ -63,8 +63,7 @@ export function campusWalkLimits(data, sites, terrain, onStairCut = null) {
   if (drollingerSurface && drollinger?.garage) {
     const maximumGarageHeight = () => drollinger.deck_elevation_m - terrain.referenceElevation - .70;
     add(drollingerSurface.footprint_xz_m, [], maximumGarageHeight);
-    const north = drollinger.garage.north_stair;
-    if (north) for (const [[a,b],width,low,past] of [[[north.centerline_xz_m[0],north.head_xz_m],north.width_m,north.foot_m,0],
+    for (const north of [drollinger.garage.north_stair, drollinger.garage.west_up]) if (north) for (const [[a,b],width,low,past] of [[[north.centerline_xz_m[0],north.head_xz_m],north.width_m,north.foot_m,0],
       ...(north.down ? [[north.down.centerline_xz_m,north.down.width_m,north.down.elevation_m,north.down.landing_length_m]] : [])]) {
       const run = Math.hypot(b[0]-a[0],b[1]-a[1]), ux = (b[0]-a[0])/run, uz = (b[1]-a[1])/run, floor = low-terrain.referenceElevation-.1;
       stairs.push((x,v,y) => { const s = (x-a[0])*ux+(v-a[1])*uz; return s>0 && s<run+past && Math.abs((v-a[1])*ux-(x-a[0])*uz)<width/2 && y>=floor; });

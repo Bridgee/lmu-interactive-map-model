@@ -4,7 +4,7 @@ import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 
 // One side of the installed outline, read clockwise from the January 2026 LMU photograph.
-const mane = [
+export const mane = [
   [0,320], [37,419], [39,313], [52,325], [60,342], [63,352], [72,360],
   [87,368], [99,378], [105,392], [108,378], [106,367], [100,358], [94,350],
   [90,338], [90,325], [84,311], [77,296], [164,344], [98,263], [200,280],
@@ -14,9 +14,9 @@ const mane = [
   [96,78], [97,65], [98,54], [105,46], [91,49], [80,57], [72,73], [64,81],
   [54,87], [45,100], [39,111], [37,0], [0,89],
 ];
-const faceOpening = [[0,276],[44,289],[57,274],[70,255],[77,238],[81,220],[71,204],
+export const faceOpening = [[0,276],[44,289],[57,274],[70,255],[77,238],[81,220],[71,204],
   [56,185],[49,168],[48,153],[39,142],[24,130],[15,121],[0,123]];
-const symmetric = (half) => [...half, ...half.slice(1,-1).reverse().map(([x,y])=>[-x,y])];
+export const symmetric = (half) => [...half, ...half.slice(1,-1).reverse().map(([x,y])=>[-x,y])];
 const path = 'lmu/spirit-mark/approach';
 const entrance = 'lmu/spirit-mark/forecourt';
 const apron = { width:4.9, near:5.75, far:-.85 };

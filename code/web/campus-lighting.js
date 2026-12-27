@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
+import { lionHead, plainMark, shield } from './campus-sign-lettering.js';
 
 const tube = new THREE.CylinderGeometry(1, 1, 1, 10);
 const shaft = new THREE.CylinderGeometry(.72, 1, 1, 10);
@@ -43,36 +44,12 @@ function bannerMaterial(style) {
     ctx.textAlign='center';
     ctx.textBaseline='middle';
     if (style === 'blue-shield') {
-      ctx.beginPath();
-      ctx.moveTo(46,53); ctx.lineTo(146,53); ctx.lineTo(142,135);
-      ctx.quadraticCurveTo(131,159,96,177); ctx.quadraticCurveTo(62,159,50,135);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle=base;
-      ctx.font='700 31px sans-serif';
-      ctx.fillText('LMU',96,111);
+      shield(ctx,49,52,107,{ blue:base, ground:text });
+      ctx.strokeStyle=text; ctx.lineWidth=3;
       ctx.fillStyle=text;
-      ctx.font='600 23px sans-serif';
-      ctx.fillText('LOYOLA',96,237);
-      ctx.fillText('MARYMOUNT',96,271);
+      plainMark(ctx,46,196,100,37);
     } else if (style==='white-lion') {
-      const points=18;
-      ctx.beginPath();
-      for (let i=0;i<points*2;i++) {
-        const a=i*Math.PI/points;
-        const radius=i%2?51:78;
-        const x=96+radius*Math.cos(a), y=140+radius*Math.sin(a);
-        if (i===0) ctx.moveTo(x,y);
-        else ctx.lineTo(x,y);
-      }
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle=base;
-      ctx.font='bold 42px sans-serif';
-      ctx.fillText('LMU',96,140);
-      ctx.fillStyle=text;
-      ctx.font='700 28px sans-serif';
-      ctx.fillText('LIONS',96,268);
+      lionHead(ctx,96,186,188,text,base);
     } else if (style === 'white-vertical-lions') {
       ctx.save();
       ctx.translate(96,192);
@@ -90,8 +67,7 @@ function bannerMaterial(style) {
       ctx.save();
       ctx.translate(96,185);
       ctx.rotate(style==='maroon-text'?-Math.PI/2:Math.PI/2);
-      ctx.font='bold 93px sans-serif';
-      ctx.fillText('LMU',0,0);
+      plainMark(ctx,-105,-36,210,72);
       ctx.restore();
     }
     const map=new THREE.CanvasTexture(canvas);

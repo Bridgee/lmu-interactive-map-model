@@ -318,7 +318,7 @@ function drawManualScoreboard(group, wall, terrain) {
   text.position.set(...point(0,boardY,.479));
   text.rotation.y = -Math.atan2(z, x);
   group.add(text);
-  const brand = signLettering('LMU', 5.1, 1.64, { color: '#f0ddd6', serif: true });
+  const brand = signLettering('LMU', 4.3, 1.75, { block: { fill: '#b3223a', edge: '#f4efe8', outer: null } });
   brand.name = 'Page Stadium · Blue Monster lettering';
   brand.position.set(...point(0,datum+wall.height_m-1.33,.191));
   brand.rotation.y = text.rotation.y;
@@ -433,7 +433,7 @@ function drollingerField(group, terrain, spec, field) {
     words.rotation.set(-Math.PI / 2, Math.PI * 0.25, 0);
     words.position.set(x, grade + 0.21, z);
     words.name = 'Drollinger Field · white sideline lettering';
-    const logo = signLettering('LMU', 9.4, 2.8, { color: '#8e253c', serif: true });
+    const logo = signLettering('LMU', 15.6, 8.6, { block: {} });
     const centre = spec.corners_xz_m.reduce(([x, z], [a, b]) => [x + a / 4, z + b / 4], [0, 0]);
     logo.rotation.order = 'YXZ';
     logo.rotation.set(-Math.PI / 2, Math.PI * 0.25, 0);

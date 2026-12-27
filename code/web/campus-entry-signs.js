@@ -45,7 +45,7 @@ function archFrame(terrain, [x,z], radius) {
 }
 
 function curvedLettering(signs, layout, at, width, height, text, crest) {
-  const main = signLettering(text,width,height,{color:'#2379ad',crest,luminous:true});
+  const main = signLettering(text,width,height,{color:'#2f78b5',crest,luminous:true});
   main.material.side = THREE.DoubleSide;
   main.material.alphaTest = .12;
   main.material.userData.nightGlow = true;
@@ -196,7 +196,7 @@ function walledGate(terrain, layout, signs, roadMarkings) {
     }
   }
   const { xz_m: [x, z], heading_degrees: heading } = layout.wall_sign;
-  const sign = signLettering(['LOYOLA MARYMOUNT', 'UNIVERSITY'], 5.2, 0.64, { color: '#595248', serif: true });
+  const sign = signLettering(['LOYOLA MARYMOUNT', 'UNIVERSITY'], 3.6, 0.62, { color: '#7b877f', serif: true });
   sign.name = 'Loyola Boulevard entry · provisional school name';
   sign.position.set(x, terrain.heightAt(x, z) + 0.77, z);
   sign.rotation.y = Math.PI - THREE.MathUtils.degToRad(heading);

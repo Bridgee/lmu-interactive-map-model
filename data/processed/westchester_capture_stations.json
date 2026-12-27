@@ -26274,7 +26274,7 @@
             "id": "SG-FIAT-WALK",
             "walk_id": "bluff",
             "feature_id": "lmu/place/fiat-statue",
-            "heading_degrees": 328,
+            "heading_degrees": 312,
             "pitch_degrees": -6,
             "horizontal_fov_degrees": 68,
             "eye_height_m": 1.62,

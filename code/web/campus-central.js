@@ -7,12 +7,56 @@ import { buildMaloneTerraceRamp } from './malone-terrace-ramp.js?v=b7a';
 import { buildMaloneLairPatio } from './malone-lair-patio.js?v=b8a';
 import { MALONE_WEST_APRON_LIFT } from './campus-central-buildings.js?v=b8a';
 import { stopMark } from './campus-streetscape.js?v=b8a';
+import { blockMark, lionHead, plainMark, shield } from './campus-sign-lettering.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 
 const rad = THREE.MathUtils.degToRad;
 
+// One picture per flag. The two of the university are assumed: no photograph of the flags on the poles was found.
+const flagFaces = new Map();
+function flagFace(finish) {
+  if (flagFaces.has(finish)) return flagFaces.get(finish);
+  const canvas = document.createElement('canvas');
+  const [w, h] = [canvas.width, canvas.height] = [570, 300];
+  const ctx = canvas.getContext('2d');
+  const fill = (color, x = 0, y = 0, dx = w, dy = h) => { ctx.fillStyle = color; ctx.fillRect(x, y, dx, dy); };
+  const star = (x, y, r) => { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, q = i % 2 ? r * .382 : r; ctx.lineTo(x + q * Math.cos(a), y + q * Math.sin(a)); } ctx.fill(); };
+  if (finish === 'us') {
+    for (let i = 0; i < 13; i++) fill(i % 2 ? '#f4f1ea' : '#a8283b', 0, i * h / 13, w, h / 13 + 1);
+    fill('#28395f', 0, 0, w * .4, h * 7 / 13);
+    ctx.fillStyle = '#f4f1ea';
+    for (let row = 0; row < 9; row++) for (let i = 0; i < (row % 2 ? 5 : 6); i++) star(w * .4 * (i * 2 + 1 + row % 2) / 12, h * 7 / 13 * (row + 1) / 10, 8);
+  } else if (finish === 'state') {
+    fill('#f3efe4');
+    fill('#a8283b', 0, h * .84, w, h * .16);
+    ctx.fillStyle = '#a8283b';
+    star(w * .17, h * .22, 27);
+    ctx.fillStyle = '#6b4a35';      // bear, walking to the pole
+    ctx.fill(new Path2D('M 172 124 L 186 104 L 200 98 L 212 86 L 222 94 C 262 74 330 76 374 92 C 394 100 400 118 396 138 L 404 184 L 378 184 L 370 150 L 350 150 L 354 184 L 326 184 L 322 148 L 262 150 L 258 184 L 232 184 L 236 150 L 222 140 L 214 184 L 190 184 L 202 138 L 180 134 Z'));
+    fill('#6f8052', 160, 184, 260, 9);
+    ctx.fillStyle = '#5b4433'; ctx.font = 'bold 34px Georgia'; ctx.textAlign = 'center';
+    ctx.fillText('CALIFORNIA REPUBLIC', w / 2, 236);
+  } else if (finish === 'campus') {
+    fill('#98203a');
+    blockMark(ctx, w * .29, h * .10, w * .42, h * .38, { fill: '#98203a', edge: '#f4f1ea', outer: null });
+    lionHead(ctx, w / 2, h * .73, h * .42, '#f4f1ea', '#98203a');
+  } else {
+    fill('#f3efe4');
+    shield(ctx, w * .20, h * .24, h * .52);
+    ctx.fillStyle = '#3a7cb5';
+    plainMark(ctx, w * .47, h * .35, w * .36, h * .30);
+  }
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  flagFaces.set(finish, map);
+  return map;
+}
+
 export function makeFlag(finish) {
+  const drawn = typeof document !== 'undefined';
+  const uvs = [];
   const base = new THREE.Color(({ campus: 0x7d263a, university: 0x345c7e })[finish] ?? 0xf1ebe0);
   const red = new THREE.Color(0xa73d45);
   const blue = new THREE.Color(0x293f61);
@@ -31,14 +75,16 @@ export function makeFlag(finish) {
       const color = finish === 'us' ? (j < 7 && i < 6 ? blue : j % 2 === 0 ? red : base)
         : finish === 'state' && j === strips - 1 ? red : base;
       positions.push(...a, ...c, ...b, ...b, ...c, ...d);
+      uvs.push(u, 1 - v, u, 1 - v1, u1, 1 - v, u1, 1 - v, u, 1 - v1, u1, 1 - v1);
       for (let count = 0; count < 6; count++) colors.push(color.r, color.g, color.b);
     }
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   geometry.computeVertexNormals();
-  return new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.97, side: THREE.DoubleSide }));
+  return new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ vertexColors: !drawn, map: drawn ? flagFace(finish) : null, roughness: 0.97, side: THREE.DoubleSide }));
 }
 
 function lightPoolMaterial() {
