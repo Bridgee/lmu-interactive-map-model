@@ -1464,9 +1464,7 @@ main { max-width: 1920px; }
 .map :is(.explore-pad button, input[type=range]) { touch-action: none; }
 .map[data-pocket] .walk-mode-tools :is(.explore-pace input, .walk-camera-fields select) { min-height: 38px; }
 @media (pointer: coarse) {
-  .map[data-pocket] #explore-help { font-size: 0; }
-  .map[data-pocket] #explore-help::after { content: "Hold arrows to move · Drag to look"; font-size: 12px; }
-  .map[data-pocket] :is(#walk-camera-mode, #walk-avatar, #explore-destination, #walk-shot) { font-size: 16px; }
+  .map[data-pocket] :is(#walk-camera-mode, #walk-avatar, #explore-destination, #movement-control, #walk-shot) { font-size: 16px; }
 }
 @container (width < 280px) {
   .map[data-pocket] #walk-options { width: 113px !important; font-size: 11px !important; gap: 3px !important; }
@@ -1474,6 +1472,48 @@ main { max-width: 1920px; }
   .map[data-pocket][data-mode="walk"] .minimap-dock summary { padding-inline: 5px; }
   .map[data-pocket] .minimap-dock .orientation span { display:none; }
   .map[data-pocket] .walk-overlay .walk-player { width: calc(100% - 137px); }
+}
+
+/* Free walk shares one input area. A wide touch map leaves space for the
+   left thumb beside the persistent controls. Pocket mode moves those into Walk options. */
+.movement-choice {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px;
+}
+.movement-choice select {
+  min-height: 38px; padding-inline: 9px; border: 1px solid var(--line);
+  background: white; border-radius: 6px; color: inherit;
+}
+.walking-dock { --stick-size: clamp(88px, min(27cqw, 30cqh), 104px); }
+.walk-joystick, .explore-pad[data-joystick] button { display: none; }
+.explore-pad[data-joystick] { grid-template-columns: 1fr; }
+.map:not([data-pocket])[data-explore="true"] .explore-pad[data-joystick] {
+  position: absolute; left: 0; bottom: 0;
+}
+.map:not([data-pocket])[data-explore="true"] .walking-dock:has([data-joystick]) {
+  grid-template-columns: minmax(0, 1fr) max(82px, var(--mini-space, 180px));
+}
+.map:not([data-pocket])[data-explore="true"] .walking-dock:has([data-joystick]) .explore-controls {
+  margin-left: calc(var(--stick-size) + 14px);
+}
+.explore-pad[data-joystick] .walk-joystick {
+  position: relative; display: grid; place-items: center;
+  width: var(--stick-size); height: var(--stick-size); border-radius: 50%;
+  background: #fffefa45; border: 1px solid #ffffff94; color: #362832b8;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 6px #24192316, inset 0 0 0 1px #2419230a;
+  touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+.walk-joystick > * { position: absolute; pointer-events: none; }
+.walk-joystick span {
+  width: 40%; aspect-ratio: 1; border-radius: 50%; opacity: 0;
+  border: 1px solid #fffeffe0; box-shadow: 0 2px 6px #3223292e;
+  transform: translate(var(--dx, 0px), var(--dy, 0px));
+}
+.map[data-light="night"] .walk-joystick { background: #251b232b; color: #fffefade; }
+.walk-joystick[data-held] span { opacity: 1; background: #742942a6; border-color: #fffefae6; }
+@media (prefers-reduced-motion: no-preference) {
+  .walk-joystick:not([data-held]) span { transition: opacity 100ms ease-out; }
 }
 
 /* The title and the quality menu stay on one line down to the narrowest phones */

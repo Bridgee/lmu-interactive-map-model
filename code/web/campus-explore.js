@@ -11,6 +11,64 @@ const edgeMessage = 'Path blocked. Try the open ground beside it.';
 
 const clamp = (value, from, to) => Math.min(Math.max(value, from), to);
 
+// Direction and speed are camera-relative. Clamp radially so a diagonal
+// cannot exceed Quick walk. The neutral centre tolerates a resting thumb.
+export function joystickInput(dx, dy, radius) {
+  const distance = Math.hypot(dx, dy);
+  const travel = Math.min(distance / radius, 1);
+  const speed = Math.max(0, (travel - .14) / .86);
+  const unitX = distance ? dx / distance : 0;
+  const unitY = distance ? dy / distance : 0;
+  return {
+    side: unitX * speed, ahead: -unitY * speed,
+    x: unitX * travel * radius, y: unitY * travel * radius,
+  };
+}
+
+function bindJoystick(pad, enabled, schedule) {
+  const base = pad.querySelector('.walk-joystick');
+  let contact;
+  const input = {side: 0, ahead: 0, reset};
+  function move(e) {
+    if (contact?.id !== e.pointerId) return;
+    const v = joystickInput(e.clientX - contact.x, e.clientY - contact.y, contact.radius);
+    input.side = v.side;
+    input.ahead = v.ahead;
+    base.style.setProperty('--dx', v.x+'px');
+    base.style.setProperty('--dy', v.y+'px');
+    if (v.side || v.ahead) schedule();
+  }
+  function reset() {
+    if (!contact) return;
+    const {id} = contact;
+    contact = undefined;
+    input.side = input.ahead = 0;
+    base.removeAttribute('data-held');
+    base.style.removeProperty('--dx');
+    base.style.removeProperty('--dy');
+    if (base.hasPointerCapture(id)) base.releasePointerCapture(id);
+  }
+  base.addEventListener('pointerdown', e => {
+    if (!enabled() || contact || e.button !== 0) return;
+    e.preventDefault();
+    const box = base.getBoundingClientRect();
+    base.setPointerCapture(e.pointerId);
+    contact = {id: e.pointerId, x: box.left + box.width/2, y: box.top + box.height/2,
+               radius: box.width * .30};
+    base.setAttribute('data-held', '');
+    move(e);
+  });
+  base.addEventListener('contextmenu', e => e.preventDefault());
+  base.addEventListener('pointermove', move);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    base.addEventListener(type, e => { if (contact?.id === e.pointerId) reset(); });
+  }
+  window.addEventListener('resize', reset);
+  // An options panel can hide the pad without a pointerup.
+  new ResizeObserver(() => { if (!base.clientWidth) reset(); }).observe(base);
+  return input;
+}
+
 // Destination walks share the outdoor, direction-aware route graph and its elevation profiles.
 export function makePathWalker(network, heightAt) {
   const segments = new Map();
@@ -172,7 +230,8 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
     'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight']);
   const held = new Set();
   const padPointers = new Map();
-  const moving = () => held.size > 0 || padPointers.size > 0;
+  const stick = bindJoystick(movementPad, () => active && !cameraLocked, schedule);
+  const moving = () => held.size > 0 || padPointers.size > 0 || !!(stick.ahead || stick.side);
   let active = false;
   let cameraLocked = false;
   let yaw = Math.PI;
@@ -190,6 +249,28 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
   const paceValue = panel.querySelector('#explore-pace-value');
   bindWalkPace(pace, paceValue);
   const status = panel.querySelector('#explore-status');
+  const control = panel.querySelector('#movement-control');
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  if (coarse || navigator.maxTouchPoints > 0) {
+    const key = 'lmu.freeWalk.movement';
+    let choice;
+    try { choice = localStorage.getItem(key); } catch { /* Storage is optional. */ }
+    control.value = ['joystick', 'arrows'].includes(choice) ? choice : coarse ? 'joystick' : 'arrows';
+    control.closest('label').hidden = false;
+    function updateControl() {
+      const joystick = control.value === 'joystick';
+      movementPad.toggleAttribute('data-joystick', joystick);
+      panel.querySelector('#explore-help').textContent = joystick
+        ? 'Push farther to walk faster · Drag the map to look'
+        : 'Hold arrows to move or turn · Drag the map to look';
+    }
+    control.addEventListener('change', () => {
+      resetKeys();
+      updateControl();
+      try { localStorage.setItem(key, control.value); } catch { /* Keep the session choice. */ }
+    });
+    updateControl();
+  }
   for (const endpoint of [...endpoints].sort((a, b) => a.label.localeCompare(b.label))) {
     choose.add(new Option(endpoint.label, endpoint.id));
   }
@@ -284,8 +365,8 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
     const activeKey = (...codes) => codes.some(code => held.has(code) || [...padPointers.values()].includes(code));
     const turn = Number(activeKey('ArrowLeft')) - Number(activeKey('ArrowRight'));
     yaw += turn * 1.45 * dt;
-    const ahead = Number(activeKey('KeyW', 'ArrowUp')) - Number(activeKey('KeyS', 'ArrowDown'));
-    const side = Number(activeKey('KeyD')) - Number(activeKey('KeyA'));
+    const ahead = Number(activeKey('KeyW', 'ArrowUp')) - Number(activeKey('KeyS', 'ArrowDown')) + stick.ahead;
+    const side = Number(activeKey('KeyD')) - Number(activeKey('KeyA')) + stick.side;
     const magnitude = Math.hypot(ahead, side);
     const rate = currentPace();
     const speed = EXPLORE_SPEED * rate;
@@ -318,10 +399,11 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
     const x = (Math.sin(yaw) * ahead - Math.cos(yaw) * side) / magnitude;
     const z = (Math.cos(yaw) * ahead + Math.sin(yaw) * side) / magnitude;
     const position=camera.position.toArray();
-    const next=freeWalk.move(position,x,z,dt*speed);
+    const stride = dt * speed * Math.min(1, magnitude);
+    const next = freeWalk.move(position, x, z, stride);
     const distance=Math.hypot(next[0]-position[0],next[2]-position[2]);
     motionSpeed = distance / dt;
-    const message = distance < .005 ? edgeMessage : '';
+    const message = distance < Math.min(.005, stride * .25) ? edgeMessage : '';
     if (status.textContent !== message) status.textContent = message;
     apply(next);
   }
@@ -347,6 +429,7 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
   function resetKeys() {
     held.clear();
     padPointers.clear();
+    stick.reset();
     for (const button of movementPad.querySelectorAll('[data-held]')) button.removeAttribute('data-held');
     showPace();
     if (!destination) {
