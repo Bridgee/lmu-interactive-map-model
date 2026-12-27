@@ -1,9 +1,9 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { signLettering } from './campus-sign-lettering.js';
-import { tintRing } from './campus-fields.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b8a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { buildGardenGrasses } from './interfaith-garden.js?v=b7a';
-import { addTrees } from './landscape.js?v=b7a';
+import { addTrees } from './landscape.js?v=b8a';
 
 export function applyLeVeckeProfiles(data, layout) {
   if (!layout?.profiles || !data.elevated_ways) return;

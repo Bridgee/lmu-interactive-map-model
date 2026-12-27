@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { addTrees } from './landscape.js?v=b7a';
+import { addTrees } from './landscape.js?v=b8a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { signLettering } from './campus-sign-lettering.js';
 

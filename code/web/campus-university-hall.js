@@ -2,7 +2,7 @@ import { bindGarageSurface } from './campus-mobility-areas.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { garageInterior, garageSoffit } from './garage-interior.js?v=b3g';
 import { signLettering } from './campus-sign-lettering.js';
-import { makeFlag } from './campus-central.js?v=b7a';
+import { makeFlag } from './campus-central.js?v=b8a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 
 // A schematic roof and exterior, sized and aligned to the OSM rectangle.
@@ -48,11 +48,12 @@ export function buildUniversityHallParts(footprint, height, bridgeExitHeight, sh
     const start = index ? 30.6 : 4.4, rows = index ? 6 : 11;
     for (let row = 0; row < rows; row++) for (const side of [-1, 1]) {
       strips.push({ surface: panels, x: start + (row + .5) * ridge + side * ridge / 4, y: height + (low + high) / 2,
-        z: (from + to) / 2, w: plank - .14, d: to - from, turn: -side * tilt });
+        z: (from + to) / 2, w: plank + .02, d: to - from, turn: -side * tilt });
     }
     if (!index) continue;
-    // Panels lying flat on both sides of the raised ones
-    for (const [left, right, n] of [[2.6, 27.4, 7], [64.6, 70.2, 2]]) for (let k = 0; k < n; k++) {
+    // Panels lying flat on both sides of the raised ones, on a bed of nearly the same shade: the narrow aisles stay calm from afar
+    for (const [left, right, n] of [[2.6, 27.4, 7], [64.6, 70.2, 2]]) for (let k = -1; k < n; k++) {
+      if (k < 0) { strips.push({ surface: paleModules, tint: 1.28, x: (left + right) / 2, y: height + .1, z: (from + to) / 2, w: right - left, d: to - from - 1.2, turn: 0 }); continue; }
       const w = (right - left) / n;
       strips.push({ surface: paleModules, x: left + (k + .5) * w, y: height + .18, z: (from + to) / 2, w: w * .9, d: to - from - 1.2, turn: 0 });
     }
@@ -65,12 +66,13 @@ export function buildUniversityHallParts(footprint, height, bridgeExitHeight, sh
     const rows = strips.filter((row) => row.surface === surface);
     const mesh = new THREE.InstancedMesh(geometry, surface, rows.length);
     mesh.name = 'Grouped rooftop solar strips';
-    rows.forEach(({ x, y, z, w, d, turn }, index) => {
+    rows.forEach(({ x, y, z, w, d, turn, tint = 1 }, index) => {
       pose.position.set(x, y, z);
       pose.rotation.set(0, 0, turn);
       pose.scale.set(w, 0.1, d);
       pose.updateMatrix();
       mesh.setMatrixAt(index, pose.matrix);
+      if (surface === paleModules) mesh.setColorAt(index, new THREE.Color(tint, tint, tint));
     });
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);

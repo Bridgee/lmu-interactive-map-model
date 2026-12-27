@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { box, round, finish, partsFor } from './life-sciences-parts.js?v=b5m';
-import { canopyAt, dots } from './life-sciences-north.js?v=b7a';
+import { canopyAt, closeRowsFromAfar, moduleMaterial } from './life-sciences-north.js?v=b8a';
 
 // Courtyard, south and west faces of the Life Sciences Building. Wall lines, stair, balcony, canopy and roof enclosure are
 // read from USGS B23 lidar, the look from photographs of 2015 to 2022. Mullion rhythm and panel joints are schematic.
@@ -152,8 +152,9 @@ export function buildLifeSciencesSouth(terrain) {
   const row=(xa,xb,z,d)=>{ const r=(xb-xa)/d; modules.push(xa,top,z,xa,top,z+d,xb,top,z,xb,top,z,xa,top,z+d,xb,top,z+d); uv.push(0,1,0,0,r,1,r,1,0,0,r,0); };
   for (let z=n;z<79.3;z+=1.62) row(w,-132.2,z,1.18);
   for (const z of [81.75,83.0]) row(w,-88.6,z,1.16);
-  const cells=dots('cells'), panels=surface('South canopy · glass photovoltaic modules',modules,new THREE.MeshStandardMaterial({
-    color:cells?0xffffff:0x1d2836, map:cells, alphaTest:cells?.4:0, side:THREE.DoubleSide, roughness:.42, metalness:.15 }));
+  const panels=surface('South canopy · glass photovoltaic modules',modules,moduleMaterial());
+  const y=top-.02, sheet=(xa,xb,za,zb)=>[xa,y,za,xa,y,zb,xb,y,za,xb,y,za,xa,y,zb,xb,y,zb];
+  closeRowsFromAfar(surface,'South canopy · rows closed from afar',[...sheet(w,-132.2,n,79.3),...sheet(w,-88.6,81.75,84.16)]);
   panels.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); panels.castShadow=true;
   for (let z=80.35;z<81.6;z+=.2) put('South canopy · open metal grating',frame,[(w-88.6)/2,top-.05,z,-88.6-w,.05,.07]);
   for (let x=w+.6;x<-89;x+=3.02) put('South canopy · dark purlin',finish.dark,x<-132.5 ? [x,top-.13,(n+s)/2,.1,.18,s-n] : [x,top-.13,82.1,.1,.18,4.2]);

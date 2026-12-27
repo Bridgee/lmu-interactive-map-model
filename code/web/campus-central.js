@@ -1,12 +1,12 @@
-import { buildFitzpatrickCourts } from './fitzpatrick-frontages.js?v=b7a';
-import { buildFoleyPaving, buildFoleySouthSteps } from './foley-exterior.js?v=b7a';
+import { buildFitzpatrickCourts } from './fitzpatrick-frontages.js?v=b8a';
+import { buildFoleyPaving, buildFoleySouthSteps } from './foley-exterior.js?v=b8a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildMaloneLoadingYard, buildMaloneServiceWell } from './malone-service-frontage.js?v=b7a';
-import { buildLionsDenCourtyard } from './lions-den-court.js?v=b7a';
+import { buildMaloneLoadingYard, buildMaloneServiceWell } from './malone-service-frontage.js?v=b8a';
+import { buildLionsDenCourtyard } from './lions-den-court.js?v=b8a';
 import { buildMaloneTerraceRamp } from './malone-terrace-ramp.js?v=b7a';
-import { buildMaloneLairPatio } from './malone-lair-patio.js?v=b7a';
-import { MALONE_WEST_APRON_LIFT } from './campus-central-buildings.js?v=b7a';
-import { stopMark } from './campus-streetscape.js?v=b7a';
+import { buildMaloneLairPatio } from './malone-lair-patio.js?v=b8a';
+import { MALONE_WEST_APRON_LIFT } from './campus-central-buildings.js?v=b8a';
+import { stopMark } from './campus-streetscape.js?v=b8a';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 

@@ -1,10 +1,10 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
-import { addTrees } from './landscape.js?v=b7a';
+import { addTrees } from './landscape.js?v=b8a';
 import { buildGardenGrasses } from './interfaith-garden.js?v=b7a';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { tintRing } from './campus-fields.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b8a';
 
 const box = new THREE.BoxGeometry(1, 1, 1);
 

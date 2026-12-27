@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { buildReferenceShots, sampleMappedWalk, WALK_SPEED } from './walk.js?v=reference-types';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { addTrees } from './landscape.js?v=b7a';
+import { addTrees } from './landscape.js?v=b8a';
 import { buildGardenGrasses } from './interfaith-garden.js?v=b7a';
 
 const PLACE_ID = 'lmu/place/shea-terrace';

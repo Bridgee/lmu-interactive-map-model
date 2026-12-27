@@ -1,23 +1,23 @@
 import { campusRoadScope } from './campus-road-scope.js';
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildCampusInfill } from './campus-infill.js?v=b7a';
+import { buildCampusInfill } from './campus-infill.js?v=b8a';
 import { buildPereiraShell } from './campus-pereira-passage.js?v=b7a';
-import { buildWestHousingBuilding } from './campus-west-housing.js?v=b7a';
-import { buildXavierHall } from './campus-bluff-site.js?v=b7a';
-import { buildAcademicBuilding } from './campus-academic-core.js?v=b7a';
+import { buildWestHousingBuilding } from './campus-west-housing.js?v=b8a';
+import { buildXavierHall } from './campus-bluff-site.js?v=b8a';
+import { buildAcademicBuilding } from './campus-academic-core.js?v=b8a';
 import { isOutdoorSegment } from './campus-routing.js?v=b7a';
-import { buildSouthHousingBuilding } from './campus-south-housing.js?v=b7a';
+import { buildSouthHousingBuilding } from './campus-south-housing.js?v=b8a';
 import { buildEastBuilding } from './campus-east-quad.js?v=b7a';
-import { buildNorthBuilding } from './campus-north-quad.js?v=b7a';
-import { buildCentralBuilding } from './campus-central-buildings.js?v=b7a';
-import { buildAthleticBuilding } from './campus-athletics.js?v=b7a';
-import { buildChapelParts, chapelBaseHeight } from './campus-chapel.js?v=b7a';
+import { buildNorthBuilding } from './campus-north-quad.js?v=b8a';
+import { buildCentralBuilding } from './campus-central-buildings.js?v=b8a';
+import { buildAthleticBuilding } from './campus-athletics.js?v=b8a';
+import { buildChapelParts, chapelBaseHeight } from './campus-chapel.js?v=b8a';
 import { chapelShellFootprint } from './chapel-south-frontage.js?v=chapel-portico';
 import { buildLawtonStage, lawtonStageDeckFootprint, lawtonStageRoofGeometry } from './campus-lawton.js?v=lawton-sculpture';
 import { buildHannonFacade, hannonLowerFootprint, hannonRoofProfile, hannonUpperFootprint } from './campus-hannon.js?v=b6a';
-import { buildLeaveyFacade, buildResidenceShell } from './campus-leavey.js?v=b7a';
-import { buildUniversityHallParts } from './campus-university-hall.js?v=b7a';
-import { lifeSciencesGeometry, lifeSciencesGreenRoof } from './life-sciences.js?v=b7a';
+import { buildLeaveyFacade, buildResidenceShell } from './campus-leavey.js?v=b8a';
+import { buildUniversityHallParts } from './campus-university-hall.js?v=b8a';
+import { lifeSciencesGeometry, lifeSciencesGreenRoof } from './life-sciences.js?v=b8a';
 
 const EDGE_THRESHOLD_DEGREES = 24;
 const TARGET_APPEARANCE = {

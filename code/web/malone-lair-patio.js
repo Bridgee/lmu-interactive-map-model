@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
-import { addTrees } from './landscape.js?v=b7a';
+import { addTrees } from './landscape.js?v=b8a';
 
 const unitBox = new THREE.BoxGeometry();
 const unitCylinder = new THREE.CylinderGeometry(1, 1, 1, 10);

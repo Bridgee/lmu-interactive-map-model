@@ -1,9 +1,9 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildLifeSciencesNorth } from './life-sciences-north.js?v=b7a';
-import { buildLifeSciencesAccess } from './life-sciences-access.js?v=b7a';
-import { buildLifeSciencesPrefunction } from './life-sciences-prefunction.js?v=b7a';
-import { buildLifeSciencesSouth } from './life-sciences-south.js?v=b7a';
-import { clipSegment } from './model.js?v=b7a';
+import { buildLifeSciencesNorth } from './life-sciences-north.js?v=b8a';
+import { buildLifeSciencesAccess } from './life-sciences-access.js?v=b8a';
+import { buildLifeSciencesPrefunction } from './life-sciences-prefunction.js?v=b8a';
+import { buildLifeSciencesSouth } from './life-sciences-south.js?v=b8a';
+import { clipSegment } from './model.js?v=b8a';
 import { drapeDetail, drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { signLettering } from './campus-sign-lettering.js';

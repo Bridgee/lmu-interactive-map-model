@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { sheaFrame } from './campus-shea-terrace.js?v=b7a';
+import { sheaFrame } from './campus-shea-terrace.js?v=b8a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
-import { addTrees } from './landscape.js?v=b7a';
+import { addTrees } from './landscape.js?v=b8a';
 
 const cube = new THREE.BoxGeometry();
 const finish = color => new THREE.MeshStandardMaterial({color, roughness:.88});

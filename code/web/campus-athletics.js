@@ -1,14 +1,14 @@
 import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
-import { buildAthleticCourt } from './campus-athletic-court.js?v=b7a';
-import { buildBurnsPool } from './campus-pool.js?v=b7a';
-import { buildStadiumPlaza } from './campus-stadium-plaza.js?v=b7a';
-import { tintRing } from './campus-fields.js?v=b7a';
+import { buildAthleticCourt } from './campus-athletic-court.js?v=b8a';
+import { buildBurnsPool } from './campus-pool.js?v=b8a';
+import { buildStadiumPlaza } from './campus-stadium-plaza.js?v=b8a';
+import { tintRing } from './campus-fields.js?v=b8a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
-import { buildTennisCenter } from './campus-tennis.js?v=b7a';
+import { buildTennisCenter } from './campus-tennis.js?v=b8a';
 import { signLettering } from './campus-sign-lettering.js';
-import { buildGerstenServiceFrontage } from './gersten-service-frontage.js?v=b7a';
+import { buildGerstenServiceFrontage } from './gersten-service-frontage.js?v=b8a';
 
 const material = (color, roughness = 0.88) => new THREE.MeshStandardMaterial({
   color, roughness, side: THREE.DoubleSide,
@@ -206,10 +206,10 @@ function gerstenParts(group, spec, height) {
           const z = z0 + 3.5 + bankZ * (fieldDepth + rowAisle) + (row + 0.5) * fieldDepth / 7;
           pose.position.set(x, roofY(z, z0, z1, crest, rise) + 0.17, z);
           pose.rotation.x = Math.atan(8 * rise * (z - (z0 + z1) / 2) / (z1 - z0) ** 2);
-          pose.scale.set(fieldWidth / 7 - 0.08, 0.10, fieldDepth / 7 - 0.075);
+          pose.scale.set(fieldWidth / 7 + 0.01, 0.10, fieldDepth / 7 + 0.01);
           pose.updateMatrix();
           banks.setMatrixAt(index, pose.matrix);
-          banks.setColorAt(index, tint.setHex(bankX === 3 && bankZ === 1 ? 0x9baebc : 0x738394));
+          banks.setColorAt(index, tint.setHex(bankX === 3 && bankZ === 1 ? 0x9baebc : 0x738394).multiplyScalar((column + row) % 2 ? 1.12 : 1));   // told apart by shade: thin gaps break up on a coarse screen
         }
       }
     }

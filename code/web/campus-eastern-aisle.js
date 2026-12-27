@@ -1,10 +1,10 @@
 import { registerStopLine } from './campus-transport.js';
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b8a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
-import { roadText, stallMark } from './daum-approach.js?v=b7a';
-import { addTrees } from './landscape.js?v=b7a';
+import { roadText, stallMark } from './daum-approach.js?v=b8a';
+import { addTrees } from './landscape.js?v=b8a';
 import { signLettering } from './campus-sign-lettering.js';
 
 const meshColor = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.94, side: THREE.DoubleSide });

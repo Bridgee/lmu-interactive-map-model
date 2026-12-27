@@ -1,6 +1,6 @@
 import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildDrollingerGarage } from './drollinger-parking.js?v=b7a';
+import { buildDrollingerGarage } from './drollinger-parking.js?v=b8a';
 import { signLettering } from './campus-sign-lettering.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
@@ -579,9 +579,8 @@ export function buildEastParking(terrain, layout) {
     0.20, asphalt, 'Lot F · continuous asphalt'));
   const stripes = [];
   const stalls = [];
-  for (const [r, { x, length_m: depth, spaces }] of layout.rows.entries()) {
-    for (const [run, [a, b]] of spaces.entries()) {
-      const count = Math.round((b - a) / 2.71);
+  for (const [r, { x, length_m: depth, spaces, read_from_paint }] of layout.rows.entries()) {
+    for (const [run, [a, b, count = Math.round((b - a) / 2.71)]] of spaces.entries()) {
       if (count < 1) continue;
       const dividers = Array.from({ length: count + 1 }, (_, i) => {
         const z = THREE.MathUtils.lerp(a, b, i / count);
@@ -593,7 +592,8 @@ export function buildEastParking(terrain, layout) {
         }
         return [[x, z], [x + depth, z]];
       });
-      stalls.push(...stallBands(dividers, `row-${r + 1}-run-${run + 1}`));
+      // campus_stalls.py names the others by their place, so that a redrawn row never reuses an old name
+      if (!read_from_paint) stalls.push(...stallBands(dividers, `row-${r + 1}-run-${run + 1}`));
     }
   }
   const striped = curve(stripes, white, 'Lot F · perpendicular white parking stripes');

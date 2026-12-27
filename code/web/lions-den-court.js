@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
-import { tintRing } from './campus-fields.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b8a';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 
 const cube = new THREE.BoxGeometry(1,1,1);

@@ -4996,8 +4996,8 @@
       "trees": [
         {
           "xz_m": [
-            48.5,
-            -4.65
+            48.3,
+            13.05
           ],
           "form": "broadleaf",
           "height_m": 5.8,
@@ -5005,39 +5005,12 @@
         },
         {
           "xz_m": [
-            48.4,
-            22.35
+            48.3,
+            38.85
           ],
           "form": "broadleaf",
           "height_m": 6.4,
           "radius_m": 2.55
-        },
-        {
-          "xz_m": [
-            48.8,
-            36.3
-          ],
-          "form": "broadleaf",
-          "height_m": 7.1,
-          "radius_m": 2.7
-        },
-        {
-          "xz_m": [
-            48.8,
-            48.7
-          ],
-          "form": "broadleaf",
-          "height_m": 6.6,
-          "radius_m": 2.45
-        },
-        {
-          "xz_m": [
-            69.38,
-            43.0
-          ],
-          "form": "broadleaf",
-          "height_m": 5.4,
-          "radius_m": 2.35
         }
       ]
     },
@@ -5220,8 +5193,8 @@
       "trees": [
         {
           "xz_m": [
-            47.52,
-            2.8
+            48.3,
+            1.05
           ],
           "form": "broadleaf",
           "height_m": 7.2,
@@ -5229,8 +5202,8 @@
         },
         {
           "xz_m": [
-            47.62,
-            26.6
+            48.3,
+            27.0
           ],
           "form": "broadleaf",
           "height_m": 6.8,
@@ -5238,8 +5211,8 @@
         },
         {
           "xz_m": [
-            47.83,
-            46.4
+            48.3,
+            50.45
           ],
           "form": "broadleaf",
           "height_m": 7.4,

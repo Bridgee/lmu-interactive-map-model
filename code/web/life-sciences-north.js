@@ -2,7 +2,7 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { signLettering } from './campus-sign-lettering.js';
 import { box, round, finish, partsFor } from './life-sciences-parts.js?v=b5m';
-import { northSteps } from './life-sciences-court.js?v=b7a';
+import { northSteps } from './life-sciences-court.js?v=b8a';
 
 // Street side and north end of the Life Sciences Building: level-two terrace, stairs up to the roof garden and down to the
 // passage, glazing, wall panels and the photovoltaic canopy. Positions and heights (NAVD88 metres) are read from USGS B23
@@ -52,6 +52,33 @@ export function dots(kind) {
   }
   const map=new THREE.CanvasTexture(canvas); map.colorSpace=THREE.SRGBColorSpace; map.wrapS=map.wrapT=THREE.RepeatWrapping; map.anisotropy=8;
   return map;
+}
+
+// Glass photovoltaic modules. From below, light shows between the cells. From above the cells are only a shade lighter at their
+// joints, so that they do not sparkle on a coarse screen
+export function moduleMaterial() {
+  const cells=dots('cells'), material=new THREE.MeshStandardMaterial({ color:cells?0xffffff:0x1d2836, map:cells, alphaTest:cells?.4:0, side:THREE.DoubleSide, roughness:.42, metalness:.15 });
+  if (cells) material.onBeforeCompile=(shader)=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      if (gl_FrontFacing) diffuseColor=vec4(mix(vec3(.030,.047,.074),vec3(.0123,.0212,.0369),diffuseColor.a),1.);`);
+  };
+  return material;
+}
+
+// Fills the open strips between the rows once they get narrower than a few pixels. Only a picture for the browser: the exported
+// model, walking and collisions keep the open rows
+export function closeRowsFromAfar(surface,name,vertices) {
+  if (typeof document === 'undefined') return;
+  const material=new THREE.MeshStandardMaterial({ color:0x1d2836, transparent:true, depthWrite:false, side:THREE.DoubleSide, roughness:.42, metalness:.15 });
+  // render_plan.cjs sets this to 1: simulators draw its tiles much smaller, without smoothing
+  const always=material.userData.fromAfar={ value:0 };
+  material.onBeforeCompile=(shader)=>{
+    shader.uniforms.fromAfar=always;
+    shader.fragmentShader='uniform float fromAfar;\n'+shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      float metresPerPixel=max(length(dFdx(vViewPosition)),length(dFdy(vViewPosition)));
+      diffuseColor.a*=.92*max(fromAfar,smoothstep(.07,.26,metresPerPixel));`);
+  };
+  const sheet=surface(name,vertices,material); sheet.castShadow=false; sheet.raycast=()=>{};
 }
 
 export function buildLifeSciencesNorth(terrain) {
@@ -211,14 +238,16 @@ export function buildLifeSciencesNorth(terrain) {
 
   // Photovoltaic canopy: rows of glass modules on dark purlins and white beams, open to the sky between the rows
   const holes=(z)=>z>-11.4 && z<1 ? [[canopy.west,-99.6],[-91,canopy.east]] : [[canopy.west,canopy.east]];
-  const cells=dots('cells'), moduleFinish=new THREE.MeshStandardMaterial({ color:cells?0xffffff:0x1d2836, map:cells, alphaTest:cells?.4:0, side:THREE.DoubleSide, roughness:.42, metalness:.15 });
-  const modules=[], uv=[];
+  const moduleFinish=moduleMaterial(), modules=[], uv=[], sheet=[];
   for (let z=canopy.north;z<canopy.south;z+=1.62) for (const [x1,x2] of holes(z)) {
     const y1=at(canopyAt(z))+.02, y2=at(canopyAt(z+1.1))+.02, r=(x2-x1)/1.1;
+    const y3=at(canopyAt(z+1.62)), end=Math.min(z+1.62,Math.max(canopy.south,z+1.1));
+    sheet.push(x1,y1-.02,z,x1,y3,end,x2,y1-.02,z,x2,y1-.02,z,x1,y3,end,x2,y3,end);
     modules.push(x1,y1,z,x1,y2,z+1.1,x2,y1,z,x2,y1,z,x1,y2,z+1.1,x2,y2,z+1.1); uv.push(0,1,0,0,r,1,r,1,0,0,r,0);
   }
   const rows=surface('Photovoltaic canopy · glass modules in open rows',modules,moduleFinish);
   rows.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); rows.castShadow=true;
+  closeRowsFromAfar(surface,'Photovoltaic canopy · rows closed from afar',sheet);
   const span=(name,material,x,w,h,drop)=>{ const a=[x,at(canopyAt(canopy.north))-drop,canopy.north], b=[x,at(canopyAt(canopy.south))-drop,canopy.south]; bar(name,material,a,b,w,box).scale.z=h; };
   for (const x of [-102.4,-99.9,-97.4,-94.9,-92.4,-88.8]) span('Photovoltaic canopy · dark purlin',finish.dark,x,.1,.16,.12);
   for (const x of [-91.2,-100.1]) span('Photovoltaic canopy · white main beam',finish.white,x,.24,.34,.42);

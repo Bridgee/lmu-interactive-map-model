@@ -3,7 +3,7 @@ import { campusRoadScope } from './campus-road-scope.js';
 import { bindGarageSurface } from './campus-mobility-areas.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { garageInterior } from './garage-interior.js?v=b3g';
-import { addTrees } from './landscape.js?v=b7a';
+import { addTrees } from './landscape.js?v=b8a';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { cutSurfaceOpening } from './terrain-grid.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';

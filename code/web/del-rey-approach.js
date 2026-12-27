@@ -1,10 +1,10 @@
 import { indexParkingPaint, stallBands } from './campus-parking-stalls.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial } from './campus-ground-material.js';
-import { tintRing } from './campus-fields.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b8a';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { buildMappedStairs, mappedStairProfile, walkCornerTriangle } from './campus-stairs.js';
-import { addTrees } from './landscape.js?v=b7a';
+import { addTrees } from './landscape.js?v=b8a';
 import { signLettering } from './campus-sign-lettering.js';
 
 const finish = (color) => new THREE.MeshStandardMaterial({ color, roughness: .93, side: THREE.DoubleSide });

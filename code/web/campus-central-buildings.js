@@ -1,10 +1,10 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildFoleyExterior } from './foley-exterior.js?v=b7a';
+import { buildFoleyExterior } from './foley-exterior.js?v=b8a';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildFitzpatrickScreen } from './fitzpatrick-screen.js?v=covered-arts-link';
-import { dressFitzpatrickCore, dressFitzpatrickGallery } from './fitzpatrick-frontages.js?v=b7a';
-import { finishEastHall } from './east-hall-exterior.js?v=b7a';
+import { dressFitzpatrickCore, dressFitzpatrickGallery } from './fitzpatrick-frontages.js?v=b8a';
+import { finishEastHall } from './east-hall-exterior.js?v=b8a';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 

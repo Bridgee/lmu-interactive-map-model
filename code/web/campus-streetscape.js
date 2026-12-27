@@ -1,8 +1,8 @@
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 import { trafficLayerId } from './campus-map-layers.js?v=b7a';
 import * as THREE from './vendor/three/three.module.min.js';
-import { tintRing } from './campus-fields.js?v=b7a';
-import { addTrees } from './landscape.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b8a';
+import { addTrees } from './landscape.js?v=b8a';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
 
@@ -406,6 +406,8 @@ export function stopMark(signs, record, groundHeight) {
     text.position.z = .028;
     board.add(text);
   }
+  // The board is bolted to the front of its post, so the post never shows on the face
+  for (const part of board.children) part.position.z += record.text === 'STOP' || record.text === 'YIELD' ? .038 : .052;
   signs.add(board);
 }
 

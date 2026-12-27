@@ -2,7 +2,7 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { mergeBuildingSolids } from './building-geometry.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { addFoundersPavilion } from './founders-pavilion.js?v=west-entry';
-import { buildWhelanFrontage } from './whelan-frontage.js?v=b7a';
+import { buildWhelanFrontage } from './whelan-frontage.js?v=b8a';
 import { addNorthResidenceEntry, addNorthResidenceApproaches } from './north-residence-entries.js?v=b7a';
 
 const box = new THREE.BoxGeometry(1, 1, 1);

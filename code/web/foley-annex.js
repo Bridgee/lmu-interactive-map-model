@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { signLettering } from './campus-sign-lettering.js';
-import { addTrees } from './landscape.js?v=b7a';
+import { addTrees } from './landscape.js?v=b8a';
 
 const cube = new THREE.BoxGeometry(1,1,1);
 const vent = new THREE.CylinderGeometry(1,1,1,14);
@@ -112,7 +112,7 @@ export function finishFoleyAnnex(parent,feature,record,local,gradeAt) {
   }
   part(group,'Public Safety red exterior lamp',emergency,[north[0]+.13,deck-.51,north[1]+.53],[.075,.159,.159]);
 
-  const lower=gradeAt(-83.25,-89.44)+.13;
+  const lower=gradeAt((record.stairs.bounds_xz_m[0]+record.stairs.bounds_xz_m[2])/2,record.stairs.bounds_xz_m[3]+.5)+.13;
   for(const {outline:[x1,z1,x2,z2],rails=true} of record.decks){
     const x=(x1+x2)/2,z=(z1+z2)/2,w=x2-x1,d=z2-z1;
     part(group,'Continuous raised east platform',concrete,[x,floor-.09,z],[w,.18,d]);
@@ -140,15 +140,16 @@ export function finishFoleyAnnex(parent,feature,record,local,gradeAt) {
     for(const [z,y] of [[near,floor],[far,lower]]) part(group,'Public Safety stair post',silver,[x,y+.49,z],[.047,.98,.047]);
     bar(group,'Public Safety descending handrail',silver,[x,floor+.98,near],[x,lower+.98,far],.053);
   }
+  const [x1,z1,x2]=record.decks[0].outline;
   for(let i=0;i<6;i++){
     const y=floor+.155+i*.164;
-    bar(group,'North end return rail',silver,[-84.93,y,-99.36],[-82.98,y,-99.36],.047);
+    bar(group,'North end return rail',silver,[x1+.12,y,z1+.08],[x2-.1,y,z1+.08],.047);
   }
   if (typeof document!=='undefined'){
     for(const [lines,x,y,z,w,h,rotation=Math.PI/2] of [
       ['PUBLIC SAFETY',north[0]+.18,floor+1.68,north[1]+3.34,2.28,.231],
-      [['FOLEY','ANNEX'],south[0]+.11,deck-.82,-50.76,1.11,.54],
-      [['FOLEY','ANNEX'],-86.18,deck-.66,-99.98,1.04,.53,Math.PI],
+      [['FOLEY','ANNEX'],south[0]+.11,deck-.82,south[1]+2.05,1.11,.54],
+      [['FOLEY','ANNEX'],north[0]-1.18,deck-.66,feature.footprint_xz_m[0][1]-.16,1.04,.53,Math.PI],
     ]){
       const label=signLettering(lines,w,h,{color:'#34372d'});
       label.name=[lines].flat().join(' ');

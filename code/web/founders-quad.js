@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
-import { tintRing } from './campus-fields.js?v=b7a';
-import { addTrees } from './landscape.js?v=b7a';
+import { tintRing } from './campus-fields.js?v=b8a';
+import { addTrees } from './landscape.js?v=b8a';
 
 const finish=(color,roughness=.91)=>new THREE.MeshStandardMaterial({color,roughness,side:THREE.DoubleSide});
 const aggregate=finish(0xc7bcab);
