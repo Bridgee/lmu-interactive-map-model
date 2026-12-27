@@ -1,6 +1,6 @@
 import { campusRoadScope } from './campus-road-scope.js';
 import * as THREE from './vendor/three/three.module.min.js';
-import { buildCampusInfill } from './campus-infill.js?v=b8a';
+import { buildCampusInfill } from './campus-infill.js?v=b9a';
 import { buildPereiraShell } from './campus-pereira-passage.js?v=b7a';
 import { buildWestHousingBuilding } from './campus-west-housing.js?v=b8a';
 import { buildXavierHall } from './campus-bluff-site.js?v=b8a';

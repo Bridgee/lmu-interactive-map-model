@@ -24,15 +24,27 @@ const pavementLift=.127;
 
 export function applyArcOfTimeSurvey(data,layout) {
   if (!layout || !data.route_endpoints?.walk || data.route_endpoints.walk.some(({id})=>id===layout.end.id)) return;
-  const visible = new Set(layout.lines.map(({id})=>id));
+  const visible = new Map(layout.lines.map(({id,width_m})=>[id,width_m]));
   const positions = new Map(Object.entries(layout.node_positions).map(([id,point])=>[Number(id),point]));
   for (const way of data.highways) {
-    if(visible.has(way.id)) way.authored_pavement=true;
+    if(visible.has(way.id)) { way.authored_pavement=true; way.model_width_m=visible.get(way.id); }
     way.osm_node_ids.forEach((node,i)=>{
       if(positions.has(node)) way.centerline_xz_m[i]=positions.get(node);
     });
   }
   data.route_endpoints.walk.push(layout.end);
+}
+
+// East edge of the curved walk at a given z, so that the bed beside Life Sciences ends where the paving does
+export function arcWalkEastEdge(highways) {
+  const way=highways.find(({id})=>id==='way/816941928');
+  if (!way?.model_width_m) return null;
+  const line=[...way.centerline_xz_m].sort((a,b)=>a[1]-b[1]);
+  return (z)=>{
+    const i=THREE.MathUtils.clamp(line.findIndex(([,end])=>end>=z),1,line.length-1), [a,b]=[line[i-1],line[i]];
+    const slope=(b[0]-a[0])/(b[1]-a[1]);
+    return a[0]+slope*(z-a[1])+way.model_width_m/2*Math.hypot(1,slope);
+  };
 }
 
 export function gradeArcOfTimeStair(layout, datum) {
@@ -117,7 +129,7 @@ function addWideSteps(group,{count,run,rise,elevation,pointAt},layout,terrain) {
     rail.rotation.x=Math.sign(head-foot)*Math.atan2(Math.abs(head-foot),high-low);
   }
   // Paving between the walk, the wall and the bed, level with the walk
-  for (const [x1,z1,x2,z2] of [[-137.66,-42.3,east,-22.2],[-137.66,-19.85,east,-15.8],[west,-28.2,-140.55,-22.2],[west,-19.85,-140.55,-15.8]])
+  for (const [x1,z1,x2,z2] of [[-137.66,-42.3,east,-22.2],[-137.66,-19.85,east,-15.8],[west,-28.2,-140.55,-22.2],[west,-19.85,-140.55,-15.8],...(layout.plaza_paving_xz_m ? [layout.plaza_paving_xz_m,layout.plaza_paving_2_xz_m] : [])])
     for (let z=z1;z<z2-.01;z+=1.6) {
       const pad=tintRing([[x1,z],[x1,Math.min(z+1.6,z2)],[x2,Math.min(z+1.6,z2)],[x2,z]],[],terrain,pavementLift-.004,surface.concrete,'Arc of Time · paving beside the walk');
       setGroundUV(pad.geometry); pad.receiveShadow=true; pad.userData.walkFinish=pad.userData.gradeSupport=true; group.add(pad);

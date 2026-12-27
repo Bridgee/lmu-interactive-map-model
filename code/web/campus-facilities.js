@@ -97,11 +97,9 @@ export function buildFacilitiesGround(terrain,spec) {
   for (const z of [70.59,70.78]) drapedStrip(centre,[-54.74,z],[-6.94,z+.26],.095,terrain,.245);
   marks(group,'Facilities Lane · double yellow centerline',amber,centre);
   const stripes=[];
-  const [bays,[a,b]]=spec.parking_bays_xz_m;
-  for (const x of bays) drapedStrip(stripes,[x,a],[x,b],.088,terrain,.245);
-  drapedStrip(stripes,[bays[0],b],[bays.at(-1),b],.086,terrain,.245);
   drapedStrip(stripes,...spec.stop_line_xz_m,.24,terrain,.253);
-  for (const z of spec.office_row_z_m) drapedStrip(stripes,[53.96,z],[58.82,z],.095,terrain,.25);
+  const [west,east]=spec.office_row_x_m;
+  for (const z of spec.office_row_z_m) drapedStrip(stripes,[west,z],[east,z],.095,terrain,.25);
   marks(group,'Facilities Lane · white parking stripes and stop bar',paint,stripes);
   const [x,z]=spec.stop_mark_xz_m;
   marking(group,'STOP',2.2,1.65,[x,terrain.heightAt(x,z)+.268,z],-Math.PI/2);
@@ -114,18 +112,7 @@ export function buildFacilitiesGround(terrain,spec) {
   }
   marks(group,'Facilities Lane · concrete drainage way',cap,stone);
   marks(group,'Facilities Lane · recessed linear drain',dark,groove);
-  const hump=[];
-  const [start,end] = spec.hump_xz_m;
-  const profile = [[-.38,.216],[-.22,.249],[.22,.249],[.38,.216]];
-  for (let i=1; i<profile.length; i++) {
-    const [lo,y0]=profile[i-1], [hi,y1]=profile[i];
-    const point=([x,z],offset,y)=>[x+offset,terrain.heightAt(x+offset,z)+y,z];
-    const a=point(start,lo,y0),b=point(end,lo,y0);
-    const c=point(start,hi,y1),d=point(end,hi,y1);
-    hump.push(...a,...b,...c,...c,...b,...d);
-  }
-  marks(group,'Facilities Lane · raised amber speed cushion',amber,hump);
-  for (const layout of [spec.annex_accessible,spec.east_hall_accessible]) accessibility(group,terrain,layout);
+  accessibility(group,terrain,spec.east_hall_accessible);
   if (spec.annex_side_hatch_xz_m) {
     const [a,b,c,d] = spec.annex_side_hatch_xz_m;
     const lines = [];
@@ -232,6 +219,8 @@ function officeFacade(group,spec,ground) {
   }
   const base=ground(door,z);
   box(group,'Facilities Management · deep central door glazing',glass,[door,base+1.5,z-.12],[4.55,2.76,.27]);
+  // The way in is the glass double door at the west end of the recess (Street View)
+  box(group,'Facilities Management · glass entrance door leaf',glass,[door-1.47,base+1.2,z-.27],[1.46,2.16,.05]);
   box(group,'Facilities Management · entrance canopy',metal,[door,base+3.02,z-.49],[5.06,.23,1.13]);
   for (const offset of [-2.24,-.70,.54,2.20]) box(group,'Facilities Management · storefront frame',frame,
     [door+offset,base+1.51,z-.28],[.065,2.72,.062]);
@@ -296,8 +285,8 @@ export function finishFacilitiesBuilding(group,spec,ground,top) {
   else officeFacade(group,spec,ground);
 }
 
-function annexRampHeight(x,z,terrain) {
-  const blend=THREE.MathUtils.smoothstep(-z,24.28,25.18);
+function annexRampHeight(x,z,terrain,[low,high]) {
+  const blend=THREE.MathUtils.smoothstep(-z,-low,-high);
   return terrain.heightAt(x,z)+THREE.MathUtils.lerp(.182,.262,blend);
 }
 
@@ -330,7 +319,7 @@ export function addPereiraAnnexApproach(data, layout) {
 export function pereiraAnnexWalkProfile(layout,terrain) {
   const link=layout?.walk_link;
   if (!link) return null;
-  return { way:link.id,width:1.2,heightAt:(x,z)=>annexRampHeight(x,z,terrain) };
+  return { way:link.id,width:1.2,heightAt:(x,z)=>annexRampHeight(x,z,terrain,layout.ramp_z_m) };
 }
 
 function buildAnnexRearApproach(group,terrain,layout) {
@@ -340,7 +329,7 @@ function buildAnnexRearApproach(group,terrain,layout) {
     mappedSurface(group,'Pereira Annex · charcoal asphalt parking apron',
       groundMaterial('asphalt',0x8a8379),layout.parking_ring_xz_m,terrain,.207).userData.gradeSupport=true;
   }
-  const levels={heightAt:(x,z)=>annexRampHeight(x,z,terrain)};
+  const levels={heightAt:(x,z)=>annexRampHeight(x,z,terrain,layout.ramp_z_m)};
   mappedSurface(group,'Pereira Annex · curved north garden path',paving,layout.walk_ring_xz_m,terrain,lift)
     .userData.walkSurface=true;
   mappedSurface(group,'Pereira Annex · curb ramp apron',paving,layout.ramp_xz_m,levels,.006)

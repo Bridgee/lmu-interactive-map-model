@@ -3,7 +3,7 @@ import { applyTransportRegister } from './campus-transport.js?v=access-inventory
 import { alignOutdoorWalkStops } from './campus-walk-limits.js?v=b8a';
 import { addTennisWalk } from './campus-tennis.js?v=b8a';
 import { addLifeSciencesAccess } from './life-sciences-access.js?v=b8a';
-import { addPereiraAnnexApproach } from './campus-facilities.js?v=b8a';
+import { addPereiraAnnexApproach } from './campus-facilities.js?v=b9a';
 import { addPereiraDoorApproaches } from './campus-pereira-passage.js?v=b7a';
 import { addBerlinWallStop } from './berlin-wall.js';
 import { addRainsEntrance } from './rains-frontages.js?v=b8a';

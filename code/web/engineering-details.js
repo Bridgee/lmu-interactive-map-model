@@ -1,9 +1,10 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { buildLifeSciencesNorth } from './life-sciences-north.js?v=b8a';
+import { arcWalkEastEdge } from './campus-arc-of-time.js?v=b8a';
 import { buildLifeSciencesAccess } from './life-sciences-access.js?v=b8a';
 import { buildLifeSciencesPrefunction } from './life-sciences-prefunction.js?v=b8a';
 import { buildLifeSciencesSouth } from './life-sciences-south.js?v=b8a';
-import { clipSegment } from './model.js?v=b8a';
+import { clipSegment } from './model.js?v=b9a';
 import { drapeDetail, drapedStrip } from './campus-terrain.js?v=b7a';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js?v=herringbone';
 import { signLettering } from './campus-sign-lettering.js';
@@ -41,7 +42,7 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
   if (lifeSciences) {
     const start = group.children.length;
     if (terrain) group.add(buildLifeSciencesNorth(terrain));
-    if (terrain) group.add(buildLifeSciencesAccess(terrain),
+    if (terrain) group.add(buildLifeSciencesAccess(terrain,arcWalkEastEdge(highways)),
       buildLifeSciencesPrefunction(terrain,lifeSciences.mesh.position.y,lifeSciences.feature.height_m));
     if (terrain) group.add(buildLifeSciencesSouth(terrain));
     for (const part of group.children.slice(start)) part.userData.buildingOwnerId = lifeSciences.feature.id;
@@ -114,7 +115,8 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
     const way = ignatian.centerline_xz_m;
     const { smoothstep, lerp } = THREE.MathUtils;
     const outer = z => lerp(3.15,6.65,smoothstep(z,-50.448,-46.832)) + 1.35*smoothstep(z,-46.832,-27) - 3.625*smoothstep(z,43,71.32);
-    const east = z => lerp(3.15,5.45,smoothstep(z,-50.448,-45.2)) - 1.075*smoothstep(z,46,71.32);
+    // Straight kerbs through the crosswalk at the Foley Annex, as in the lidar and the aerial view
+    const east = z => 5.45 - 1.075*smoothstep(z,46,71.32);
     const west = z => east(z) + 2.4*smoothstep(z,-24.5,-20.5)*(1-smoothstep(z,21,25));
     // The kerb turns into the Facilities drive at the north-east corner (lidar 2023). South of it the drive mouth is roadway
     const eastEdge = (x,z) => {
@@ -131,7 +133,7 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
       const at = t => {
         const x = lerp(x1,x2,t), z = lerp(z1,z2,t), rim = lerp(wide1,wide2,t);
         const ro = rim+2.38, r = Math.min(ro,Math.max(east(z),eastEdge(x,z)));
-        return { x, z, l: -west(z), r, lo: -rim-2.225, ro, open: r > ro-.05 };
+        return { x, z, l: -west(z), r, lo: -Math.max(rim,5.6)-2.225, ro, open: r > ro-.05 };
       };
       for (let k = 0; k < pieces; k++) {
         const p = at(k/pieces), q = at((k+1)/pieces);

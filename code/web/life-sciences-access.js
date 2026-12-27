@@ -194,7 +194,8 @@ function pairOfDoors(group,name,x,z,floor,width,material=glass) {
   block(group,name+' · threshold',concrete,[x-.19,floor-.026,z],[.42,.082,width+.31],'walkSurface');
 }
 
-export function buildLifeSciencesAccess(terrain) {
+export function buildLifeSciencesAccess(terrain,walkEast) {
+  const walkSide=(z)=>walkEast ? walkEast(z)+.07 : z<14 ? -137.5 : z<30 ? -137 : -138.1;
   const group=new THREE.Group();
   group.name='Life Sciences · outdoor thresholds and Lot D access';
   group.userData.featureId='way/703233794';
@@ -275,10 +276,10 @@ export function buildLifeSciencesAccess(terrain) {
       }
     };
     bed(()=>bank.west,()=>bank.east-.1,stair.top,stair.landing,soilAt);
-    bed(()=>-137.5,()=>bank.west,-11.6,12.7,(x,z)=>terrain.heightAt(x,z)+.05);
+    bed(walkSide,()=>bank.west,-8.6,12.7,(x,z)=>terrain.heightAt(x,z)+.05);
     bed(()=>bank.west,()=>-131.9,stair.landing,12.5,(x,z)=>terrain.heightAt(x,z)+.05);
     bed(()=>bank.west,()=>-131.9,-11.9,stair.top,(x,z)=>terrain.heightAt(x,z)+.05);
-    bed((z)=>z<30?-137:-138.1,(z)=>gardenWest(z)+.25,15.3,33.4,(x,z)=>terrain.heightAt(x,z)+.05);
+    bed(walkSide,(z)=>gardenWest(z)+.25,15.3,33.4,(x,z)=>terrain.heightAt(x,z)+.05);
     parts.many('West bank · low shrubs',crown,shrubLeaf,shrubs);
     parts.many('West bank · russet shrubs',crown,russet,tufts);
     // Edges that close the ground beside the openings
@@ -289,7 +290,7 @@ export function buildLifeSciencesAccess(terrain) {
       }
     // Path under the eave to a sheltered space with cycle racks; walls and racks are read off a photograph
     const level=at(shelter.level), soffit=(x,z)=>at(gardenSoffit(x,z));
-    surface(group,'Path under the west eave',concrete,[-137.2,13.0,shelter.west+.01,14.85],(x,z)=>Math.max(level,terrain.heightAt(x,z)+.06),undefined,4);
+    surface(group,'Path under the west eave',concrete,[walkEast ? walkEast(13.9)-.12 : -137.2,13.0,shelter.west+.01,14.85],(x,z)=>Math.max(level,terrain.heightAt(x,z)+.06),undefined,4);
     surface(group,'Sheltered space under the roof · paving',concrete,[shelter.west,shelter.north,shelter.eave,shelter.mouth],()=>level);
     surface(group,'Sheltered space under the roof · paving',concrete,[shelter.eave,shelter.north,shelter.back,shelter.south],()=>level);
     const wall=(name,x1,z1,x2,z2)=>{                         // up to the sloping soffit, in short pieces

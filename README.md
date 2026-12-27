@@ -6,6 +6,8 @@ Explore LMU’s Westchester campus in the browser, in 3D, in 2D or on foot. For 
 
 Latest map release: December 26, 2026.
 
+![The whole campus in the 3D view](assets/web/readme/campus-3d.jpg)
+
 ## What the map offers
 
 - **Three views.** 3D and 2D from above, and Walk mode with free walking and guided walks.
@@ -17,6 +19,16 @@ Latest map release: December 26, 2026.
 - **Look inside a garage.** The floors of a parking garage shown apart.
 - **Environment.** Season, date, time and weather, and four levels of picture quality for slower devices.
 - **Download.** The network, signs, stalls and areas as GeoJSON for GIS software such as QGIS, from the bottom of the Map layers panel.
+
+## Pictures
+
+| | |
+|---|---|
+| ![2D view with roads, driving lanes and parking stalls](assets/web/readme/campus-2d-layers.jpg)<br>2D view with roads, lanes and parking stalls | ![Walk mode on a guided walk](assets/web/readme/walk.jpg)<br>Walk mode on a guided walk |
+| ![The Arc of Time between Life Sciences and Seaver Hall](assets/web/readme/arc-of-time.jpg)<br>The Arc of Time beside the Life Sciences Building | ![Floors of the University Hall garage shown apart](assets/web/readme/garage-floors.jpg)<br>University Hall garage, floors shown apart (schematic) |
+| ![Residence halls after sunset](assets/web/readme/evening.jpg)<br>Residence halls after sunset | |
+
+The pictures are taken from this map. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Other sources are listed under Data and credits.
 
 ## What to rely on
 

@@ -5,7 +5,7 @@ import { tintRing } from './campus-fields.js?v=b8a';
 import { groundMaterial } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { signLettering } from './campus-sign-lettering.js';
-import { finishFacilitiesBuilding, finishPereiraAnnex } from './campus-facilities.js?v=b8a';
+import { finishFacilitiesBuilding, finishPereiraAnnex } from './campus-facilities.js?v=b9a';
 import { buildHiltonPassage } from './hilton-passage.js?v=b8a';
 import { buildJesuitInfill } from './jesuit-community.js?v=b8a';
 import { finishSouthHallFrontage } from './campus-eastern-aisle.js?v=b8a';

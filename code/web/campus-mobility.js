@@ -5,7 +5,7 @@ import { drapedStrip } from './campus-terrain.js?v=b7a';
 import { campusNetwork, directedEdgeId, direction, hasModeledStairs, isOutdoorSegment } from './campus-routing.js?v=b7a';
 import { tintRing } from './campus-fields.js?v=b8a';
 import { campusRoadScope } from './campus-road-scope.js';
-import { clipSegment } from './model.js?v=b8a';
+import { clipSegment } from './model.js?v=b9a';
 import { groundKind, groundMaterial, mappedGroundKind, setGroundUV } from './campus-ground-material.js?v=gis-exhibit';
 import { LAYER_CLEARANCE, corridorLayerId, keepAboveGround, trafficLayerId } from './campus-map-layers.js?v=b7a';
 import { drawLanes, laneMiddle } from './campus-lanes.js?v=b7a';
