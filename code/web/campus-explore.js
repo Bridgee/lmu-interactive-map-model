@@ -347,6 +347,7 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
   function resetKeys() {
     held.clear();
     padPointers.clear();
+    for (const button of movementPad.querySelectorAll('[data-held]')) button.removeAttribute('data-held');
     showPace();
     if (!destination) {
       cancelAnimationFrame(frame);
@@ -409,10 +410,13 @@ export function bindCampusExplore({ canvas, panel, movementPad, label, camera, n
       event.preventDefault();
       button.setPointerCapture(event.pointerId);
       padPointers.set(event.pointerId, code);
+      // Native :active can end before a captured touch is released.
+      button.setAttribute('data-held', '');
       schedule();
     });
     for (const type of releaseEvents) button.addEventListener(type, event => {
       padPointers.delete(event.pointerId);
+      if (![...padPointers.values()].includes(code)) button.removeAttribute('data-held');
     });
     button.addEventListener('click', ({ detail }) => {
       if (detail || !active || cameraLocked || held.has(code)) return;
