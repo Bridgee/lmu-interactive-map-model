@@ -1376,6 +1376,9 @@ const ruleText = {
   roundabout: 'Roundabout. Traffic on the ring goes first.',
   right_hand: 'No sign known. The first to arrive goes first. If two arrive together, the driver on the right goes first.',
   turn_order: 'No sign known. Turning drivers wait for oncoming traffic.',
+  goes_round: 'The road ends here. There is room to drive round in one sweep.',
+  turns_round: 'The road ends here. A car turns by going forward, back and forward again.',
+  backs_out: 'The road ends here. A car has to back out.',
 };
 let ruleMarkers, shuttleMarkers;
 
@@ -1428,9 +1431,11 @@ function showJunctionRule(record) {
   el('rule-name').textContent = record.name;
   const signed = ['all_way_stop', 'side_stop'].includes(record.rule);
   el('rule-info').textContent = [ruleText[record.rule],
+    record.conflicts?.one_lane > 0 && 'Where both directions share one lane, the car inside comes out first.',
     record.crosswalks > 0 && 'Drivers wait for people on the crosswalks.',
     record.unmarked_walks > 0 && 'People also cross here without paint. Who goes first there is not known.',
-    signed ? 'Based on known signs. Not checked on site.' : 'Based on the general rules of the road. Not checked on site.'].filter(Boolean).join(' ');
+    record.what && `${record.what}.`,
+    record.what ? 'Worked out from the paving, for a passenger car. Not checked on site.' : signed ? 'Based on known signs. Not checked on site.' : 'Based on the general rules of the road. Not checked on site.'].filter(Boolean).join(' ');
   el('rule-id').textContent = record.id;
   renderSoon();
 }
@@ -1465,7 +1470,7 @@ function buildShuttleStops() {
 }
 
 function buildJunctionRules() {
-  const rules = data.lanes?.junctions;
+  const rules = [...data.lanes?.junctions ?? [], ...data.lanes?.ends ?? []];
   if (!mobility || !rules?.length) return;
   ruleMarkers = makeControls(rules.map((rule) => ({ ...rule, control: rule.rule === 'roundabout' ? 'roundabout_rule' : rule.rule })), terrain, junctionRuleLayerId);
   ruleMarkers.name = 'Who goes first at junctions';

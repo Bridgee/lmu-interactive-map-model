@@ -28,6 +28,9 @@ const signTypes = {
   roundabout_rule: { shape: 24, color: 0x395c64, text: '↺', caption: 'Ring goes first' },
   right_hand: { shape: 24, color: 0x8a6a1f, text: '→', caption: 'No sign: first to arrive, then the right' },
   turn_order: { shape: 24, color: 0x8a6a1f, text: '↰', caption: 'No sign: turning traffic waits' },
+  goes_round: { shape: 24, color: 0x5b4a7a, text: '↻', caption: 'Road end: room to go round' },
+  turns_round: { shape: 24, color: 0x5b4a7a, text: '⇄', caption: 'Road end: turn forward and back' },
+  backs_out: { shape: 24, color: 0x5b4a7a, text: '⇤', caption: 'Road end: back out' },
   shuttle_stop: { shape: 24, color: 0x96142d, text: 'BUS', caption: 'Shuttle stop' },
   traffic_sign: { shape: 4, color: 0x584f48, text: '!', caption: 'Mapped road sign' },
 };
@@ -489,7 +492,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
   }
   const ways = new Map(data.highways.map((way) => [way.id, way]));
   const { layer: paths } = drawCorridors(campusNetwork(data, 'walk'), 'walk', ways, surfaceFor, terrain);
-  const { layer: roads, lanes, arrows: flow, arrowBacks, arrowRanges } = drawCorridors(campusNetwork(data, 'drive'), 'drive', ways, surfaceFor, terrain, data.lanes);
+  const { layer: roads, lanes, arrows: flow, arrowBacks, arrowRanges } = drawCorridors(campusNetwork(data, 'drive', { allDrives: true }), 'drive', ways, surfaceFor, terrain, data.lanes);
   const arrows = new THREE.Group();
   arrows.name = 'Mapped one-way directions';
   const arrowInk = new THREE.MeshBasicMaterial({ color: 0xfff7de, side: THREE.DoubleSide, toneMapped: false });

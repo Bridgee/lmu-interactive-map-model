@@ -1660,14 +1660,14 @@
     },
     "way/545566326": {
       "id": "sunken-garden-axis",
-      "width_m": 3.0,
+      "width_m": 3.6,
       "color": "#b68b76",
       "source_ids": [
         "C-PLAN",
         "C-G3",
         "LC-SUNKEN"
       ],
-      "status": "2026-12-05 LionCam shows reddish pavement with transverse running bands. Nominal spacing and mapped width.",
+      "status": "2026-12-05 LionCam shows reddish pavement with transverse running bands. Nominal spacing. Width between the lawn edges from USGS B23 brightness, 2026-12-27.",
       "finish": "pavers",
       "inlays": {
         "interval_m": 5.85,
@@ -1687,23 +1687,23 @@
     },
     "way/816110988": {
       "id": "alumni-north-west-walk",
-      "width_m": 4.25,
+      "width_m": 3.25,
       "color": "#bfb3a3",
       "source_ids": [
         "C-PLAN",
         "C-G3"
       ],
-      "status": "reference_alignment_nominal_width"
+      "status": "Width between the lawn edges from USGS B23 brightness, 2026-12-27."
     },
     "way/816110989": {
       "id": "alumni-north-east-walk",
-      "width_m": 4.25,
+      "width_m": 3.05,
       "color": "#bfb3a3",
       "source_ids": [
         "C-PLAN",
         "C-G3"
       ],
-      "status": "reference_alignment_nominal_width"
+      "status": "Width between the lawn edges from USGS B23 brightness, 2026-12-27."
     },
     "way/1191924287": {
       "id": "alumni-west-arcade-walk",
@@ -11198,7 +11198,7 @@
         -1.42
       ],
       "plaza_radius_m": 4.7,
-      "inset_radius_m": 2.35,
+      "inset_radius_m": 1.5,
       "bench_arcs_degrees": [
         [
           7,
@@ -11284,7 +11284,7 @@
           1.63
         ]
       ],
-      "status": "Registered NAIP anchors the radial inset and 2026-12-05 daylight LionCam corroborates four seat segments, gravel apron and the lawn verge. Shape and feature dimensions are nominal.",
+      "status": "Registered NAIP anchors the radial inset and 2026-12-05 daylight LionCam corroborates four seat segments, gravel apron and the lawn verge. Shape and feature dimensions are nominal. Dark inset 3.0 m across since 2026-12-27, border of 0.10 m included: USGS B23 brightness, radius 1.5 m round (-687.4, -1.4). It was drawn 4.7 m across.",
       "apron_radius_m": 6.6
     },
     "lookout": {
@@ -15012,21 +15012,7 @@
       "C-REGENTS",
       "C-LAIR"
     ],
-    "arcs": [
-      {
-        "id": "sunken-north-entry",
-        "xz_m": [
-          -201.47,
-          -263.4
-        ],
-        "radii_m": [
-          7.15,
-          6.0
-        ],
-        "direction": 1,
-        "surface": "light"
-      }
-    ],
+    "arcs": [],
     "plazas": [
       {
         "id": "regents-lower-terrace",
@@ -15105,15 +15091,99 @@
         ],
         "width_m": 22.8,
         "surface": "light"
+      },
+      {
+        "id": "sunken-north-entry",
+        "from_xz_m": [
+          -207.65,
+          -263.1
+        ],
+        "to_xz_m": [
+          -195.25,
+          -263.1
+        ],
+        "width_m": 5.0,
+        "surface": "entry-brick"
       }
     ],
     "stairways": [
       {
         "way_id": "way/1191921935",
-        "width_m": 4.6,
+        "width_m": 5.0,
         "label": "Sunken Garden · north approach steps",
         "model_treads": 5,
-        "status": "mapped_path_approximate_count_width_and_heights"
+        "status": "Lidar brightness of 2023: 5.0 m between the lawn edges at the foot, 7 to 8.5 m above, level brick landing about 12 m wide. LionCam of 2026-12-27 shows brick steps between low white walls that curve outwards, a rail on each side. Step count, wall height and exact curve estimated",
+        "finish": "pavers",
+        "tread_widths_m": [
+          5.9,
+          7.1,
+          7.9,
+          8.4,
+          8.7
+        ],
+        "handrails": true,
+        "flank_walls_xz_m": [
+          [
+            [
+              -204.25,
+              -257.2
+            ],
+            [
+              -204.85,
+              -257.9
+            ],
+            [
+              -205.35,
+              -258.7
+            ],
+            [
+              -205.7,
+              -259.6
+            ],
+            [
+              -205.9,
+              -260.7
+            ],
+            [
+              -207.7,
+              -260.7
+            ],
+            [
+              -207.7,
+              -263.6
+            ]
+          ],
+          [
+            [
+              -198.65,
+              -257.2
+            ],
+            [
+              -198.05,
+              -257.9
+            ],
+            [
+              -197.55,
+              -258.7
+            ],
+            [
+              -197.2,
+              -259.6
+            ],
+            [
+              -197.0,
+              -260.7
+            ],
+            [
+              -195.2,
+              -260.7
+            ],
+            [
+              -195.2,
+              -263.6
+            ]
+          ]
+        ]
       },
       {
         "way_id": "way/1191921932",
@@ -78910,7 +78980,15 @@
           "cross_min_m": -1.386,
           "cross_max_m": 2.857,
           "cross_median_m": 1.058,
-          "basis": "Return envelope from metres 1–40 of the main 42.3 m bridge, projected normal to archived OSM centerline. Width and center are aligned to NAIP and remain approximate."
+          "basis": "Return envelope from metres 1–40 of the main 42.3 m bridge, projected normal to archived OSM centerline. Width and center are aligned to NAIP and remain approximate.",
+          "checked": "2026-12-27: the rails lie 5.75 m apart in the lidar, middle 1.28 m west of this line. The NAIP picture shows a raised deck too far east. Not moved, decision open"
+        },
+        "piers": {
+          "spacing_m": 3.458,
+          "lamp_every": 3,
+          "pier_top_m": 1.6,
+          "lamp_top_m": 2.6,
+          "basis": "USGS B23 lidar, 2026-12-27: returns on both rails repeat every 3.46 m, tops at 1.6 m, every third at 2.6 m. The first pair with lanterns stands where the deck begins. LionCam 3 shows the same order. Shape of the blocks estimated"
         }
       }
     },

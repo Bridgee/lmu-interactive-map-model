@@ -457,6 +457,8 @@ function sidewalk(group,terrain,layout) {
   }
   // Smooth asphalt along the kerb. The ground there is a 1 m grid and would show a ragged edge
   const kerbs=[...layout.red_curb_xz_m.slice(2,4),...(corner?.curb_xz_m ?? []).slice(1).map((q,i)=>[corner.curb_xz_m[i],q])];
+  // The red kerb stops at the way into the garage. The asphalt does not
+  if (layout.garage_portal) kerbs.push([layout.red_curb_xz_m[2][1],layout.red_curb_xz_m[3][0]]);
   for(const [a,b] of kerbs){
     const run=Math.hypot(b[0]-a[0],b[1]-a[1]), out=[(b[1]-a[1])/run*.52,-(b[0]-a[0])/run*.52];
     drapedStrip(gutter,[a[0]+out[0],a[1]+out[1]],[b[0]+out[0],b[1]+out[1]],.94,terrain,.168);

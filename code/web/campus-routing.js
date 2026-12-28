@@ -38,13 +38,15 @@ function barrierCrossing(lines) {
   };
 }
 
-export function campusNetwork(data, mode, { avoidSteps = false } = {}) {
+// Visitor routes leave out the entries that need LMU access. The road is there all the same: allDrives keeps
+// those pieces, for the map layers and the lane network.
+export function campusNetwork(data, mode, { avoidSteps = false, allDrives = false } = {}) {
   const driving = mode === 'drive';
   const points = new Map();
   const edges = new Map();
   const controlsByNode = new Map((data.traffic_controls ?? [])
     .map((item) => [Number(item.id.split('/')[1]), item]));
-  const blockedArcs = new Set(driving ? (data.visitor_excluded_segments ?? [])
+  const blockedArcs = new Set(driving && !allDrives ? (data.visitor_excluded_segments ?? [])
     .map(({ way, from, to }) => `${way}:${from}:${to}`) : []);
   const arc = (way, from, to) => `${way}:${from}:${to}`;
   const scope = campusRoadScope(data.campus_boundary);

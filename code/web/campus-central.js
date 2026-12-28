@@ -316,15 +316,13 @@ export function buildCentralGround(terrain, central, signs, roadMarkings, rounda
 
   for (const { id, xz_m: center, radii_m: radii, direction, surface: finish } of central.arcs) {
     const start = direction === 1 ? 0 : 180;
-    const entry = id === 'sunken-north-entry';
-    const pavement = entry ? groundMaterial('pavers', 0xb17e65) : palette[finish];
-    surface(id, ellipse(center, radii, start, start + 180, entry ? 0.203 : 0.18), pavement, group, true);
+    surface(id, ellipse(center, radii, start, start + 180, 0.18), palette[finish], group, true);
   }
   for (const { id, from_xz_m: from, to_xz_m: to, width_m: width, surface: finish } of central.plazas) {
     const points = [];
     const start = id === 'regents-lower-terrace' && central.regents_fan ? [from[0], -181.5] : from;
     drapedStrip(points, start, to, width, terrain, 0.218);
-    surface(id, points, palette[finish], group, true);
+    surface(id, points, finish === 'entry-brick' ? groundMaterial('pavers', 0xb17e65) : palette[finish], group, true);
   }
 
   const fan = central.regents_fan;

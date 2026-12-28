@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
+import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 
 export function mappedStairProfile(way, terrain, fallback) {
   const { centerline_xz_m: points, step_count: count = fallback } = way;
@@ -59,21 +60,28 @@ export function walkCornerTriangle(before, corner, after, incomingHalf, outgoing
   return turn > 0 ? [corner, b, a] : [corner, a, b];
 }
 
-export function buildMappedStairs(way, terrain, { label, width_m: width, model_treads: fallback, handrails = false, postInset = .045, landingDepth = .58 }) {
+export function buildMappedStairs(way, terrain, { label, width_m: width, model_treads: fallback, handrails = false, postInset = .045, landingDepth = .58,
+  finish, tread_widths_m: widths, flank_walls_xz_m: flanks = [] }) {
   const stairs = new THREE.Group();
   stairs.name = label;
   const profile = mappedStairProfile(way, terrain, fallback);
   if (!profile) return stairs;
   const { count, length, run, rise, elevation, pointAt } = profile;
-  const concrete = new THREE.MeshStandardMaterial({ color: 0xbfb29b, roughness: 0.92 });
+  const concrete = finish === 'pavers' ? groundMaterial('pavers', 0xb17e65) : new THREE.MeshStandardMaterial({ color: 0xbfb29b, roughness: 0.92 });
+  const widthAt = (i) => widths?.[i] ?? width;
   const metal = new THREE.MeshStandardMaterial({ color: 0x727067, roughness: 0.64, metalness: 0.26 });
   const tread = new THREE.BoxGeometry(run + 0.06, rise + 0.30, width);
   for (let i = 0; i < count; i++) {
     const { x, z, dx, dz } = pointAt((i + 0.5) * run);
     const height = elevation(i);
     const step = new THREE.Mesh(tread, concrete);
+    if (finish === 'pavers') {      // bricks keep their size on treads of any width
+      step.geometry = new THREE.BoxGeometry(run + 0.06, rise + 0.30, widthAt(i));
+      setGroundUV(step.geometry);
+    }
     step.position.set(x, height - (rise + 0.30) / 2, z);
     step.rotation.y = -Math.atan2(dz, dx);
+    if (finish !== 'pavers') step.scale.z = widthAt(i) / width;
     step.castShadow = step.receiveShadow = true;
     step.userData.walkSurface = true;
     step.userData.walkStair = true;
@@ -113,7 +121,7 @@ export function buildMappedStairs(way, terrain, { label, width_m: width, model_t
       for (const d of stations) {
         const { x, z, dx, dz } = pointAt(d);
         const next=pointAt(d+.00001);
-        const edge=side*(width/2-postInset)/Math.max(.8,1+dx*next.dx+dz*next.dz);
+        const edge=side*(widthAt(Math.min(count-1,Math.floor(d/run)))/2-(widths ? .32 : postInset))/Math.max(.8,1+dx*next.dx+dz*next.dz);
         const top = new THREE.Vector3(x+(dz+next.dz)*edge, elevation(d/length*(count-1))+.94, z-(dx+next.dx)*edge);
         const support = new THREE.Mesh(post, metal);
         support.position.copy(top).y -= 0.47;
@@ -141,6 +149,20 @@ export function buildMappedStairs(way, terrain, { label, width_m: width, model_t
         }
         previous = top;
       }
+    }
+  }
+  // Low walls beside a flight that widens. The top follows the higher of ground and landing edge
+  const pale = new THREE.MeshStandardMaterial({ color: 0xebe7dc, roughness: .9 });
+  for (const line of flanks) {
+    for (let i = 1; i < line.length; i++) {
+      const [a, b] = [line[i - 1], line[i]].map(([x, z]) => new THREE.Vector3(x, terrain.heightAt(x, z) + .16, z));
+      const along = b.clone().sub(a), wall = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(along.x, along.z) + .26, .84, .3), pale);
+      wall.position.copy(a).lerp(b, .5);
+      wall.rotation.set(0, -Math.atan2(along.z, along.x), Math.atan2(along.y, Math.hypot(along.x, along.z)), 'YXZ');
+      wall.name = label + ' · low white wall';
+      wall.castShadow = wall.receiveShadow = true;
+      wall.userData.walkBlocker = true;
+      stairs.add(wall);
     }
   }
   return stairs;
