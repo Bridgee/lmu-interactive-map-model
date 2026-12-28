@@ -20,7 +20,7 @@ import { addMbongiGround } from './mbongi-approach.js?v=b8a';
 import { addFoundersQuad } from './founders-quad.js?v=b8a';
 import { buildCentralGround } from './campus-central.js?v=b8a';
 import { buildMappedStairs } from './campus-stairs.js?v=walk-junctions';
-import { buildBluffLetters, buildBluffSite, buildXavierEntryGarden } from './campus-bluff-site.js?v=b8a';
+import { buildBluffLetters, buildBluffSite, buildXavierEntryGarden, clippedHedges } from './campus-bluff-site.js?v=b8a';
 import { buildWestHousingGround } from './campus-west-housing.js?v=b8a';
 import { buildEntrySigns } from './campus-entry-signs.js?v=b8a';
 import { addHedges } from './leavey-center-approaches.js?v=b8a';
@@ -230,6 +230,7 @@ export function buildLandmarkSites(data, sites, terrain) {
     data.roundabouts?.find(({ model_site }) => model_site === 'loyola_circle')));
   if (sites.bluff) group.add(buildBluffSite(terrain, sites.bluff));
   if (sites.bluff?.xavier?.rear_entry) group.add(buildXavierRearGround(sites.bluff.xavier.rear_entry,terrain));
+  if (sites.central?.clipped_hedges) group.add(clippedHedges(sites.central.clipped_hedges, terrain, 'Saint Roberts Hall · clipped hedge along the east wall'));
   if (sites.bluff?.xavier?.entry?.apron_xz_m) group.add(buildXavierEntryGarden(terrain, sites.bluff.xavier.entry));
   if (sites.streetscape?.chapel_west) group.add(buildChapelWestRamp(terrain, sites.streetscape.chapel_west));
   if (sites.campus_lighting) group.add(buildCampusLighting(terrain, sites.campus_lighting.fixtures));

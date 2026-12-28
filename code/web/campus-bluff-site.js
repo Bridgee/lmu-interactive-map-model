@@ -8,6 +8,8 @@ import { addTrees } from './landscape.js?v=b8a';
 import { tintRing } from './campus-fields.js?v=b8a';
 
 const radians = THREE.MathUtils.degToRad;
+// Paving is drawn this far above the terrain. Steps that start on it use the same lift.
+const PAVING_LIFT = .208;
 
 export function addFiatGardenStop(data, entry) {
   const stop = entry?.walk_stop;
@@ -322,7 +324,8 @@ function xavierEntrance(spec, terrain, base, plaster, stone, glass) {
   const portal = new THREE.Group();
   portal.name = 'Xavier Hall · Ignatian Circle arched entrance';
   const [x,z] = spec.center_xz_m;
-  portal.position.set(x,terrain.heightAt(x,z)-base+.30,z);
+  const {steps} = spec;
+  portal.position.set(x,steps.floor_elevation_m-terrain.referenceElevation-base+PAVING_LIFT,z);
   portal.rotation.y = radians(spec.yaw_degrees);
   portal.userData.featureId = 'way/420831421';
   const arch = (ring, radius, spring, bottom) => ring.moveTo(-radius,bottom)
@@ -397,8 +400,12 @@ function xavierEntrance(spec, terrain, base, plaster, stone, glass) {
     crest.scale.y = .73;
   }
   boxPart('Xavier · bronze entrance plaque',wood,[-1.13,1.27,.266],[.21,.30,.035]);
-  boxPart('Xavier · low red brick entrance step',paving,[0,-.185,.57],[2.85,.22,1.06]).userData.walkSurface = true;
-  boxPart('Xavier · red brick door landing',paving,[0,-.060,.33],[2.76,.16,.79]).userData.walkSurface = true;
+  // Four measured steps, each block reaching back to the wall and down into the ground
+  for (const [front,top] of steps.fronts_and_tops_m) {
+    const rise = top-steps.floor_elevation_m, bottom = -1.1;
+    boxPart('Xavier · low red brick entrance step',paving,[0,(rise+bottom)/2,front/2],
+      [steps.width_m,rise-bottom,front]).userData.walkSurface = true;
+  }
   return portal;
 }
 
@@ -457,7 +464,7 @@ export function buildXavierHall(feature, layout, terrain, base, foundation, extr
       const panel = (material, height, w, h, d, offset) => place(
         material, xx + nx * offset, local(height), zz + nz * offset, w, h, d, yaw);
       const observedXavierFront = layout.arrupe && xx > -329 && nx > .42 && nz > .42;
-      const overlookingBluff = i === 17;
+      const overlookingBluff = Math.abs(x+344.17)<.1 && Math.abs(z+257.96)<.1;
       const atPortal = layout.entry && Math.hypot(xx-layout.entry.center_xz_m[0],zz-layout.entry.center_xz_m[1]) < 2.58;
       const inArrupe = layout.arrupe?.roof_parts.some(({rings_xz_m:[ring,...holes]}) =>
         containsRing(xx-nx*.65,zz-nz*.65,ring) && !holes.some(hole => containsRing(xx-nx*.65,zz-nz*.65,hole)));
@@ -482,8 +489,10 @@ export function buildXavierHall(feature, layout, terrain, base, foundation, extr
       }
       if (count >= 4 && (nz < -.45 || observedXavierFront)) {
         panel(trim, reference+.115, length/count*1.015, .22, .135, .046);
-        place(plaster, xx - dx / count * 0.42 + nx * 0.08, local((reference + roof) / 2),
-          zz - dz / count * 0.42 + nz * 0.08, 0.29, roof - reference + 0.23, 0.28, yaw);
+        const px = xx - dx / count * 0.42, pz = zz - dz / count * 0.42;
+        const crossesPortal = layout.entry && Math.hypot(px-layout.entry.center_xz_m[0],pz-layout.entry.center_xz_m[1]) < 2.1;
+        if (!crossesPortal) place(plaster, px + nx * 0.08, local((reference + roof) / 2),
+          pz + nz * 0.08, 0.29, roof - reference + 0.23, 0.28, yaw);
         panel(trim, roof - 0.26, length / count * 0.93, 0.14, 0.26, 0.061);
       }
     }
@@ -520,13 +529,38 @@ export function addXavierEntryPath(data, spec) {
   data.route_endpoints.walk.push(walk.endpoint);
 }
 
+// Clipped beds: rows of low shrubs that fill each measured block, size_m across and along
+export function clippedHedges(blocks, terrain, name, angle = 0) {
+  const shrubs = [];
+  for (const {xz_m:[x,z],size_m:[wide,long],height_m:height} of blocks) {
+    const across = Math.max(2,Math.round(wide/.7)), along = Math.round(long/.6);
+    for (let i=0;i<across;i++) for (let j=0;j<along;j++) {
+      const a = ((i+.5)/across-.5)*wide, b = ((j+.5)/along-.5)*long;
+      shrubs.push([x+a*Math.cos(angle)+b*Math.sin(angle),z-a*Math.sin(angle)+b*Math.cos(angle),wide/across,height*(.95+((i*3+j)%4)*.025)]);
+    }
+  }
+  const beds = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),
+    new THREE.MeshStandardMaterial({color:0x5b7340,roughness:.95}),shrubs.length);
+  beds.name = name;
+  beds.castShadow = beds.receiveShadow = true;
+  const pose = new THREE.Object3D();
+  shrubs.forEach(([x,z,size,height],i) => {
+    pose.position.set(x,terrain.heightAt(x,z)+height*.45,z);
+    pose.scale.set(size*.62,height*.55,.40);
+    pose.rotation.y = angle;
+    pose.updateMatrix();
+    beds.setMatrixAt(i,pose.matrix);
+  });
+  return beds;
+}
+
 export function buildXavierEntryGarden(terrain, spec) {
   const group = new THREE.Group();
   group.name = 'Xavier Hall · red brick walk and entry garden';
   const grass = groundMaterial('grass',0x7c925e);
   for (const ring of spec.lawn_xz_m ?? []) group.add(tintRing(ring,[],terrain,.098,grass,'Xavier · frontage lawn'));
   const brick = groundMaterial('pavers', 0x9d625f);
-  const paving = tintRing(spec.apron_xz_m,[],terrain,.208,brick,'Xavier · red brick entrance pavement');
+  const paving = tintRing(spec.apron_xz_m,[],terrain,PAVING_LIFT,brick,'Xavier · red brick entrance pavement');
   paving.userData.walkSurface = true;
   group.add(paving);
   for (const patch of spec.planting) {
@@ -550,7 +584,24 @@ export function buildXavierEntryGarden(terrain, spec) {
       group.add(leaf);
     }
   }
+  const clipped = new THREE.MeshStandardMaterial({color:0x5b7340,roughness:.95});
+  const crown = new THREE.IcosahedronGeometry(1,1);
+  const angle = radians(spec.yaw_degrees);
+  group.add(clippedHedges(spec.hedge_blocks ?? [],terrain,'Xavier · clipped shrub beds beside the walk',angle));
   const stone = new THREE.MeshStandardMaterial({color:0xb0a28d,roughness:.91});
+  for (const {xz_m:[x,z],size_m:size,height_m:height} of spec.tubs ?? []) {
+    const ground = terrain.heightAt(x,z)+.2, pot = height*.58;
+    const tub = new THREE.Mesh(new THREE.BoxGeometry(size,pot,size),stone);
+    tub.name = 'Xavier · square planted tub';
+    tub.position.set(x,ground+pot/2,z);
+    tub.rotation.y = angle;
+    tub.castShadow = tub.receiveShadow = true;
+    const plant = new THREE.Mesh(crown,clipped);
+    plant.name = 'Xavier · plant in square tub';
+    plant.position.set(x,ground+pot+.08,z);
+    plant.scale.set(size*.46,height*.32,size*.46);
+    group.add(tub,plant);
+  }
   const timber = new THREE.MeshStandardMaterial({color:0x856f59,roughness:.90});
   const unit = new THREE.BoxGeometry();
   for (const [x,z,yaw] of spec.benches) {

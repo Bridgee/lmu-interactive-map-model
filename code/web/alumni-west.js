@@ -1,3 +1,4 @@
+import { groundMaterial } from './campus-ground-material.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { tintRing } from './campus-fields.js?v=b8a';
 import { addTrees } from './landscape.js?v=b8a';
@@ -157,7 +158,7 @@ export function buildAlumniWest(terrain,ways,layout) {
   if (way) promenade(group,terrain,way,layout);
   crossroads(group,terrain,layout.crossroads);
   northEntrance(group,terrain,layout.north_entry);
-  const turf=material(0x96a570);
+  const turf=groundMaterial('grass',0x7e9d52);
   for(const verge of layout.lawn_verges_xz_m){
     vegetation.add(tintRing(verge,[],terrain,.069,turf,'Palm Walk · lawn verge'));
   }
