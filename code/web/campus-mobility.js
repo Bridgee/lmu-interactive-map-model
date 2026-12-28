@@ -294,7 +294,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
     if (!palette.has(color)) palette.set(color, []);
     return palette.get(color);
   };
-  const { group: elevated, decks } = buildElevatedWalks(data.highways, data.elevated_ways ?? {}, terrain);
+  const { group: elevated, decks } = buildElevatedWalks(data.highways, data.elevated_ways ?? {}, terrain, leaveyApproach);
   const landings = new Map();
   const stairs = new Map(mappedStairs.flatMap(({ way_id: id, model_treads: fallback, profile }) => {
     const way = data.highways.find(({ id: wayId }) => wayId === id);
@@ -363,7 +363,7 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
             if (ramps) pavementEdge(sidewalkEdges, a, b, detail.width_m, terrain, liftAt);
           } else if (landing) {
             const line = leaveyApproach.pavedLine(a, b, left, right);
-            for (let j = 1; j < line.length; j++) drapedStrip(positions, line[j - 1], line[j], detail.width_m, landing, 0);
+            for (const [p, q, width] of leaveyApproach.pavedPieces(line, detail.width_m, left, right)) drapedStrip(positions, p, q, width, landing, 0);
             // A 4 cm backing under the Leavey bend closes the crack between
             // independently clipped strips. Use the same grade and width.
             if (left === 9882092153) {

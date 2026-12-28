@@ -1416,9 +1416,14 @@
       "joins_deck": {
         "node": 3605555740,
         "deck_way": "way/354907430",
-        "grade_length_m": 12.0,
-        "inland_elevation_m": 38.66,
-        "vertical_status": "schematic local grade fitted between the existing USGS surface and the lidar-derived bridge deck"
+        "grade_length_m": 28.0,
+        "inland_elevation_m": 39.47,
+        "vertical_status": "USGS B23 lidar of 2023: the approach rises evenly by 4.8 percent between the rails, within 0.03 m",
+        "cut_m": [
+          3.6,
+          6.5
+        ],
+        "railed_width_m": 5.2
       }
     },
     "way/816965827": {
@@ -78949,47 +78954,81 @@
             181.14
           ],
           [
-            -681.84,
-            172.47
+            -683.1,
+            172.2
           ]
         ],
         "finish": "pavers",
         "landing": true
       },
       "way/354907430": {
-        "width_m": 4.65,
+        "width_m": 6.4,
         "model_centerline_xz_m": [
           [
-            -681.84,
-            172.47
+            -683.1,
+            172.2
           ],
           [
-            -671.4,
-            146.77
+            -672.68,
+            146.24
           ],
           [
-            -666.09,
-            133.18
+            -667.24,
+            132.71
           ]
         ],
         "finish": "pavers",
         "ground_to_deck_source": "USGS Class 17 25 centreline returns for elevation and 69 section returns for cross-section envelope.",
         "landing_level_status": "University Hall fourth-floor entrance in public LMU directions to the Hilton Center.",
         "profile_fit": {
-          "cross_section_bridge_returns": 69,
-          "cross_min_m": -1.386,
-          "cross_max_m": 2.857,
-          "cross_median_m": 1.058,
-          "basis": "Return envelope from metres 1–40 of the main 42.3 m bridge, projected normal to archived OSM centerline. Width and center are aligned to NAIP and remain approximate.",
-          "checked": "2026-12-27: the rails lie 5.75 m apart in the lidar, middle 1.28 m west of this line. The NAIP picture shows a raised deck too far east. Not moved, decision open"
+          "rail_center_distance_m": 5.75,
+          "clear_paving_m": 4.65,
+          "slab_width_m": 6.4,
+          "moved_m": [
+            -1.19,
+            -0.48
+          ],
+          "basis": "USGS B23 lidar of 2023: centers of 44 pier positions on both rails, 3.457 m apart, from (-683.10, 172.20) to (-656.04, 104.84). The stone bases rise 0.5 m and fill the space between the clear paving and the edge of the slab. Edges within about 0.1 m.",
+          "before": "Until 2026-12-27 the line was fitted to NAIP, which shows a raised deck too far east. Width 4.65 m, rails 4.27 m apart.",
+          "checked": "2026-12-27. Moved and widened on the decision of the user"
         },
         "piers": {
-          "spacing_m": 3.458,
+          "spacing_m": 3.457,
           "lamp_every": 3,
           "pier_top_m": 1.6,
           "lamp_top_m": 2.6,
-          "basis": "USGS B23 lidar, 2026-12-27: returns on both rails repeat every 3.46 m, tops at 1.6 m, every third at 2.6 m. The first pair with lanterns stands where the deck begins. LionCam 3 shows the same order. Shape of the blocks estimated"
-        }
+          "basis": "USGS B23 lidar, 2026-12-27: returns on both rails repeat every 3.46 m, tops at 1.6 m, every third at 2.6 m. The first pair with lanterns stands where the deck begins, the last one 30 m past the deck, beside the approach. LionCam 3 shows the same order. Shape of the blocks estimated"
+        },
+        "clear_width_m": 4.65,
+        "rail_inset_m": 0.325,
+        "base": {
+          "height_m": 0.5,
+          "width_m": 0.875
+        },
+        "rails_beyond": [
+          {
+            "to_xz_m": [
+              -656.0,
+              104.74
+            ],
+            "sides": [
+              -1,
+              1
+            ],
+            "basis": "USGS B23 lidar: pairs of piers up to number 21, counted from the terminal pair, each seen in all three flights"
+          },
+          {
+            "to_xz_m": [
+              -652.13,
+              95.11
+            ],
+            "sides": [
+              -1
+            ],
+            "lone_pier_side": 1,
+            "basis": "Numbers 22 and 23 only on the east side, number 24 with lanterns on both. The west side lies level with the paving for 9.6 m: an opening, no rail. All three flights agree. Low planting stands behind the east side, so the rail there is taken from the piers"
+          }
+        ]
       }
     },
     "planting_beds": [
@@ -79017,8 +79056,8 @@
       ],
       [
         [
-          -684.8,
-          180.7
+          -683.87,
+          181.07
         ],
         [
           -682.48,
@@ -79033,12 +79072,12 @@
           168.95
         ],
         [
-          -678.58,
-          168.7
+          -677.97,
+          168.95
         ],
         [
-          -681.13,
-          172.6
+          -679.68,
+          173.19
         ]
       ],
       [
@@ -79055,12 +79094,12 @@
           140.01
         ],
         [
-          -671.25,
-          136.32
+          -672.34,
+          135.88
         ],
         [
-          -670.45,
-          133.92
+          -671.4,
+          133.53
         ],
         [
           -671.82,
@@ -79085,8 +79124,8 @@
           145
         ],
         [
-          -666.66,
-          140.15
+          -666.44,
+          140.24
         ],
         [
           -663.79,

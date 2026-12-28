@@ -66,8 +66,12 @@ export function buildLeaveyApproach(data, walkways, referenceElevation) {
   const away = new THREE.Vector2(next[0] - end[0], next[1] - end[1]).normalize();
   const renderedDeck = profile.model_centerline_xz_m ?? deck.centerline_xz_m;
   const mouth = renderedDeck[deckIndex === 0 ? 0 : renderedDeck.length - 1];
-  const joinLength = 4.8;
-  const intoDeck = -.36;
+  // With rails on both sides the approach runs straight to the next junction
+  const railed = Boolean(connection.railed_width_m && profile.rails_beyond?.length);
+  const joinLength = railed ? Math.hypot(next[0] - end[0], next[1] - end[1]) : 4.8;
+  const [cutInside, cutOutside] = connection.cut_m ?? [5.5, 9];
+  const shiftAt = (metres, over) => 1 - (railed ? THREE.MathUtils.clamp(metres / over, 0, 1) : THREE.MathUtils.smoothstep(metres, 0, over));
+  const intoDeck = railed ? -.02 : -.36;
   const bridgeOffset = mouth.map((value, axis) => value - end[axis]);
   const deckHeight = profile.deck_elevations_m[deckIndex === 0 ? 0 : 1] - referenceElevation;
   const inlandHeight = connection.inland_elevation_m - referenceElevation;
@@ -77,6 +81,18 @@ export function buildLeaveyApproach(data, walkways, referenceElevation) {
 
   return {
     wayId,
+    // Between the rails the paving reaches the stone bases. Further on the way keeps its own width
+    pavedPieces(line, width, begin, finish) {
+      const pieces = line.slice(1).map((point, i) => [line[i], point, width]);
+      if (!railed || (begin !== connection.node && finish !== connection.node)) return pieces;
+      for (const piece of pieces) piece[2] = connection.railed_width_m;
+      let from = profile.rails_beyond[0].to_xz_m;
+      for (const { to_xz_m: to } of profile.rails_beyond.slice(1)) {
+        pieces.push([from, to, connection.railed_width_m]);
+        from = to;
+      }
+      return pieces;
+    },
     // Keep the OSM way and IDs while joining the actual deck at the paved mouth.
     pavedLine(a, b, begin, finish) {
       if (begin !== connection.node && finish !== connection.node) return [a, b];
@@ -87,7 +103,7 @@ export function buildLeaveyApproach(data, walkways, referenceElevation) {
       const from = [mouth[0] + away.x * intoDeck, mouth[1] + away.y * intoDeck];
       const points = [from];
       for (const metres of [0, lead / 3, lead * 2 / 3, lead]) {
-        const weight = 1 - THREE.MathUtils.smoothstep(metres, 0, lead);
+        const weight = shiftAt(metres, lead);
         points.push(first.map((value, axis) =>
           THREE.MathUtils.lerp(value, last[axis], metres / reach) + weight * bridgeOffset[axis]));
       }
@@ -102,10 +118,10 @@ export function buildLeaveyApproach(data, walkways, referenceElevation) {
     gradeTerrain(x, z, height) {
       // A narrow cut keeps the coarse DEM from passing through the modeled landing.
       const metres = along(x, z);
-      const shift = 1 - THREE.MathUtils.smoothstep(metres, 0, joinLength);
+      const shift = shiftAt(metres, joinLength);
       const across = Math.abs((x - end[0] - shift * bridgeOffset[0]) * away.y
         - (z - end[1] - shift * bridgeOffset[1]) * away.x);
-      const lateral = 1 - THREE.MathUtils.smoothstep(across, 5.5, 9);
+      const lateral = 1 - THREE.MathUtils.smoothstep(across, cutInside, cutOutside);
       const lengthwise = THREE.MathUtils.smoothstep(metres, -5, 0)
         * (1 - THREE.MathUtils.smoothstep(metres, length - 2, length + 3));
       const cut = Math.min(height, grade(metres) - 0.27);
@@ -114,7 +130,7 @@ export function buildLeaveyApproach(data, walkways, referenceElevation) {
   };
 }
 
-export function buildElevatedWalks(ways, profiles, terrain) {
+export function buildElevatedWalks(ways, profiles, terrain, approach) {
   const group = new THREE.Group();
   group.name = 'Elevated walks · LeVecke Bridge';
   const decks = new Map();
@@ -132,7 +148,7 @@ export function buildElevatedWalks(ways, profiles, terrain) {
   const spillGeometry = new THREE.PlaneGeometry(3.6, 2.0).rotateX(-Math.PI / 2);
   let spillMaterial;
 
-  function lanternSpill(foot, horizontal, inward, grade) {
+  function lanternSpill(foot, horizontal, inward, grade, reach) {
     if (typeof document === 'undefined') return;
     if (!spillMaterial) {
       const canvas = document.createElement('canvas');
@@ -154,19 +170,27 @@ export function buildElevatedWalks(ways, profiles, terrain) {
     }
     const patch = new THREE.Mesh(spillGeometry, spillMaterial);
     patch.name = 'Bridge lantern light on paving';
-    patch.position.copy(foot).addScaledVector(inward, 0.92);
+    patch.position.copy(foot).addScaledVector(inward, reach);
     patch.position.y += 0.036;
     patch.rotation.y = -Math.atan2(horizontal.z, horizontal.x);
     patch.rotateZ(Math.atan(grade));
     group.add(patch);
   }
 
-  function beam(from, to, height, depth, material) {
+  // Along a slope the piece stays upright across it. A vertical piece takes the given turn
+  function beam(from, to, height, depth, material, yaw = 0) {
     const vector = new THREE.Vector3().subVectors(to, from);
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.addVectors(from, to).multiplyScalar(0.5);
     mesh.scale.set(vector.length(), height, depth);
-    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), vector.normalize());
+    vector.normalize();
+    if (Math.abs(vector.y) > .99) {
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), vector)
+        .premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw));
+    } else {
+      const across = new THREE.Vector3(-vector.z, 0, vector.x).normalize();
+      mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(vector, new THREE.Vector3().crossVectors(across, vector), across));
+    }
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
     return mesh;
@@ -199,12 +223,13 @@ export function buildElevatedWalks(ways, profiles, terrain) {
   }
 
   // Two stepped stone blocks. Every third pier is taller and carries a lantern with a green cap. Heights above the deck
-  function addStonePier(foot, tall, { pier_top_m: low, lamp_top_m: high }, end) {
+  function addStonePier(foot, tall, { pier_top_m: low, lamp_top_m: high }, end, yaw, plinth) {
     const above = (lift) => foot.clone().add(new THREE.Vector3(0, lift, 0));
-    const block = (from, to, size, material = stonePost) => beam(above(from), above(to), size, size, material);
+    const block = (from, to, size, material = stonePost) => beam(above(from), above(to), size, size, material, yaw);
     const shoulder = tall ? low - .10 : low - .48, top = tall ? high - .32 : low;
-    block(0, .16, .66);
-    block(.16, shoulder, .54).name = end ? 'LeVecke landing · pale terminal pier' : 'LeVecke deck · stone pier';
+    // On a stone base the plinth stands on top of it
+    block(plinth, plinth + .16, .66);
+    block(plinth + .16, shoulder, .54).name = end ? 'LeVecke landing · pale terminal pier' : 'LeVecke deck · stone pier';
     block(shoulder, top - .07, .38);
     block(top - .07, top, .45);
     if (tall) {
@@ -223,6 +248,58 @@ export function buildElevatedWalks(ways, profiles, terrain) {
       marker.position.copy(above(.95)).addScaledVector(end, .28);
       marker.name = 'LeVecke terminal pier · visible metal plaque face';
       group.add(marker);
+    }
+  }
+
+  // Rails, stone bases and piers on both sides of one straight piece. The points lie on the paving in the middle
+  function guardRun(profile, from, to, walked, { finished, last, footing = 0, sides = [-1, 1], pierOnly = false }) {
+    const span = Math.hypot(to.x - from.x, to.z - from.z);
+    const sideX = (to.z - from.z) / span, sideZ = (from.x - to.x) / span;
+    const base = profile.base ?? { height_m: finished ? .36 : .1, width_m: finished ? .22 : .14 };
+    const half = profile.width_m / 2;
+    const railAt = half - (profile.rail_inset_m ?? .19);
+    // A measured base reaches from the edge of the slab to the clear paving. Otherwise it is centered below the rail
+    const baseAt = profile.base ? half - base.width_m / 2 : railAt;
+    for (const side of sides) {
+      const beside = (offset) => new THREE.Vector3(sideX * offset * side, 0, sideZ * offset * side);
+      const a = from.clone().add(beside(railAt)), b = to.clone().add(beside(railAt));
+      const c = from.clone().add(beside(baseAt)), d = to.clone().add(beside(baseAt));
+      const up = (point, lift) => point.clone().add(new THREE.Vector3(0, lift, 0));
+      if (!pierOnly) {
+        if (finished && !footing) {
+          const trim = beside(profile.base ? half - base.width_m - .09 : railAt - .095);
+          beam(up(from.clone().add(trim), .019), up(to.clone().add(trim), .019), .020, .18, border);
+        }
+        beam(up(a, 1.04), up(b, 1.04), .081, .108, railing).name = 'LeVecke · top rail';
+        const guard = beam(up(c, .59), up(d, .59), .96, profile.base ? base.width_m : .10, railing);
+        guard.name = 'LeVecke · continuous rail collision';
+        guard.scale.x += .19;
+        guard.visible = false;
+        guard.userData.walkBlocker = true;
+        const middle = profile.base ? (base.height_m - footing) / 2 : .18;
+        const stone = beam(up(c, middle), up(d, middle), base.height_m + footing, base.width_m, finished ? stonePost : railing);
+        stone.name = 'LeVecke · stone base below the rail';
+        if (finished) beam(up(a, profile.base ? .77 : .68), up(b, profile.base ? .77 : .68), .057, .081, railing);
+      }
+      const horizontal = new THREE.Vector3(to.x - from.x, 0, to.z - from.z);
+      const grade = (b.y - a.y) / span;
+      const inward = beside(-1);
+      if (profile.piers) {
+        const { spacing_m: step, lamp_every: every } = profile.piers;
+        for (let k = Math.ceil((walked - .01) / step); k * step < walked + span - .01; k++) {
+          const foot = a.clone().lerp(b, Math.max(0, k * step - walked) / span), tall = k % every === 0;
+          addStonePier(foot, tall, profile.piers, k === 0 && horizontal.clone().negate().normalize(),
+            -Math.atan2(horizontal.z, horizontal.x), pierOnly ? 0 : profile.base?.height_m ?? 0);
+          if (tall) lanternSpill(foot, horizontal, inward, grade, profile.base ? 1.5 : .92);
+        }
+        continue;
+      }
+      const posts = Math.max(1, Math.round(a.distanceTo(b) / 2));
+      for (let j = 0; j < posts; j++) {
+        const foot = a.clone().lerp(b, j / posts);
+        beam(foot, up(foot, 1.04), .075, .075, railing);
+      }
+      if (last) beam(b, up(b, 1.04), .075, .075, railing);
     }
   }
 
@@ -268,14 +345,14 @@ export function buildElevatedWalks(ways, profiles, terrain) {
       new THREE.ShapeGeometry(section),
       new THREE.MeshStandardMaterial({ color: 0x823a4c, side: THREE.DoubleSide, roughness: 0.95 }),
     );
-    plane.position.copy(start).addScaledVector(normal, profile.width_m / 2 - 0.10);
+    plane.position.copy(start).addScaledVector(normal, profile.width_m / 2 + 0.012);
     plane.rotation.y = yaw;
     plane.name = 'West-side welcome panel';
     group.add(plane);
     if (typeof document === 'undefined') return;
     const label = signLettering(text, span * 0.79, 0.63, { color: '#fff6e7', crest: true, luminous: true });
     label.name = 'LeVecke roadside panel · welcome and shield';
-    label.position.copy(start).addScaledVector(normal, profile.width_m / 2 - 0.08);
+    label.position.copy(start).addScaledVector(normal, profile.width_m / 2 + 0.032);
     label.position.x += dx * (right - left) / 2;
     label.position.z += dz * (right - left) / 2;
     label.position.y += spanRise / 2 - 0.36;
@@ -292,7 +369,7 @@ export function buildElevatedWalks(ways, profiles, terrain) {
     };
     const forward = shift(after, false);
     const back = shift(before, true);
-    const half = (Math.min(...widths) - 0.38) / 2;
+    const half = Math.min(...widths) / 2;
     const normal = new THREE.Vector2(back.y + forward.y, -back.x - forward.x).normalize();
     const tangent = new THREE.Vector2(-normal.y, normal.x);
     const shape = new THREE.PlaneGeometry(0.48, 2 * half).rotateX(-Math.PI / 2);
@@ -317,6 +394,7 @@ export function buildElevatedWalks(ways, profiles, terrain) {
     group.add(join);
   }
 
+  const clearOf = (profile, width) => width - 2 * (profile.base?.width_m ?? .19);
   const centers = new Map(ways.filter(({ id }) => profiles[id]?.model_centerline_xz_m)
     .map(({ id }) => [id, profiles[id].model_centerline_xz_m]));
   for (const { id, centerline_xz_m: mappedPoints } of ways) {
@@ -330,7 +408,6 @@ export function buildElevatedWalks(ways, profiles, terrain) {
     const span2 = spanX ** 2 + spanZ ** 2;
     const [startHeight, endHeight] = profile.deck_elevations_m;
     const finished = profile.finish === 'pavers' || Boolean(profile.deck_finish ?? profile.visible_structure?.deck_finish);
-    const continuousRail = profile.continues_to_deck;
     const heightAt = (x, z) => {
       const proportion = ((x - startX) * spanX + (z - startZ) * spanZ) / span2;
       return THREE.MathUtils.lerp(startHeight, endHeight, THREE.MathUtils.clamp(proportion, 0, 1)) - terrain.referenceElevation;
@@ -342,15 +419,13 @@ export function buildElevatedWalks(ways, profiles, terrain) {
       const [x, z] = points[i - 1];
       const [u, v] = points[i];
       const span = Math.hypot(u - x, v - z);
-      const sideX = (v - z) / span;
-      const sideZ = (x - u) / span;
       const from = new THREE.Vector3(x, heightAt(x, z) - 0.31, z);
       const to = new THREE.Vector3(u, heightAt(u, v) - 0.31, v);
       const nextProfileId = id === 'way/354907429' ? 'way/354907430' : null;
       const next = points[i + 1] ?? centers.get(nextProfileId)?.[1];
       if (finished && centers.has(id) && next) {
-        const nextWidth = points[i + 1] ? profile.width_m : profiles[nextProfileId].width_m;
-        pavingJoin([u, v], [x, z], next, [profile.width_m, nextWidth], heightAt(u, v), (to.y - from.y) / Math.hypot(u - x, v - z));
+        const nextWidth = points[i + 1] ? clearOf(profile, profile.width_m) : clearOf(profiles[nextProfileId], profiles[nextProfileId].width_m);
+        pavingJoin([u, v], [x, z], next, [clearOf(profile, profile.width_m), nextWidth], heightAt(u, v), (to.y - from.y) / Math.hypot(u - x, v - z));
       }
       const slab = beam(from, to, 0.62, profile.width_m, concrete);
       slab.name = 'LeVecke · structural deck slab';
@@ -358,59 +433,34 @@ export function buildElevatedWalks(ways, profiles, terrain) {
       slab.userData.walkSurface = true;
       if (finished) {
         const top = new THREE.Vector3(0, 0.317, 0);
-        const width = profile.width_m - 0.38;
+        const width = profile.base ? profile.width_m - 2 * profile.base.width_m : profile.width_m - 0.38;
         const paved = beam(from.clone().add(top), to.clone().add(top), 0.014, width, pavingMaterial(from.distanceTo(to), width));
         paved.name = 'LeVecke · staggered stone pavers';
         paved.userData.walkFinish = true;
         paved.scale.x += 0.028;
       }
       // The landing is an open court on the level of the deck: paving without rails
-      for (const side of profile.landing ? [] : [-1, 1]) {
-        const offset = side * (profile.width_m / 2 - 0.19);
-        const shift = new THREE.Vector3(sideX * offset, 0.31, sideZ * offset);
-        const a = from.clone().add(shift);
-        const b = to.clone().add(shift);
-        if (finished) {
-          const trim = new THREE.Vector3(-side * sideX * 0.095, 0.019, -side * sideZ * 0.095);
-          beam(a.clone().add(trim), b.clone().add(trim), 0.020, 0.18, border);
-        }
-        const top = new THREE.Vector3(0, 1.04, 0);
-        const base = new THREE.Vector3(0, 0.18, 0);
-        beam(a.clone().add(top), b.clone().add(top), 0.081, 0.108, railing);
-        const guardCenter = new THREE.Vector3(0, .59, 0);
-        const guard = beam(a.clone().add(guardCenter), b.clone().add(guardCenter), .96, .10, railing);
-        guard.name = 'LeVecke · continuous rail collision';
-        guard.scale.x += .19;
-        guard.visible = false;
-        guard.userData.walkBlocker = true;
-        beam(a.clone().add(base), b.clone().add(base), finished ? 0.36 : 0.1, finished ? 0.22 : 0.14,
-          finished ? stonePost : railing);
-        if (finished) {
-          const middle = new THREE.Vector3(0, 0.68, 0);
-          beam(a.clone().add(middle), b.clone().add(middle), 0.057, 0.081, railing);
-        }
-        const horizontal = new THREE.Vector3(u - x, 0, v - z);
-        const grade = (b.y - a.y) / horizontal.length();
-        const inward = new THREE.Vector3(-side * sideX, 0, -side * sideZ);
-        if (profile.piers) {
-          const { spacing_m: step, lamp_every: every } = profile.piers;
-          for (let k = Math.ceil((walked - .01) / step); k * step < walked + span - .01; k++) {
-            const foot = a.clone().lerp(b, Math.max(0, k * step - walked) / span), tall = k % every === 0;
-            addStonePier(foot, tall, profile.piers, k === 0 && new THREE.Vector3(x - u, 0, z - v).normalize());
-            if (tall) lanternSpill(foot, horizontal, inward, grade);
-          }
-          continue;
-        }
-        const posts = Math.max(1, Math.round(a.distanceTo(b) / 2));
-        for (let j = 0; j < posts; j++) {
-          const foot = a.clone().lerp(b, j / posts);
-          beam(foot, foot.clone().add(top), 0.075, 0.075, railing);
-        }
-        if (i === points.length - 1 && !continuousRail) {
-          beam(b, b.clone().add(top), 0.075, 0.075, railing);
-        }
+      if (!profile.landing) {
+        const lift = new THREE.Vector3(0, .31, 0);
+        guardRun(profile, from.clone().add(lift), to.clone().add(lift), walked, { finished, last: i === points.length - 1 && !profile.continues_to_deck });
       }
       walked += span;
+    }
+    // The rails go on beside the graded approach, with the same spacing of the piers. Past the last pair one side is open
+    if (approach) {
+      let [x, z] = points.at(-1);
+      for (const { to_xz_m: [u, v], sides, lone_pier_side: lone } of profile.rails_beyond ?? []) {
+        const length = Math.hypot(u - x, v - z), pieces = Math.ceil(length / 1.8);
+        const at = (t) => {
+          const px = THREE.MathUtils.lerp(x, u, t), pz = THREE.MathUtils.lerp(z, v, t);
+          const paved = Math.hypot(px - points.at(-1)[0], pz - points.at(-1)[1]) > .01;
+          return new THREE.Vector3(px, paved ? approach.pavementAt(px, pz, terrain.heightAt(px, pz)) : heightAt(px, pz), pz);
+        };
+        for (let k = 0; k < pieces; k++) guardRun(profile, at(k / pieces), at((k + 1) / pieces), walked + length * k / pieces, { finished, footing: .7, sides });
+        if (lone) guardRun(profile, at(1 - .3 / length), at(1), walked + length - .3, { finished, sides: [lone], pierOnly: true });
+        walked += length;
+        [x, z] = [u, v];
+      }
     }
   }
   return { group, decks };
