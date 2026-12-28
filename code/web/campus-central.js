@@ -402,15 +402,17 @@ export function buildCentralGround(terrain, central, signs, roadMarkings, rounda
       component(lightTube, stepGlow, xx, terrain.heightAt(xx, zz) + 0.25, zz).castShadow = false;
     }
   }
-  for (const { xz_m: [x, z], width_m: width, depth_m: depth, height_m: height } of central.mall_planters) {
+  for (const { xz_m: [x, z], width_m: width, depth_m: depth, height_m: height, plain } of central.mall_planters) {      // plain: a low wall to sit on, no plants
+    const across = Math.max(1, Math.round(width / .8));
     for (let i = 0; i < Math.ceil(depth / 2); i++) {
       const n = Math.ceil(depth / 2);
       const span = depth / n;
       const zz = z - depth / 2 + span * (i + 0.5);
       const yy = terrain.heightAt(x, zz);
-      component(cube, palette.planter, x, yy + height / 2 + 0.13, zz, width, height, span + 0.02);
-      component(cube, palette.soil, x, yy + height + 0.14, zz, width - 0.15, 0.025, span - 0.04);
-      component(foliage, palette.shrub, x + (i % 2 ? 0.17 : -0.18), yy + height + 0.28, zz, 0.51, 0.28, 0.72);
+      component(cube, palette.planter, x, yy + height / 2 + 0.21, zz, width, height, span + 0.02);
+      if (plain) continue;
+      component(cube, palette.soil, x, yy + height + 0.22, zz, width - 0.15, 0.025, span - 0.04);
+      for (let j = 0; j < across; j++) component(foliage, palette.shrub, x + (j - (across - 1) / 2) * .72 + (i % 2 ? 0.05 : -0.05), yy + height + 0.34, zz, 0.42, 0.26, 0.55);
     }
   }
 

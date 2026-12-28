@@ -132,9 +132,11 @@ export function buildLandmarkSites(data, sites, terrain) {
     const dx = (endX - x) / length;
     const dz = (endZ - z) / length;
     const { bar_spacing_m: spacing = .81, bar_width_m: bar = .31, marking_width_m: width = 2.7,
-      first_bar_m: first = .45, end_margin_m: margin = 0, lift_m: paintLift = .24, paint_offset_m: beside = 0 } = record;
+      first_bar_m: first = .45, end_margin_m: margin = 0, lift_m: paintLift = .24, paint_offset_m: beside = 0, bars_off_road: [offStart, offEnd] = [0, 0] } = record;
     const startX = x - dz * beside, startZ = z + dx * beside;      // the paint can lie beside the line people walk along
-    for (let step = first; step + bar < length - margin; step += spacing) {
+    const steps = [];
+    for (let step = first; step + bar < length - margin; step += spacing) steps.push(step);
+    for (const step of steps.slice(offStart, steps.length - offEnd)) {
       drapedStrip(paint, [startX + dx * step, startZ + dz * step],
         [startX + dx * (step + bar), startZ + dz * (step + bar)], width, terrain, paintLift);
     }

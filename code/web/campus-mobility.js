@@ -360,6 +360,10 @@ export function buildCampusMobility(data, terrain, walkways = {}, leaveyApproach
               ramps && crossingEnds.has(left) ? THREE.MathUtils.smoothstep(t * span, 0, 1.5) : 1,
               ramps && crossingEnds.has(right) ? THREE.MathUtils.smoothstep((1 - t) * span, 0, 1.5) : 1);
             slabStrip(positions, a, b, detail, terrain, offset + clippedMetres, liftAt);
+            if (i > detailStart && a[0] === line[i-1][0] && a[1] === line[i-1][1]) {      // the outer corner of a bend
+              pavementBend(positionsFor(verge, detail.slabs.verge_color), null, line[i-2], a, b, detail.width_m + 0.11, terrain, 0.115);
+              pavementBend(positions, null, line[i-2], a, b, detail.width_m, terrain, liftAt(0));
+            }
             if (ramps) pavementEdge(sidewalkEdges, a, b, detail.width_m, terrain, liftAt);
           } else if (landing) {
             const line = leaveyApproach.pavedLine(a, b, left, right);

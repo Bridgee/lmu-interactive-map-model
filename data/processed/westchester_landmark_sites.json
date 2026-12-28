@@ -145,7 +145,11 @@
       ],
       "status": "historical_markings_observed",
       "marking_width_m": 4.68,
-      "paint_offset_m": 0.43
+      "paint_offset_m": 0.43,
+      "bars_off_road": [
+        0,
+        2
+      ]
     },
     {
       "id": "way/816955055",
@@ -211,7 +215,11 @@
       "status": "May 2024 marked crossing; verify curb transitions and paint in field",
       "bar_spacing_m": 1.36,
       "bar_width_m": 0.63,
-      "marking_width_m": 2.6
+      "marking_width_m": 2.6,
+      "bars_off_road": [
+        0,
+        1
+      ]
     },
     {
       "id": "way/816950483",
@@ -226,7 +234,11 @@
       "marking_width_m": 2.67,
       "first_bar_m": 1.54,
       "end_margin_m": 1.52,
-      "paint_offset_m": -0.22
+      "paint_offset_m": -0.22,
+      "bars_off_road": [
+        1,
+        0
+      ]
     },
     {
       "id": "way/817064705",
@@ -236,7 +248,11 @@
       "status": "September 2025 marked crossing",
       "bar_spacing_m": 1.37,
       "bar_width_m": 0.55,
-      "marking_width_m": 3.45
+      "marking_width_m": 3.45,
+      "bars_off_road": [
+        1,
+        1
+      ]
     },
     {
       "id": "way/817064706",
@@ -247,7 +263,11 @@
       "bar_spacing_m": 1.37,
       "bar_width_m": 0.55,
       "marking_width_m": 2.67,
-      "paint_offset_m": -0.2
+      "paint_offset_m": -0.2,
+      "bars_off_road": [
+        1,
+        1
+      ]
     },
     {
       "id": "way/1412279434",
@@ -261,7 +281,11 @@
       "bar_width_m": 0.61,
       "marking_width_m": 2.63,
       "first_bar_m": 0.64,
-      "end_margin_m": 0.82
+      "end_margin_m": 0.82,
+      "bars_off_road": [
+        1,
+        1
+      ]
     },
     {
       "id": "way/1077819735",
@@ -290,7 +314,11 @@
       "bar_width_m": 0.61,
       "marking_width_m": 3.68,
       "lift_m": 0.135,
-      "paint_offset_m": 0.22
+      "paint_offset_m": 0.22,
+      "bars_off_road": [
+        0,
+        1
+      ]
     },
     {
       "id": "way/816965795",
@@ -320,7 +348,11 @@
       "bar_width_m": 0.61,
       "marking_width_m": 2.9,
       "lift_m": 0.131,
-      "paint_offset_m": -0.28
+      "paint_offset_m": -0.28,
+      "bars_off_road": [
+        1,
+        0
+      ]
     },
     {
       "id": "way/816965801",
@@ -568,7 +600,11 @@
       "bar_width_m": 0.61,
       "marking_width_m": 2.9,
       "lift_m": 0.134,
-      "paint_offset_m": 0.14
+      "paint_offset_m": 0.14,
+      "bars_off_road": [
+        1,
+        0
+      ]
     },
     {
       "id": "way/1388897076",
@@ -598,7 +634,11 @@
       "bar_width_m": 0.61,
       "marking_width_m": 2.9,
       "lift_m": 0.221,
-      "paint_offset_m": -0.13
+      "paint_offset_m": -0.13,
+      "bars_off_road": [
+        1,
+        0
+      ]
     }
   ],
   "signs": [
@@ -1538,13 +1578,13 @@
       "status": "mapped_centerline_estimated_width"
     },
     "way/1305997881": {
-      "width_m": 1.7,
+      "width_m": 1.2,
       "color": "#bdaf9a",
       "source_ids": [
         "G3-N",
         "LMU-SG"
       ],
-      "status": "mapped_centerline_estimated_width"
+      "status": "mapped_centerline_estimated_width. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
     },
     "way/1357718246": {
       "width_m": 2.0,
@@ -1664,14 +1704,14 @@
     },
     "way/816965825": {
       "id": "leavey-4-west-periodic-path",
-      "width_m": 2.05,
+      "width_m": 2.45,
       "color": "#cabba4",
       "source_ids": [
         "LV-NAIP",
         "LMU-OM",
         "LMU-L4"
       ],
-      "status": "observed_alignment_nominal_width"
+      "status": "observed_alignment_nominal_width. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
     },
     "way/1077819765": {
       "id": "omalley-stair-lower-landing",
@@ -1945,12 +1985,12 @@
     },
     "way/817044121": {
       "color": "#c4b8a5",
-      "width_m": 2.05,
+      "width_m": 2.7,
       "source_ids": [
         "SV-27",
         "SHO-GMAP"
       ],
-      "status": "reference_supported_alignment_nominal_width"
+      "status": "reference_supported_alignment_nominal_width. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
     },
     "way/817044122": {
       "id": "hannon-lot-north-edge-walk",
@@ -2038,13 +2078,13 @@
       "status": "mapped_alignment_visual_width_estimate"
     },
     "way/816965826": {
-      "width_m": 2.25,
+      "width_m": 3.65,
       "color": "#bfa68d",
       "source_ids": [
         "RM-GMAP",
         "RM-EARTH"
       ],
-      "status": "mapped_alignment_visual_width_estimate"
+      "status": "mapped_alignment_visual_width_estimate. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
     },
     "way/817044125": {
       "id": "hannon-lot-loyola-south-walk",
@@ -2128,13 +2168,13 @@
       "status": "observed_surface_estimated_width"
     },
     "way/1191924282": {
-      "width_m": 2.2,
+      "width_m": 1.75,
       "color": "#c0b6a5",
       "source_ids": [
         "AC-SV-ARTS",
         "AC-EARTH"
       ],
-      "status": "observed_surface_estimated_width"
+      "status": "observed_surface_estimated_width. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
     },
     "way/1305997882": {
       "width_m": 1.85,
@@ -2217,7 +2257,7 @@
       }
     },
     "way/1121005337": {
-      "width_m": 1.85,
+      "width_m": 2.9,
       "color": "#c8beac",
       "finish": "concrete",
       "source_ids": [
@@ -2225,7 +2265,7 @@
         "PS-AERIAL",
         "PS-STANDS"
       ],
-      "status": "Ground finish traced along the mapped path, with contemporary paving edges to field check."
+      "status": "Ground finish traced along the mapped path, with contemporary paving edges to field check. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
     },
     "way/1305997885": {
       "width_m": 2.15,
@@ -2397,6 +2437,98 @@
         "ML-RAMP-SV11"
       ],
       "status": "Pavement identified in February 2024 imagery; levels fitted to USGS B23 classified ground points and separated from the adjacent retaining wall."
+    },
+    "way/1077827125": {
+      "id": "pereira-passage-west-approach",
+      "width_m": 3.15,
+      "first_node": 7630233485,
+      "last_node": 9882139613,
+      "color": "#c8bca6",
+      "source_ids": [
+        "PE-W2",
+        "BL-NAIP"
+      ],
+      "status": "Mapped centerline. Width between the lawn edges from USGS B23 brightness in three flights (3.15 to 3.3 m), 2026-12-28. The part under and east of the building keeps its estimated width."
+    },
+    "way/545573229": {
+      "id": "alumni-mall-cross-walk-1",
+      "width_m": 6.55,
+      "color": "#bfb3a3",
+      "source_ids": [
+        "C-PLAN",
+        "C-G3"
+      ],
+      "status": "Mapped centerline. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
+    },
+    "way/545573230": {
+      "id": "alumni-mall-cross-walk-2",
+      "width_m": 6.7,
+      "color": "#bfb3a3",
+      "source_ids": [
+        "C-PLAN",
+        "C-G3"
+      ],
+      "status": "Mapped centerline. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
+    },
+    "way/545573232": {
+      "id": "alumni-mall-cross-walk-3",
+      "width_m": 6.9,
+      "color": "#bfb3a3",
+      "source_ids": [
+        "C-PLAN",
+        "C-G3"
+      ],
+      "status": "Mapped centerline. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
+    },
+    "way/545573233": {
+      "id": "alumni-mall-cross-walk-4",
+      "width_m": 6.25,
+      "color": "#bfb3a3",
+      "source_ids": [
+        "C-PLAN",
+        "C-G3"
+      ],
+      "status": "Mapped centerline. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
+    },
+    "way/545566325": {
+      "id": "sunken-garden-west-diagonal",
+      "width_m": 2.4,
+      "color": "#c5a58b",
+      "source_ids": [
+        "C-PLAN",
+        "C-G3"
+      ],
+      "status": "Mapped centerline. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
+    },
+    "way/816074668": {
+      "id": "sunken-garden-east-diagonal",
+      "width_m": 2.4,
+      "color": "#c5a58b",
+      "source_ids": [
+        "C-PLAN",
+        "C-G3"
+      ],
+      "status": "Mapped centerline. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
+    },
+    "way/816110990": {
+      "id": "sunken-garden-west-branch",
+      "width_m": 2.35,
+      "color": "#c5a58b",
+      "source_ids": [
+        "C-PLAN",
+        "C-G3"
+      ],
+      "status": "Mapped centerline. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
+    },
+    "way/816110993": {
+      "id": "sunken-garden-east-branch",
+      "width_m": 2.4,
+      "color": "#c5a58b",
+      "source_ids": [
+        "C-PLAN",
+        "C-G3"
+      ],
+      "status": "Mapped centerline. Width between the lawn edges from USGS B23 brightness, 2026-12-28."
     }
   },
   "childrens_center": {
@@ -15113,28 +15245,30 @@
       {
         "id": "first-mall-court",
         "from_xz_m": [
-          -201.7,
-          -79.8
+          -202.5,
+          -68.25
         ],
         "to_xz_m": [
-          -201.7,
-          -35.9
+          -202.5,
+          -42.55
         ],
-        "width_m": 16.5,
-        "surface": "brick"
+        "width_m": 10.2,
+        "surface": "brick",
+        "status": "Ends between the lawns and the low walls at its sides from USGS B23, 2026-12-28. The finish is an estimate from photographs."
       },
       {
         "id": "second-mall-court",
         "from_xz_m": [
-          -202.9,
-          -1.3
+          -203.7,
+          11.8
         ],
         "to_xz_m": [
-          -202.9,
-          41.5
+          -203.7,
+          38.0
         ],
-        "width_m": 15.2,
-        "surface": "brick"
+        "width_m": 10.2,
+        "surface": "brick",
+        "status": "Ends between the lawns and the low walls at its sides from USGS B23, 2026-12-28. The finish is an estimate from photographs."
       },
       {
         "id": "flagpoles-front-court",
@@ -15327,75 +15461,155 @@
     "mall_planters": [
       {
         "xz_m": [
-          -208.45,
-          -69
+          -206.71,
+          -61.825
         ],
-        "width_m": 1.42,
-        "depth_m": 14.2,
-        "height_m": 0.3
+        "width_m": 0.55,
+        "depth_m": 9.55,
+        "height_m": 0.3,
+        "plain": true
       },
       {
         "xz_m": [
-          -195.8,
-          -69
+          -206.91,
+          -49.05
         ],
-        "width_m": 1.4,
-        "depth_m": 14.2,
-        "height_m": 0.3
+        "width_m": 0.55,
+        "depth_m": 8.9,
+        "height_m": 0.3,
+        "plain": true
       },
       {
         "xz_m": [
-          -208.55,
-          -49
+          -198.15,
+          -61.825
         ],
-        "width_m": 1.42,
-        "depth_m": 12.4,
-        "height_m": 0.3
+        "width_m": 0.55,
+        "depth_m": 9.55,
+        "height_m": 0.3,
+        "plain": true
       },
       {
         "xz_m": [
-          -195.88,
-          -49
+          -198.3,
+          -49.15
         ],
-        "width_m": 1.4,
-        "depth_m": 12.4,
-        "height_m": 0.3
+        "width_m": 0.55,
+        "depth_m": 9.1,
+        "height_m": 0.3,
+        "plain": true
       },
       {
         "xz_m": [
-          -208.6,
-          9.7
+          -207.93,
+          18.1
         ],
-        "width_m": 1.45,
-        "depth_m": 15.1,
-        "height_m": 0.38
+        "width_m": 0.55,
+        "depth_m": 10.0,
+        "height_m": 0.3,
+        "plain": true
       },
       {
         "xz_m": [
-          -196.15,
-          9.7
+          -208.05,
+          31.3
         ],
-        "width_m": 1.45,
-        "depth_m": 15.1,
-        "height_m": 0.38
+        "width_m": 0.55,
+        "depth_m": 9.6,
+        "height_m": 0.3,
+        "plain": true
       },
       {
         "xz_m": [
-          -208.65,
-          29.2
+          -199.34,
+          18.175
         ],
-        "width_m": 1.45,
-        "depth_m": 15.2,
-        "height_m": 0.38
+        "width_m": 0.55,
+        "depth_m": 10.15,
+        "height_m": 0.3,
+        "plain": true
       },
       {
         "xz_m": [
-          -196.2,
-          29.2
+          -199.5,
+          31.4
         ],
-        "width_m": 1.45,
-        "depth_m": 15.2,
-        "height_m": 0.38
+        "width_m": 0.55,
+        "depth_m": 9.6,
+        "height_m": 0.3,
+        "plain": true
+      },
+      {
+        "xz_m": [
+          -206.76,
+          -68.05
+        ],
+        "width_m": 2.4,
+        "depth_m": 2.4,
+        "height_m": 0.35
+      },
+      {
+        "xz_m": [
+          -197.9,
+          -67.9
+        ],
+        "width_m": 2.4,
+        "depth_m": 2.4,
+        "height_m": 0.35
+      },
+      {
+        "xz_m": [
+          -207.05,
+          -43.05
+        ],
+        "width_m": 2.4,
+        "depth_m": 2.4,
+        "height_m": 0.35
+      },
+      {
+        "xz_m": [
+          -198.0,
+          -42.85
+        ],
+        "width_m": 2.4,
+        "depth_m": 2.4,
+        "height_m": 0.35
+      },
+      {
+        "xz_m": [
+          -207.75,
+          11.8
+        ],
+        "width_m": 2.4,
+        "depth_m": 2.4,
+        "height_m": 0.35
+      },
+      {
+        "xz_m": [
+          -199.15,
+          11.93
+        ],
+        "width_m": 2.4,
+        "depth_m": 2.4,
+        "height_m": 0.35
+      },
+      {
+        "xz_m": [
+          -208.2,
+          37.5
+        ],
+        "width_m": 2.4,
+        "depth_m": 2.4,
+        "height_m": 0.35
+      },
+      {
+        "xz_m": [
+          -199.2,
+          37.75
+        ],
+        "width_m": 2.4,
+        "depth_m": 2.4,
+        "height_m": 0.35
       }
     ],
     "flagpoles": [
@@ -19296,7 +19510,8 @@
           ]
         }
       ]
-    }
+    },
+    "mall_planters_status": "Low walls and corner beds measured in the USGS lidar of 2023: place within 0.2 m, height within 0.05 m for the walls. Finish and plants estimated."
   },
   "north_quad": {
     "source_ids": [
@@ -24494,29 +24709,29 @@
       "ring_xz_m": [
         [
           -193.45,
-          -79.8
+          -68.25
         ],
         [
           -193.45,
-          -35.9
+          -42.55
         ],
         [
           -209.95,
-          -35.9
+          -42.55
         ],
         [
           -209.95,
-          -79.8
+          -68.25
         ],
         [
           -193.45,
-          -79.8
+          -68.25
         ]
       ],
       "source_ids": [
         "C-PLAN"
       ],
-      "detail": "Paved gathering space aligned to LMU’s campus event diagram."
+      "detail": "Paved gathering space between two lawns. Ends measured in the USGS lidar of 2023."
     },
     {
       "id": "second-mall-court",
@@ -24525,29 +24740,29 @@
       "ring_xz_m": [
         [
           -195.3,
-          -1.3
+          11.8
         ],
         [
           -195.3,
-          41.5
+          38.0
         ],
         [
           -210.5,
-          41.5
+          38.0
         ],
         [
           -210.5,
-          -1.3
+          11.8
         ],
         [
           -195.3,
-          -1.3
+          11.8
         ]
       ],
       "source_ids": [
         "C-PLAN"
       ],
-      "detail": "Paved gathering space aligned to LMU’s campus event diagram."
+      "detail": "Paved gathering space between two lawns. Ends measured in the USGS lidar of 2023."
     },
     {
       "id": "flagpoles-front-court",
