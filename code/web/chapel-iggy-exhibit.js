@@ -5,9 +5,13 @@ export function chapelIggyExhibit(scene, terrain, exhibit, onProgress) {
   group.name = exhibit.name;
   group.userData.featureId = exhibit.id;
   scene.add(group);
+  // The figures stand on the landing between the two flights of the front steps.
+  const ground = (x, z) => exhibit.standing_elevation_m === undefined
+    ? terrain.heightAt(x, z) + .025 : exhibit.standing_elevation_m - terrain.referenceElevation + .004;
   let requested = false;
   let loaded = 0;
   let unavailable = 0;
+  let away = null;
 
   async function loadFigures() {
     const { GLTFLoader } = await import('./vendor/three/GLTFLoader.js');
@@ -35,11 +39,12 @@ export function chapelIggyExhibit(scene, terrain, exhibit, onProgress) {
           if (bounds.isEmpty()) throw new Error('Empty exhibit model');
           const center = bounds.getCenter(new THREE.Vector3());
           const [x, z] = record.xz_m;
-          model.position.set(x - center.x, terrain.heightAt(x, z) - bounds.min.y + .025, z - center.z);
+          model.position.set(x - center.x, ground(x, z) - bounds.min.y, z - center.z);
           model.name = record.name;
           model.userData = { ...model.userData, featureId: record.id, asset: record.asset, source: exhibit.source_url };
           // The archive pose is static in the campus scene. The archive retains
           // all animation clips for the standalone viewer.
+          model.visible = record.id !== away;
           group.add(model);
           loaded++;
         } catch (error) {
@@ -53,6 +58,13 @@ export function chapelIggyExhibit(scene, terrain, exhibit, onProgress) {
   }
 
   return {
+    // The figure that walks with the visitor leaves its place on the steps.
+    setAway(id) {
+      if (id === away) return false;
+      away = id;
+      for (const model of group.children) model.visible = model.userData.featureId !== away;
+      return true;
+    },
     loadNear(point) {
       const [x, z] = exhibit.center_xz_m;
       if (requested || Math.hypot(point.x - x, point.z - z) > 145) return;

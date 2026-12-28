@@ -871,6 +871,7 @@ function renderSoon() {
         selfieStatus.hidden = Boolean(avatar.gait);
       }
     }
+    if (iggy?.setAway(third ? avatar?.figure ?? null : null)) renderer.shadowMap.needsUpdate = true;
     if (avatar?.gait) map.dataset.mascotGait = avatar.gait;
     else delete map.dataset.mascotGait;
     clearTimeout(avatarFrameTimer);
@@ -2789,7 +2790,7 @@ const landmarks = {
   'lsb-roof': { xz: [-114, 22], direction: [-160, 205, 110], zoom: 10.4, place: 'way/703233794' },
   'peace-garden': { xz: peaceGarden?.center_xz_m, direction: [-153, 147, 143], zoom: 14.4, focusHeight: 2.5, place: 'lmu/place/interfaith-garden' },
   'leavey-hall': { xz: [-356, 22], direction: [74, 188, -215], zoom: 11.7, place: 'way/420831170' },
-  'chapel-mascots': { xz: iggyRecord?.center_xz_m, direction: [0, 9, 32], nearby: true, zoom: 33, focusHeight: 2.1 },
+  'chapel-mascots': { xz: iggyRecord?.center_xz_m, direction: [0, 9, 32], nearby: true, zoom: 50, focusHeight: 2.1 },
   'chapel-detail': { xz: [-203, -312], direction: [35, 137, 289], zoom: 11.0, place: 'way/420830503' },
   'bird-nest': { xz: [-78,-396], direction: [80, 146, 210], zoom: 13, place: 'way/420831404' },
   'spirit-mark': { xz:spiritMark?.center_xz_m, direction:[90,58,76], zoom:21, focusHeight:2.15, place:'lmu/place/spirit-mark' },

@@ -908,9 +908,11 @@ export function buildDrollingerGarage(field, spec, terrain, tintRing) {
       const {distance,elevation}=nearestProfile(approach.profile,x,z);
       const blend=1-THREE.MathUtils.smoothstep(distance,approach.grade_half_width_m-.4,approach.grade_half_width_m+2);
       const [endX,endZ]=approach.profile.at(-2);
+      // The yard lies on the measured ground. Only the last metres rise to the garage floor.
+      const near=approach.on_ground_beyond_m ? 1-THREE.MathUtils.smoothstep(Math.hypot(x-endX,z-endZ),approach.on_ground_beyond_m-4,approach.on_ground_beyond_m) : 1;
       const finishLift = approach===main && portal ? .085 : .227;
       const surfacing=THREE.MathUtils.lerp(.025,finishLift,THREE.MathUtils.smoothstep(Math.hypot(x-endX,z-endZ),.25,5));
-      return THREE.MathUtils.lerp(terrain.heightAt(x,z),local(elevation),blend)+surfacing;
+      return THREE.MathUtils.lerp(terrain.heightAt(x,z),local(elevation),blend*near)+surfacing;
     }};
     pavement(surface,approach.apron_xz_m,approach===main && portal ? groundMaterial('asphalt') : paving,approach.label,0);
   }

@@ -278,6 +278,8 @@ export function makeWalkAvatar({ scene, eye, figures, cameraClearance, terrain, 
   return { select, frame, nextFrameDelay, setOrbit, rotateOrbit, zoomOrbit, selectOrbitAngle, selectOrbitPose,
     get ready() { return Boolean(activeModel && activeModel.id === requested) && !pending; },
     get gait() { return gait; },
+    // The figure on screen. It stays the old one until a new one has loaded.
+    get figure() { return activeModel?.id ?? null; },
   };
 }
 

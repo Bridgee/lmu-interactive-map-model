@@ -8274,6 +8274,7 @@
                 121.98
               ]
             ],
+            "on_ground_beyond_m": 9,
             "grade_half_width_m": 5.15,
             "profile": [
               [
@@ -8282,19 +8283,49 @@
                 38.41
               ],
               [
+                -580.8,
+                123.2,
+                38.36
+              ],
+              [
                 -580.15,
                 125.7,
-                38.85
+                38.45
+              ],
+              [
+                -576.5,
+                126.8,
+                38.67
               ],
               [
                 -572.8,
                 128.0,
-                39.25
+                38.85
               ],
               [
-                -563.9,
-                122.08,
-                39.98
+                -569.5,
+                125.8,
+                39.12
+              ],
+              [
+                -566.1,
+                123.6,
+                39.5
+              ],
+              [
+                -562.7,
+                121.4,
+                39.9
+              ],
+              [
+                -560.3,
+                120.2,
+                40.1
+              ],
+              [
+                -557.0,
+                118.4,
+                40.2
               ],
               [
                 -554.42,
@@ -75493,12 +75524,14 @@
     "name": "Iggy the Lion · Chapel exhibit",
     "center_xz_m": [
       -200.62,
-      -283.0
+      -289.6
     ],
     "building_id": "way/420830503",
     "source_url": "https://bridgee.github.io/lmu-interactive-map-model/iggy/",
     "source_commit": "a0840d0f73a46dd38bf20fafdc60b759da7ae0af",
     "source_provider": "iggy_archive",
+    "standing_elevation_m": 42.65,
+    "stands_on": "campus/chapel-middle-front-landing",
     "status": "design_placement",
     "optimization": "gltfpack 1.3.0 -si 0.20 -sp -kn -km -ke",
     "figures": [
@@ -75506,8 +75539,8 @@
         "id": "lmu/exhibit/chapel-iggy/1923-lions",
         "name": "1923 · The Lions",
         "xz_m": [
-          -213.1,
-          -282.7
+          -208.32,
+          -289.5
         ],
         "heading_degrees": 0,
         "asset": "assets/web/chapel-iggy-1923-lions.glb",
@@ -75519,8 +75552,8 @@
         "id": "lmu/exhibit/chapel-iggy/1955-disney-lion",
         "name": "1955 · The Disney Lion",
         "xz_m": [
-          -210.4,
-          -282.4
+          -207.2,
+          -288.95
         ],
         "heading_degrees": 0,
         "asset": "assets/web/chapel-iggy-1955-disney-lion.glb",
@@ -75532,8 +75565,8 @@
         "id": "lmu/exhibit/chapel-iggy/1958-first-costume",
         "name": "1958 · An early costume",
         "xz_m": [
-          -207.7,
-          -282.15
+          -206.07,
+          -290.05
         ],
         "heading_degrees": 0,
         "asset": "assets/web/chapel-iggy-1958-first-costume.glb",
@@ -75545,8 +75578,8 @@
         "id": "lmu/exhibit/chapel-iggy/1987-pep-squad",
         "name": "1987 · Pep squad Iggy",
         "xz_m": [
-          -205.0,
-          -282.0
+          -204.97,
+          -289.1
         ],
         "heading_degrees": 0,
         "asset": "assets/web/chapel-iggy-1987-pep-squad.glb",
@@ -75558,8 +75591,8 @@
         "id": "lmu/exhibit/chapel-iggy/1994-volleyball",
         "name": "1994 · Volleyball champions",
         "xz_m": [
-          -196.25,
-          -282.0
+          -196.27,
+          -289.1
         ],
         "heading_degrees": 0,
         "asset": "assets/web/chapel-iggy-1994-volleyball.glb",
@@ -75571,8 +75604,8 @@
         "id": "lmu/exhibit/chapel-iggy/2000s-gray-red",
         "name": "Early 2000s · The gray-and-red era",
         "xz_m": [
-          -193.55,
-          -282.15
+          -195.17,
+          -290.05
         ],
         "heading_degrees": 0,
         "asset": "assets/web/chapel-iggy-2000s-gray-red.glb",
@@ -75584,8 +75617,8 @@
         "id": "lmu/exhibit/chapel-iggy/2019-spirit-forward",
         "name": "2019 · Spirit Forward",
         "xz_m": [
-          -190.85,
-          -282.4
+          -194.04,
+          -290.05
         ],
         "heading_degrees": 0,
         "asset": "assets/web/chapel-iggy-2019-spirit-forward.glb",
@@ -75597,8 +75630,8 @@
         "id": "lmu/exhibit/chapel-iggy/2025-iggy-today",
         "name": "2025 · Iggy today",
         "xz_m": [
-          -188.15,
-          -282.7
+          -192.92,
+          -289.1
         ],
         "heading_degrees": 0,
         "asset": "assets/web/chapel-iggy-2025-iggy-today.glb",
