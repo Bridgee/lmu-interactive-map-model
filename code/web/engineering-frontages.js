@@ -49,7 +49,9 @@ function glazing(group, terrain, label, wallFace) {
   }
   if (wallFace.eave_elevation_m) {
     const height = wallFace.eave_elevation_m - terrain.referenceElevation;
-    place(group,label+' · projecting flat eave',wall,point(span/2,height-.10,.15),[span+.19,.21,.48],yaw);
+    // Without a measured reach the eave ends 0.39 m in front of the wall
+    const reach = wallFace.eave_reach_m ?? .39;
+    place(group,label+' · projecting flat eave',wall,point(span/2,height-.10,(reach-.09)/2),[span+.19,.21,reach+.09],yaw);
   }
 }
 

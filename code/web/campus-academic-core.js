@@ -3,7 +3,7 @@ import { addPlantFront } from './hilton-passage.js?v=b8a';
 import { buildCommunicationArtsEntries, buildCommunicationArtsGround } from './communication-arts-entries.js?v=b7a';
 import { buildLeaveySouthCourtFacade, buildLeaveySouthCourtGround } from './leavey-south-court.js?v=b8a';
 import { finishLeaveyChapel } from './leavey-chapel-frontage.js?v=leavey-chapel';
-import { mergeBuildingSolids } from './building-geometry.js';
+import { buildingShift, mergeBuildingSolids } from './building-geometry.js';
 import { buildVonDerAheRoof } from './von-der-ahe-roof.js?v=library-roofs';
 import { finishFoleyAnnex } from './foley-annex.js?v=b8a';
 import { finishNorthHallTheatre } from './campus-native-meadows.js?v=b8a';
@@ -343,7 +343,7 @@ function openings(parent, kind, feature, layout, local, terrain, base) {
   }
 }
 
-function setEntry(parent, layout, terrain, local, base) {
+function setEntry(parent, layout, terrain, local, base, [sx, sz]) {
   if (layout.plant_front) addPlantFront(parent, layout.plant_front, terrain, base);
   const gradeAt = (x, z) => terrain.heightAt(x, z) - base + 0.13;
   if (layout.kind === 'seaver') {
@@ -389,7 +389,7 @@ function setEntry(parent, layout, terrain, local, base) {
     }
     referenceSign(parent, 'CHARLES VON DER AHE BUILDING', x + 0.814, grade + 3.48, z, 90, 6.95, 0.26, { color: '#4a504f' });
   } else if (layout.kind === 'communication') {
-    const x = -313.052, z = -18.7;
+    const x = -313.052 + sx, z = -18.7 + sz;
     referenceSign(parent, ['SCHOOL', 'OF', 'FILM AND TELEVISION'], x, gradeAt(x, z) + 5.05, z, 270, 5.8, 1.40,
       { color: '#655f53' });
     if (layout.exterior_entries) buildCommunicationArtsEntries(parent, layout.exterior_entries, terrain, base);
@@ -468,7 +468,7 @@ function setEntry(parent, layout, terrain, local, base) {
     referenceSign(parent, ['CONRAD N. HILTON', 'CENTER FOR BUSINESS'], x, grade + 3.75, z, 180, 4.55, 0.62,
       { color: '#5b5145' });
   } else if (layout.kind === 'arts') {
-    const [a, b] = [-229.64, 65.7];
+    const [a, b] = [-229.64 + sx, 65.7 + sz];
     referenceSign(parent, 'MURPHY RECITAL HALL', a, gradeAt(a, b) + 4.70, b, 90, 4.42, 0.29, { color: '#465d69' });
   }
 }
@@ -690,7 +690,7 @@ export function buildAcademicBuilding(feature, layout, terrain, base, foundation
     }
   }
   if (!layout.chapel_frontage) openings(group, layout.kind, feature, layout, local, terrain, base);
-  setEntry(group, layout, terrain, local, base);
+  setEntry(group, layout, terrain, local, base, buildingShift(feature));
   if (layout.dunning_elevations) finishBurnsCourtyard(group,layout.dunning_elevations,terrain,base);
   if (layout.hogan_west) finishHoganFrontage(group,layout.hogan_west,terrain,base);
   if (layout.south_glazed_frontage) addBurnsSouthFrontage(group, layout.south_glazed_frontage, local, terrain, base);

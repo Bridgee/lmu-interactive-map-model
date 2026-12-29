@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import { mergeBuildingSolids } from './building-geometry.js';
+import { buildingShift, mergeBuildingSolids } from './building-geometry.js';
 import { tintRing } from './campus-fields.js?v=b8a';
 import { groundMaterial } from './campus-ground-material.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
@@ -309,7 +309,7 @@ export function buildCampusInfill(feature, review, terrain, base, foundation, ex
   }
   if (review.kind === 'pereira-annex') finishPereiraAnnex(group, top, ground, review);
   if (review.upper_roof) upperRoof(group, review.upper_roof, y, wallHeight, roof);
-  if (review.exterior_facades) finishFacilitiesBuilding(group, review.exterior_facades, ground, top);
+  if (review.exterior_facades) finishFacilitiesBuilding(group, review.exterior_facades, ground, top, buildingShift(feature));
   if (review.east_seam_front) finishSouthHallFrontage(group, review.east_seam_front, y, ground, top);
   if (!walls) {
     const cap = new THREE.Mesh(extrude(ring, holes, 0.11).translate(0, wallHeight, 0), roof);

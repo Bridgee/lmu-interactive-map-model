@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { buildFoleyExterior } from './foley-exterior.js?v=b8a';
-import { mergeBuildingSolids } from './building-geometry.js';
+import { buildingShift, mergeBuildingSolids } from './building-geometry.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { buildFitzpatrickScreen } from './fitzpatrick-screen.js?v=covered-arts-link';
 import { dressFitzpatrickCore, dressFitzpatrickGallery } from './fitzpatrick-frontages.js?v=b8a';
@@ -441,7 +441,7 @@ export function buildCentralBuilding(feature, layout, terrain, base, foundation,
       const wingGlass = standard(0x65716d, .46);
       wingGlass.userData.windowLight = true;
       const [start, end] = layout.west_annex.facing_span_z_m;
-      const wingX = (z) => THREE.MathUtils.lerp(-299.105, -299.004, (z + 173.132) / 34.741);
+      const wingWall = Math.min(...feature.footprint_xz_m.map(([x]) => x)), wingX = () => wingWall;
       addBox(group, roofFinish, wingX((start + end) / 2) - .045, annex + .12, (start + end) / 2,
         .30, .37, end - start + .30).name = 'St. Robert’s west wing · parapet cap';
       for (const z of layout.west_annex.window_centres_z_m) {
@@ -491,8 +491,9 @@ export function buildCentralBuilding(feature, layout, terrain, base, foundation,
     }
     solids.push(section(layout.north_wing_xz_m, low, main),
       section(layout.center_roof_xz_m, low, main - 0.11), section(layout.tower_xz_m, low, roof));
-    const front = -177.30;
-    const left = -173.0, right = -148.0;
+    const [sx, sz] = buildingShift(feature);
+    const front = -177.30 + sz;
+    const left = -173.0 + sx, right = -148.0 + sx;
     const rise = 3.24;
     const grade = terrain.heightAt((left + right) / 2, front - 2.3) - base;
     const soffit = standard(0xd7cdc0);
@@ -599,7 +600,7 @@ export function buildCentralBuilding(feature, layout, terrain, base, foundation,
     }
     addBox(group, soffit, (left + right) / 2, grade + rise, front - 1.49, right - left, 0.42, 3.14).name = 'Malone west north wing · arcade soffit';
     addBox(group, trim, (left + right) / 2, grade + rise + 0.38, front - 0.82, right - left + .44, .44, 1.78).name = 'Malone · courtyard fascia';
-    const bays = [left, -168.85, -163.5, -158.0, -152.65, right];
+    const bays = [left, ...[-168.85, -163.5, -158.0, -152.65].map((x) => x + sx), right];
     for (const x of bays) {
       const pillarHeight = rise - 0.16;
       addBox(group, plaster, x, grade + pillarHeight / 2, front - 2.82, 0.61, pillarHeight, 0.56).name = 'Malone west north wing · pier';
@@ -690,7 +691,7 @@ export function buildCentralBuilding(feature, layout, terrain, base, foundation,
       [-151.45, -136.0, -141.23, 3, 47.78],
       [-134.5, -116.0, -124.20, 5, 48.19],
       [-115.5, -87.0, -119.97, 6, layout.low_roof_elevation_m],
-    ]) {
+    ].map(([a, b, z, ...rest]) => [a + sx, b + sx, z + sz, ...rest])) {
       const facade = new THREE.Group();
       facade.position.set((leftX + rightX) / 2, 0, faceZ);
       facade.rotation.y = Math.PI;
@@ -711,13 +712,13 @@ export function buildCentralBuilding(feature, layout, terrain, base, foundation,
       const face = new THREE.Group();
       face.name = 'Malone · west-facing Lair patio return';
       const {wall_x_m:wallX,door_z_m:doorZ,threshold_lift_m:lift,threshold_depth_m:depth}=layout.lair_patio.terrace_return;
-      const centerZ = -132.59;
+      const centerZ = -132.59 + sz;
       const eave = local(48.19);
       face.position.set(wallX, 0, centerZ);
       face.rotation.y = Math.PI / 2;
       group.add(face);
       addBox(face, trim, 0, eave - .10, -.13, 16.1, .16, .33).name = 'Lair patio return · shallow concrete eave';
-      for (const [z, width, columns] of [[-138.25, 3.23, 3], [-129.25, 4.14, 4]]) {
+      for (const [z, width, columns] of [[-138.25 + sz, 3.23, 3], [-129.25 + sz, 4.14, 4]]) {
         const x = centerZ - z, y = terrain.heightAt(wallX, z) - base;
         mullionedGlass(face, 'Lair patio return · aluminum-framed window', x, y + 1.65, -.079, width, 1.55, columns, 2);
         addBox(face, trim, x, y + .85, -.166, width + .19, .077, .24).name = 'Lair patio return · glazing sill';
@@ -731,7 +732,7 @@ export function buildCentralBuilding(feature, layout, terrain, base, foundation,
       }
     }
     for (const z of [-152.3, -149.4, -146.5, -143.5]) {
-      addBox(group, glass, -159.0, roof * 0.62, z, 0.087, roof * 0.69, 1.04);
+      addBox(group, glass, -159.0 + sx, roof * 0.62, z + sz, 0.087, roof * 0.69, 1.04);
     }
     color = 0xe2d8c7;
   } else if (layout.kind === 'foley') {

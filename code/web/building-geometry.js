@@ -1,5 +1,8 @@
 import * as THREE from './vendor/three/three.module.min.js';
 
+// How far the outline was moved to its measured walls. Fixed numbers in the drawing code were read on the first outline
+export const buildingShift = (feature) => feature?.position_review?.shift_xz_m ?? [0, 0];
+
 export function mergeBuildingSolids(parts) {
   const solids = parts.map((part) => part.index ? part.toNonIndexed() : part);
   const merged = new THREE.BufferGeometry();

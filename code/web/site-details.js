@@ -1,3 +1,4 @@
+import { buildingShift } from './building-geometry.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { groundMaterial, setGroundUV } from './campus-ground-material.js';
 import { drapeDetail, drapedStrip } from './campus-terrain.js?v=b7a';
@@ -226,6 +227,11 @@ export function buildSiteDetails(buildings, terrain, doolanAccess) {
   doolan.name = 'Doolan Hall · aisle elevation and exterior stairs';
   doolan.userData.featureId = 'way/420829697';
   const eastPlatform = terrain && doolanAccess?.east_platform;
+  // Windows and doors stand on the walls, which were moved to their measured place
+  const walls = new THREE.Group();
+  const [wallX, wallZ] = buildingShift(buildings?.get(doolan.userData.featureId)?.feature);
+  walls.position.set(wallX, 0, wallZ);
+  doolan.add(walls);
   const base = buildings?.get(doolan.userData.featureId)?.mesh.position.y ?? 0;
   const deckTop = eastPlatform ? addDoolanEastPlatform(doolan,terrain,base,eastPlatform) : .48;
   if (!eastPlatform) {
@@ -264,40 +270,40 @@ export function buildSiteDetails(buildings, terrain, doolanAccess) {
         if (z < 1 && x > 0 && x < 4.35) continue;
         if (z > 40 && x > 5.20) continue;
         const y = floor(x,z) + 1.58;
-        box(doolan, 'trim', [width+.14,.94,.12],[x,y,z+facing*.05]);
-        box(doolan, 'glazing', [width,.77,.052],[x,y,z+facing*.129]);
-        box(doolan, 'rail', [.04,.77,.042],[x,y,z+facing*.16]);
+        box(walls, 'trim', [width+.14,.94,.12],[x,y,z+facing*.05]);
+        box(walls, 'glazing', [width,.77,.052],[x,y,z+facing*.129]);
+        box(walls, 'rail', [.04,.77,.042],[x,y,z+facing*.16]);
       }
     }
   }
 
-  box(doolan, 'trim', [2.08, 0.81, 0.10], [6.38, 2.18, 42.35]);
-  box(doolan, 'glazing', [1.94, 0.66, 0.04], [6.38, 2.18, 42.41]);
+  box(walls, 'trim', [2.08, 0.81, 0.10], [6.38, 2.18, 42.35]);
+  box(walls, 'glazing', [1.94, 0.66, 0.04], [6.38, 2.18, 42.41]);
   for (const x of [5.93, 6.38, 6.83]) {
-    box(doolan, 'sash', [0.034, 0.66, 0.033], [x, 2.18, 42.44]);
+    box(walls, 'sash', [0.034, 0.66, 0.033], [x, 2.18, 42.44]);
   }
   // DH-E1: one upper window band on this stretch, with an adjacent pair near the middle.
   // All frame sizes and positions are schematic. The archived building height supplies the massing.
   const windowY = 4.46;
   for (const [z, width] of [[26.55, 1.95], [32.55, 1.74], [34.43, 1.74], [39.55, 1.60]]) {
-    box(doolan, 'trim', [0.105, 1.07, width], [7.98, windowY, z]);
-    box(doolan, 'glazing', [0.052, 0.94, width - 0.12], [8.047, windowY, z]);
+    box(walls, 'trim', [0.105, 1.07, width], [7.98, windowY, z]);
+    box(walls, 'glazing', [0.052, 0.94, width - 0.12], [8.047, windowY, z]);
     for (const offset of [-0.24, 0, 0.24]) {
-      box(doolan, 'sash', [0.034, 0.94, 0.026], [8.082, windowY, z + width * offset]);
+      box(walls, 'sash', [0.034, 0.94, 0.026], [8.082, windowY, z + width * offset]);
     }
-    box(doolan, 'sash', [0.034, 0.027, width - 0.12], [8.082, windowY - 0.08, z]);
+    box(walls, 'sash', [0.034, 0.027, width - 0.12], [8.082, windowY - 0.08, z]);
   }
   for (const [z, width] of [[24.94,1.02],[27.7, 0.96], [34.1, 1.72], [39.25, 1.65]]) {
-    box(doolan, 'trim', [.15,2.28,width+.18],[8.02,deckTop+1.14,z]).name='Doolan east approach · shallow door reveal';
-    box(doolan, 'door', [0.1, 2.13, width], [8.105, deckTop+1.065, z]).name='Doolan east approach · entry leaf';
-    box(doolan, 'door', [0.096, 0.29, width], [7.986, deckTop+2.31, z]);
-    box(doolan, 'glazing', [0.038, 0.18, width - 0.13], [8.05, deckTop+2.31, z]);
+    box(walls, 'trim', [.15,2.28,width+.18],[8.02,deckTop+1.14,z]).name='Doolan east approach · shallow door reveal';
+    box(walls, 'door', [0.1, 2.13, width], [8.105, deckTop+1.065, z]).name='Doolan east approach · entry leaf';
+    box(walls, 'door', [0.096, 0.29, width], [7.986, deckTop+2.31, z]);
+    box(walls, 'glazing', [0.038, 0.18, width - 0.13], [8.05, deckTop+2.31, z]);
     const panes = width > 1.3 ? [-width / 4, width / 4] : [0];
     for (const pane of panes) {
-      box(doolan, 'glazing', [0.035, 0.68, panes.length > 1 ? width * 0.30 : width * 0.54], [8.164, deckTop+1.38, z + pane]);
+      box(walls, 'glazing', [0.035, 0.68, panes.length > 1 ? width * 0.30 : width * 0.54], [8.164, deckTop+1.38, z + pane]);
     }
-    box(doolan,'sash',[.052,.25,.033],[8.188,deckTop+1.06,z+width*.27]).name='Doolan east approach · pull handle';
-    box(doolan,'concrete',[.42,.075,width+.19],[8.21,deckTop+.01,z]).userData.walkSurface = true;
+    box(walls,'sash',[.052,.25,.033],[8.188,deckTop+1.06,z+width*.27]).name='Doolan east approach · pull handle';
+    box(walls,'concrete',[.42,.075,width+.19],[8.21,deckTop+.01,z]).userData.walkSurface = true;
   }
   doolan.position.y = buildings?.get(doolan.userData.featureId)?.mesh.position.y ?? 0;
   group.add(doolan);

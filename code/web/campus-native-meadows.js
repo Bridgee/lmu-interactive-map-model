@@ -254,7 +254,7 @@ function feederStation(group,terrain,layout) {
   mesh(group,'RAX Meadow · shallow terracotta birdbath',basinGeometry,tileRed,u,at+.72,v,1,1,1);
   mesh(group,'RAX birdbath · still shallow water',round,water,u,at+.783,v,.18,.012,.18);
   for (const a of layout.window_feeders) {
-    const wall=-44.15,x=a,z=wall+.16, y=terrain.heightAt(x,z)+1.72;
+    const wall=layout.feeder_wall_z_m,x=a,z=wall+.16, y=terrain.heightAt(x,z)+1.72;
     stemBetween(group,'Research Annex · hanger for hummingbird feeder',graySteel,
       [x,y+.22,wall],[x,y+.16,z],.009);
     mesh(group,'Research Annex · feeder reservoir',round,feederGlass,x,y+.068,z,.049,.14,.048);

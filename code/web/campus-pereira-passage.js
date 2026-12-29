@@ -3,7 +3,7 @@ import { mergeBuildingSolids } from './building-geometry.js';
 import { signLettering } from './campus-sign-lettering.js';
 import { drapedStrip } from './campus-terrain.js?v=b7a';
 
-const courtDoor = [-25.46,-3.042];
+const courtDoor = [-25.46,-2.642];
 const eastDoor = [3.10,62.28];
 // USGS B23 lidar: a ramp along the wall from z 56.5 up to a landing at 46.57 m, 0.75 m above the car aisle beside it.
 const eastRamp = { x:[2.95,4.65], z:[56.5,60], end_z:64.4, floor_m:46.57 };
@@ -85,8 +85,8 @@ export function buildPereiraPassage(layout, terrain) {
     Math.hypot(last - x, b - a), 0.047, 0.047);
   rail.rotation.z = Math.atan2(b - a, last - x);
   for (const xx of [x, (x + last) / 2, last]) solid(post, xx, terrain.heightAt(xx, z) + 0.56, z, 0.052, 1.0, 0.052);
-  for (let i = 0; i < 7; i++) solid(shade, -44.0 + i * 0.31, terrain.heightAt(-43, 0.74) + 0.59, 0.93, 0.13, 1.22, 0.18);
-  for (let i = 0; i < 4; i++) solid(shade, -43.07, terrain.heightAt(-43, 0.74) + 0.15 + i * 0.34, 0.93, 1.99, 0.12, 0.20);
+  for (let i = 0; i < 7; i++) solid(shade, -44.0 + i * 0.31, terrain.heightAt(-43, 0.74) + 0.59, 1.33, 0.13, 1.22, 0.18);
+  for (let i = 0; i < 4; i++) solid(shade, -43.07, terrain.heightAt(-43, 0.74) + 0.15 + i * 0.34, 1.33, 1.99, 0.12, 0.20);
 
   function opening(name,[x,z],yaw,width,height,sill,{door=false, floor, transom=false, paired=width>1.45, estimated=false}={}) {
     const bay=new THREE.Group();
@@ -134,13 +134,13 @@ export function buildPereiraPassage(layout, terrain) {
 
   // May 2024 through SV-29. An open tunnel remains between the two wing faces.
   for(const x of [-50.85,-45.73,-42.83]) {
-    opening('Pereira west passage · north wall window',[x,-5.35],0,1.16,1.37,1.02);
+    opening('Pereira west passage · north wall window',[x,near-3.07],0,1.16,1.37,1.02);
   }
-  opening('Pereira west passage · north wall entrance',[-48.28,-5.35],0,1.42,2.31,.12,{door:true,transom:true});
-  opening('Pereira west passage · south wall return door',[-44.26,1.32],Math.PI,1.0,2.16,.11,{door:true});
+  opening('Pereira west passage · north wall entrance',[-48.28,near-3.07],0,1.42,2.31,.12,{door:true,transom:true});
+  opening('Pereira west passage · south wall return door',[-44.26,far+.24],Math.PI,1.0,2.16,.11,{door:true});
   for (const x of [-51.25,-47.7,-44.15,-41.55]) {
     const y = layout.underside_elevation_m-terrain.referenceElevation-.10;
-    solid(plaster,x,y,-2.16,.94,.062,.18).name='Pereira passage · recessed linear soffit fitting';
+    solid(plaster,x,y,near+.12,.94,.062,.18).name='Pereira passage · recessed linear soffit fitting';
   }
 
   if (layout.south_passage) {
@@ -177,7 +177,7 @@ export function buildPereiraPassage(layout, terrain) {
   }
 
   // LMU's courtyard photograph shows the north row adjacent to the taller west wing.
-  for(const [x,z] of [[-37.02,-3.153],[-33.86,-3.128],[-30.56,-3.098],[-21.57,-3.029],[-17.98,-3.000],[-14.65,-2.97]]) {
+  for(const [x,z] of [[-37.02,-2.753],[-33.86,-2.728],[-30.56,-2.698],[-21.57,-2.629],[-17.98,-2.600],[-14.65,-2.57]]) {
     opening('Pereira north wing · inner court window',[x,z],0,1.53,1.16,1.20);
   }
   const northGrade=terrain.heightAt(courtDoor[0],courtDoor[1]+.9);
@@ -203,7 +203,7 @@ export function buildPereiraPassage(layout, terrain) {
   }
   // RP-A4 looking northwest exposes the short north-wing return behind the Annex.
   for(const [x,w] of [[-1.12,1.58],[1.72,1.49]]) {
-    opening('Pereira north wing · Annex-side return window',[x,-4.85],0,w,1.15,1.22);
+    opening('Pereira north wing · Annex-side return window',[x,-4.45],0,w,1.15,1.22);
   }
 
   // FL-E6 looking west: one glazed transom above double doors, two windows and a roof ladder.

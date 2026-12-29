@@ -204,7 +204,9 @@ function pairWindow(group,orientation,wall,axis,height,wide=1.57) {
   box(group,'Facilities Management · glazing mullion',frame,point(.183),size(.052,1.16,.04));
 }
 
-function officeFacade(group,spec,ground) {
+function officeFacade(group,spec,ground,[sx,sz]=[0,0]) {
+  // The outline was corrected as a whole, the literals below are on the first one
+  const south=91.63+sz;
   const z=spec.north_z_m,x=spec.west_x_m,door=spec.door_x_m;
   for (const a of spec.north_window_x_m) {
     pairWindow(group,'north',z,a,ground(a,z)+5.33);
@@ -215,7 +217,7 @@ function officeFacade(group,spec,ground) {
     if (b<81 || b>86) pairWindow(group,'west',x,b,ground(x,b)+1.23,1.26);
   }
   for (const a of spec.south_window_x_m) {
-    for (const height of [1.28,5.07]) pairWindow(group,'south',91.63,a,ground(a,91.63)+height,1.26);
+    for (const height of [1.28,5.07]) pairWindow(group,'south',south,a,ground(a,south)+height,1.26);
   }
   const base=ground(door,z);
   box(group,'Facilities Management · deep central door glazing',glass,[door,base+1.5,z-.12],[4.55,2.76,.27]);
@@ -225,7 +227,7 @@ function officeFacade(group,spec,ground) {
   for (const offset of [-2.24,-.70,.54,2.20]) box(group,'Facilities Management · storefront frame',frame,
     [door+offset,base+1.51,z-.28],[.065,2.72,.062]);
   box(group,'Facilities Management · recessed threshold',cap,[door,base+.09,z-.45],[4.58,.18,.91]);
-  for (const [a,b] of [[8.60,21.47],[26.69,38.62]]) {
+  for (const [a,b] of [[8.60+sx,21.47+sx],[26.69+sx,38.62+sx]]) {
     const center=(a+b)/2;
     box(group,'Facilities Management · white concrete planter wall',cap,
       [center,ground(center,z-.57)+.225,z-.64],[b-a,.46,1.00]);
@@ -233,8 +235,8 @@ function officeFacade(group,spec,ground) {
       [center,ground(center,z-.58)+.54,z-.66],[b-a-.14,.31,.73]);
   }
   for (const height of [2.94,4.46,6.94]) {
-    box(group,'Facilities Management · north panel course',textureJoints,[23.73,base+height,z-.04],[30.01,.019,.064]);
-    box(group,'Facilities Management · west panel course',textureJoints,[x-.04,base+height,83.08],[.062,.019,16.80]);
+    box(group,'Facilities Management · north panel course',textureJoints,[23.73+sx,base+height,z-.04],[30.01,.019,.064]);
+    box(group,'Facilities Management · west panel course',textureJoints,[x-.04,base+height,83.08+sz],[.062,.019,16.80]);
   }
   if (typeof document !== 'undefined') {
     const name = signLettering('Facilities Management',4.42,.34,{color:'#4e4c43'});
@@ -280,9 +282,9 @@ function workshopFace(group,spec,ground,top) {
   }
 }
 
-export function finishFacilitiesBuilding(group,spec,ground,top) {
+export function finishFacilitiesBuilding(group,spec,ground,top,shift) {
   if (spec.kind) workshopFace(group,spec,ground,top);
-  else officeFacade(group,spec,ground);
+  else officeFacade(group,spec,ground,shift);
 }
 
 function annexRampHeight(x,z,terrain,[low,high]) {

@@ -1,3 +1,4 @@
+import { buildingShift } from './building-geometry.js';
 import * as THREE from './vendor/three/three.module.min.js';
 import { buildLifeSciencesNorth } from './life-sciences-north.js?v=b8a';
 import { arcWalkEastEdge } from './campus-arc-of-time.js?v=b8a';
@@ -51,8 +52,9 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
   const pereira = buildings.get('way/420830480');
   if (pereira) {
     const start = group.children.length;
+    const [px,pz] = buildingShift(pereira.feature);
     // SV-02 (towards east): white horizontal eaves and ribbon windows behind the front lawn.
-    const westWallX = (z) => -54.443 - (0.305 / 37.236) * (z - 2.618);
+    const westWallX = (z) => -54.443 + px - (0.305 / 37.236) * (z - pz - 2.618);
     const wallAngle = Math.atan2(-0.305, 37.236);
     const center = 21.2;
     for (const y of [1.72, 4.82]) {
@@ -72,8 +74,8 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
       // Follow the surveyed plan offsets. The two single-storey ends face west.
       for (const [side,x0,z0,x1,z1] of [
         ['north',-52.493,-24.736,-52.632,-5.35],
-        ['south',-52.753,46.85,-52.946,66.708],
-      ]) {
+        ['south',-52.753,46.85,-52.934,65.33],
+      ].map(([side,x0,z0,x1,z1]) => [side,x0+px,z0+pz,x1+px,z1+pz])) {
         const run = z1-z0, zMid = (z0+z1)/2;
         const grade = terrain.heightAt((x0+x1)/2,zMid) - pereira.mesh.position.y;
         const bay = (run-1.38)/6;
@@ -93,17 +95,6 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
       }
     }
     for (const item of group.children.slice(start)) item.position.y += pereira.mesh.position.y;
-    if (quad && typeof document !== 'undefined') {
-      const sign = signLettering('PEREIRA HALL', 3.29, .41, { color: '#555047', serif: true });
-      const secondLine = signLettering('ENGINEERING', 2.76, .35, { color: '#555047', serif: true });
-      const z = 9.5;
-      const y = pereira.mesh.position.y + 3.40;
-      for (const [lettering, elevation] of [[sign, y + .22], [secondLine, y - .22]]) {
-        lettering.rotation.y = -Math.PI / 2;
-        lettering.position.set(westWallX(z) - .12, elevation, z);
-        group.add(lettering);
-      }
-    }
     for (const part of group.children.slice(start)) part.userData.buildingOwnerId = pereira.feature.id;
   }
   const ignatian = highways.find((way) => way.id === 'way/383830063');
@@ -183,11 +174,12 @@ export function buildEngineeringDetails(buildings, highways, terrain, quad, hann
       for (const part of group.children.slice(start)) part.userData.buildingOwnerId = doolan.feature.id;
     }
     if (doolan && quad.doolan_access) {
+      const [tx,tz] = buildingShift(doolan.feature);
       const towerLouver = quad.doolan_main_roof_elevation_m - terrain.referenceElevation + 2.26;
       for (const z of [20.27,21.92]) {
-        add('Doolan Hall · east tower vent surround','light',[.13,.82,1.12],[10.52,towerLouver,z]);
+        add('Doolan Hall · east tower vent surround','light',[.13,.82,1.12],[10.52+tx,towerLouver,z+tz]);
         for (let k=-3;k<=3;k++) {
-          add('Doolan Hall · east tower vent louver','sash',[.10,.037,.94],[10.60,towerLouver+.098*k,z]);
+          add('Doolan Hall · east tower vent louver','sash',[.10,.037,.94],[10.60+tx,towerLouver+.098*k,z+tz]);
         }
       }
     }
