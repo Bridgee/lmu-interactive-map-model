@@ -72,7 +72,7 @@ export function buildWhelanFrontage(parent, feature, spec, terrain, base) {
     }
   }
   const entry=faceFrame(spec.entry_wall_xz_m);
-  const mid=entry.length/2, sill=spec.threshold_elevation_m, portalWidth=spec.entry_width_m;
+  const mid=spec.entry_center_m ?? entry.length/2, sill=spec.threshold_elevation_m, portalWidth=spec.entry_width_m;
   const doorPosition=mid-.73, side=mid+1.08;
   const door=(name,finish,u,v,level,w,h,d)=>{
     const [x,z]=entry.point(u,v);
