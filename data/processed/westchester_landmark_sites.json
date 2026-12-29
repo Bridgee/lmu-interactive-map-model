@@ -50500,9 +50500,27 @@
         -1.04
       ],
       "tower_xz_m": [
-        -178.16,
-        -330.79
+        -179.57,
+        -331.17
       ],
+      "tower_tiers": {
+        "shaft_m": [
+          4.54,
+          4.62
+        ],
+        "ledge_m": [
+          5.9,
+          5.9
+        ],
+        "lower_ledge_elevation_m": 70.77,
+        "upper_ledge_elevation_m": 72.3,
+        "belfry_m": 3.4,
+        "crest_m": 3.75,
+        "crest_elevation_m": 76.9,
+        "roof_peak_elevation_m": 78.9,
+        "level": "derived",
+        "basis": "USGS B23 lidar of 2023: vertical edges of the shaft between 58 and 70 m, ledges, belfry walls and crest from the returns of each level, three flights. Widths +/- 0.2 m, levels +/- 0.1 m. Arches, pinnacles, clocks, bell and the shape of the roof between its measured levels are estimated from photos."
+      },
       "tower_crown_elevation_m": 81.8,
       "apse": {
         "ring_xz_m": [

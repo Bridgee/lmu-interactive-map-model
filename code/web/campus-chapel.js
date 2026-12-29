@@ -604,45 +604,81 @@ export function buildChapelParts(towerHeight, naveHeight, eastFace, west, terrai
 
   section = group;
   const [x,z] = survey?.tower_xz_m ?? [-189.8,-329.9];
-  const shaft = towerHeight - 8.8;
-  const campanile = box(5.65, shaft, 5.75, wall, x, shaft / 2, z);
-  campanile.name = 'Sacred Heart Chapel · campanile shaft';
-  campanile.userData.walkSolid = campanile.userData.walkBlocker = true;
-  campanile.userData.buildingPickable = true;
-  box(6.02, 0.52, 6.1, cornice, x, shaft - 0.30, z);
-  box(5.65, 0.6, 5.75, cornice, x, towerHeight - 3.32, z);
-  for (const dx of [-2.02, 2.02]) {
-    for (const dz of [-2.02, 2.02]) box(1.12, 5.0, 1.12, wall, x + dx, shaft + 2.6, z + dz);
-  }
-  if (revisedFront) {
-    const face = chapelArchScreen(5.05,4.97,[{center:0,width:2.83,spring:2.34,rise:1.86}],.39);
-    for (const angle of [0,Math.PI/2,Math.PI,Math.PI*1.5]) {
-      const arch=add(face,cornice,x+2.20*Math.sin(angle),shaft+.34,z+2.20*Math.cos(angle));
-      arch.rotation.y=angle;
-      arch.name='Sacred Heart Chapel · open pointed belfry bay';
-      const lowerBand=box(5.40,.17,.28,stone,x+2.54*Math.sin(angle),shaft+.46,z+2.54*Math.cos(angle));
-      lowerBand.rotation.y=angle;
-      const crest=box(5.40,.25,.31,cornice,x+2.52*Math.sin(angle),shaft+5.12,z+2.52*Math.cos(angle));
-      crest.rotation.y=angle;
+  // Widths and levels of the tiers from the lidar of 2023, openings and ornament from photos
+  const tier = survey?.tower_tiers;
+  if (tier) {
+    const y = elevation => elevation - terrain.referenceElevation - base;
+    const [wide,deep] = tier.shaft_m, [ledge,ledgeDeep] = tier.ledge_m, belfry = tier.belfry_m, crest = tier.crest_m;
+    const low = y(tier.lower_ledge_elevation_m), high = y(tier.upper_ledge_elevation_m), eave = y(tier.crest_elevation_m), peak = y(tier.roof_peak_elevation_m);
+    const campanile = box(wide, high - .25, deep, wall, x, (high - .25) / 2, z);
+    campanile.name = 'Sacred Heart Chapel · campanile shaft';
+    campanile.userData.walkSolid = campanile.userData.walkBlocker = true;
+    campanile.userData.buildingPickable = true;
+    for (const top of [low, high]) {
+      box(ledge, .26, ledgeDeep, cornice, x, top - .13, z).name = 'Campanile · ledge';
+      box((ledge + wide) / 2, .22, (ledgeDeep + deep) / 2, cornice, x, top - .36, z);
     }
-    for(const dx of [-2.25,2.25]) for(const dz of [-2.25,2.25]) {
-      box(.48,1.03,.48,stone,x+dx,shaft+.47,z+dz);
-      add(new THREE.ConeGeometry(.33,1.13,8),stone,x+dx,shaft+1.49,z+dz);
-      add(new THREE.ConeGeometry(.23,.88,8),stone,x+dx,shaft+5.68,z+dz);
+    const open = eave - .30 - high, leg = .62, reach = belfry / 2 - leg / 2;
+    for (const dx of [-reach, reach]) for (const dz of [-reach, reach]) {
+      box(leg, open, leg, wall, x + dx, high + open / 2, z + dz).name = 'Campanile · belfry pier';
+      const corner = wide / 2 - .30;
+      box(.36, .78, .36, stone, x + Math.sign(dx) * corner, high + .39, z + Math.sign(dz) * corner);
+      add(new THREE.ConeGeometry(.25, .85, 8), stone, x + Math.sign(dx) * corner, high + 1.2, z + Math.sign(dz) * corner);
     }
-  } else {
-    const belfryArch = new THREE.ExtrudeGeometry(arch(4.62, 1.13, 0.18), { depth: 0.33, bevelEnabled: false });
+    const face = chapelArchScreen(belfry - .1, open, [{ center: 0, width: 1.75, spring: open * .52, rise: 1.15 }], .30);
     for (const angle of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
-      const face = add(belfryArch, cornice, x + 2.33 * Math.sin(angle), shaft + 4.06, z + 2.33 * Math.cos(angle));
-      face.rotation.y = angle;
+      const arch = add(face, cornice, x + (belfry / 2 - .16) * Math.sin(angle), high, z + (belfry / 2 - .16) * Math.cos(angle));
+      arch.rotation.y = angle;
+      arch.name = 'Sacred Heart Chapel · open pointed belfry bay';
     }
+    box(crest, .30, crest, cornice, x, eave - .15, z).name = 'Campanile · crest';
+    add(new THREE.CylinderGeometry(.42, .66, .95, 10), iron, x, high + open * .52, z);
+    add(new THREE.ConeGeometry(crest / Math.SQRT2 * .86, peak - eave, 4).rotateY(Math.PI / 4), cap, x, (eave + peak) / 2, z).name = 'Campanile · roof';
+    const arms = towerHeight - .62;
+    box(.10, towerHeight - peak + .15, .10, iron, x, (towerHeight + peak - .15) / 2, z).name = 'Campanile · cross';
+    box(.62, .09, .09, iron, x, arms, z).name = 'Campanile · cross arms';
   }
-  add(new THREE.CylinderGeometry(0.48, 0.76, 1.1, 10), iron, x, shaft + 2.65, z);
-  add(new THREE.ConeGeometry(3.52, 2.58, 4).rotateY(Math.PI / 4), cap, x, towerHeight - 1.97, z);
-  box(0.11, 0.78, 0.11, iron, x, towerHeight - 0.39, z);
-  box(0.48, 0.09, 0.10, iron, x, towerHeight - 0.28, z);
-  const clockFaces = [[0, 2.90]];
-  if (eastFace) clockFaces.push([Math.PI / 2, 2.85]);
+  const shaft = tier ? tier.lower_ledge_elevation_m - .5 - terrain.referenceElevation - base : towerHeight - 8.8;
+  if (!tier) {
+    const campanile = box(5.65, shaft, 5.75, wall, x, shaft / 2, z);
+    campanile.name = 'Sacred Heart Chapel · campanile shaft';
+    campanile.userData.walkSolid = campanile.userData.walkBlocker = true;
+    campanile.userData.buildingPickable = true;
+    box(6.02, 0.52, 6.1, cornice, x, shaft - 0.30, z);
+    box(5.65, 0.6, 5.75, cornice, x, towerHeight - 3.32, z);
+    for (const dx of [-2.02, 2.02]) {
+      for (const dz of [-2.02, 2.02]) box(1.12, 5.0, 1.12, wall, x + dx, shaft + 2.6, z + dz);
+    }
+    if (revisedFront) {
+      const face = chapelArchScreen(5.05,4.97,[{center:0,width:2.83,spring:2.34,rise:1.86}],.39);
+      for (const angle of [0,Math.PI/2,Math.PI,Math.PI*1.5]) {
+        const arch=add(face,cornice,x+2.20*Math.sin(angle),shaft+.34,z+2.20*Math.cos(angle));
+        arch.rotation.y=angle;
+        arch.name='Sacred Heart Chapel · open pointed belfry bay';
+        const lowerBand=box(5.40,.17,.28,stone,x+2.54*Math.sin(angle),shaft+.46,z+2.54*Math.cos(angle));
+        lowerBand.rotation.y=angle;
+        const crest=box(5.40,.25,.31,cornice,x+2.52*Math.sin(angle),shaft+5.12,z+2.52*Math.cos(angle));
+        crest.rotation.y=angle;
+      }
+      for(const dx of [-2.25,2.25]) for(const dz of [-2.25,2.25]) {
+        box(.48,1.03,.48,stone,x+dx,shaft+.47,z+dz);
+        add(new THREE.ConeGeometry(.33,1.13,8),stone,x+dx,shaft+1.49,z+dz);
+        add(new THREE.ConeGeometry(.23,.88,8),stone,x+dx,shaft+5.68,z+dz);
+      }
+    } else {
+      const belfryArch = new THREE.ExtrudeGeometry(arch(4.62, 1.13, 0.18), { depth: 0.33, bevelEnabled: false });
+      for (const angle of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
+        const face = add(belfryArch, cornice, x + 2.33 * Math.sin(angle), shaft + 4.06, z + 2.33 * Math.cos(angle));
+        face.rotation.y = angle;
+      }
+    }
+    add(new THREE.CylinderGeometry(0.48, 0.76, 1.1, 10), iron, x, shaft + 2.65, z);
+    add(new THREE.ConeGeometry(3.52, 2.58, 4).rotateY(Math.PI / 4), cap, x, towerHeight - 1.97, z);
+    box(0.11, 0.78, 0.11, iron, x, towerHeight - 0.39, z);
+    box(0.48, 0.09, 0.10, iron, x, towerHeight - 0.28, z);
+  }
+  const clockFaces = tier ? [[0, tier.shaft_m[1] / 2 + .025]] : [[0, 2.90]];
+  if (eastFace) clockFaces.push([Math.PI / 2, tier ? tier.shaft_m[0] / 2 + .025 : 2.85]);
   for (const [yaw, distance] of clockFaces) {
     const dial = new THREE.Group();
     dial.name = yaw ? 'Campanile · east clock' : 'Campanile · south clock';
